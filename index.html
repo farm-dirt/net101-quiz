@@ -3,867 +3,479 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Practice quiz for NET101 Quiz 1: multiple choice, identification and essay practice. Works offline.">
-<meta name="theme-color" content="#ff7a1a">
+<meta name="description" content="Practice quizzes for every class, week by week. Works offline.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b2a31" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="NET101 Quiz">
+<meta name="apple-mobile-web-app-title" content="Study Guide">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>NET101 Quiz 1 review</title>
+<title>Study Guide</title>
 <style>
 @font-face{font-family:Fredoka;font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/fredoka-latin.woff2) format('woff2')}
 @font-face{font-family:Nunito;font-style:normal;font-weight:200 1000;font-display:swap;src:url(fonts/nunito-latin.woff2) format('woff2')}
-:root{color-scheme:light dark;
---bg:light-dark(#fff6ec,#16110d);--ink:light-dark(#1b1a2e,#f5efe8);--mut:light-dark(#5d5a6e,#c4b9ad);
---card:light-dark(#ffffff,#241b15);--line:light-dark(#f1dcc6,#3d3027);--soft:light-dark(#fff0e1,#2e241c);
---band:light-dark(#ff7a1a,#b9500c);--bink:light-dark(#1d1206,#fff8f0);
---blue:light-dark(#2449e8,#9db0ff);--btn:light-dark(#2449e8,#3f5ef5);
---ok:light-dark(#0a7f55,#4fdca6);--okbg:light-dark(#dcf6e9,#11352a);
---bad:light-dark(#c7212c,#ff8a8f);--badbg:light-dark(#ffe2e3,#3e181b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+:root{
+ --bg:#f8f9fa;--surface:#fff;--ink:#202124;--mut:#5f6368;--line:#dadce0;--soft:#f1f3f4;
+ --green:#58cc02;--green-d:#46a302;--green-bg:#d7ffb8;--green-ink:#2b7a00;
+ --red:#ff4b4b;--red-d:#ea2b2b;--red-bg:#ffdfe0;--red-ink:#c0161e;
+ --blue:#1cb0f6;--blue-d:#1899d6;--blue-bg:#ddf4ff;--blue-ink:#1371a8;
+ --tile:#e5e5e5;--shadow:0 1px 2px rgba(60,64,67,.3),0 1px 3px 1px rgba(60,64,67,.15);
+ --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.35,.5,1);
+ --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
+ --safe-l:env(safe-area-inset-left,0px);--safe-r:env(safe-area-inset-right,0px)}
+@media (prefers-color-scheme:dark){:root{
+ --bg:#131f24;--surface:#1b2a31;--ink:#f1f7fb;--mut:#a9bcc6;--line:#37464f;--soft:#22343c;
+ --green-bg:#1f3a12;--green-ink:#8ee000;--red-bg:#3f1a1d;--red-ink:#ff8a8a;--blue-bg:#15334a;--blue-ink:#7fd1ff;
+ --tile:#37464f;--shadow:0 1px 2px rgba(0,0,0,.5)}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:hidden;min-height:100vh}
+h1,h2,h3,h4{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;line-height:1.15;margin:0}
 p{margin:0}
-button{font:inherit;color:inherit;cursor:pointer}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 [hidden]{display:none!important}
-.band{background:var(--band);color:var(--bink);padding:clamp(20px,4vw,44px) max(5vw,16px)}
-.wrap{max-width:1100px;margin:0 auto}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,3vw,40px);align-items:center}
-.hero h1{font-size:clamp(36px,6vw,54px)}
-.hero p{margin-top:12px;font-size:17px;max-width:32em}
-.hero figure{margin:0}
-.hero svg{width:100%;height:auto;display:block}
-.hero figcaption{text-align:center;font-weight:700;font-size:14px;margin-top:4px}
-.slim .hero{grid-template-columns:minmax(0,1fr)}
-.slim .hero p,.slim figure{display:none}
-.slim .hero h1{font-size:clamp(24px,4vw,32px)}
-.slim{padding-block:14px}
-@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.hero figure{max-width:360px;width:100%;margin:0 auto}}
-main{padding:24px max(5vw,16px) 56px}
-.set{display:flex;flex-wrap:wrap;gap:14px 28px;margin:0 0 22px;align-items:center}
-.set>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.set span.l{font-weight:800}
-.seg{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px;gap:2px;border:2px solid var(--line)}
-.seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label{padding:6px 14px;border-radius:999px;font-weight:700;min-height:40px;display:flex;align-items:center;cursor:pointer}
-.seg input:checked+label{background:var(--card);color:var(--blue);box-shadow:0 2px 0 var(--line)}
-.seg input:focus-visible+label{outline:3px solid var(--blue)}
-.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media(max-width:780px){.modes{grid-template-columns:minmax(0,1fr)}}
-.mode{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;text-align:left;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 0 var(--line);transition:transform .12s}
-.mode:hover{transform:translateY(-3px)}
-.mode h2{font-size:26px}
-.mode .sub{color:var(--mut)}
-.mode .go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:8px}
-.mode .go b{background:var(--btn);color:#fff;border-radius:999px;padding:8px 20px;font-weight:800}
-.mode .go small{color:var(--mut);font-size:14px;font-weight:700}
-.src{color:var(--mut);font-size:14px;margin-top:18px;max-width:60em}
-.qtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:780px;margin:0 auto 14px}
-.prog{flex:1 1 140px;height:12px;background:var(--soft);border:2px solid var(--line);border-radius:999px;overflow:hidden}
-.prog i{display:block;height:100%;background:var(--band);width:0;transition:width .3s}
-.chip{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:800;white-space:nowrap;font-size:15px}
-.quit{background:none;border:0;font-weight:800;color:var(--mut);min-height:44px;padding:0 6px}
-.card{max-width:780px;margin:0 auto;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,32px);box-shadow:0 8px 0 var(--line);position:relative}
-.qn{color:var(--mut);font-weight:800;font-size:14px}
-.prompt{font-size:clamp(19px,2.6vw,24px);font-weight:700;margin:8px 0 20px;line-height:1.4}
-.qimgs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0 0 20px}
-.qimgs img{display:block;max-width:100%;width:min(440px,100%);height:auto;background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px}
-.timer{height:8px;background:var(--soft);border-radius:999px;overflow:hidden;margin-bottom:14px}
-.timer i{display:block;height:100%;background:var(--blue);width:100%}
-.timer.low i{background:var(--bad)}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}}
-.opt{display:flex;gap:12px;align-items:center;text-align:left;background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:12px 14px;min-height:62px;font-weight:700;font-size:17px;transition:transform .1s}
-.opt b{flex:none;width:34px;height:34px;border-radius:10px;background:var(--card);display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:600;border:2px solid var(--line)}
-.opt:hover:not(:disabled){border-color:var(--blue);transform:translateY(-2px)}
-.opt.ok{background:var(--okbg);border-color:var(--ok)}
-.opt.bad{background:var(--badbg);border-color:var(--bad)}
-.opt:disabled{cursor:default}
-.opt.dim{opacity:.5}
-.idrow{display:flex;gap:10px;flex-wrap:wrap}
-.idrow input,textarea{flex:1 1 220px;font:inherit;font-size:18px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:52px;width:100%}
-textarea{font-size:16px;resize:vertical;margin-top:6px}
-.btn{border:0;border-radius:999px;padding:12px 22px;font-weight:800;min-height:48px;background:var(--btn);color:#fff}
-.btn.ghost{background:var(--soft);color:var(--ink);border:2px solid var(--line)}
-.btn:disabled{opacity:.5;cursor:default}
-.fb{margin-top:18px;border-radius:16px;padding:14px 16px;background:var(--soft)}
-.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
-.fb h3{font-size:22px;margin-bottom:6px}
-.fb.ok h3{color:var(--ok)}.fb.bad h3{color:var(--bad)}
-.why{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}
-.why h4{font-size:16px;margin:8px 0 2px}
-.fb p+p{margin-top:6px}
-.fb ul{margin:8px 0 0;padding-left:20px}
-.fb li+li{margin-top:4px}
-.next{display:flex;justify-content:flex-end;margin-top:16px;gap:10px;flex-wrap:wrap}
-.pop{position:absolute;right:20px;top:14px;font-family:Fredoka,sans-serif;font-weight:600;font-size:22px;color:var(--ok);animation:up 1s ease-out forwards;pointer-events:none}
-@keyframes up{from{opacity:1;transform:translateY(8px)}to{opacity:0;transform:translateY(-24px)}}
-.res{max-width:780px;margin:0 auto}
-.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
-@media(max-width:520px){.score{grid-template-columns:minmax(0,1fr)}}
-.big{font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(56px,12vw,88px);line-height:1;color:var(--blue)}
-.score h2{font-size:clamp(26px,4vw,34px)}
-.bar{height:14px;background:var(--soft);border-radius:999px;overflow:hidden;margin:12px 0;border:2px solid var(--line)}
-.bar i{display:block;height:100%;background:var(--ok)}
-.stats{display:flex;gap:8px;flex-wrap:wrap}
-.res h3{font-size:24px;margin:28px 0 12px}
-.rev{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.rev li{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
-.mk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--ok)}
-.rev li.bad .mk{background:var(--bad)}
-.rt{font-weight:800;font-size:17px}
-.yo{color:var(--bad);font-weight:700;margin-top:4px}
-.rev details{margin-top:6px}
-.rev summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:32px}
-.rev ul{margin:6px 0 0;padding-left:20px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* phone app: safe areas and touch */
-html{-webkit-text-size-adjust:100%}
-body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
-.band{padding-top:max(clamp(20px,4vw,44px),calc(env(safe-area-inset-top) + 12px));padding-left:max(5vw,16px,env(safe-area-inset-left));padding-right:max(5vw,16px,env(safe-area-inset-right))}
-.slim{padding-top:max(14px,calc(env(safe-area-inset-top) + 8px))}
-main{padding-left:max(5vw,16px,env(safe-area-inset-left));padding-right:max(5vw,16px,env(safe-area-inset-right));padding-bottom:max(56px,calc(env(safe-area-inset-bottom) + 32px))}
-.offline-note{color:var(--mut);font-size:14px;margin-top:8px}
+/* top bar (Google Classroom style) */
+.bar{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);
+ padding:calc(var(--safe-t) + 6px) calc(var(--safe-r) + 12px) 6px calc(var(--safe-l) + 12px);display:flex;align-items:center;gap:6px;min-height:60px}
+.bar h1{font-size:21px;font-weight:500;display:flex;align-items:center;gap:10px;white-space:nowrap;overflow:hidden;padding-left:4px}
+.bar h1 img{width:30px;height:30px;border-radius:8px;flex:none}
+.bar h1 span{overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;transition:background .2s}
+.iconbtn:hover{background:var(--soft)}
+.iconbtn svg{width:24px;height:24px}
+
+/* screens */
+.screen{padding:16px calc(var(--safe-r) + 16px) calc(var(--safe-b) + 24px) calc(var(--safe-l) + 16px);max-width:1000px;margin:0 auto;animation:in-fwd .38s var(--ease) both}
+.screen.back{animation-name:in-back}
+@keyframes in-fwd{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes in-back{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* home: class cards */
+.hello{margin:6px 2px 16px}
+.hello h2{font-size:26px}
+.hello p{color:var(--mut);margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.ccard{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left;display:flex;flex-direction:column;
+ transition:transform .25s var(--ease),box-shadow .25s var(--ease);animation:rise .45s var(--ease) both;min-height:190px}
+.ccard:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.ccard:active{transform:scale(.98)}
+.cban{position:relative;color:#fff;padding:16px 16px 18px;min-height:104px;overflow:hidden}
+.cban h3{font-size:22px;font-weight:500;letter-spacing:.2px;position:relative}
+.cban p{font-size:14px;opacity:.95;position:relative;margin-top:2px}
+.cban .t{margin-top:6px;font-size:13px;opacity:.9}
+svg.deco{position:absolute;right:-8px;top:-10px;width:150px;height:130px;opacity:.22;pointer-events:none}
+.cfoot{padding:12px 16px;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.cfoot b{color:var(--ink);font-weight:800}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:var(--soft);font-size:13px;font-weight:800;color:var(--mut)}
+.pill.on{background:var(--green-bg);color:var(--green-ink)}
+.note{margin:22px 2px 0;color:var(--mut);font-size:14px;display:flex;gap:8px;align-items:center}
+.note svg{width:18px;height:18px;flex:none;color:var(--green)}
+
+/* class page */
+.banner{border-radius:12px;color:#fff;padding:22px 20px;position:relative;overflow:hidden;min-height:140px;display:flex;flex-direction:column;justify-content:flex-end;animation:rise .4s var(--ease) both}
+.banner h2{font-size:32px;font-weight:500;position:relative}
+.banner p{position:relative;font-size:16px;opacity:.95}
+.banner svg.deco{right:-10px;top:-20px;width:240px;height:200px;opacity:.2}
+.sec{margin-top:22px;animation:rise .45s var(--ease) both}
+.sec h3{font-size:18px;margin:0 2px 10px}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-top:1px solid var(--line);transition:background .2s}
+.row:first-child{border-top:0}
+.row:hover{background:var(--soft)}
+.row .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;font-family:Fredoka;font-weight:600;font-size:15px}
+.row .tx{flex:1}
+.row .tx b{display:block;font-weight:800}
+.row .tx span{color:var(--mut);font-size:14px}
+.row .radio{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;transition:border-color .2s}
+.row .radio::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--accent,var(--blue));transform:scale(0);transition:transform .25s var(--spring)}
+.row[aria-checked=true]{background:var(--soft)}
+.row[aria-checked=true] .radio{border-color:var(--accent,var(--blue))}
+.row[aria-checked=true] .radio::after{transform:scale(1)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode,.seg button{border:2px solid var(--tile);border-bottom-width:4px;background:var(--surface);transition:transform .1s,border-color .2s,background .2s}
+.mode{border-radius:16px;padding:14px;text-align:left}
+.mode:active,.seg button:active{transform:translateY(2px)}
+.mode b{display:block;font-family:Fredoka;font-weight:600;font-size:17px}
+.mode span{color:var(--mut);font-size:14px;display:block;margin-top:2px}
+.mode svg{width:34px;height:34px;margin-bottom:6px;display:block}
+.mode[aria-checked=true],.seg button[aria-checked=true]{border-color:var(--blue);background:var(--blue-bg);color:var(--blue-ink)}
+.mode[aria-checked=true] span{color:var(--blue-ink)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{border-radius:12px;padding:8px 20px;font-weight:800}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:16px;padding:28px 20px;text-align:center;margin-top:22px;animation:rise .45s var(--ease) both}
+.empty svg{width:120px;height:120px}
+.empty h3{font-size:20px;margin-top:8px}
+.empty p{color:var(--mut);max-width:30em;margin:6px auto 0}
+.startbar{position:sticky;bottom:0;padding:14px 0 calc(var(--safe-b) + 10px);margin-top:14px;background:linear-gradient(to top,var(--bg) 72%,transparent)}
+
+/* 3D buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:12px 20px;border-radius:16px;
+ font-family:Nunito;font-weight:900;font-size:16px;letter-spacing:.8px;text-transform:uppercase;color:#fff;background:var(--c,var(--green));
+ box-shadow:0 4px 0 var(--cd,var(--green-d));transition:transform .1s,box-shadow .1s,filter .2s,background .2s}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--cd,var(--green-d))}
+.btn:disabled{--c:var(--tile);--cd:var(--tile);color:var(--mut);box-shadow:none;transform:translateY(4px);cursor:default;filter:none}
+.btn.red{--c:var(--red);--cd:var(--red-d)}
+.btn.ghost{background:var(--surface);color:var(--blue);border:2px solid var(--tile);box-shadow:0 4px 0 var(--tile)}
+.btn.ghost:active{box-shadow:0 0 0 var(--tile)}
+
+/* quiz */
+.quiz{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;animation:in-fwd .38s var(--ease) both}
+.qtop{display:flex;align-items:center;gap:12px;padding:calc(var(--safe-t) + 10px) calc(var(--safe-r) + 16px) 8px calc(var(--safe-l) + 8px);max-width:1000px;width:100%;margin:0 auto}
+.prog{flex:1;height:16px;border-radius:99px;background:var(--tile);overflow:hidden}
+.prog i{display:block;height:100%;border-radius:99px;background:var(--green);width:0;position:relative;transition:width .6s var(--spring)}
+.prog i::after{content:"";position:absolute;left:8px;right:8px;top:4px;height:4px;border-radius:99px;background:rgba(255,255,255,.35)}
+.qnum{font-weight:800;color:var(--mut);font-size:14px;white-space:nowrap}
+.qbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overflow-x:hidden}
+.qin{max-width:640px;margin:0 auto;padding:8px calc(var(--safe-r) + 18px) 24px calc(var(--safe-l) + 18px)}
+.qin.go{animation:q-in .42s var(--ease) both}
+.qin.leave{animation:q-out .2s ease-in both}
+@keyframes q-in{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes q-out{to{opacity:0;transform:translateX(-40px)}}
+.qlabel{font-weight:800;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);display:flex;gap:8px;align-items:center}
+.qlabel .dot{width:8px;height:8px;border-radius:50%;background:var(--accent,var(--blue))}
+.qtitle{font-size:24px;margin:6px 0 14px}
+.def{display:flex;gap:12px;align-items:flex-start;margin-bottom:18px}
+.def .av{width:48px;height:48px;border-radius:14px;flex:none;display:grid;place-items:center;background:var(--accent,var(--blue));color:#fff}
+.def .av svg{width:26px;height:26px}
+.bubble{position:relative;border:2px solid var(--tile);border-radius:16px;padding:12px 16px;font-size:18px;line-height:1.45;background:var(--surface);flex:1}
+.bubble::before{content:"";position:absolute;left:-9px;top:16px;width:14px;height:14px;background:var(--surface);border-left:2px solid var(--tile);border-bottom:2px solid var(--tile);transform:rotate(45deg)}
+.blank{display:inline-block;min-width:3.5em;border-bottom:2px solid var(--mut);margin:0 2px}
+.pics{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.pics button{border:2px solid var(--tile);border-radius:14px;overflow:hidden;background:#fff;flex:1 1 200px;max-width:100%}
+.pics img{display:block;width:100%;height:auto;max-height:240px;object-fit:contain}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;width:100%;border:2px solid var(--tile);border-bottom-width:4px;border-radius:16px;background:var(--surface);
+ padding:12px 14px;font-size:17px;font-weight:700;transition:transform .1s,border-color .15s,background .15s,color .15s}
+.opt:active:not(:disabled){transform:translateY(2px)}
+.opt .k{width:30px;height:30px;border-radius:9px;border:2px solid var(--tile);display:grid;place-items:center;font-size:14px;color:var(--mut);flex:none}
+.opt[aria-checked=true]{border-color:var(--blue);background:var(--blue-bg);color:var(--blue-ink)}
+.opt[aria-checked=true] .k{border-color:var(--blue);color:var(--blue-ink)}
+.opt.ok{border-color:var(--green);background:var(--green-bg);color:var(--green-ink);animation:pop .45s var(--spring)}
+.opt.ok .k{border-color:var(--green);color:var(--green-ink)}
+.opt.bad{border-color:var(--red);background:var(--red-bg);color:var(--red-ink);animation:shake .4s}
+.opt.bad .k{border-color:var(--red);color:var(--red-ink)}
+.opt.dim{opacity:.5}
+.opt:disabled{cursor:default}
+@keyframes pop{40%{transform:scale(1.04)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.ans{width:100%;border:2px solid var(--tile);border-radius:16px;padding:14px 16px;font-size:18px;font-weight:700;background:var(--surface);outline:none;transition:border-color .2s}
+.ans:focus{border-color:var(--blue)}
+.ans.ok{border-color:var(--green);color:var(--green-ink);background:var(--green-bg)}
+.ans.bad{border-color:var(--red);color:var(--red-ink);background:var(--red-bg);animation:shake .4s}
+.hint{color:var(--mut);font-size:14px;margin-top:8px}
+
+/* bottom: check bar and feedback sheet */
+.qfoot{border-top:2px solid var(--tile);background:var(--surface);position:relative}
+.qfoot .in{max-width:1000px;margin:0 auto;padding:16px calc(var(--safe-r) + 18px) calc(var(--safe-b) + 16px) calc(var(--safe-l) + 18px);display:flex;gap:14px;align-items:center;justify-content:space-between}
+.qfoot .in .btn{width:auto;flex:1;max-width:220px}
+.qfoot .in .btn#chk{flex:1.4}
+.sheet{position:absolute;left:0;right:0;bottom:0;transform:translateY(105%);transition:transform .45s var(--spring);max-height:75vh;overflow-y:auto;z-index:2;border-top:2px solid transparent}
+.sheet.show{transform:none}
+.sheet.ok{background:var(--green-bg);color:var(--green-ink)}
+.sheet.bad{background:var(--red-bg);color:var(--red-ink)}
+.sheet .in{max-width:1000px;margin:0 auto;padding:18px calc(var(--safe-r) + 18px) calc(var(--safe-b) + 16px) calc(var(--safe-l) + 18px)}
+.sheet .head{display:flex;align-items:center;gap:12px}
+.sheet .badge{width:44px;height:44px;border-radius:50%;background:var(--surface);display:grid;place-items:center;flex:none;animation:pop .5s var(--spring)}
+.sheet .badge svg{width:26px;height:26px}
+.sheet h3{font-size:24px}
+.sheet .body{color:var(--ink);margin:10px 0 14px;display:grid;gap:8px;font-size:15px}
+.sheet .body b{font-weight:800}
+.sheet .lead{font-weight:800}
+.sheet.ok .lead{color:var(--green-ink)}.sheet.bad .lead{color:var(--red-ink)}
+.why{background:var(--surface);border-radius:12px;padding:10px 12px;display:grid;gap:6px}
+.why h4{font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}
+.sheet .pics{margin:2px 0 0}
+@media (min-width:700px){.sheet .acts{display:flex;justify-content:flex-end}.sheet .acts .btn{width:auto;min-width:220px}}
+
+/* results */
+.res{max-width:640px;margin:0 auto;padding:calc(var(--safe-t) + 24px) calc(var(--safe-r) + 18px) calc(var(--safe-b) + 28px) calc(var(--safe-l) + 18px);text-align:center}
+.ring{width:170px;height:170px;margin:4px auto 10px;position:relative;animation:pop .6s var(--spring)}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:14;stroke-linecap:round}
+.ring .bg{stroke:var(--tile)}
+.ring .fg{transition:stroke-dashoffset 1.2s var(--ease) .2s}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:Fredoka;font-size:42px;font-weight:600}
+.res h2{font-size:28px;animation:rise .5s var(--ease) .3s both}
+.res .sub{color:var(--mut);margin-top:4px;animation:rise .5s var(--ease) .4s both}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0;animation:rise .5s var(--ease) .5s both}
+.stat{border:2px solid var(--sc);border-radius:16px;overflow:hidden;background:var(--surface)}
+.stat span{display:block;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;color:#fff;padding:4px;background:var(--sc)}
+.stat b{display:block;font-family:Fredoka;font-size:24px;padding:8px 4px;color:var(--sc)}
+.racts{display:grid;gap:14px;animation:rise .5s var(--ease) .6s both}
+.rlist{text-align:left;margin-top:26px;display:grid;gap:10px}
+.rlist h3{font-size:18px;margin:6px 2px 2px}
+.ritem{background:var(--surface);border:2px solid var(--tile);border-radius:14px;padding:12px 14px;display:flex;gap:12px;animation:rise .4s var(--ease) both}
+.ritem .mk{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;font-weight:900;font-size:14px}
+.ritem.ok .mk{background:var(--green)}.ritem.bad .mk{background:var(--red)}
+.ritem b{display:block}
+.ritem p{color:var(--mut);font-size:14px}
+.ritem .yo{color:var(--red-ink);font-weight:700;margin-top:2px}
+
+/* picture viewer and toast */
+.viewer{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.85);display:grid;place-items:center;padding:calc(var(--safe-t) + 16px) 16px calc(var(--safe-b) + 16px);animation:fade .25s both;cursor:zoom-out}
+.viewer img{max-width:100%;max-height:90vh;border-radius:10px;background:#fff;animation:zoom .35s var(--spring) both}
+@keyframes fade{from{opacity:0}}
+@keyframes zoom{from{transform:scale(.85)}}
+.toast{position:fixed;left:50%;bottom:calc(var(--safe-b) + 18px);transform:translate(-50%,160%);z-index:70;background:#202124;color:#fff;border-radius:12px;padding:12px 14px 12px 18px;display:flex;gap:14px;align-items:center;
+ box-shadow:var(--shadow);transition:transform .4s var(--spring);max-width:calc(100% - 32px)}
+.toast.show{transform:translate(-50%,0)}
+.toast button{color:#8ab4f8;font-weight:800;padding:6px 8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}}
 </style>
 </head>
 <body>
-<header class="band" id="band">
- <div class="wrap hero">
-  <div>
-   <h1>NET101 Quiz 1 review</h1>
-   <p id="mtag">Pick a mode, answer one question at a time, then see what to study before the quiz.</p>
-  </div>
-  <figure>
-   <svg id="net" viewBox="0 0 400 290" role="img" aria-label="Star topology: six PCs each connected to one central switch, with packets moving along the cables">
-    <g stroke="currentColor" stroke-width="3" opacity=".75" fill="none" id="lines"></g>
-    <g id="pkts"></g>
-    <g id="pcs"></g>
-    <g>
-     <rect x="150" y="122" width="100" height="40" rx="9" fill="#fff" stroke="#1d1206" stroke-width="3"/>
-     <g fill="#2449e8"><rect x="164" y="148" width="8" height="6" rx="1"/><rect x="178" y="148" width="8" height="6" rx="1"/><rect x="192" y="148" width="8" height="6" rx="1"/><rect x="206" y="148" width="8" height="6" rx="1"/><rect x="220" y="148" width="8" height="6" rx="1"/></g>
-     <text x="200" y="142" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="15" font-weight="600" fill="#1d1206">Switch</text>
-    </g>
-   </svg>
-   <figcaption>Star topology: every device connects to a central switch.</figcaption>
-  </figure>
- </div>
+<header class="bar" id="bar">
+ <button class="iconbtn" id="back" aria-label="Back" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
+ <h1 id="title"><img src="icons/favicon-32.png" alt=""><span>Study Guide</span></h1>
 </header>
-<main>
- <section id="start">
-  <div class="wrap">
-   <div class="set">
-    <div><span class="l">Questions</span><span class="seg" role="radiogroup" aria-label="Number of questions"><input type="radio" name="count" id="count-10" value="10"><label for="count-10">10</label><input type="radio" name="count" id="count-20" value="20"><label for="count-20">20</label><input type="radio" name="count" id="count-all" value="all"><label for="count-all">All</label></span></div>
-    <div><span class="l">Order</span><span class="seg" role="radiogroup" aria-label="Question order"><input type="radio" name="order" id="order-shuffle" value="shuffle"><label for="order-shuffle">Shuffled</label><input type="radio" name="order" id="order-fixed" value="fixed"><label for="order-fixed">In order</label></span></div>
-    <div><span class="l">Timer</span><span class="seg" role="radiogroup" aria-label="Timer"><input type="radio" name="timer" id="timer-off" value="off"><label for="timer-off">Off</label><input type="radio" name="timer" id="timer-30" value="30"><label for="timer-30">30 s each</label></span></div>
-   </div>
-   <div class="modes" id="modes"></div>
-   <p class="src" id="src"></p>
-    <p class="offline-note" id="offnote" hidden>Saved on this device. Works without internet.</p>
-  </div>
- </section>
- <section id="play" hidden>
-  <div class="qtop">
-   <button class="quit" id="quit">Quit</button>
-   <div class="prog" aria-hidden="true"><i id="pg"></i></div>
-   <span class="chip" id="qcount"></span>
-   <span class="chip" id="pts"></span>
-   <span class="chip" id="streak"></span>
-  </div>
-  <div class="card" id="qcard" aria-live="polite"></div>
- </section>
- <section id="done" hidden>
-  <div class="res" id="res"></div>
- </section>
-</main>
-<script type="application/json" id="quiz-data">{
- "id": "net101-quiz1",
- "title": "NET101 Quiz 1",
- "source": "Questions come only from your NET101 Quiz 1 Practice PDF, which uses the Week 2 and Week 3 slides. No Week 1 slides were found, so Week 1 is not in here.",
- "terms": [
-  {
-   "id": "t1",
-   "g": "basic",
-   "term": "Network",
-   "key": "Network",
-   "def": "A collection of connected devices that communicate and share information or resources. Example: a computer laboratory with 30 computers connected to the same network.",
-   "gist": "is the whole collection of connected devices that share information or resources"
-  },
-  {
-   "id": "t2",
-   "g": "basic",
-   "term": "Host",
-   "key": "Host",
-   "def": "An end device with an address that sends or receives data, such as a PC, laptop, server or smartphone.",
-   "gist": "is an end device with an address that sends or receives data, such as a PC, laptop, server or smartphone"
-  },
-  {
-   "id": "t3",
-   "g": "basic",
-   "term": "Node",
-   "key": "Node",
-   "def": "Any device connected to a network, including computers, printers, routers, switches and servers.",
-   "gist": "is any device connected to the network, including printers, routers and switches"
-  },
-  {
-   "id": "t4",
-   "g": "basic",
-   "term": "Packet",
-   "key": "Packet",
-   "def": "A small unit of data transmitted over a network, with a header (addresses) and a payload.",
-   "gist": "is a small unit of data sent over the network"
-  },
-  {
-   "id": "t5",
-   "g": "basic",
-   "term": "Header (of a packet)",
-   "key": "Header",
-   "accept": [
-    "Packet header"
-   ],
-   "def": "The part of a packet that contains addressing and control information.",
-   "gist": "is the part of a packet that holds the addressing and control information"
-  },
-  {
-   "id": "t6",
-   "g": "basic",
-   "term": "Payload (of a packet)",
-   "key": "Payload",
-   "accept": [
-    "Packet payload"
-   ],
-   "def": "The part of a packet that contains the actual data being transmitted.",
-   "gist": "is the part of a packet that holds the actual data being sent"
-  },
-  {
-   "id": "t7",
-   "g": "basic",
-   "term": "Protocol",
-   "key": "Protocol",
-   "def": "A set of agreed rules that govern how devices communicate: formatting, addressing, sending and receiving data.",
-   "gist": "is the set of agreed rules for how devices communicate"
-  },
-  {
-   "id": "t8",
-   "g": "proto",
-   "term": "HTTP",
-   "key": "HTTP",
-   "def": "Used for communication between web browsers and web servers.",
-   "gist": "is the protocol for communication between web browsers and web servers"
-  },
-  {
-   "id": "t9",
-   "g": "proto",
-   "term": "HTTPS",
-   "key": "HTTPS",
-   "def": "Provides encrypted communication for websites.",
-   "gist": "is the protocol that provides encrypted communication for websites"
-  },
-  {
-   "id": "t10",
-   "g": "proto",
-   "term": "TCP",
-   "key": "TCP",
-   "def": "Helps provide reliable data transmission.",
-   "gist": "is the protocol that helps provide reliable data transmission"
-  },
-  {
-   "id": "t11",
-   "g": "proto",
-   "term": "IP",
-   "key": "IP",
-   "def": "Handles addressing and routing of packets.",
-   "gist": "is the protocol that handles addressing and routing of packets"
-  },
-  {
-   "id": "t12",
-   "g": "area",
-   "term": "PAN",
-   "key": "PAN",
-   "def": "Covers about 10 m. Use case: phone and earbuds.",
-   "gist": "covers about 10 m, like a phone and earbuds"
-  },
-  {
-   "id": "t13",
-   "g": "area",
-   "term": "LAN",
-   "key": "LAN",
-   "def": "Covers a room or building. Use case: school computer lab.",
-   "gist": "covers a room or building, like a school computer lab"
-  },
-  {
-   "id": "t14",
-   "g": "area",
-   "term": "CAN",
-   "key": "CAN",
-   "def": "Covers a campus of buildings. Use case: university campus.",
-   "gist": "covers a campus of buildings, like a university campus"
-  },
-  {
-   "id": "t15",
-   "g": "area",
-   "term": "MAN",
-   "key": "MAN",
-   "def": "Covers a city or metro area. Use case: city-wide fiber network.",
-   "gist": "covers a city or metro area, like a city-wide fiber network"
-  },
-  {
-   "id": "t16",
-   "g": "area",
-   "term": "WAN",
-   "key": "WAN",
-   "def": "Covers a country or the globe. Use case: the Internet.",
-   "gist": "covers a country or the globe, like the Internet"
-  },
-  {
-   "id": "t17",
-   "g": "topo",
-   "term": "Network topology",
-   "key": "Network topology",
-   "accept": [
-    "Topology"
-   ],
-   "def": "Describes how nodes and links are arranged, physically and logically.",
-   "gist": "describes how nodes and links are arranged, both physically and logically"
-  },
-  {
-   "id": "t18",
-   "g": "basic",
-   "term": "Links",
-   "key": "Links",
-   "accept": [
-    "Link"
-   ],
-   "def": "The connections between nodes. They may be physical cables (such as Ethernet cables) or wireless connections (such as Wi-Fi).",
-   "gist": "are the connections between nodes, by cable or wireless"
-  },
-  {
-   "id": "t19",
-   "g": "topo",
-   "term": "Physical topology",
-   "key": "Physical topology",
-   "accept": [
-    "Physical"
-   ],
-   "def": "How devices are physically arranged and connected (how devices are cabled).",
-   "gist": "is how devices are physically arranged and cabled"
-  },
-  {
-   "id": "t20",
-   "g": "topo",
-   "term": "Logical topology",
-   "key": "Logical topology",
-   "accept": [
-    "Logical"
-   ],
-   "def": "How data flows between devices within the network.",
-   "gist": "is how data flows between devices"
-  },
-  {
-   "id": "t21",
-   "g": "topo",
-   "term": "Star topology",
-   "key": "Star topology",
-   "accept": [
-    "Star"
-   ],
-   "def": "Every device connects to a central networking device, usually a switch. Easy to manage.",
-   "img": [
-    {
-     "k": "star",
-     "alt": "Network diagram from the NET101 Week 2 slides"
-    }
-   ],
-   "gist": "connects every device to one central device, usually a switch"
-  },
-  {
-   "id": "t22",
-   "g": "topo",
-   "term": "Bus topology",
-   "key": "Bus topology",
-   "accept": [
-    "Bus"
-   ],
-   "def": "All devices share one main communication cable called the backbone. A break affects everyone.",
-   "img": [
-    {
-     "k": "bus",
-     "alt": "Network diagram from the NET101 Week 2 slides"
-    }
-   ],
-   "gist": "puts all devices on one shared main cable, the backbone"
-  },
-  {
-   "id": "t23",
-   "g": "topo",
-   "term": "Ring topology",
-   "key": "Ring topology",
-   "accept": [
-    "Ring"
-   ],
-   "def": "Each device connects to two neighboring devices, forming a closed loop.",
-   "img": [
-    {
-     "k": "ring",
-     "alt": "Network diagram from the NET101 Week 2 slides"
-    }
-   ],
-   "gist": "connects each device to its two neighbors in a closed loop"
-  },
-  {
-   "id": "t24",
-   "g": "topo",
-   "term": "Mesh topology",
-   "key": "Mesh topology",
-   "accept": [
-    "Mesh"
-   ],
-   "def": "Devices have multiple direct connections to other devices. Very reliable but costly.",
-   "img": [
-    {
-     "k": "mesh",
-     "alt": "Network diagram from the NET101 Week 2 slides"
-    }
-   ],
-   "gist": "gives devices multiple direct connections to other devices"
-  },
-  {
-   "id": "t25",
-   "g": "topo",
-   "term": "Hybrid topology",
-   "key": "Hybrid topology",
-   "accept": [
-    "Hybrid"
-   ],
-   "def": "Combines two or more topologies. Common in large campuses.",
-   "gist": "combines two or more topologies"
-  },
-  {
-   "id": "t26",
-   "g": "pt",
-   "term": "Cisco Packet Tracer",
-   "key": "Cisco Packet Tracer",
-   "accept": [
-    "Packet Tracer"
-   ],
-   "def": "Cisco's network simulation tool for building and testing virtual networks.",
-   "gist": "is Cisco's tool for building and testing virtual networks"
-  },
-  {
-   "id": "t27",
-   "g": "pt",
-   "term": "Virtual devices",
-   "key": "Virtual devices",
-   "def": "Routers, switches, PCs and servers placed on a virtual workspace.",
-   "gist": "are the routers, switches, PCs and servers you place on the virtual workspace"
-  },
-  {
-   "id": "t28",
-   "g": "pt",
-   "term": "Virtual environment",
-   "key": "Virtual environment",
-   "def": "Lets you practice configuration and troubleshooting without equipment.",
-   "gist": "lets you practice configuration and troubleshooting without equipment"
-  },
-  {
-   "id": "t29",
-   "g": "pt",
-   "term": "Simulation mode",
-   "key": "Simulation mode",
-   "accept": [
-    "Simulation"
-   ],
-   "def": "Lets you see packets move step by step.",
-   "gist": "lets you watch packets move step by step"
-  },
-  {
-   "id": "t30",
-   "g": "cable",
-   "term": "Straight-through cable",
-   "key": "Straight-through cable",
-   "accept": [
-    "Straight-through",
-    "Straight through"
-   ],
-   "def": "Uses the same wiring standard on both ends of the Ethernet cable (T568A on both ends, or T568B on both ends).",
-   "img": [
-    {
-     "k": "straight",
-     "alt": "Wiring guide from the NET101 Week 3 slides"
-    }
-   ],
-   "gist": "uses the same wiring standard on both ends"
-  },
-  {
-   "id": "t31",
-   "g": "cable",
-   "term": "Crossover cable",
-   "key": "Crossover cable",
-   "accept": [
-    "Crossover",
-    "Cross-over cable"
-   ],
-   "def": "Uses different wiring standards on each end (one end T568A, the other T568B). This crosses the transmitting and receiving wire pairs.",
-   "img": [
-    {
-     "k": "cross",
-     "alt": "Wiring guide from the NET101 Week 3 slides"
-    }
-   ],
-   "gist": "uses different wiring standards on each end"
-  }
- ],
- "essays": [
-  {
-   "id": "e1",
-   "q": "Compare PAN, LAN, CAN, MAN, and WAN based on their coverage areas. Provide one practical example for each type of network.",
-   "pts": [
-    "PAN: about 10 m, example phone and earbuds.",
-    "LAN: room or building, example school computer lab.",
-    "CAN: campus of buildings, example university campus.",
-    "MAN: city or metro area, example city-wide fiber network.",
-    "WAN: country or global, example the Internet.",
-    "Coverage is the main difference between network types."
-   ]
-  },
-  {
-   "id": "e2",
-   "q": "Compare LAN and WAN in 3–5 sentences.",
-   "pts": [
-    "LAN: small area, usually managed by one organization or owner, high speed and low cost, commonly uses Ethernet and Wi-Fi. Example: a computer laboratory where all computers connect to a central switch.",
-    "WAN: large geographical area, connects multiple LANs, may use telecommunications providers and leased connections, slower and costlier per link. Example: a company with offices in Bataan, Manila and Cebu.",
-    "The Internet is a WAN because it connects networks across large geographical areas.",
-    "Slide answer key: cover coverage, ownership, speed, cost and an example."
-   ]
-  },
-  {
-   "id": "e3",
-   "q": "Explain why a school computer lab would use a star topology.",
-   "pts": [
-    "Slide answer key: easy to add devices, isolated failures, central management.",
-    "Each computer has its own Ethernet cable to one central switch.",
-    "Easy to manage and troubleshoot; failure of one computer's cable usually does not affect the others; easy to expand if the switch has available ports.",
-    "Most modern computer laboratories use a star-like physical arrangement."
-   ],
-   "img": [
-    {
-     "k": "star",
-     "alt": "Network diagram from the NET101 Week 2 slides"
-    }
-   ]
-  },
-  {
-   "id": "e4",
-   "q": "What is the difference between a host and a node? Use a school computer lab as your example.",
-   "pts": [
-    "Hosts are end devices; nodes include any connected device.",
-    "Computer 1 and Computer 2 = Host and Node; network printer, network switch and router = Node.",
-    "All connected hosts are nodes, but networking devices that are not end hosts are also nodes."
-   ]
-  },
-  {
-   "id": "e5",
-   "q": "Explain how packets and protocols work together when you open a website.",
-   "pts": [
-    "Data is split into packets, sent by rules and reassembled by the receiver.",
-    "Packets organize the data into manageable units; protocols provide the rules for transmitting and receiving them.",
-    "When you open a website, your browser sends a request through the network. Protocols govern the communication, and packets carry the information between devices."
-   ]
-  },
-  {
-   "id": "e6",
-   "q": "Explain the difference between physical topology and logical topology. Give an example.",
-   "pts": [
-    "Physical means the actual connection or arrangement. Example: you can see that 10 computers connect to one central switch using Ethernet cables.",
-    "Logical means the communication or data flow. Even if the physical arrangement looks like a star, the logical path depends on the networking technology and configuration."
-   ],
-   "img": [
-    {
-     "k": "all",
-     "alt": "Wiring guide from the NET101 Week 3 slides"
-    }
-   ]
-  },
-  {
-   "id": "e7",
-   "q": "Why does topology matter in network design?",
-   "pts": [
-    "Cost and cabling.",
-    "Reliability and fault tolerance.",
-    "Scalability and troubleshooting."
-   ]
-  },
-  {
-   "id": "e8",
-   "q": "Compare star topology and mesh topology. Give one advantage and one disadvantage of each.",
-   "pts": [
-    "Star advantages: easy to manage, easy to troubleshoot, easy to expand.",
-    "Star disadvantages: if the central switch fails, communication through it is disrupted; more individual cables; the central device adds to the cost.",
-    "Mesh advantages: high reliability, multiple paths for data, can keep operating when some links fail, depending on its design.",
-    "Mesh disadvantages: expensive, more cables and connections, more complicated to configure and maintain.",
-    "Star is the most common LAN topology; mesh is the most fault tolerant."
-   ],
-   "img": [
-    {
-     "k": "all",
-     "alt": "Wiring guide from the NET101 Week 3 slides"
-    }
-   ]
-  },
-  {
-   "id": "e9",
-   "q": "Give the advantages and disadvantages of bus topology and ring topology.",
-   "pts": [
-    "Bus advantages: simple structure, uses less cable than some other arrangements, relatively inexpensive in traditional implementations.",
-    "Bus disadvantages: a backbone cable failure can affect the entire network, performance can decrease as traffic increases, troubleshooting can be difficult. Older Ethernet networks used bus.",
-    "Ring advantages: organized communication path, can support controlled data transmission.",
-    "Ring disadvantages: a failure in a connection or device can disrupt a basic single-ring network; adding or removing devices may interrupt network operation. Traditional Token Ring networks used ring."
-   ],
-   "img": [
-    {
-     "k": "all",
-     "alt": "Wiring guide from the NET101 Week 3 slides"
-    }
-   ]
-  },
-  {
-   "id": "e10",
-   "q": "What is Cisco Packet Tracer, and why do students use a simulator before working with physical devices?",
-   "pts": [
-    "Cisco's network simulation tool for building and testing virtual networks.",
-    "Used for simulating and practicing network designs and configurations without physical devices.",
-    "A simulator is safe, low cost and repeatable, and needs no hardware."
-   ]
-  },
-  {
-   "id": "e11",
-   "q": "Describe the purpose and role of Packet Tracer in computer networking and where it is used.",
-   "pts": [
-    "Learning: understand how networks work; visualize data flow and protocols.",
-    "Practice: configure devices safely; test, break and fix at no cost.",
-    "Education: classroom labs and assessments.",
-    "Certification prep: practice for Cisco exams such as CCNA.",
-    "Design: prototype a network before building it."
-   ]
-  },
-  {
-   "id": "e12",
-   "q": "Describe the history and development of Packet Tracer and its impact on networking education.",
-   "pts": [
-    "Created by Cisco to support the Cisco Networking Academy curriculum.",
-    "New versions added more devices, protocols and features over time.",
-    "Later versions added IoT, cybersecurity and multi-user features.",
-    "Offered to Networking Academy learners worldwide.",
-    "Impact: schools without physical labs can teach networking; supports remote and self-paced learning; builds hands-on skills before real equipment; aligns with industry certifications."
-   ]
-  },
-  {
-   "id": "e13",
-   "q": "Compare a straight-through cable and a crossover cable. When is each one used?",
-   "pts": [
-    "Straight-through: same standard on both ends; connects different device types; standard Ethernet connection. Uses: computer to switch, computer to router, switch to router, computer to hub.",
-    "Crossover: different standards on each end (T568A and T568B); connects similar device types; crosses TX/RX pairs. Uses: computer to computer, switch to switch, hub to hub, router to router (depending on interfaces)."
-   ],
-   "img": [
-    {
-     "k": "straight_l",
-     "alt": "Wiring guide from the NET101 Week 3 slides"
-    },
-    {
-     "k": "cross_l",
-     "alt": "Wiring guide from the NET101 Week 3 slides"
-    }
-   ]
-  },
-  {
-   "id": "e14",
-   "q": "Scenario: Imagine that you are assigned as a network administrator of a newly established school computer laboratory. Your task is to design and simulate a computer network using Cisco Packet Tracer. How would you use Cisco Packet Tracer to connect multiple computers, configure networking devices such as routers and switches, and ensure that all computers can communicate with one another? Explain the steps you would perform, the possible networking problems you might encounter, and how you would troubleshoot them.",
-   "note": "The slides give no answer key for this item. These slide points fit it:",
-   "pts": [
-    "Place virtual devices (routers, switches, PCs) on the virtual workspace and build the topology with drag and drop.",
-    "Use a star layout: each computer connects to a central switch (Week 2 lab example).",
-    "Use straight-through cables for computer to switch and switch to router; crossover is for similar devices such as switch to switch.",
-    "Configure the switches and routers with the CLI and GUI, like real Cisco gear.",
-    "Use simulation mode to see packets move step by step and check that the computers can communicate.",
-    "Possible problems from the slides: if the central switch fails, communication through it is disrupted; one computer's cable failure usually affects only that computer.",
-    "Troubleshoot in the simulator: test, break and fix at no cost, with safe, repeatable practice.",
-    "Note: the Packet Tracer interface and CLI are the Week 4 topic, so the slides do not list exact commands yet."
-   ]
-  }
- ],
- "imgs": {
-  "star": "img/star.jpg",
-  "ring": "img/ring.jpg",
-  "mesh": "img/mesh.jpg",
-  "bus": "img/bus.jpg",
-  "all": "img/all.jpg",
-  "straight": "img/straight.png",
-  "cross": "img/cross.png",
-  "straight_l": "img/straight_l.png",
-  "cross_l": "img/cross_l.png"
- },
- "pairs": {
-  "t2|t3": "Hosts are end devices, while nodes include any connected device. All hosts are nodes, but a switch, router or network printer is a node and not a host.",
-  "t5|t6": "Both are parts of one packet. The header carries the addresses and control information, and the payload carries the actual data.",
-  "t4|t7": "Packets organize the data into manageable units, while protocols are the rules for sending and receiving them.",
-  "t4|t5": "The header is only one part of a packet. A packet is the whole unit of data: a header plus a payload.",
-  "t4|t6": "The payload is only one part of a packet. A packet is the whole unit of data: a header plus a payload.",
-  "t13|t16": "A LAN covers a small area, is usually managed by one owner, and is high speed and low cost. A WAN covers a large area, connects multiple LANs, and is slower and costlier per link.",
-  "t19|t20": "Physical topology is the actual cabling you can see. Logical topology is the path the data takes, which depends on the networking technology and configuration.",
-  "t21|t24": "Star is the most common LAN topology and is easy to manage, but it depends on the central switch. Mesh is the most fault tolerant because data has multiple paths, but it is expensive.",
-  "t22|t23": "Bus shares one backbone cable, so a backbone break affects everyone. Ring links devices in a closed loop, so one failed connection can disrupt a single ring.",
-  "t21|t22": "In a star, each device has its own cable to a central switch, so one cable failure usually affects only that device. In a bus, all devices share one backbone cable, so a break affects everyone.",
-  "t30|t31": "Straight-through connects different device types, like computer to switch. Crossover connects similar device types, like switch to switch, and crosses the transmit and receive pairs."
- },
- "gnotes": {
-  "area": "Coverage is the main difference between network types."
- }
-}</script>
+<main id="view"></main>
+<div class="toast" id="toast" role="status"><span id="toastmsg"></span><button id="toastbtn" hidden></button></div>
 <script>
-{
-const D=JSON.parse(document.getElementById('quiz-data').textContent);
-const T=D.terms,E=D.essays,byT={},byE={};
-T.forEach(t=>byT[t.id]=t);E.forEach(e=>byE[e.id]=e);
-const $=s=>document.querySelector(s);
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=s=>String(s).toLowerCase().replace(/\(.*?\)/g,' ').replace(/[^a-z0-9]/g,'');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).toLowerCase().replace(/\(.*?\)/g,' ').replace(/[^a-z0-9]/g,'');
 const lev=(a,b)=>{let q=null,p=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(q&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])c[j]=Math.min(c[j],q[j-2]+1)}q=p;p=c}return p[b.length]};
-const FORMS=new Map(T.map(t=>{const s=new Set();for(const x of [t.term,t.key,...(t.accept||[])]){const n=norm(x);if(!n)continue;s.add(n);if(n.length>5)s.add(n.endsWith('s')?n.slice(0,-1):n+'s')}return [t.id,s]}));
 const tol=x=>x.length<=5?0:x.length<=9?1:2;
-const check=(t,ans)=>{const a=norm(ans);if(!a)return{ok:false};
- for(const o of T)if(o.id!==t.id&&FORMS.get(o.id).has(a))return{ok:false};
- const f=FORMS.get(t.id);if(f.has(a))return{ok:true,exact:true};
- for(const x of f)if(lev(a,x)<=tol(x))return{ok:true,exact:false};
- return{ok:false}};
-const mask=t=>t.def.replace(new RegExp('\\b'+t.key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','gi'),'_____');
-const pickOpts=t=>{const same=shuf(T.filter(o=>o.id!==t.id&&o.g===t.g)),rest=shuf(T.filter(o=>o.id!==t.id&&o.g!==t.g));return shuf([t,...same.concat(rest).slice(0,3)]).map(o=>o.id)};
-const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const PK='quizpage:'+D.id+':';
-const MODES={mc:{name:'Multiple choice',sub:'Read the definition, then pick the matching term from four choices.',n:T.length},id:{name:'Identification',sub:'Read the definition, then type the term. Small spelling slips are fine.',n:T.length},essay:{name:'Essay practice',sub:'Write your answer, then check it against the key points. Not scored, you mark yourself.',n:E.length}};
-let prefs=Object.assign({count:'all',order:'shuffle',timer:'off'},store.get(PK+'prefs')||{});
-let S=null,tick=null;
+const store={get(k,d){try{const v=localStorage.getItem('studyguide:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('studyguide:'+k,JSON.stringify(v))}catch(e){}}};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const wait=ms=>new Promise(r=>setTimeout(r,reduce.matches?0:ms));
+const IC={
+ book:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ cross:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ close:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>',
+ saved:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1.5 14.5l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4-7 7z"/></svg>',
+ mc:'<svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="4" width="28" height="8" rx="4" fill="#1cb0f6"/><rect x="3" y="15" width="28" height="8" rx="4" fill="#bbb" opacity=".6"/><rect x="3" y="26" width="28" height="6" rx="3" fill="#bbb" opacity=".4"/></svg>',
+ id:'<svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="9" width="28" height="16" rx="5" fill="none" stroke="#58cc02" stroke-width="3"/><rect x="9" y="14" width="2.6" height="7" rx="1" fill="#58cc02"/></svg>',
+ deco:'<svg class="deco" viewBox="0 0 200 160" aria-hidden="true"><circle cx="150" cy="40" r="60" fill="#fff"/><circle cx="60" cy="120" r="28" fill="#fff"/><rect x="100" y="95" width="70" height="46" rx="10" fill="#fff" transform="rotate(-12 135 118)"/></svg>'
+};
+const PRAISE=['Correct!','Nice work!','Great job!','You got it!','Excellent!'];
 
-/* drawing */
-const net=$('#net'),pcs=[[200,40],[330,88],[330,198],[200,248],[70,198],[70,88]];
-$('#lines').innerHTML=pcs.map(([x,y])=>`<line x1="200" y1="142" x2="${x}" y2="${y}"/>`).join('');
-$('#pcs').innerHTML=pcs.map(([x,y])=>`<g transform="translate(${x-26} ${y-22})"><rect x="0" y="0" width="52" height="34" rx="5" fill="#fff" stroke="#1d1206" stroke-width="3"/><rect x="6" y="6" width="40" height="22" rx="2" fill="#2449e8"/><rect x="20" y="34" width="12" height="6" fill="#1d1206"/><rect x="12" y="40" width="28" height="4" rx="2" fill="#1d1206"/></g>`).join('');
-$('#pkts').innerHTML=pcs.map(([x,y],k)=>`<circle r="6" fill="#fff" stroke="#2449e8" stroke-width="3"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-${(k*0.43).toFixed(2)}s" path="${k%2?`M${x} ${y} L200 142`:`M200 142 L${x} ${y}`}"/></circle>`).join('');
-if(matchMedia('(prefers-reduced-motion: reduce)').matches&&net.pauseAnimations)net.pauseAnimations();
-
-/* start screen */
-$('#src').textContent=D.source;
-for(const k of ['count','order','timer']){const el=document.getElementById(k+'-'+prefs[k]);if(el)el.checked=true;
- document.querySelectorAll(`input[name=${k}]`).forEach(i=>i.addEventListener('change',()=>{prefs[k]=i.value;store.set(PK+'prefs',prefs)}))}
-function rStart(){$('#modes').innerHTML=Object.entries(MODES).map(([k,m])=>{const b=store.get(PK+'best:'+k);return `<button class="mode" data-mode="${k}"><h2>${m.name}</h2><span class="sub">${m.sub}</span><span class="go"><b>Start</b><small>${m.n} questions${b!=null?` · best ${b}%`:''}</small></span></button>`}).join('')}
-$('#modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b)begin(b.dataset.mode)});
-
-function begin(mode,only){
- const pool=(mode==='essay'?E:T).map(x=>x.id);
- let ids=only?only.slice():pool;
- if(prefs.order==='shuffle')ids=shuf(ids);
- if(!only&&prefs.count!=='all')ids=ids.slice(0,Math.min(+prefs.count,ids.length));
- S={screen:'play',mode,ids,i:0,log:[],pts:0,streak:0,bestStreak:0,timer:mode!=='essay'&&prefs.timer==='30',cur:null,prevBest:store.get(PK+'best:'+mode)};
- ask();
+/* ---------- data ---------- */
+let IDX=null;const WEEKS=new Map();
+async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);return r.json()}
+async function loadClass(s){
+ const ws=await Promise.all(s.weeks.map(w=>WEEKS.has(w.file)?WEEKS.get(w.file):getJSON(w.file).then(d=>{WEEKS.set(w.file,d);return d})));
+ const terms=[],pairs={},notes={};
+ ws.forEach(d=>{d.terms.forEach(t=>terms.push(Object.assign({week:d.week},t)));Object.assign(pairs,d.pairs||{});for(const[g,n]of Object.entries(d.groupNotes||{}))notes[d.week+':'+g]=n});
+ const by={};terms.forEach(t=>by[t.id]=t);
+ const forms=new Map(terms.map(t=>{const f=new Set();for(const x of[t.term,t.key,...(t.accept||[])]){if(!x)continue;const n=norm(x);if(!n)continue;f.add(n);if(n.length>5)f.add(n.endsWith('s')?n.slice(0,-1):n+'s')}return[t.id,f]}));
+ return{s,terms,by,pairs,notes,forms};
 }
-function ask(){const id=S.ids[S.i];S.cur={opts:S.mode==='mc'?pickOpts(byT[id]):null,done:false,given:'',draft:'',left:30,p:0};render()}
-function stopTimer(){if(tick){clearInterval(tick);tick=null}}
-function startTimer(){stopTimer();if(!S||!S.timer||S.cur.done||S.screen!=='play')return;const c=S.cur;let last=performance.now();
- tick=setInterval(()=>{const now=performance.now();c.left=Math.max(0,c.left-(now-last)/1000);last=now;const b=$('#tbar');if(b){b.style.width=(c.left/30*100)+'%';b.parentNode.classList.toggle('low',c.left<8)}
-  if(c.left<=0)answer(S.mode==='mc'?'':($('#ans')?$('#ans').value:''),true)},100)}
+const subjectBy=f=>IDX.subjects.find(s=>s.folder===f);
+const classHash=s=>'#/c/'+encodeURIComponent(s.folder);
 
-function answer(given,timeout){const c=S.cur;if(!c||c.done)return;stopTimer();const t=byT[S.ids[S.i]];let ok,exact=true;
- if(timeout)ok=false;else if(S.mode==='mc')ok=given===t.id;else{const r=check(t,given);ok=r.ok;exact=!!r.exact}
- Object.assign(c,{done:true,given,ok,exact,timeout:!!timeout});
- if(ok){S.streak++;S.bestStreak=Math.max(S.bestStreak,S.streak);c.p=100+Math.min(S.streak-1,5)*20+(S.timer?Math.round(c.left/30*50):0);S.pts+=c.p}else S.streak=0;
- S.log.push({id:t.id,given,ok,timeout:!!timeout,exact});c.fresh=true;render()}
-function essayMark(ok){const c=S.cur;S.log.push({id:S.ids[S.i],ok,given:c.draft});next()}
-function next(){S.i++;if(S.i>=S.ids.length)finish();else ask()}
-function finish(){stopTimer();S.screen='done';const k=S.log.filter(x=>x.ok).length,pct=Math.round(k/S.log.length*100);
- const b=store.get(PK+'best:'+S.mode);if(b==null||pct>b)store.set(PK+'best:'+S.mode,pct);render()}
-
+/* ---------- routing ---------- */
+const DEPTH={home:0,class:1,quiz:2};let lastDepth=0,Q=null,C=null;
+function route(){const h=location.hash.replace(/^#\/?/,'').split('/');
+ if(h[0]==='c'&&h[1]&&subjectBy(decodeURIComponent(h[1])))return{name:h[2]==='quiz'?'quiz':'class',folder:decodeURIComponent(h[1])};
+ return{name:'home'}}
+function closeQuiz(){if(!Q)return;Q=null;const q=$('.quiz');if(q)q.remove();document.body.style.overflow=''}
 function render(){
- const sc=S?S.screen:'start';
- $('#start').hidden=sc!=='start';$('#play').hidden=sc!=='play';$('#done').hidden=sc!=='done';
- $('#band').classList.toggle('slim',sc!=='start');
- if(sc==='start'){stopTimer();rStart();return}
- if(sc==='play')rPlay();else rDone();
+ const r=route();
+ if(r.name!=='quiz')closeQuiz();
+ if(r.name==='quiz'){if(!Q){history.replaceState(null,'',classHash(subjectBy(r.folder)));render()}return}
+ const dir=DEPTH[r.name]<lastDepth?'back':'';lastDepth=DEPTH[r.name];
+ $('#back').hidden=r.name==='home';
+ if(r.name==='home')rHome(dir);else rClass(subjectBy(r.folder),dir);
 }
-function pics(x){return x.img&&x.img.length?`<div class="qimgs">${x.img.map(p=>`<img src="${D.imgs[p.k]}" alt="${esc(p.alt)}">`).join('')}</div>`:''}
-function findTerm(ans,not){for(const o of T)if(o.id!==not&&check(o,ans).ok)return o;return null}
-function why(t,c){if(c.timeout||!c.given)return '';
- const o=S.mode==='mc'?byT[c.given]:findTerm(c.given,t.id);
- if(!o)return `<div class="why"><h4>Why it's wrong</h4><p>"${esc(c.given)}" is not one of the terms in this lesson. The definition describes <strong>${esc(t.term)}</strong>, which ${esc(t.gist)}.</p></div>`;
- const k=[t.id,o.id].sort((a,b)=>a.slice(1)-b.slice(1)).join('|'),pair=D.pairs&&D.pairs[k],g=o.g===t.g&&D.gnotes&&D.gnotes[t.g];
- return `<div class="why"><h4>Why it's wrong</h4><p><strong>${esc(o.term)}</strong> ${esc(o.gist)}. That is not what this definition describes.</p><h4>The difference</h4><p>${pair?esc(pair):`<strong>${esc(t.term)}</strong> ${esc(t.gist)}, while <strong>${esc(o.term)}</strong> ${esc(o.gist)}.`}${g?' '+esc(g):''}</p></div>`}
-function fbTerm(t,c){
- if(c.ok)return `<div class="fb ok"><h3>Correct! +${c.p} points</h3>${c.exact?'':`<p>Accepted. The exact term is <strong>${esc(t.term)}</strong>.</p>`}<p>${esc(t.def)}</p></div>`;
- const yours=S.mode==='mc'?(c.given?byT[c.given].term:''):c.given;
- return `<div class="fb bad"><h3>${c.timeout?'Time is up':(c.given?'Not quite':'Here is the answer')}</h3><p>Answer: <strong>${esc(t.term)}</strong></p>${yours?`<p>You answered: ${esc(yours)}</p>`:''}<p>${esc(t.def)}</p>${why(t,c)}</div>`}
-function rPlay(){
- const m=S.mode,n=S.ids.length,id=S.ids[S.i],c=S.cur;
- $('#pg').style.width=(S.i/n*100)+'%';
- $('#qcount').textContent=`${S.i+1} of ${n}`;
- $('#pts').textContent=m==='essay'?`${S.log.filter(x=>x.ok).length} covered`:`${S.pts} points`;
- $('#streak').hidden=m==='essay';$('#streak').textContent=`Streak ${S.streak}`;
- let h='';
- if(m==='essay'){const e=byE[id];
-  h=`<p class="qn">Essay · answer in 3 to 5 sentences</p><p class="prompt">${esc(e.q)}</p>${pics(e)}<label class="qn" for="draft">Your answer (stays on this screen only)</label><textarea id="draft" rows="6">${esc(c.draft)}</textarea>`;
-  if(!c.done)h+=`<div class="next"><button class="btn" id="reveal">Show key points</button></div>`;
-  else h+=`<div class="fb"><h3>Key points from the answer key</h3>${e.note?`<p>${esc(e.note)}</p>`:''}<ul>${e.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div><div class="next"><button class="btn ghost" id="again">Review again</button><button class="btn" id="gotit">I covered it</button></div>`;
- }else{const t=byT[id];
-  h=`${S.timer&&!c.done?`<div class="timer"><i id="tbar" style="width:${c.left/30*100}%"></i></div>`:''}<p class="qn">${m==='mc'?'Which term matches this definition?':'Type the term for this definition'}</p><p class="prompt">${esc(mask(t))}</p>${pics(t)}`;
-  if(m==='mc')h+=`<div class="opts">${c.opts.map((o,k)=>{let cl='opt';if(c.done)cl+=o===t.id?' ok':o===c.given?' bad':' dim';return `<button class="${cl}" data-o="${o}"${c.done?' disabled':''}><b>${'ABCD'[k]}</b><span>${esc(byT[o].term)}</span></button>`}).join('')}</div>`;
-  else h+=`<form class="idrow" id="idf"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Type the term" aria-label="Your answer" value="${esc(c.given)}"${c.done?' disabled':''}>${c.done?'':'<button class="btn" type="submit">Check</button><button type="button" class="btn ghost" id="skip">Show answer</button>'}</form>`;
-  if(c.done)h+=fbTerm(t,c)+`<div class="next"><button class="btn" id="nx">${S.i+1<n?'Next question':'See my results'}</button></div>`;
-  if(c.fresh&&c.ok)h+=`<span class="pop">+${c.p}</span>`;
+addEventListener('hashchange',render);
+$('#back').addEventListener('click',()=>{if(history.state&&history.state.home)location.hash='#/';else history.back()});
+
+function screen(html,dir){const el=document.createElement('div');el.className='screen'+(dir?' '+dir:'');el.innerHTML=html;$('#view').replaceChildren(el);scrollTo(0,0);return el}
+function setTitle(t,logo){$('#title').innerHTML=(logo?'<img src="icons/favicon-32.png" alt="">':'')+`<span>${esc(t)}</span>`;document.title=t==='Study Guide'?t:t+' · Study Guide'}
+
+/* ---------- home ---------- */
+function rHome(dir){
+ setTitle('Study Guide',true);
+ const n=IDX.subjects.reduce((a,s)=>a+s.weeks.reduce((b,w)=>b+w.count,0),0);
+ const cards=IDX.subjects.map((s,i)=>{const q=s.weeks.reduce((a,w)=>a+w.count,0);
+  const wk=s.weeks.length?`<span class="pill on">${s.weeks.length===1?'Week '+s.weeks[0].week:'Weeks '+s.weeks[0].week+' to '+s.weeks[s.weeks.length-1].week}</span><span><b>${q}</b> questions</span>`:'<span class="pill">No reviewer yet</span>';
+  return `<button class="ccard" style="animation-delay:${i*45}ms" data-c="${esc(s.folder)}"><div class="cban" style="background:${esc(s.color)}">${IC.deco}<h3>${esc(s.code)}</h3>${s.name?`<p>${esc(s.name)}</p>`:''}<p class="t">${esc(s.teacher)}</p></div><div class="cfoot">${wk}</div></button>`}).join('');
+ const el=screen(`<div class="hello"><h2>Your classes</h2><p>Pick a class to practice. ${n} questions so far, all from your reviewers.</p></div><div class="grid">${cards}</div><p class="note" id="offnote" hidden>${IC.saved}Saved on this device. Works without internet.</p>`,dir);
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)location.hash=classHash(subjectBy(b.dataset.c))});
+ showSaved();
+}
+function showSaved(){const n=$('#offnote');if(n&&navigator.serviceWorker&&navigator.serviceWorker.controller)n.hidden=false}
+
+/* ---------- class page ---------- */
+async function rClass(s,dir){
+ setTitle(s.code);
+ const ban=`<div class="banner" style="background:${esc(s.color)}">${IC.deco}<h2>${esc(s.code)}</h2>${s.name?`<p>${esc(s.name)}</p>`:''}<p style="opacity:.85;font-size:14px">${esc(s.teacher)}</p></div>`;
+ if(!s.weeks.length){
+  screen(ban+`<div class="empty"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="var(--soft)"/><rect x="34" y="30" width="52" height="64" rx="8" fill="${esc(s.color)}"/><rect x="42" y="42" width="36" height="5" rx="2.5" fill="#fff" opacity=".85"/><rect x="42" y="54" width="28" height="5" rx="2.5" fill="#fff" opacity=".6"/><rect x="42" y="66" width="32" height="5" rx="2.5" fill="#fff" opacity=".6"/><circle cx="90" cy="30" r="5" fill="#ffc800"/><circle cx="28" cy="86" r="4" fill="#1cb0f6"/></svg><h3>No reviewer yet</h3><p>When a reviewer for ${esc(s.code)} is made, its practice questions will show up here, week by week.</p></div>`,dir);
+  return}
+ const el=screen(ban+'<div class="sec"><p style="color:var(--mut);padding:30px 2px">Loading…</p></div>',dir);
+ try{C=await loadClass(s)}catch(e){el.querySelector('.sec').innerHTML='<p style="color:var(--mut);padding:20px 2px">Could not load these questions. Connect to the internet once, then try again.</p>';return}
+ if(route().folder!==s.folder||!el.isConnected)return;
+ const pk='prefs:'+s.folder,pr=Object.assign({wk:'all',mode:'mc',n:10},store.get(pk,{}));
+ if(pr.wk!=='all'&&!s.weeks.some(w=>'w'+w.week===pr.wk))pr.wk='all';
+ const best=(wk,m)=>store.get(`best:${s.folder}:${wk}:${m}`,null);
+ const bestTxt=wk=>{const a=best(wk,'mc'),b=best(wk,'id');return [a!=null?`MC best ${a}%`:'',b!=null?`ID best ${b}%`:''].filter(Boolean).join(' · ')};
+ const total=s.weeks.reduce((a,w)=>a+w.count,0);
+ const rows=[{k:'all',ic:'All',t:s.weeks.length>1?'All weeks':'Whole reviewer',sub:`${total} questions`},...s.weeks.map(w=>({k:'w'+w.week,ic:'W'+w.week,t:`Week ${w.week}: ${w.title}`,sub:`${w.count} questions`}))]
+  .map(r=>{const b=bestTxt(r.k);return `<button class="row" role="radio" aria-checked="${pr.wk===r.k}" data-wk="${r.k}"><span class="ic" style="background:${esc(s.color)}">${r.ic}</span><span class="tx"><b>${esc(r.t)}</b><span>${r.sub}${b?' · '+b:''}</span></span><span class="radio"></span></button>`}).join('');
+ const wrap=document.createElement('div');wrap.innerHTML=`
+ <section class="sec" style="--accent:${esc(s.color)}"><h3>What to study</h3><div class="list" role="radiogroup" aria-label="Weeks">${rows}</div></section>
+ <section class="sec" style="animation-delay:60ms"><h3>Question type</h3><div class="modes" role="radiogroup" aria-label="Question type">
+  <button class="mode" role="radio" aria-checked="${pr.mode==='mc'}" data-mode="mc">${IC.mc}<b>Multiple choice</b><span>Read the meaning, pick the term.</span></button>
+  <button class="mode" role="radio" aria-checked="${pr.mode==='id'}" data-mode="id">${IC.id}<b>Identification</b><span>Read the meaning, type the term.</span></button></div></section>
+ <section class="sec" style="animation-delay:120ms"><h3>How many questions</h3><div class="seg" role="radiogroup" aria-label="How many questions">${[10,20,'all'].map(n=>`<button role="radio" aria-checked="${pr.n==n}" data-n="${n}">${n==='all'?'All':n}</button>`).join('')}</div></section>
+ <div class="startbar"><button class="btn" id="start">Start practice</button></div>`;
+ el.querySelector('.sec').replaceWith(...wrap.children);
+ const save=()=>store.set(pk,pr);
+ const sel=(attr,val)=>$$(`[${attr}]`,el).forEach(b=>b.setAttribute('aria-checked',b.getAttribute(attr)===String(val)));
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.wk){pr.wk=b.dataset.wk;sel('data-wk',pr.wk);save()}
+  else if(b.dataset.mode){pr.mode=b.dataset.mode;sel('data-mode',pr.mode);save()}
+  else if(b.dataset.n){pr.n=b.dataset.n==='all'?'all':+b.dataset.n;sel('data-n',pr.n);save()}
+  else if(b.id==='start')startQuiz(pr)});
+}
+
+/* ---------- quiz ---------- */
+function startQuiz(pr,only,inPlace){
+ const pool=C.terms.filter(t=>pr.wk==='all'||'w'+t.week===pr.wk);
+ let ids=only?shuf(only):shuf(pool.map(t=>t.id));
+ if(!only&&pr.n!=='all')ids=ids.slice(0,pr.n);
+ Q={pr,pool,ids,i:0,log:[],cur:null,mode:pr.mode,label:pr.wk==='all'?(C.s.weeks.length>1?'All weeks':'Whole reviewer'):'Week '+pr.wk.slice(1)};
+ if(!inPlace)history.pushState(null,'',classHash(C.s)+'/quiz');
+ lastDepth=2;
+ const q=document.createElement('div');q.className='quiz';q.style.setProperty('--accent',C.s.color);
+ q.innerHTML=`<div class="qtop"><button class="iconbtn" id="qx" aria-label="Stop practice">${IC.close}</button><div class="prog" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><i id="pg"></i></div><span class="qnum" id="qn"></span></div>
+ <div class="qbody" id="qb"></div>
+ <div class="qfoot" id="qf"><div class="in" id="qctl"><button class="btn ghost" id="skip">Skip</button><button class="btn" id="chk" disabled>Check</button></div><div class="sheet" id="sheet" aria-live="assertive"></div></div>`;
+ document.body.appendChild(q);document.body.style.overflow='hidden';
+ q.addEventListener('click',onQuizClick);
+ q.addEventListener('input',e=>{if(e.target.id==='ans'&&Q&&!Q.cur.done){Q.cur.given=e.target.value;$('#chk').disabled=!e.target.value.trim()}});
+ q.addEventListener('submit',e=>{e.preventDefault();if(Q&&!Q.cur.done&&Q.cur.given.trim())check()});
+ ask(true);
+}
+function pickOpts(t){
+ const others=Q.pool.filter(o=>o.id!==t.id),rest=C.terms.filter(o=>o.id!==t.id&&!others.includes(o));
+ const seen=new Set([norm(t.term)]),out=[t];
+ for(const o of[...shuf(others.filter(o=>o.group===t.group)),...shuf(others.filter(o=>o.group!==t.group)),...shuf(rest)]){if(out.length>=4)break;const n=norm(o.term);if(seen.has(n))continue;seen.add(n);out.push(o)}
+ return shuf(out).map(o=>o.id)}
+function maskDef(t){let d=esc(t.def);for(const w of new Set([t.key,t.term].filter(Boolean))){const re=new RegExp('\\b'+esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','gi');d=d.replace(re,'<span class="blank" aria-label="blank"></span>')}return d}
+function pics(t,when){const im=(t.img||[]).filter(p=>(p.when||'question')===when);return im.length?`<div class="pics">${im.map(p=>`<button type="button" data-zoom="${esc(p.src)}" aria-label="Enlarge picture: ${esc(p.alt)}"><img src="${esc(p.src)}" alt="${esc(p.alt)}"></button>`).join('')}</div>`:''}
+async function ask(first){
+ const t=C.by[Q.ids[Q.i]];Q.cur={opts:Q.mode==='mc'?pickOpts(t):null,sel:null,given:'',done:false};
+ const n=Q.ids.length;$('#pg').style.width=Math.max(Q.i/n*100,3)+'%';$('#pg').parentNode.setAttribute('aria-valuenow',Math.round(Q.i/n*100));
+ $('#qn').textContent=`${Q.i+1} / ${n}`;
+ const sh=$('#sheet');sh.classList.remove('show');
+ const old=$('#qb .qin');if(old&&!first){old.classList.add('leave');await wait(190)}
+ if(!Q)return;
+ const body=Q.mode==='mc'
+  ?`<div class="opts" role="radiogroup" aria-label="Choices">${Q.cur.opts.map((o,k)=>`<button type="button" class="opt" role="radio" aria-checked="false" data-o="${esc(o)}"><span class="k">${k+1}</span><span>${esc(C.by[o].term)}</span></button>`).join('')}</div>`
+  :'<form id="idf" autocomplete="off"><input class="ans" id="ans" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Type the term" aria-label="Your answer"></form><p class="hint">Small spelling slips are okay.</p>';
+ $('#qb').innerHTML=`<div class="qin go"><p class="qlabel"><span class="dot"></span>${esc(C.s.code)} · Week ${t.week}</p><h2 class="qtitle">${Q.mode==='mc'?'Which term matches?':'Type the term'}</h2>
+ <div class="def"><div class="av" aria-hidden="true">${IC.book}</div><p class="bubble">${maskDef(t)}</p></div>${pics(t,'question')}${body}</div>`;
+ $('#qb').scrollTop=0;sh.className='sheet';sh.innerHTML='';
+ $('#qctl').style.visibility='';$('#chk').disabled=true;
+ if(Q.mode==='id')setTimeout(()=>{const a=$('#ans');if(a)a.focus({preventScroll:true})},first?400:80);
+}
+function checkTyped(t,ans){const a=norm(ans);if(!a)return{ok:false};
+ for(const o of C.terms)if(o.id!==t.id&&C.forms.get(o.id).has(a))return{ok:false,other:o};
+ const f=C.forms.get(t.id);if(f.has(a))return{ok:true,exact:true};
+ for(const x of f)if(lev(a,x)<=tol(x))return{ok:true,exact:false};
+ for(const o of C.terms)if(o.id!==t.id)for(const x of C.forms.get(o.id))if(lev(a,x)<=tol(x))return{ok:false,other:o};
+ return{ok:false}}
+function check(skipped){
+ const c=Q.cur;if(c.done)return;const t=C.by[Q.ids[Q.i]];let ok=false,exact=true,other=null;
+ if(skipped)ok=false;
+ else if(Q.mode==='mc'){ok=c.sel===t.id;other=ok?null:C.by[c.sel]}
+ else{const r=checkTyped(t,c.given);ok=r.ok;exact=r.exact!==false;other=r.other||null}
+ Object.assign(c,{done:true,ok,skipped:!!skipped});
+ Q.log.push({id:t.id,ok,given:Q.mode==='mc'?(c.sel?C.by[c.sel].term:''):c.given,skipped:!!skipped});
+ if(Q.mode==='mc')$$('.opt').forEach(b=>{b.disabled=true;const o=b.dataset.o;b.classList.add(o===t.id?'ok':o===c.sel?'bad':'dim');b.setAttribute('aria-checked','false')});
+ else{const i=$('#ans');i.readOnly=true;i.blur();i.classList.add(ok?'ok':'bad')}
+ $('#pg').style.width=((Q.i+1)/Q.ids.length*100)+'%';
+ const sh=$('#sheet'),last=Q.i+1>=Q.ids.length;let h;
+ if(ok)h=`<div class="head"><span class="badge" style="color:var(--green)">${IC.check}</span><h3>${PRAISE[Math.floor(Math.random()*PRAISE.length)]}</h3></div><div class="body">${exact?'':`<p class="lead">Accepted. Watch the spelling: ${esc(t.term)}</p>`}<p><b>${esc(t.term)}:</b> ${esc(t.def)}</p>${pics(t,'after')}</div>`;
+ else h=`<div class="head"><span class="badge" style="color:var(--red)">${IC.cross}</span><h3>${skipped?'Here is the answer':'Not quite'}</h3></div><div class="body"><p class="lead">Correct answer: ${esc(t.term)}</p>${!skipped&&Q.mode==='id'?`<p>You answered: ${esc(c.given)}</p>`:''}<p>${esc(t.def)}</p>${skipped?'':why(t,other,c)}${pics(t,'after')}</div>`;
+ sh.className='sheet '+(ok?'ok':'bad');
+ sh.innerHTML=`<div class="in">${h}<div class="acts"><button type="button" class="btn${ok?'':' red'}" id="cont">${last?'See results':'Continue'}</button></div></div>`;
+ sh.scrollTop=0;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>sh.classList.add('show')));
+ $('#qctl').style.visibility='hidden';
+ setTimeout(()=>{const b=$('#cont');if(b)b.focus({preventScroll:true})},reduce.matches?0:380);
+}
+function why(t,o,c){
+ if(!o)return Q.mode==='id'&&c.given?`<div class="why"><h4>Why it's wrong</h4><p>"${esc(c.given)}" is not one of the terms in this class. This meaning describes <b>${esc(t.term)}</b>, which ${esc(t.gist)}.</p></div>`:'';
+ const k=[t.id,o.id].sort().join('|'),pair=C.pairs[k],g=o.group===t.group&&o.week===t.week&&C.notes[t.week+':'+t.group];
+ return `<div class="why"><h4>Why it's wrong</h4><p><b>${esc(o.term)}</b> ${esc(o.gist)}. That is not what this meaning describes.</p><h4>The difference</h4><p>${pair?esc(pair):`<b>${esc(t.term)}</b> ${esc(t.gist)}, while <b>${esc(o.term)}</b> ${esc(o.gist)}.`}${g?' '+esc(g):''}</p></div>`}
+function next(){if(!Q)return;Q.i++;if(Q.i>=Q.ids.length)return results();ask()}
+function onQuizClick(e){
+ if(!Q)return;
+ const z=e.target.closest('[data-zoom]');if(z)return zoom(z.dataset.zoom,z.querySelector('img').alt);
+ const o=e.target.closest('[data-o]');
+ if(o){if(!Q.cur.done){Q.cur.sel=o.dataset.o;$$('.opt').forEach(b=>b.setAttribute('aria-checked',String(b===o)));$('#chk').disabled=false}return}
+ const b=e.target.closest('button');if(!b)return;
+ switch(b.id){
+  case 'chk':return check();
+  case 'skip':return check(true);
+  case 'cont':return next();
+  case 'qx':case 'rclass':return history.back();
+  case 'rretry':return restart(Q.log.filter(x=>!x.ok).map(x=>x.id));
+  case 'ragain':return restart();
  }
- c.fresh=false;
- $('#qcard').innerHTML=h;
- if(m==='essay'){const d=$('#draft');d.addEventListener('input',()=>{c.draft=d.value});if(!c.done)d.focus({preventScroll:true});else $('#gotit').focus({preventScroll:true})}
- else if(c.done)$('#nx').focus({preventScroll:true});
- else{if(m==='id')$('#ans').focus({preventScroll:true});startTimer()}
 }
-$('#qcard').addEventListener('click',e=>{if(!S)return;const o=e.target.closest('[data-o]');if(o&&!S.cur.done)return answer(o.dataset.o);
- const id=e.target.closest('button')?.id;
- if(id==='nx')next();else if(id==='skip')answer('');else if(id==='reveal'){S.cur.done=true;render()}else if(id==='gotit')essayMark(true);else if(id==='again')essayMark(false)});
-$('#qcard').addEventListener('submit',e=>{e.preventDefault();const v=$('#ans').value;if(v.trim())answer(v)});
-document.addEventListener('keydown',e=>{if(!S||S.screen!=='play'||S.mode!=='mc'||S.cur.done||e.target.matches('input,textarea'))return;const k='1234abcd'.indexOf(e.key.toLowerCase());if(k<0)return;const o=S.cur.opts[k%4];if(o){e.preventDefault();answer(o)}});
-$('#quit').addEventListener('click',()=>{stopTimer();S=null;render()});
+function restart(only){const pr=Object.assign({},Q.pr,{retry:!!only});const q=$('.quiz');if(q)q.remove();Q=null;startQuiz(pr,only,true)}
+document.addEventListener('keydown',e=>{
+ const v=$('.viewer');if(v){if(e.key==='Escape'||e.key==='Enter'){v.remove();e.preventDefault()}return}
+ if(!Q||!Q.cur||Q.over)return;
+ const inInput=e.target.matches&&e.target.matches('input');
+ if(e.key==='Enter'){
+  if(Q.cur.done){const b=$('#cont');if(b){e.preventDefault();b.click()}}
+  else if(!inInput&&!$('#chk').disabled){e.preventDefault();check()}
+  return}
+ if(Q.mode==='mc'&&!Q.cur.done&&!inInput){const k='1234'.indexOf(e.key);if(k>=0){const o=$$('.opt')[k];if(o)o.click()}}
+});
+function zoom(src,alt){const v=document.createElement('div');v.className='viewer';v.setAttribute('role','dialog');v.setAttribute('aria-label','Picture, tap to close');v.innerHTML=`<img src="${esc(src)}" alt="${esc(alt)}">`;v.addEventListener('click',()=>v.remove());document.body.appendChild(v)}
 
-function rDone(){
- const m=S.mode,L=S.log,n=L.length,k=L.filter(x=>x.ok).length,pct=Math.round(k/n*100),miss=L.filter(x=>!x.ok);
- const msg=pct>=90?'You are ready for Quiz 1':pct>=70?'Almost there':pct>=50?'Getting there':'Keep practicing';
- const head=m==='essay'?`${k} of ${n} covered`:`${k} of ${n} correct`;
- const chips=m==='essay'?'':`<span class="chip">${S.pts} points</span><span class="chip">Best streak ${S.bestStreak}</span>`;
- const prev=S.prevBest!=null?`<span class="chip">${pct>S.prevBest?'New best! ':''}Before: ${S.prevBest}%</span>`:'';
- const item=x=>{if(m==='essay'){const e=byE[x.id];return `<li class="${x.ok?'ok':'bad'}"><span class="mk">${x.ok?'✓':'!'}</span><div><p class="rt">${esc(e.q)}</p><p>${x.ok?'You marked this as covered.':'You marked this to review again.'}</p><details><summary>Key points</summary>${e.note?`<p>${esc(e.note)}</p>`:''}<ul>${e.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></details></div></li>`}
-  const t=byT[x.id],yours=m==='mc'?(x.given?byT[x.given].term:''):x.given;
-  return `<li class="${x.ok?'ok':'bad'}"><span class="mk">${x.ok?'✓':'✗'}</span><div><p class="rt">${esc(t.term)}</p><p>${esc(t.def)}</p>${x.ok?'':`<p class="yo">${x.timeout?'Time ran out':yours?'You answered: '+esc(yours):'No answer'}</p>${why(t,{given:x.given,timeout:x.timeout})}`}</div></li>`};
- $('#res').innerHTML=`<div class="card"><div class="score"><div class="big">${pct}%</div><div><h2>${msg}</h2><p class="qn">${MODES[m].name} · ${head}</p></div></div><div class="bar"><i style="width:${pct}%"></i></div><div class="stats">${chips}${prev}</div>
- <div class="next">${miss.length?`<button class="btn" id="retry">Retry the ${miss.length} ${m==='essay'?'to review':'missed'}</button>`:''}<button class="btn${miss.length?' ghost':''}" id="again2">Play again</button><button class="btn ghost" id="home">Change mode</button></div></div>
- ${miss.length?`<h3>${m==='essay'?'To review again':'Study these'} (${miss.length})</h3><ul class="rev">${miss.map(item).join('')}</ul>`:''}
- ${k?`<h3>${m==='essay'?'Covered':'Got right'} (${k})</h3><ul class="rev">${L.filter(x=>x.ok).map(item).join('')}</ul>`:''}`;
- $('#retry')?.addEventListener('click',()=>begin(m,miss.map(x=>x.id)));
- $('#again2').addEventListener('click',()=>begin(m));
- $('#home').addEventListener('click',()=>{S=null;render()});
- $('#pg').style.width='100%';
+/* ---------- results ---------- */
+function results(){
+ Q.over=true;const L=Q.log,n=L.length,k=L.filter(x=>x.ok).length,pct=Math.round(k/n*100),miss=L.filter(x=>!x.ok);
+ const key=`best:${C.s.folder}:${Q.pr.wk}:${Q.mode}`,prev=store.get(key,null);if(!Q.pr.retry&&(prev==null||pct>prev))store.set(key,pct);
+ const msg=pct===100?'Perfect score!':pct>=85?'Great work!':pct>=70?'Almost there':pct>=50?'Getting there':'Keep practicing';
+ const item=(x,i)=>{const t=C.by[x.id];return `<div class="ritem ${x.ok?'ok':'bad'}" style="animation-delay:${Math.min(i,12)*40}ms"><span class="mk">${x.ok?'✓':'✕'}</span><div><b>${esc(t.term)}</b><p>${esc(t.def)}</p>${x.ok?'':`<p class="yo">${x.skipped?'Skipped':x.given?'You answered: '+esc(x.given):'No answer'}</p>`}</div></div>`};
+ const col=pct>=70?'var(--green)':pct>=50?'#ffb100':'var(--red)';
+ $('.quiz').innerHTML=`<div class="qbody"><div class="res">
+ <div class="ring"><svg viewBox="0 0 160 160"><circle class="bg" cx="80" cy="80" r="70"/><circle class="fg" id="rfg" cx="80" cy="80" r="70" style="stroke:${col}"/></svg><b id="rpct">0%</b></div>
+ <h2>${msg}</h2><p class="sub">${esc(C.s.code)} · ${esc(Q.label)} · ${Q.mode==='mc'?'Multiple choice':'Identification'}</p>
+ <div class="stats"><div class="stat" style="--sc:var(--green)"><span>Correct</span><b>${k}</b></div><div class="stat" style="--sc:var(--red)"><span>Missed</span><b>${n-k}</b></div><div class="stat" style="--sc:var(--blue)"><span>Best</span><b>${Math.max(pct,prev??0)}%</b></div></div>
+ <div class="racts">${miss.length?`<button type="button" class="btn" id="rretry">Practice the ${miss.length} missed</button>`:''}<button type="button" class="btn ${miss.length?'ghost':''}" id="ragain">Try again</button><button type="button" class="btn ghost" id="rclass">Back to ${esc(C.s.code)}</button></div>
+ <div class="rlist">${miss.length?`<h3>Study these (${miss.length})</h3>${miss.map(item).join('')}`:''}${k?`<h3>You got these (${k})</h3>${L.filter(x=>x.ok).map(item).join('')}`:''}</div>
+ </div></div>`;
+ const fg=$('#rfg'),len=2*Math.PI*70;fg.style.strokeDasharray=len;fg.style.strokeDashoffset=len;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{fg.style.strokeDashoffset=len*(1-pct/100)}));
+ const el=$('#rpct'),t0=performance.now(),dur=reduce.matches?1:1200;
+ (function tick(now){const p=Math.min(1,Math.max(0,(now-t0-200)/dur));el.textContent=Math.round(p*(2-p)*pct)+'%';if(p<1)requestAnimationFrame(tick)})(t0);
 }
 
-render();
+/* ---------- toast and offline ---------- */
+function toast(msg,btn,fn){$('#toastmsg').textContent=msg;const b=$('#toastbtn');b.hidden=!btn;b.textContent=btn||'';b.onclick=()=>{$('#toast').classList.remove('show');if(fn)fn()};$('#toast').classList.add('show');if(!btn)setTimeout(()=>$('#toast').classList.remove('show'),3500)}
+if('serviceWorker' in navigator){
+ const had=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>setTimeout(showSaved,300)).catch(()=>{});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{showSaved();if(had)toast('New lessons are ready.','Refresh',()=>location.reload())});
 }
-</script>
-<script>
-if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{
- const show=()=>{const n=document.getElementById('offnote');if(n)n.hidden=false};
- if(navigator.serviceWorker.controller)show();else navigator.serviceWorker.addEventListener('controllerchange',show);
-}).catch(()=>{})})}
+
+/* ---------- start ---------- */
+history.replaceState({home:true},'',location.href);
+getJSON('data/index.json').then(d=>{IDX=d;render()}).catch(()=>{screen('<div class="empty"><h3>Could not open the study guide</h3><p>Connect to the internet once so your lessons can be saved on this device.</p></div>')});
+})();
 </script>
 </body>
 </html>

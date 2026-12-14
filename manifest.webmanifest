@@ -1,32 +1,17 @@
 {
-  "name": "NET101 Quiz 1 review",
-  "short_name": "NET101 Quiz",
-  "description": "Practice quiz for NET101 Quiz 1. Works offline.",
+  "name": "Study Guide",
+  "short_name": "Study Guide",
+  "description": "Practice quizzes for every class, week by week. Works offline.",
   "start_url": "./",
   "scope": "./",
   "id": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#fff6ec",
-  "theme_color": "#ff7a1a",
+  "background_color": "#f8f9fa",
+  "theme_color": "#ffffff",
   "icons": [
-    {
-      "src": "icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }

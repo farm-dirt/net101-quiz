@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Check the lesson files and rebuild data/index.json and sw.js.
+
+Run from the repo folder:  python3 tools/build.py
+It stops with a list of problems if a lesson file is broken.
+"""
+import glob, hashlib, json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(ROOT)
+problems, notes = [], []
+
+
+def norm(s):
+    s = re.sub(r"\(.*?\)", " ", str(s).lower())
+    return re.sub(r"[^a-z0-9]", "", s)
+
+
+def load(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception as e:  # noqa: BLE001
+        problems.append(f"{path}: not valid JSON ({e})")
+        return None
+
+
+cfg = load("data/subjects.json") or {"subjects": []}
+index = {"app": cfg.get("app", "Study Guide"), "subjects": []}
+codes = set()
+for s in cfg["subjects"]:
+    for k in ("code", "teacher", "color", "folder"):
+        if not s.get(k):
+            problems.append(f"data/subjects.json: a class is missing '{k}'")
+    if s["code"] in codes:
+        problems.append(f"data/subjects.json: {s['code']} is listed twice")
+    codes.add(s["code"])
+    weeks, ids, forms = [], {}, {}
+    for path in sorted(glob.glob(f"data/{s['folder']}/week-*.json")):
+        d = load(path)
+        if d is None:
+            continue
+        where = path
+        if d.get("subject") != s["code"]:
+            problems.append(f"{where}: 'subject' should be \"{s['code']}\"")
+        wk = d.get("week")
+        if not isinstance(wk, int) or wk < 1:
+            problems.append(f"{where}: 'week' must be a whole number like 4")
+        m = re.search(r"week-(\d+)\.json$", path)
+        if m and isinstance(wk, int) and int(m.group(1)) != wk:
+            problems.append(f"{where}: file name says week {int(m.group(1))} but 'week' is {wk}")
+        if not d.get("title"):
+            problems.append(f"{where}: missing 'title'")
+        terms = d.get("terms") or []
+        if not terms:
+            problems.append(f"{where}: 'terms' is empty")
+        local = set()
+        for i, t in enumerate(terms):
+            tw = f"{where} term {i + 1}"
+            for k in ("id", "group", "term", "def", "gist"):
+                if not isinstance(t.get(k), str) or not t.get(k).strip():
+                    problems.append(f"{tw}: missing '{k}'")
+            tid = t.get("id")
+            if tid in ids:
+                problems.append(f"{tw}: id '{tid}' is already used in {ids[tid]}")
+            ids[tid] = path
+            local.add(tid)
+            acc = t.get("accept", [])
+            if not isinstance(acc, list) or not all(isinstance(a, str) for a in acc):
+                problems.append(f"{tw}: 'accept' must be a list of words")
+                acc = []
+            for f in {norm(x) for x in [t.get("term", ""), t.get("key", ""), *acc] if norm(x)}:
+                if f in forms and forms[f] != tid:
+                    problems.append(f"{tw}: answer '{f}' also belongs to term '{forms[f]}'")
+                forms[f] = tid
+            for im in t.get("img", []) or []:
+                if not os.path.isfile(im.get("src", "")):
+                    problems.append(f"{tw}: picture not found: {im.get('src')}")
+                if not im.get("alt"):
+                    problems.append(f"{tw}: picture needs 'alt' text")
+                if im.get("when", "question") not in ("question", "after"):
+                    problems.append(f"{tw}: picture 'when' must be \"question\" or \"after\"")
+        fixed = {}
+        for k, v in (d.get("pairs") or {}).items():
+            a = k.split("|")
+            if len(a) != 2 or not all(x in local for x in a):
+                problems.append(f"{where}: pair '{k}' must name two term ids from this file")
+                continue
+            fixed["|".join(sorted(a))] = v
+        if fixed != (d.get("pairs") or {}):
+            d["pairs"] = fixed
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(d, f, ensure_ascii=False, indent=1)
+                f.write("\n")
+            notes.append(f"{path}: sorted the pair names")
+        weeks.append({"week": wk, "title": d.get("title", ""), "file": path,
+                      "count": len(terms), "source": d.get("source", "")})
+    weeks.sort(key=lambda w: w["week"] if isinstance(w["week"], int) else 0)
+    seen = [w["week"] for w in weeks]
+    if len(seen) != len(set(seen)):
+        problems.append(f"{s['code']}: two files have the same week number")
+    index["subjects"].append({k: s.get(k, "") for k in ("code", "name", "teacher", "color", "folder")} | {"weeks": weeks})
+
+if problems:
+    print("Nothing was built. Fix these first:")
+    for p in problems:
+        print(" -", p)
+    sys.exit(1)
+
+with open("data/index.json", "w", encoding="utf-8") as f:
+    json.dump(index, f, ensure_ascii=False, indent=1)
+    f.write("\n")
+
+assets = ["./", "index.html", "manifest.webmanifest"]
+for pat in ("data/*.json", "data/*/*.json", "img/**/*.*", "icons/*.png", "fonts/*.woff2"):
+    assets += sorted(p for p in glob.glob(pat, recursive=True) if os.path.isfile(p))
+assets = list(dict.fromkeys(assets))
+h = hashlib.sha256()
+for a in assets[1:]:
+    h.update(a.encode())
+    with open(a, "rb") as f:
+        h.update(f.read())
+cache = "study-guide-" + h.hexdigest()[:10]
+with open("tools/sw.template.js", encoding="utf-8") as f:
+    sw = f.read()
+sw = sw.replace("__CACHE__", cache).replace("__ASSETS__", json.dumps(assets))
+with open("sw.js", "w", encoding="utf-8") as f:
+    f.write(sw)
+
+for n in notes:
+    print(n)
+total = sum(w["count"] for s in index["subjects"] for w in s["weeks"])
+print(f"Built {cache}: {len(index['subjects'])} classes, {total} questions, {len(assets)} files saved for offline use.")
+for s in index["subjects"]:
+    ws = ", ".join(f"week {w['week']} ({w['count']})" for w in s["weeks"]) or "no reviewer yet"
+    print(f"  {s['code']}: {ws}")

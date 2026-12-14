@@ -1,0 +1,151 @@
+{
+ "subject": "NET101",
+ "week": 3,
+ "title": "Introduction to Cisco Packet Tracer",
+ "source": "NET101 Week 2 & 3 Reviewer (Slide Order)",
+ "terms": [
+  {
+   "id": "t26",
+   "group": "pt",
+   "term": "Cisco Packet Tracer",
+   "accept": [
+    "Packet Tracer"
+   ],
+   "def": "Cisco's network simulation tool for building and testing virtual networks.",
+   "gist": "is Cisco's tool for building and testing virtual networks"
+  },
+  {
+   "id": "t27",
+   "group": "pt",
+   "term": "Virtual devices",
+   "def": "Routers, switches, PCs and servers placed on a virtual workspace.",
+   "gist": "are the routers, switches, PCs and servers you place on the virtual workspace"
+  },
+  {
+   "id": "t28",
+   "group": "pt",
+   "term": "Virtual environment",
+   "def": "Lets you practice configuration and troubleshooting without equipment.",
+   "gist": "lets you practice configuration and troubleshooting without equipment"
+  },
+  {
+   "id": "t29",
+   "group": "pt",
+   "term": "Simulation mode",
+   "accept": [
+    "Simulation"
+   ],
+   "def": "Lets you see packets move step by step.",
+   "gist": "lets you watch packets move step by step"
+  },
+  {
+   "id": "t30",
+   "group": "cable",
+   "term": "Straight-through cable",
+   "accept": [
+    "Straight-through",
+    "Straight through"
+   ],
+   "def": "Uses the same wiring standard on both ends of the Ethernet cable (T568A on both ends, or T568B on both ends).",
+   "gist": "uses the same wiring standard on both ends",
+   "img": [
+    {
+     "src": "img/net101/straight.png",
+     "alt": "Wiring guide from the NET101 Week 3 slides"
+    }
+   ]
+  },
+  {
+   "id": "t31",
+   "group": "cable",
+   "term": "Crossover cable",
+   "accept": [
+    "Crossover",
+    "Cross-over cable"
+   ],
+   "def": "Uses different wiring standards on each end (one end T568A, the other T568B). This crosses the transmitting and receiving wire pairs.",
+   "gist": "uses different wiring standards on each end",
+   "img": [
+    {
+     "src": "img/net101/cross.png",
+     "alt": "Wiring guide from the NET101 Week 3 slides"
+    }
+   ]
+  },
+  {
+   "id": "t32",
+   "group": "pt",
+   "term": "Drag and drop",
+   "accept": [
+    "Drag-and-drop"
+   ],
+   "def": "A Packet Tracer feature that lets you build topologies quickly.",
+   "gist": "is the Packet Tracer feature for building topologies quickly"
+  },
+  {
+   "id": "t33",
+   "group": "pt",
+   "term": "CLI and GUI",
+   "accept": [
+    "CLI",
+    "GUI",
+    "CLI/GUI"
+   ],
+   "def": "A Packet Tracer feature that lets you configure devices like real Cisco gear.",
+   "gist": "lets you configure devices like real Cisco gear"
+  },
+  {
+   "id": "t34",
+   "group": "pt",
+   "term": "Activities",
+   "accept": [
+    "Activity"
+   ],
+   "def": "A Packet Tracer feature for creating and sharing lab files.",
+   "gist": "is the feature for creating and sharing lab files"
+  },
+  {
+   "id": "t35",
+   "group": "use",
+   "term": "Education",
+   "def": "Where Packet Tracer is used for classroom labs and assessments.",
+   "gist": "is the use for classroom labs and assessments"
+  },
+  {
+   "id": "t36",
+   "group": "use",
+   "term": "Certification prep",
+   "accept": [
+    "Certification",
+    "Certification preparation"
+   ],
+   "def": "Where Packet Tracer is used to practice for Cisco exams such as CCNA.",
+   "gist": "is the use for practicing for Cisco exams such as CCNA"
+  },
+  {
+   "id": "t37",
+   "group": "use",
+   "term": "Design",
+   "accept": [
+    "Network design"
+   ],
+   "def": "Where Packet Tracer is used to prototype a network before building it.",
+   "gist": "is the use for prototyping a network before building it"
+  },
+  {
+   "id": "t38",
+   "group": "pt",
+   "term": "Cisco Networking Academy",
+   "accept": [
+    "Networking Academy",
+    "NetAcad"
+   ],
+   "def": "Packet Tracer was created by Cisco to support this program's curriculum, and it is offered to its learners worldwide.",
+   "gist": "is the program whose curriculum Packet Tracer was created to support"
+  }
+ ],
+ "pairs": {
+  "t30|t31": "Straight-through connects different device types, like computer to switch. Crossover connects similar device types, like switch to switch, and crosses the transmit and receive pairs."
+ },
+ "groupNotes": {}
+}

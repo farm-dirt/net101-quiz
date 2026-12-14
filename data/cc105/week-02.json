@@ -1,0 +1,169 @@
+{
+ "subject": "CC105",
+ "week": 2,
+ "title": "Fundamentals of management and business",
+ "source": "CC105 Week 1 & 2 Reviewer",
+ "terms": [
+  {
+   "id": "mgmt",
+   "group": "people",
+   "term": "Management",
+   "def": "Reaching goals through people and resources. It is getting work done through people and technology.",
+   "gist": "is reaching goals through people and resources"
+  },
+  {
+   "id": "compadv",
+   "group": "env",
+   "term": "Competitive Advantage",
+   "def": "Superior use of resources compared to rivals, that is, doing something better than rivals do.",
+   "gist": "is using resources better than rivals do"
+  },
+  {
+   "id": "genenv",
+   "group": "env",
+   "term": "General environment",
+   "accept": [
+    "General"
+   ],
+   "def": "Economic, legal, technological and socio-cultural forces.",
+   "gist": "is the economic, legal, technological and socio-cultural forces"
+  },
+  {
+   "id": "taskenv",
+   "group": "env",
+   "term": "Task environment",
+   "accept": [
+    "Task"
+   ],
+   "def": "Customers, suppliers, competitors and regulators.",
+   "gist": "is the customers, suppliers, competitors and regulators"
+  },
+  {
+   "id": "info",
+   "group": "people",
+   "term": "Information",
+   "def": "Data processed into a useful, timely form.",
+   "gist": "is data processed into a useful, timely form"
+  },
+  {
+   "id": "classical",
+   "group": "hist",
+   "term": "Classical",
+   "accept": [
+    "Classical approach"
+   ],
+   "def": "The historical foundation of management covering scientific management and administrative principles.",
+   "gist": "covers scientific management and administrative principles"
+  },
+  {
+   "id": "behavioral",
+   "group": "hist",
+   "term": "Behavioral",
+   "accept": [
+    "Behavioral approach",
+    "Behavioural"
+   ],
+   "def": "The school of thought focused on human relations and motivation.",
+   "gist": "focuses on human relations and motivation"
+  },
+  {
+   "id": "modern",
+   "group": "hist",
+   "term": "Modern",
+   "accept": [
+    "Modern approach"
+   ],
+   "def": "The historical foundation of management covering systems thinking, contingency and information-age approaches.",
+   "gist": "covers systems thinking, contingency and information-age approaches"
+  },
+  {
+   "id": "ethics",
+   "group": "ethics",
+   "term": "Ethics",
+   "def": "Standards separating right from wrong in business conduct.",
+   "gist": "are the standards of right and wrong conduct"
+  },
+  {
+   "id": "socres",
+   "group": "ethics",
+   "term": "Social Responsibility",
+   "def": "The duty to act for society's benefit, considering effects on employees, community and environment.",
+   "gist": "is the duty to act for society's benefit"
+  },
+  {
+   "id": "jobdesign",
+   "group": "people",
+   "term": "Job design",
+   "def": "Defines tasks, responsibilities and relationships.",
+   "gist": "defines tasks, responsibilities and relationships"
+  },
+  {
+   "id": "learnorg",
+   "group": "people",
+   "term": "Learning Organization",
+   "def": "One that continuously shares knowledge and adapts.",
+   "gist": "is an organization that continuously shares knowledge and adapts"
+  },
+  {
+   "id": "effcomm",
+   "group": "people",
+   "term": "Effective communication",
+   "accept": [
+    "Communication"
+   ],
+   "def": "When the message is understood, not just sent.",
+   "gist": "means the message is understood, not just sent"
+  },
+  {
+   "id": "itissues",
+   "group": "people",
+   "term": "IT issues",
+   "def": "Cost, security, strategic alignment and user adoption.",
+   "gist": "are cost, security, strategic alignment and user adoption"
+  },
+  {
+   "id": "planning",
+   "group": "func",
+   "term": "Planning",
+   "def": "The function that sets goals and decides how to reach them.",
+   "gist": "sets goals and decides how to reach them"
+  },
+  {
+   "id": "organizing",
+   "group": "func",
+   "term": "Organizing",
+   "accept": [
+    "Organising"
+   ],
+   "def": "The function that assigns tasks, resources and authority.",
+   "gist": "assigns tasks, resources and authority"
+  },
+  {
+   "id": "leading",
+   "group": "func",
+   "term": "Leading",
+   "def": "The function that motivates and guides people.",
+   "gist": "motivates and guides people"
+  },
+  {
+   "id": "controlling",
+   "group": "func",
+   "term": "Controlling",
+   "def": "The function that monitors results and corrects course.",
+   "gist": "monitors results and corrects course"
+  }
+ ],
+ "pairs": {
+  "genenv|taskenv": "The general environment is the broad forces: economic, legal, technological and socio-cultural. The task environment is the customers, suppliers, competitors and regulators.",
+  "ethics|socres": "Ethics are the standards of right and wrong conduct. Social responsibility is the duty to act for society's benefit, considering employees, community and environment.",
+  "controlling|planning": "Planning sets the goals and decides how to reach them. Controlling monitors the results and corrects course.",
+  "leading|organizing": "Organizing assigns tasks, resources and authority. Leading motivates and guides people.",
+  "behavioral|classical": "Classical covers scientific management and administrative principles. Behavioral covers human relations and motivation.",
+  "behavioral|modern": "Behavioral covers human relations and motivation. Modern covers systems thinking, contingency and information-age approaches.",
+  "classical|modern": "Classical covers scientific management and administrative principles. Modern covers systems thinking, contingency and information-age approaches."
+ },
+ "groupNotes": {
+  "func": "The four functions of management are Planning, Organizing, Leading and Controlling.",
+  "hist": "The three historical foundations are Classical, Behavioral and Modern."
+ }
+}

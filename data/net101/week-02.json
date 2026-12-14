@@ -1,0 +1,257 @@
+{
+ "subject": "NET101",
+ "week": 2,
+ "title": "Networking terms, types and topologies",
+ "source": "NET101 Week 2 & 3 Reviewer (Slide Order)",
+ "terms": [
+  {
+   "id": "t1",
+   "group": "basic",
+   "term": "Network",
+   "def": "A collection of connected devices that communicate and share information or resources. Example: a computer laboratory with 30 computers connected to the same network.",
+   "gist": "is the whole collection of connected devices that share information or resources"
+  },
+  {
+   "id": "t2",
+   "group": "basic",
+   "term": "Host",
+   "def": "An end device with an address that sends or receives data, such as a PC, laptop, server or smartphone.",
+   "gist": "is an end device with an address that sends or receives data, such as a PC, laptop, server or smartphone"
+  },
+  {
+   "id": "t3",
+   "group": "basic",
+   "term": "Node",
+   "def": "Any device connected to a network, including computers, printers, routers, switches and servers.",
+   "gist": "is any device connected to the network, including printers, routers and switches"
+  },
+  {
+   "id": "t4",
+   "group": "basic",
+   "term": "Packet",
+   "def": "A small unit of data transmitted over a network, with a header (addresses) and a payload.",
+   "gist": "is a small unit of data sent over the network"
+  },
+  {
+   "id": "t5",
+   "group": "basic",
+   "term": "Header (of a packet)",
+   "key": "Header",
+   "accept": [
+    "Packet header"
+   ],
+   "def": "The part of a packet that contains addressing and control information.",
+   "gist": "is the part of a packet that holds the addressing and control information"
+  },
+  {
+   "id": "t6",
+   "group": "basic",
+   "term": "Payload (of a packet)",
+   "key": "Payload",
+   "accept": [
+    "Packet payload"
+   ],
+   "def": "The part of a packet that contains the actual data being transmitted.",
+   "gist": "is the part of a packet that holds the actual data being sent"
+  },
+  {
+   "id": "t7",
+   "group": "basic",
+   "term": "Protocol",
+   "def": "A set of agreed rules that govern how devices communicate: formatting, addressing, sending and receiving data.",
+   "gist": "is the set of agreed rules for how devices communicate"
+  },
+  {
+   "id": "t8",
+   "group": "proto",
+   "term": "HTTP",
+   "def": "Used for communication between web browsers and web servers.",
+   "gist": "is the protocol for communication between web browsers and web servers"
+  },
+  {
+   "id": "t9",
+   "group": "proto",
+   "term": "HTTPS",
+   "def": "Provides encrypted communication for websites.",
+   "gist": "is the protocol that provides encrypted communication for websites"
+  },
+  {
+   "id": "t10",
+   "group": "proto",
+   "term": "TCP",
+   "def": "Helps provide reliable data transmission.",
+   "gist": "is the protocol that helps provide reliable data transmission"
+  },
+  {
+   "id": "t11",
+   "group": "proto",
+   "term": "IP",
+   "def": "Handles addressing and routing of packets.",
+   "gist": "is the protocol that handles addressing and routing of packets"
+  },
+  {
+   "id": "t12",
+   "group": "area",
+   "term": "PAN",
+   "def": "Covers about 10 m. Use case: phone and earbuds.",
+   "gist": "covers about 10 m, like a phone and earbuds"
+  },
+  {
+   "id": "t13",
+   "group": "area",
+   "term": "LAN",
+   "def": "Covers a room or building. Use case: school computer lab.",
+   "gist": "covers a room or building, like a school computer lab"
+  },
+  {
+   "id": "t14",
+   "group": "area",
+   "term": "CAN",
+   "def": "Covers a campus of buildings. Use case: university campus.",
+   "gist": "covers a campus of buildings, like a university campus"
+  },
+  {
+   "id": "t15",
+   "group": "area",
+   "term": "MAN",
+   "def": "Covers a city or metro area. Use case: city-wide fiber network.",
+   "gist": "covers a city or metro area, like a city-wide fiber network"
+  },
+  {
+   "id": "t16",
+   "group": "area",
+   "term": "WAN",
+   "def": "Covers a country or the globe. Use case: the Internet.",
+   "gist": "covers a country or the globe, like the Internet"
+  },
+  {
+   "id": "t17",
+   "group": "topo",
+   "term": "Network topology",
+   "accept": [
+    "Topology"
+   ],
+   "def": "Describes how nodes and links are arranged, physically and logically.",
+   "gist": "describes how nodes and links are arranged, both physically and logically"
+  },
+  {
+   "id": "t18",
+   "group": "basic",
+   "term": "Links",
+   "accept": [
+    "Link"
+   ],
+   "def": "The connections between nodes. They may be physical cables (such as Ethernet cables) or wireless connections (such as Wi-Fi).",
+   "gist": "are the connections between nodes, by cable or wireless"
+  },
+  {
+   "id": "t19",
+   "group": "topo",
+   "term": "Physical topology",
+   "accept": [
+    "Physical"
+   ],
+   "def": "How devices are physically arranged and connected (how devices are cabled).",
+   "gist": "is how devices are physically arranged and cabled"
+  },
+  {
+   "id": "t20",
+   "group": "topo",
+   "term": "Logical topology",
+   "accept": [
+    "Logical"
+   ],
+   "def": "How data flows between devices within the network.",
+   "gist": "is how data flows between devices"
+  },
+  {
+   "id": "t21",
+   "group": "topo",
+   "term": "Star topology",
+   "accept": [
+    "Star"
+   ],
+   "def": "Every device connects to a central networking device, usually a switch. Easy to manage.",
+   "gist": "connects every device to one central device, usually a switch",
+   "img": [
+    {
+     "src": "img/net101/star.jpg",
+     "alt": "Network diagram from the NET101 Week 2 slides"
+    }
+   ]
+  },
+  {
+   "id": "t22",
+   "group": "topo",
+   "term": "Bus topology",
+   "accept": [
+    "Bus"
+   ],
+   "def": "All devices share one main communication cable called the backbone. A break affects everyone.",
+   "gist": "puts all devices on one shared main cable, the backbone",
+   "img": [
+    {
+     "src": "img/net101/bus.jpg",
+     "alt": "Network diagram from the NET101 Week 2 slides"
+    }
+   ]
+  },
+  {
+   "id": "t23",
+   "group": "topo",
+   "term": "Ring topology",
+   "accept": [
+    "Ring"
+   ],
+   "def": "Each device connects to two neighboring devices, forming a closed loop.",
+   "gist": "connects each device to its two neighbors in a closed loop",
+   "img": [
+    {
+     "src": "img/net101/ring.jpg",
+     "alt": "Network diagram from the NET101 Week 2 slides"
+    }
+   ]
+  },
+  {
+   "id": "t24",
+   "group": "topo",
+   "term": "Mesh topology",
+   "accept": [
+    "Mesh"
+   ],
+   "def": "Devices have multiple direct connections to other devices. Very reliable but costly.",
+   "gist": "gives devices multiple direct connections to other devices",
+   "img": [
+    {
+     "src": "img/net101/mesh.jpg",
+     "alt": "Network diagram from the NET101 Week 2 slides"
+    }
+   ]
+  },
+  {
+   "id": "t25",
+   "group": "topo",
+   "term": "Hybrid topology",
+   "accept": [
+    "Hybrid"
+   ],
+   "def": "Combines two or more topologies. Common in large campuses.",
+   "gist": "combines two or more topologies"
+  }
+ ],
+ "pairs": {
+  "t2|t3": "Hosts are end devices, while nodes include any connected device. All hosts are nodes, but a switch, router or network printer is a node and not a host.",
+  "t5|t6": "Both are parts of one packet. The header carries the addresses and control information, and the payload carries the actual data.",
+  "t4|t7": "Packets organize the data into manageable units, while protocols are the rules for sending and receiving them.",
+  "t4|t5": "The header is only one part of a packet. A packet is the whole unit of data: a header plus a payload.",
+  "t4|t6": "The payload is only one part of a packet. A packet is the whole unit of data: a header plus a payload.",
+  "t13|t16": "A LAN covers a small area, is usually managed by one owner, and is high speed and low cost. A WAN covers a large area, connects multiple LANs, and is slower and costlier per link.",
+  "t19|t20": "Physical topology is the actual cabling you can see. Logical topology is the path the data takes, which depends on the networking technology and configuration.",
+  "t21|t24": "Star is the most common LAN topology and is easy to manage, but it depends on the central switch. Mesh is the most fault tolerant because data has multiple paths, but it is expensive.",
+  "t22|t23": "Bus shares one backbone cable, so a backbone break affects everyone. Ring links devices in a closed loop, so one failed connection can disrupt a single ring.",
+  "t21|t22": "In a star, each device has its own cable to a central switch, so one cable failure usually affects only that device. In a bus, all devices share one backbone cable, so a break affects everyone."
+ },
+ "groupNotes": {
+  "area": "Coverage is the main difference between network types."
+ }
+}

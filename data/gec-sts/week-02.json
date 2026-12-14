@@ -1,0 +1,670 @@
+{
+ "subject": "GEC-STS",
+ "week": 2,
+ "title": "Intellectual revolutions and S&T in the Philippines",
+ "source": "STS Week 2 Reviewer",
+ "terms": [
+  {
+   "id": "sci_idea",
+   "group": "define",
+   "term": "Science as an idea",
+   "accept": [
+    "Idea"
+   ],
+   "def": "Theories, concepts and explanations we develop to understand how the physical and natural world works.",
+   "gist": "is the theories, concepts and explanations we develop to understand the world"
+  },
+  {
+   "id": "sci_act",
+   "group": "define",
+   "term": "Science as an intellectual activity",
+   "accept": [
+    "Intellectual activity"
+   ],
+   "def": "The practical and systematic process of observing, experimenting and testing to uncover facts.",
+   "gist": "is the systematic process of observing, experimenting and testing"
+  },
+  {
+   "id": "sci_body",
+   "group": "define",
+   "term": "Science as a body of knowledge",
+   "accept": [
+    "Body of knowledge"
+   ],
+   "def": "The organized collection of proven facts, laws and principles that we study in school or through research.",
+   "gist": "is the organized collection of proven facts, laws and principles"
+  },
+  {
+   "id": "sci_soc",
+   "group": "define",
+   "term": "Science as a personal and social activity",
+   "accept": [
+    "Personal and social activity"
+   ],
+   "def": "A human endeavor done by people to improve daily life, solve societal problems and advance human survival.",
+   "gist": "is the human endeavor to improve daily life and solve societal problems"
+  },
+  {
+   "id": "scirev",
+   "group": "rev",
+   "term": "Scientific Revolution",
+   "def": "The period of enlightenment when developments in mathematics, physics, astronomy, biology and chemistry transformed society's views about nature and gave birth to modern science.",
+   "gist": "is the period of enlightenment that gave birth to modern science"
+  },
+  {
+   "id": "human",
+   "group": "influence",
+   "term": "Human",
+   "def": "An individual living being with personal thoughts, biology and emotions.",
+   "gist": "is an individual living being with personal thoughts, biology and emotions"
+  },
+  {
+   "id": "society",
+   "group": "influence",
+   "term": "Society",
+   "def": "The organized group or network of humans living together and sharing laws, culture and institutions.",
+   "gist": "is the organized group of humans sharing laws, culture and institutions"
+  },
+  {
+   "id": "intrev",
+   "group": "rev",
+   "term": "Intellectual Revolution",
+   "accept": [
+    "Pre-Socratic",
+    "First philosophy",
+    "Non-theological"
+   ],
+   "def": "Greek speculation about \"nature\" in the period before Socrates, roughly 600 to 400 BCE.",
+   "gist": "is the Greek speculation about nature before Socrates"
+  },
+  {
+   "id": "coprev",
+   "group": "rev",
+   "term": "Copernican Revolution",
+   "def": "The paradigm shift of how the earth and sun were placed in the heavens or universe.",
+   "gist": "is the paradigm shift of how the earth and sun were placed in the universe"
+  },
+  {
+   "id": "copernicus",
+   "group": "person",
+   "term": "Nicolaus Copernicus",
+   "accept": [
+    "Copernicus"
+   ],
+   "def": "Polish Renaissance-era mathematician and astronomer (1473-1543) who formulated a model of the universe that placed the Sun rather than the Earth at the center.",
+   "gist": "placed the Sun rather than the Earth at the center of the universe",
+   "img": [
+    {
+     "src": "img/gec-sts/copernicus.jpg",
+     "alt": "Portrait from the Week 2 slides"
+    }
+   ]
+  },
+  {
+   "id": "helio",
+   "group": "model",
+   "term": "Heliocentric",
+   "accept": [
+    "Heliocentrism",
+    "Heliocentric model"
+   ],
+   "def": "The model where the Sun is the center of the solar system, with the earth revolving around it.",
+   "gist": "puts the Sun at the center of the solar system",
+   "img": [
+    {
+     "src": "img/gec-sts/helio_geo.jpg",
+     "alt": "Heliocentric and geocentric models from the Week 2 slides",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "geo",
+   "group": "model",
+   "term": "Geocentric",
+   "accept": [
+    "Geocentrism",
+    "Geocentric model",
+    "Ptolemaic",
+    "Ptolemaic model"
+   ],
+   "def": "The model where the Earth is the center of the solar system. Copernicus rejected it.",
+   "gist": "puts the Earth at the center of the solar system",
+   "img": [
+    {
+     "src": "img/gec-sts/helio_geo.jpg",
+     "alt": "Heliocentric and geocentric models from the Week 2 slides",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "darwin",
+   "group": "person",
+   "term": "Charles Darwin",
+   "accept": [
+    "Darwin",
+    "Charles Robert Darwin"
+   ],
+   "def": "English naturalist, geologist and biologist, best known for his contributions to the science of evolution.",
+   "gist": "is the English naturalist known for the science of evolution",
+   "img": [
+    {
+     "src": "img/gec-sts/darwin.jpg",
+     "alt": "Portrait from the Week 2 slides"
+    }
+   ]
+  },
+  {
+   "id": "origin",
+   "group": "rev",
+   "term": "On the Origin of Species",
+   "accept": [
+    "Origin of Species",
+    "The Origin of Species"
+   ],
+   "def": "The book Charles Darwin published in 1859.",
+   "gist": "is the book Darwin published in 1859"
+  },
+  {
+   "id": "darrev",
+   "group": "rev",
+   "term": "Darwinian Revolution",
+   "def": "Made people aware of their place in the evolutionary process.",
+   "gist": "made people aware of their place in the evolutionary process"
+  },
+  {
+   "id": "freud",
+   "group": "person",
+   "term": "Sigmund Freud",
+   "accept": [
+    "Freud"
+   ],
+   "def": "Austrian neurologist (1856-1939) and the founder of psychoanalysis.",
+   "gist": "is the Austrian neurologist who founded psychoanalysis",
+   "img": [
+    {
+     "src": "img/gec-sts/freud.jpg",
+     "alt": "Portrait from the Week 2 slides"
+    }
+   ]
+  },
+  {
+   "id": "psychoanalysis",
+   "group": "mind",
+   "term": "Psychoanalysis",
+   "accept": [
+    "Talk therapy"
+   ],
+   "def": "A clinical method for treating psychopathology through dialogue, and the theory that human behavior is deeply influenced by the unconscious mind, repressed memories, and the id, ego and superego.",
+   "gist": "is the talk-based method and theory built on the unconscious mind"
+  },
+  {
+   "id": "id",
+   "group": "mind",
+   "term": "Id",
+   "def": "In the theory of psychoanalysis, the part linked to instincts.",
+   "gist": "is linked to instincts",
+   "img": [
+    {
+     "src": "img/gec-sts/id_ego_superego.jpg",
+     "alt": "Id, ego and superego from the Week 2 slides",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "ego",
+   "group": "mind",
+   "term": "Ego",
+   "def": "In the theory of psychoanalysis, the part linked to reality.",
+   "gist": "is linked to reality",
+   "img": [
+    {
+     "src": "img/gec-sts/id_ego_superego.jpg",
+     "alt": "Id, ego and superego from the Week 2 slides",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "superego",
+   "group": "mind",
+   "term": "Superego",
+   "accept": [
+    "Super ego",
+    "Super-ego"
+   ],
+   "def": "In the theory of psychoanalysis, the part linked to morality.",
+   "gist": "is linked to morality",
+   "img": [
+    {
+     "src": "img/gec-sts/id_ego_superego.jpg",
+     "alt": "Id, ego and superego from the Week 2 slides",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "neurasthenia",
+   "group": "mind",
+   "term": "Neurasthenia",
+   "def": "Before Freud, the diagnosis of \"weak nerves\", from the belief that mental illness was caused only by physical defects.",
+   "gist": "is the old \"weak nerves\" diagnosis"
+  },
+  {
+   "id": "hysteria",
+   "group": "mind",
+   "term": "Hysteria",
+   "def": "Before Freud, the label used to dismiss emotional distress in women, which doctors falsely blamed on the uterus.",
+   "gist": "is the old label used to dismiss women's emotional distress"
+  },
+  {
+   "id": "tabon",
+   "group": "ph",
+   "term": "Tabon Man",
+   "def": "Early human remains found in Palawan, dated about 67,000 BC.",
+   "gist": "was found in Palawan, about 67,000 BC"
+  },
+  {
+   "id": "callao",
+   "group": "ph",
+   "term": "Callao Man",
+   "def": "Early human remains found in Cagayan, dated about 24,000 to 22,000 BCE.",
+   "gist": "was found in Cagayan, about 24,000 to 22,000 BCE"
+  },
+  {
+   "id": "terraces",
+   "group": "ph",
+   "term": "Ifugao Rice Terraces",
+   "accept": [
+    "Rice Terraces",
+    "Banaue Rice Terraces",
+    "Ifugao terraces"
+   ],
+   "def": "Roughly 2,000-year-old terraces in northern Luzon that show slope engineering, retaining walls and communal watershed irrigation.",
+   "gist": "are the old terraces in northern Luzon with slope engineering and communal irrigation"
+  },
+  {
+   "id": "manunggul",
+   "group": "ph",
+   "term": "Manunggul jar",
+   "accept": [
+    "Manunggul"
+   ],
+   "def": "A secondary burial jar with boat imagery on its lid, reflecting beliefs about the afterlife.",
+   "gist": "is the burial jar with boat imagery on its lid"
+  },
+  {
+   "id": "balangay",
+   "group": "ph",
+   "term": "Balangay",
+   "accept": [
+    "Balangay boat"
+   ],
+   "def": "A plank-built boat, dated around 300 CE, that used edge-joined planks and wooden dowels instead of iron nails.",
+   "gist": "is the plank-built boat that used wooden dowels instead of iron nails"
+  },
+  {
+   "id": "baybayin",
+   "group": "ph",
+   "term": "Baybayin",
+   "def": "An indigenous script that supported literacy, record-keeping and cultural expression.",
+   "gist": "is the indigenous script"
+  },
+  {
+   "id": "galleon",
+   "group": "ph",
+   "term": "Galleon Trade",
+   "accept": [
+    "Manila-Acapulco Galleon Trade"
+   ],
+   "def": "The Manila-Acapulco trade that linked Asia and the Americas and brought in crops such as maize, cacao and sweet potatoes.",
+   "gist": "linked Asia and the Americas and brought in new crops"
+  },
+  {
+   "id": "ust",
+   "group": "ph",
+   "term": "University of Santo Tomas",
+   "accept": [
+    "UST",
+    "Santo Tomas"
+   ],
+   "def": "Founded in 1611 during the Spanish period, it expanded higher learning to include medicine and pharmacy.",
+   "gist": "was founded in 1611 and added medicine and pharmacy"
+  },
+  {
+   "id": "bos",
+   "group": "ph",
+   "term": "Bureau of Science",
+   "accept": [
+    "Bureau of Government Laboratories"
+   ],
+   "def": "The American-era central hub for chemical, biological, geological and agricultural testing.",
+   "gist": "was the American-era hub for scientific testing"
+  },
+  {
+   "id": "up",
+   "group": "ph",
+   "term": "University of the Philippines",
+   "accept": [
+    "UP"
+   ],
+   "def": "Founded by the Americans in 1908, it expanded technical, agricultural, medical and scientific training.",
+   "gist": "was founded in 1908 by the Americans"
+  },
+  {
+   "id": "pensionados",
+   "group": "ph",
+   "term": "Pensionados",
+   "accept": [
+    "Pensionado"
+   ],
+   "def": "Selected scholars the Americans sent abroad for advanced study.",
+   "gist": "were scholars sent abroad for advanced study"
+  },
+  {
+   "id": "dost",
+   "group": "ph",
+   "term": "DOST",
+   "accept": [
+    "Department of Science and Technology"
+   ],
+   "def": "The government agency that coordinates research and development, technical standards, weather and seismic monitoring, and scholarships.",
+   "gist": "is the government agency that coordinates research and development"
+  },
+  {
+   "id": "aguinaldo",
+   "group": "pres",
+   "term": "Emilio Aguinaldo",
+   "accept": [
+    "Aguinaldo"
+   ],
+   "def": "President who supported secular education and the Universidad Cientifico-Literaria de Filipinas.",
+   "gist": "supported secular education and the Universidad Cientifico-Literaria de Filipinas"
+  },
+  {
+   "id": "quezon",
+   "group": "pres",
+   "term": "Manuel L. Quezon",
+   "accept": [
+    "Quezon",
+    "Manuel Quezon"
+   ],
+   "def": "President who established the National Research Council of the Philippines (NRCP).",
+   "gist": "established the NRCP"
+  },
+  {
+   "id": "quirino",
+   "group": "pres",
+   "term": "Elpidio Quirino",
+   "accept": [
+    "Quirino"
+   ],
+   "def": "President who reorganized scientific agencies, including the Institute of Science, and backed hydroelectric power.",
+   "gist": "reorganized the scientific agencies and backed hydroelectric power"
+  },
+  {
+   "id": "magsaysay",
+   "group": "pres",
+   "term": "Ramon Magsaysay",
+   "accept": [
+    "Magsaysay"
+   ],
+   "def": "President who emphasized agricultural productivity, rural credit and cooperatives, and irrigation.",
+   "gist": "emphasized agricultural productivity, rural credit and irrigation"
+  },
+  {
+   "id": "garcia",
+   "group": "pres",
+   "term": "Carlos P. Garcia",
+   "accept": [
+    "Garcia",
+    "Carlos Garcia"
+   ],
+   "def": "President who signed the Science Act of 1958 (RA 2067), which established the NSDB, alongside the Filipino First Policy.",
+   "gist": "signed the Science Act of 1958"
+  },
+  {
+   "id": "marcossr",
+   "group": "pres",
+   "term": "Ferdinand E. Marcos Sr.",
+   "accept": [
+    "Marcos Sr",
+    "Ferdinand Marcos Sr"
+   ],
+   "def": "President who created PAGASA and NAST, launched the Balik Scientist Program in 1975 and pursued the Bataan Nuclear Power Plant.",
+   "gist": "created PAGASA and NAST and launched the Balik Scientist Program"
+  },
+  {
+   "id": "cory",
+   "group": "pres",
+   "term": "Corazon C. Aquino",
+   "accept": [
+    "Corazon Aquino",
+    "Cory Aquino"
+   ],
+   "def": "President who elevated the NSTA to cabinet level as the DOST through Executive Order No. 128 (1987).",
+   "gist": "made the DOST a cabinet-level department through EO 128"
+  },
+  {
+   "id": "ramos",
+   "group": "pres",
+   "term": "Fidel V. Ramos",
+   "accept": [
+    "Ramos",
+    "Fidel Ramos"
+   ],
+   "def": "President who championed STAND and signed RA 7687, RA 8293 (Intellectual Property Code) and RA 8439 (Magna Carta for Scientists).",
+   "gist": "championed STAND and signed the Intellectual Property Code"
+  },
+  {
+   "id": "estrada",
+   "group": "pres",
+   "term": "Joseph Estrada",
+   "accept": [
+    "Estrada"
+   ],
+   "def": "President who signed the Philippine Clean Air Act of 1999 and the E-Commerce Act of 2000.",
+   "gist": "signed the Clean Air Act and the E-Commerce Act"
+  },
+  {
+   "id": "arroyo",
+   "group": "pres",
+   "term": "Gloria Macapagal Arroyo",
+   "accept": [
+    "Arroyo",
+    "Gloria Arroyo",
+    "GMA"
+   ],
+   "def": "President who promoted Filipinnovation, backed ICT and BPO growth, and signed the Biofuels Act of 2006.",
+   "gist": "promoted Filipinnovation and signed the Biofuels Act"
+  },
+  {
+   "id": "pnoy",
+   "group": "pres",
+   "term": "Benigno S. Aquino III",
+   "accept": [
+    "Aquino III",
+    "Benigno Aquino III",
+    "Noynoy Aquino"
+   ],
+   "def": "President who expanded disaster science through Project NOAH, supported Diwata-1 and backed the K-12 reform.",
+   "gist": "backed Project NOAH, Diwata-1 and K-12"
+  },
+  {
+   "id": "duterte",
+   "group": "pres",
+   "term": "Rodrigo R. Duterte",
+   "accept": [
+    "Duterte",
+    "Rodrigo Duterte"
+   ],
+   "def": "President who signed the Balik Scientist Act (RA 11035), the Philippine Innovation Act and the law creating the Philippine Space Agency.",
+   "gist": "signed the Balik Scientist Act and created the Philippine Space Agency"
+  },
+  {
+   "id": "delmundo",
+   "group": "sci",
+   "term": "Fe del Mundo",
+   "accept": [
+    "Del Mundo",
+    "Dr. Fe del Mundo"
+   ],
+   "def": "Pediatrician and the first woman named National Scientist (1980). She developed an incubator from bamboo for rural areas.",
+   "gist": "developed the bamboo incubator"
+  },
+  {
+   "id": "orosa",
+   "group": "sci",
+   "term": "Maria Orosa",
+   "accept": [
+    "Orosa"
+   ],
+   "def": "Food scientist who created banana ketchup during World War II shortages.",
+   "gist": "created banana ketchup"
+  },
+  {
+   "id": "aguilar",
+   "group": "sci",
+   "term": "Abelardo Aguilar",
+   "accept": [
+    "Aguilar"
+   ],
+   "def": "Isolated a Streptomyces strain from Iloilo soil that led to the antibiotic erythromycin.",
+   "gist": "found the soil strain that led to erythromycin"
+  },
+  {
+   "id": "ostrea",
+   "group": "sci",
+   "term": "Enrique Ostrea Jr.",
+   "accept": [
+    "Ostrea",
+    "Enrique Ostrea"
+   ],
+   "def": "Developed meconium drug testing to detect prenatal drug exposure in newborns.",
+   "gist": "developed meconium drug testing"
+  },
+  {
+   "id": "campos",
+   "group": "sci",
+   "term": "Paulo C. Campos",
+   "accept": [
+    "Campos",
+    "Paulo Campos"
+   ],
+   "def": "Helped establish nuclear medicine in the Philippines and researched thyroid disorders and goiter.",
+   "gist": "helped establish nuclear medicine"
+  },
+  {
+   "id": "barba",
+   "group": "sci",
+   "term": "Ramon C. Barba",
+   "accept": [
+    "Barba",
+    "Ramon Barba"
+   ],
+   "def": "Pioneered out-of-season mango flowering induction using potassium nitrate spray.",
+   "gist": "pioneered mango flowering induction"
+  },
+  {
+   "id": "raquino",
+   "group": "sci",
+   "term": "Rodolfo C. Aquino",
+   "accept": [
+    "Rodolfo Aquino"
+   ],
+   "def": "Helped develop high-performing rice varieties at IRRI.",
+   "gist": "helped develop rice varieties at IRRI"
+  },
+  {
+   "id": "guerrero",
+   "group": "sci",
+   "term": "Rafael D. Guerrero III",
+   "accept": [
+    "Guerrero",
+    "Rafael Guerrero"
+   ],
+   "def": "Pioneered tilapia sex-reversal techniques that improved aquaculture.",
+   "gist": "pioneered tilapia sex-reversal"
+  },
+  {
+   "id": "alcala",
+   "group": "sci",
+   "term": "Angel Alcala",
+   "accept": [
+    "Alcala"
+   ],
+   "def": "Marine biologist whose work on marine ecosystems and artificial coral reefs supported fisheries and conservation.",
+   "gist": "studied marine ecosystems and artificial coral reefs"
+  },
+  {
+   "id": "zara",
+   "group": "sci",
+   "term": "Gregorio Y. Zara",
+   "accept": [
+    "Zara",
+    "Gregorio Zara"
+   ],
+   "def": "Physicist and engineer who developed an early two-way television-telephone (videophone).",
+   "gist": "developed an early videophone"
+  },
+  {
+   "id": "alcaraz",
+   "group": "sci",
+   "term": "Arturo Alcaraz",
+   "accept": [
+    "Alcaraz"
+   ],
+   "def": "Volcanologist who helped pioneer geothermal electricity in the Philippines.",
+   "gist": "helped pioneer geothermal electricity"
+  },
+  {
+   "id": "banzon",
+   "group": "sci",
+   "term": "Julian A. Banzon",
+   "accept": [
+    "Banzon",
+    "Julian Banzon"
+   ],
+   "def": "Researched ethyl esters from coconut and sugarcane, laying early groundwork for biofuels.",
+   "gist": "laid early groundwork for biofuels from coconut"
+  },
+  {
+   "id": "banatao",
+   "group": "sci",
+   "term": "Diosdado P. Banatao",
+   "accept": [
+    "Banatao",
+    "Diosdado Banatao"
+   ],
+   "def": "Engineer who worked on early microprocessor and chipset designs and graphics acceleration.",
+   "gist": "worked on early microchips and graphics acceleration"
+  },
+  {
+   "id": "mijeno",
+   "group": "sci",
+   "term": "Aisa Mijeno",
+   "accept": [
+    "Mijeno"
+   ],
+   "def": "Co-creator of the SALt lamp, a saltwater-powered light for off-grid communities.",
+   "gist": "co-created the saltwater-powered SALt lamp"
+  }
+ ],
+ "pairs": {
+  "geo|helio": "Heliocentric puts the Sun at the center with the earth revolving around it. Geocentric (Ptolemaic) puts the Earth at the center. Copernicus rejected geocentric and proved heliocentric.",
+  "ego|id": "The id is instincts, while the ego is reality.",
+  "id|superego": "The id is instincts, while the superego is morality.",
+  "ego|superego": "The ego is reality, while the superego is morality.",
+  "human|society": "A human is one individual with personal thoughts, biology and emotions. Society is the organized group of humans sharing laws, culture and institutions.",
+  "intrev|scirev": "The Intellectual Revolution is Greek speculation about nature before Socrates (about 600 to 400 BCE). The Scientific Revolution is the later period of enlightenment that gave birth to modern science.",
+  "callao|tabon": "Tabon Man was found in Palawan (about 67,000 BC). Callao Man was found in Cagayan (about 24,000 to 22,000 BCE).",
+  "up|ust": "UST was founded in 1611 under Spain. UP was founded in 1908 by the Americans.",
+  "cory|pnoy": "Corazon C. Aquino made the DOST a cabinet-level department (EO 128, 1987). Benigno S. Aquino III backed Project NOAH, Diwata-1 and K-12.",
+  "alcala|alcaraz": "Angel Alcala is the marine biologist of coral reefs. Arturo Alcaraz is the volcanologist of geothermal electricity."
+ },
+ "groupNotes": {
+  "define": "These are the four ways science can be defined."
+ }
+}

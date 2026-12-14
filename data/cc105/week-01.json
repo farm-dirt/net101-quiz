@@ -1,0 +1,141 @@
+{
+ "subject": "CC105",
+ "week": 1,
+ "title": "Course orientation and syllabus",
+ "source": "CC105 Week 1 & 2 Reviewer",
+ "terms": [
+  {
+   "id": "im",
+   "group": "basics",
+   "term": "Information Management",
+   "accept": [
+    "IM"
+   ],
+   "def": "Managing how information is gathered, stored and used. It studies how organizations collect, store, manage and use information.",
+   "gist": "is managing how information is gathered, stored and used"
+  },
+  {
+   "id": "is",
+   "group": "basics",
+   "term": "Information System",
+   "accept": [
+    "IS"
+   ],
+   "def": "People, data, processes and technology working together.",
+   "gist": "is people, data, processes and technology working together"
+  },
+  {
+   "id": "rta",
+   "group": "basics",
+   "term": "RTA Technique",
+   "key": "RTA",
+   "accept": [
+    "RTA",
+    "Receive-Think-Answer"
+   ],
+   "def": "A technique that stands for Receive, Think, Answer.",
+   "gist": "stands for Receive, Think, Answer"
+  },
+  {
+   "id": "termout",
+   "group": "outputs",
+   "term": "Term Output",
+   "accept": [
+    "Term outputs"
+   ],
+   "def": "The major deliverable of Prelim, Midterm and Finals.",
+   "gist": "is the major deliverable of each term: Prelim, Midterm and Finals"
+  },
+  {
+   "id": "semout",
+   "group": "outputs",
+   "term": "Semestral Output",
+   "accept": [
+    "Project pitching",
+    "Project pitch"
+   ],
+   "def": "The project pitch presented at semester end. It runs 15 minutes in total, including 2 minutes for the pitch.",
+   "gist": "is the project pitch presented at semester end"
+  },
+  {
+   "id": "bpm",
+   "group": "outputs",
+   "term": "Business Process Management",
+   "accept": [
+    "BPM"
+   ],
+   "def": "The Prelim output topic, covering a risk assessment and an IRM policy.",
+   "gist": "is the Prelim output topic, covering a risk assessment and an IRM policy"
+  },
+  {
+   "id": "ppd",
+   "group": "outputs",
+   "term": "Project Planning and Development",
+   "def": "The Midterm output, covering solutions and their defense.",
+   "gist": "is the Midterm output, covering solutions and their defense"
+  },
+  {
+   "id": "dbweb",
+   "group": "outputs",
+   "term": "DBMS-backed web application",
+   "accept": [
+    "DBMS-backed web app",
+    "DBMS web application",
+    "Web application"
+   ],
+   "def": "The Finals output type of application, built with SQL.",
+   "gist": "is the Finals output, built with SQL"
+  },
+  {
+   "id": "co1",
+   "group": "co",
+   "term": "CO1",
+   "accept": [
+    "Course Outcome 1"
+   ],
+   "def": "Course outcome: analyze a database system for quality, reliability, scalability, efficiency, effectiveness and security.",
+   "gist": "is the course outcome about analyzing a database system for quality, reliability, scalability, efficiency, effectiveness and security"
+  },
+  {
+   "id": "co2",
+   "group": "co",
+   "term": "CO2",
+   "accept": [
+    "Course Outcome 2"
+   ],
+   "def": "Course outcome: design a database from user requirements using a modelling notation and a declarative query language.",
+   "gist": "is the course outcome about designing a database from user requirements"
+  },
+  {
+   "id": "compre",
+   "group": "grade",
+   "term": "Comprehensive Exam",
+   "accept": [
+    "Comprehensive Examination",
+    "Compre"
+   ],
+   "def": "The exam that holds 15% of the final grade.",
+   "gist": "is the exam that holds 15% of the final grade"
+  },
+  {
+   "id": "lab",
+   "group": "grade",
+   "term": "Laboratory",
+   "accept": [
+    "Lab"
+   ],
+   "def": "Counts for 50% of the final grade and meets 3 hours every week.",
+   "gist": "counts for 50% of the final grade and meets 3 hours every week"
+  }
+ ],
+ "pairs": {
+  "semout|termout": "A term output is the major deliverable of each term: Prelim, Midterm and Finals. The semestral output is the project pitch at the end of the semester.",
+  "co1|co2": "CO1 is about analyzing a database system for quality, reliability, scalability, efficiency, effectiveness and security. CO2 is about designing a database from user requirements.",
+  "im|is": "Information Management is managing how information is gathered, stored and used. An information system is the people, data, processes and technology working together.",
+  "bpm|ppd": "Business Process Management is the Prelim output (a risk assessment and an IRM policy). Project Planning and Development is the Midterm output (solutions and their defense).",
+  "dbweb|ppd": "Project Planning and Development is the Midterm output. The DBMS-backed web application built with SQL is the Finals output."
+ },
+ "groupNotes": {
+  "outputs": "Prelim is Business Process Management, Midterm is Project Planning and Development, and Finals is a DBMS-backed web application."
+ }
+}

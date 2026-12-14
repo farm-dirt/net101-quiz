@@ -1,0 +1,99 @@
+{
+ "app": "Study Guide",
+ "subjects": [
+  {
+   "code": "NET101",
+   "name": "Networking 1",
+   "teacher": "A. Diego",
+   "color": "#e8710a",
+   "folder": "net101",
+   "weeks": [
+    {
+     "week": 2,
+     "title": "Networking terms, types and topologies",
+     "file": "data/net101/week-02.json",
+     "count": 25,
+     "source": "NET101 Week 2 & 3 Reviewer (Slide Order)"
+    },
+    {
+     "week": 3,
+     "title": "Introduction to Cisco Packet Tracer",
+     "file": "data/net101/week-03.json",
+     "count": 13,
+     "source": "NET101 Week 2 & 3 Reviewer (Slide Order)"
+    }
+   ]
+  },
+  {
+   "code": "CC105",
+   "name": "Information Management",
+   "teacher": "A. Diego",
+   "color": "#1967d2",
+   "folder": "cc105",
+   "weeks": [
+    {
+     "week": 1,
+     "title": "Course orientation and syllabus",
+     "file": "data/cc105/week-01.json",
+     "count": 12,
+     "source": "CC105 Week 1 & 2 Reviewer"
+    },
+    {
+     "week": 2,
+     "title": "Fundamentals of management and business",
+     "file": "data/cc105/week-02.json",
+     "count": 18,
+     "source": "CC105 Week 1 & 2 Reviewer"
+    }
+   ]
+  },
+  {
+   "code": "IPT101",
+   "name": "",
+   "teacher": "P. Perez",
+   "color": "#8430ce",
+   "folder": "ipt101",
+   "weeks": []
+  },
+  {
+   "code": "GEC-STS",
+   "name": "Science, Technology and Society",
+   "teacher": "C. Leaño",
+   "color": "#188038",
+   "folder": "gec-sts",
+   "weeks": [
+    {
+     "week": 2,
+     "title": "Intellectual revolutions and S&T in the Philippines",
+     "file": "data/gec-sts/week-02.json",
+     "count": 60,
+     "source": "STS Week 2 Reviewer"
+    }
+   ]
+  },
+  {
+   "code": "GEC-CWORLD",
+   "name": "",
+   "teacher": "K. Tabugan",
+   "color": "#129eaf",
+   "folder": "gec-cworld",
+   "weeks": []
+  },
+  {
+   "code": "GEC-ART",
+   "name": "",
+   "teacher": "N. Zabala",
+   "color": "#d01884",
+   "folder": "gec-art",
+   "weeks": []
+  },
+  {
+   "code": "PATHFIT 4",
+   "name": "",
+   "teacher": "R. Sanchez",
+   "color": "#c5221f",
+   "folder": "pathfit-4",
+   "weeks": []
+  }
+ ]
+}
