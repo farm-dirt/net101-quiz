@@ -1,5 +1,5 @@
 // Made by tools/build.py. Do not edit sw.js by hand.
-const CACHE='study-guide-6a4b261190';
+const CACHE='study-guide-af6177cdb8';
 const ASSETS=["./", "index.html", "manifest.webmanifest", "data/index.json", "data/subjects.json", "data/cc105/week-01.json", "data/cc105/week-02.json", "data/gec-sts/week-02.json", "data/net101/week-02.json", "data/net101/week-03.json", "img/gec-sts/copernicus.jpg", "img/gec-sts/darwin.jpg", "img/gec-sts/freud.jpg", "img/gec-sts/helio_geo.jpg", "img/gec-sts/id_ego_superego.jpg", "img/net101/bus.jpg", "img/net101/cross.png", "img/net101/mesh.jpg", "img/net101/ring.jpg", "img/net101/star.jpg", "img/net101/straight.png", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "fonts/fredoka-latin.woff2", "fonts/nunito-latin.woff2"];
 const OURS=n=>n.startsWith('study-guide-')||n.startsWith('net101-quiz-');
 self.addEventListener('install',e=>{

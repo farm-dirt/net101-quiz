@@ -174,9 +174,9 @@ svg.deco{position:absolute;right:-8px;top:-10px;width:150px;height:130px;opacity
 
 /* bottom: check bar and feedback sheet */
 .qfoot{border-top:2px solid var(--tile);background:var(--surface);position:relative}
-.qfoot .in{max-width:1000px;margin:0 auto;padding:16px calc(var(--safe-r) + 18px) calc(var(--safe-b) + 16px) calc(var(--safe-l) + 18px);display:flex;gap:14px;align-items:center;justify-content:space-between}
-.qfoot .in .btn{width:auto;flex:1;max-width:220px}
-.qfoot .in .btn#chk{flex:1.4}
+.qfoot>.in{max-width:1000px;margin:0 auto;padding:16px calc(var(--safe-r) + 18px) calc(var(--safe-b) + 16px) calc(var(--safe-l) + 18px);display:flex;gap:14px;align-items:center;justify-content:space-between}
+.qfoot>.in .btn{width:auto;flex:1;max-width:220px}
+.qfoot>.in .btn#chk{flex:1.4}
 .sheet{position:absolute;left:0;right:0;bottom:0;transform:translateY(105%);transition:transform .45s var(--spring);max-height:75vh;overflow-y:auto;z-index:2;border-top:2px solid transparent}
 .sheet.show{transform:none}
 .sheet.ok{background:var(--green-bg);color:var(--green-ink)}
