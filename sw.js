@@ -5,7 +5,8 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.
 self.addEventListener('fetch',e=>{
  const r=e.request;if(r.method!=='GET')return;
  const u=new URL(r.url);if(u.origin!==location.origin)return;
- if(r.mode==='navigate'){
+ const shell=new URL('./',self.registration.scope).href;
+ if(r.mode==='navigate'&&(u.href.split(/[?#]/)[0]===shell||u.pathname.endsWith('/index.html'))){
   const net=fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put('./index.html',cp))}return res});
   e.respondWith(caches.match('./index.html').then(hit=>hit||net).catch(()=>net));e.waitUntil(net.catch(()=>{}));return}
  e.respondWith(caches.match(r,{ignoreSearch:true}).then(hit=>hit||fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp))}return res})));
