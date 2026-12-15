@@ -155,7 +155,7 @@ with open("data/index.json", "w", encoding="utf-8") as f:
     f.write("\n")
 
 assets = ["./", "index.html", "manifest.webmanifest"]
-for pat in ("data/*.json", "data/*/*.json", "img/**/*.*", "icons/*.png", "fonts/*.woff2", "reviewers/*/*/p-*.jpg"):
+for pat in ("data/*.json", "data/*/*.json", "img/**/*.*", "icons/*.png", "fonts/*.woff2", "reviewers/*/*/p-*.jpg", "sfx/*.mp3"):
     assets += sorted(p for p in glob.glob(pat, recursive=True) if os.path.isfile(p))
 assets = list(dict.fromkeys(assets))
 h = hashlib.sha256()
