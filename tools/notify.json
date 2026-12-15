@@ -1,0 +1,54 @@
+{
+ "site": "https://farm-dirt.github.io/net101-quiz/",
+ "daily": "07:00",
+ "streak": "20:00",
+ "classMinutesBefore": 45,
+ "noClass": [],
+ "noClassHelp": "Days with no class, so no class reminders. One day: \"2026-12-25\". A range: \"2026-12-19..2027-01-03\".",
+ "schedule": [
+  ["Mon", "18:00", "net101"],
+  ["Tue", "17:30", "net101"],
+  ["Wed", "17:30", "gec-cworld"],
+  ["Thu", "17:00", "gec-cworld"],
+  ["Thu", "18:30", "cc105"],
+  ["Fri", "08:00", "gec-sts"],
+  ["Fri", "12:00", "pathfit-4"],
+  ["Fri", "14:30", "ipt101"],
+  ["Fri", "17:00", "gec-art"],
+  ["Sat", "08:00", "cc105"],
+  ["Sat", "11:30", "ipt101"]
+ ],
+ "messages": {
+  "daily": [
+   ["Huy {nick}, huwag kang tamad!", "5 tanong lang sa {code}. Mas matagal ka pang mag-scroll kaysa dito."],
+   ["Gising na, {nick}!", "Nauna pang magising ang kuwago sa 'yo. Review muna ng {code} bago mag-TikTok."],
+   ["{nick}, tamad mode pa rin?", "Patayin na 'yan. Isang maikling quiz sa {code}, tapos balik ka na sa higa."],
+   ["Good morning, {nick}. Kumusta ang katamaran?", "Buhay na buhay ba? Sige, 5 minuto lang sa {code} para mabawasan."],
+   ["{nick}, nami-miss ka na ng {code}", "Ako hindi. Pero siya, oo. Mag-quiz ka na."],
+   ["Huwag kang tamad, {nick}. Sabi ng kuwago.", "Hindi mag-aaral ang {code} para sa 'yo. Sinubukan ko na."],
+   ["{nick}, bukas na lang ba ulit?", "Sinabi mo na 'yan kahapon. {code} na, ngayon na."],
+   ["Tulog pa si {nick}? Hala.", "Gising na, huwag kang tamad. Ilang tanong lang sa {code}."],
+   ["{nick}, libre ang mag-review", "Ang bagsak, may bayad. Sagutan mo na 'yung {code}."],
+   ["Kape muna, {nick}, tapos {code}", "O {code} muna, tapos kape. Basta huwag tulog ulit."],
+   ["Nakahiga ka pa, 'no, {nick}?", "Pwede namang mag-quiz nang nakahiga. Wala ka nang palusot. {code} tayo."],
+   ["{nick}, future you is crying", "Kasi tinamad si present you. Iligtas mo siya: 5 tanong sa {code}."]
+  ],
+  "class": [
+   ["{nick}, {code} na mamayang {time}!", "May 45 minuto ka pa. Huwag kang tamad, silipin mo muna ang reviewer."],
+   ["{code} mamayang {time}, {nick}", "Baka magtanong si teacher at ikaw ang tawagin. Mag-review ka na nang mabilis."],
+   ["Uy {nick}, ready ka na sa {code}?", "{time} na 'yan. 5 tanong lang para hindi ka mukhang nawawala sa klase."],
+   ["{nick}, malapit na ang {code}", "{time} ang klase. Mag-quiz habang nasa biyahe, huwag puro tulog."]
+  ],
+  "streak": [
+   ["{nick}, mamamatay na ang streak mo!", "Isang quiz lang bago maghatinggabi. Sayang naman, huwag kang tamad."],
+   ["Huy {nick}, may nakalimutan ka", "Hindi ka pa nag-aaral ngayon. Iligtas mo ang streak mo, isang quiz lang."],
+   ["RIP streak ni {nick}?", "Hindi pa huli ang lahat. Isang maikling quiz, tapos matulog ka na."],
+   ["{nick}, pinaghirapan mo 'yang streak", "Tapos tatamarin ka lang ngayong gabi? Bilis, isang quiz lang."]
+  ],
+  "new": [
+   ["Bagong lesson sa {code}, {nick}!", "{weeks} ay nasa app na. Unahan mo na ang mga kaklase mong tamad."],
+   ["{nick}, may bago sa {code}", "{weeks}, bagong luto. Sagutan mo na habang mainit pa."],
+   ["Huwag kang tamad, {nick}. May bagong {code}.", "Nasa app na ang {weeks}. Silipin mo na ang reviewer."]
+  ]
+ }
+}

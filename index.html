@@ -859,6 +859,94 @@ html.tab.kb .tfb .kbd{margin-left:8px}
  html.tab .screen{padding-top:calc(var(--safe-t) + 66px)}
 }
 @media (max-width:359px){html.tab .revbtn{padding:0 4px}html.tab .bt small{display:none}}
+/* ================= sizes for every phone: 280 to 739 wide, and phones held sideways ================= */
+html.tab .bar.hm{min-height:calc(var(--safe-t) + 52px);transition:transform .3s var(--ios),visibility 0s}
+html.tab .bar.hm:not(.titled){transform:translateY(-110%);visibility:hidden;transition:transform .3s var(--ios),visibility 0s .3s}
+html.tab .screen:has(.hello){padding-top:calc(var(--safe-t) + 18px)}
+.hxp{flex:none}
+.ccard,.ctop>div:first-child{min-width:0}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr))}
+#howmany{padding:14px 16px 10px;border-radius:16px;background:var(--paper) url(img/ui/grain.png);border:1px solid var(--line2);box-shadow:var(--lift)}
+.rv-page figcaption .fig{font-size:inherit}
+/* notifications */
+.ntrow{display:flex;align-items:center;gap:14px;width:100%;max-width:560px;margin:24px auto 0;padding:12px 16px;border-radius:12px;text-align:left;min-height:60px}
+.ntrow.paper::after{display:none}
+.ntrow svg{width:26px;height:26px;flex:none;color:var(--blue-ink)}
+.ntrow>svg:last-child{width:20px;height:20px;color:var(--mut)}
+.ntrow span{flex:1;min-width:0}.ntrow b{display:block;font-weight:900}.ntrow small{font-size:14px;color:var(--mut);font-weight:600}
+.nt{overflow-y:auto;padding:calc(var(--safe-t) + 16px) 16px calc(var(--safe-b) + 16px)}
+.nt .ask-card{max-width:440px;padding:20px 18px;margin:auto}
+.nt ol{text-align:left;margin:0 0 16px;padding-left:24px;line-height:1.6;font-weight:600}
+.ntn{display:block;text-align:left;font-weight:800;font-size:15px;margin:12px 0 8px}
+.ntn .ans{margin-top:6px;padding:11px 14px;font-size:17px}
+.ntl button{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 2px;text-align:left;border-top:1px dashed var(--line2)}
+.ntl button:first-child{border-top:0}
+.ntl span{flex:1;min-width:0}.ntl b{display:block;font-weight:800;line-height:1.25}.ntl small{font-size:13.5px;color:var(--mut);line-height:1.3;display:block}
+.ntl i{width:50px;height:30px;border-radius:99px;background:var(--tile);flex:none;position:relative;transition:background-color .2s}
+.ntl i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .25s var(--ios)}
+.ntl [aria-checked=true] i{background:var(--green)}.ntl [aria-checked=true] i::after{transform:translateX(20px)}
+.nt .ntm{margin:8px 0;color:var(--ink);min-height:0}.nt .ntm:empty{display:none}
+.ntl+.ntm+.ask-b{margin-top:10px}
+.ntc{margin-top:8px;min-height:44px;padding:0 20px;font-weight:800;color:var(--mut)}
+@media (max-width:739px){
+ .hxp{display:none}
+ .wordmark{font-size:clamp(25px,8.6vw,34px);white-space:nowrap}
+ .hello{margin-bottom:16px;gap:12px}.hello .owl{width:clamp(58px,18vw,76px)}
+ .hello .say{padding-bottom:6px}
+ .sayslot{height:78px}
+ .grid{grid-template-columns:1fr 1fr;gap:12px}
+ .ccard{grid-column:1/-1;min-height:0;padding:15px 15px 11px;gap:8px}
+ .ccard h3{font-size:clamp(24px,7.4vw,30px)}
+ /* classes with no reviewer yet: small, two in a row */
+ .ccard.none{grid-column:auto;padding:13px 12px 11px;gap:8px}
+ .ccard.none h3{font-size:clamp(14px,4.9vw,23px)}
+ .ccard.none .pal,.ccard.none .pmark{display:none}
+ .ccard.none .tag{padding:2px 8px;font-size:12.5px}
+ .ccard.none .cfoot{padding-top:8px}
+ html.tab .screen:not(:has(.hello)){padding-top:calc(var(--safe-t) + 74px)}
+ .sec{margin-top:20px}.sec:first-child{margin-top:0}
+ .chip{flex:none}
+ .scores{margin-top:20px;padding:14px 16px 8px}.sc{padding:6px 0}
+ .startbar{padding-top:44px}
+ .screen:has(.startbar){padding-bottom:calc(var(--safe-b) + 128px)}
+ .qtitle{font-size:clamp(23px,7vw,29px)}.qtitle.long{font-size:clamp(21px,6.2vw,26px)}
+ .bubble{font-size:clamp(16.5px,4.7vw,19px);line-height:1.45}
+ .opt{font-size:clamp(16px,4.5vw,18px);min-height:56px;padding:11px 13px}
+ .tfb{min-height:96px}
+ .qfoot>.in{padding-top:12px;padding-bottom:calc(var(--safe-b) + 12px)}
+ .sheet .in{padding-top:14px;padding-bottom:calc(var(--safe-b) + 12px)}
+}
+@media (max-width:389px){.sec .chips{gap:8px}.du{padding:10px 11px}.du b.dt{font-size:20px}.duel{gap:8px}.rv-t>span{display:block}.type{gap:10px;padding:8px 10px}}
+@media (max-width:359px){html.tab #rev span{display:none}html.tab .revbtn{min-width:48px;padding:0 4px}.type .tg{display:none}.startbar .btn{font-size:17px}.rv-pdf{padding:9px 10px;font-size:14px}.rv-t b{font-size:18px}.prow{grid-template-columns:96px 1fr auto}}
+@media (max-width:319px){.duel{grid-template-columns:1fr}.ccard.none{grid-column:1/-1}.qtop .streak{display:none}.ans{font-size:18px}}
+/* a phone held sideways: the question on the left, the answers on the right */
+@media (max-height:500px) and (max-width:739px) and (orientation:landscape){.types{grid-template-columns:1fr}}
+@media (max-height:500px) and (orientation:landscape){
+ html.tab .bar{padding-top:calc(var(--safe-t) + 3px);padding-bottom:3px}
+ html.tab .screen:not(:has(.hello)){padding-top:calc(var(--safe-t) + 66px)}
+ .hello{grid-template-columns:auto minmax(0,1fr) auto!important;gap:14px}
+ .hello .stk{display:none!important}.sbadge{display:grid!important;place-content:center;width:46px;height:46px;border-radius:50%;border:2px dashed var(--gold);text-align:center;line-height:1}
+ .sbadge small{font-size:9px;font-weight:900}.sbadge b,.sbadge b .fig{font-size:21px;font-weight:400}
+ .sayslot{height:58px}.wordmark{font-size:32px;white-space:nowrap}
+ .grid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.ccard,.ccard.none{grid-column:auto;min-height:0}
+ .cols{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(200px,32%);gap:18px;min-height:0!important;align-items:start}
+ .colR{display:flex;flex-direction:column;gap:12px;position:sticky;top:0}
+ .colR .startbar{order:-1;position:static;padding:0;background:none;margin:0;animation:none}
+ .colR #contw{margin:0}.colR .scores{margin:0;padding:12px 14px 6px}.sc{padding:5px 0}.sc div{font-size:12.5px;gap:4px;white-space:nowrap}.scores h3{font-size:20px}
+ .screen:has(.startbar){padding-bottom:calc(var(--safe-b) + 20px)!important}
+ #start{min-height:54px;font-size:17px}
+ .qtop{padding-top:calc(var(--safe-t) + 4px);padding-bottom:2px;max-width:none}
+ .qin{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-content:start;grid-auto-rows:min-content;padding-top:4px;padding-bottom:16px}
+ .qin>*{grid-column:1}
+ .qin>.opts,.qin>.tfs,.qin>.enums,.qin>#idf,.qin>form{grid-column:2;grid-row:1/span 20;align-self:start}
+ .qtitle{font-size:22px;margin:2px 0 8px}.qtitle.long{font-size:20px}.partcard{justify-self:start;font-size:17px;padding:5px 12px;margin-bottom:6px}
+ .bubble{font-size:16px;padding:10px 13px;line-height:1.4}.def{margin-bottom:10px}
+ .opts{gap:8px;grid-template-columns:1fr}.opt{min-height:46px;padding:7px 12px;font-size:16px}.opt .k{width:26px;height:26px;font-size:13px}.tfb{min-height:96px}
+ .qfoot>.in{padding-top:6px;padding-bottom:calc(var(--safe-b) + 9px)}.qfoot .btn{min-height:46px;padding:8px 18px}
+ .sheet{max-height:88vh}.sheet .in{padding-top:10px;padding-bottom:calc(var(--safe-b) + 9px);max-width:none}.sheet .btn{min-height:46px;padding:8px 18px}
+ .du{padding:8px 13px}.du b.dt{font-size:20px;margin:1px 0 3px}.du p,.diff{font-size:15px;line-height:1.35}.duel{margin-bottom:8px}
+ .rv-top{padding-top:calc(var(--safe-t) + 4px);padding-bottom:4px}
+}
 @media (prefers-reduced-motion:reduce){.lid,.boot{display:none!important}.mile .rays{display:none}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}.confetti{display:none}}
 </style>
 </head>
@@ -868,7 +956,6 @@ html.tab.kb .tfb .kbd{margin-left:8px}
  <button class="iconbtn" id="back" aria-label="Back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span class="bk">Home</span></button>
  <h1 id="title">Study Guide</h1>
  <span class="xpchip" id="xpt" aria-label="Your total XP"></span>
- <button class="iconbtn" id="snd" aria-label="Sound"></button>
  <button class="revbtn" id="rev" hidden aria-label="Open the reviewer"><svg viewBox="0 0 44 52" aria-hidden="true"><g transform="rotate(7 22 28)"><path d="M8 7h22l8 8v33H8z" fill="#fbf6e8" stroke="#a8977a" stroke-width="1.3"/><path d="M30 7v8h8" fill="#e9dcbd" stroke="#a8977a" stroke-width="1.3" stroke-linejoin="round"/><path d="M13 14h11" stroke="#43662a" stroke-width="2.6" stroke-linecap="round"/><path d="M13 21h20M13 26h21M13 31h17M13 36h20M13 41h13" stroke="#9c8f78" stroke-width="1.7" stroke-linecap="round"/></g><rect x="13" y="1" width="18" height="8" rx="1" fill="#d8c48e" opacity=".85" transform="rotate(-8 22 5)"/></svg><span>Reviewer</span></button>
 </header>
 <main id="view"></main>
@@ -893,8 +980,6 @@ const IC={
  cross:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
  close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
  saved:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1.5 14.5l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4-7 7z"/></svg>',
- sndOn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 010 6M18.2 6.5a7.5 7.5 0 010 11"/></svg>',
- sndOff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',
  mc:'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="32" height="9" rx="4.5" fill="#3f6684"/><rect x="4" y="17" width="32" height="8" rx="4" fill="#bfae88"/><rect x="4" y="28" width="32" height="7" rx="3.5" fill="#bfae88" opacity=".6"/><circle cx="9" cy="9.5" r="2" fill="#f6eedb"/></svg>',
  id:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 30l3-9L28 3l6 6-18 18z" fill="#b2412e"/><path d="M10 21l9 9" stroke="#86301f" stroke-width="2"/><path d="M7 30l-1 5 5-1z" fill="#2e2a26"/><path d="M14 37h22" stroke="#6f6354" stroke-width="2.4" stroke-linecap="round"/></svg>',
  long:'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="4" width="26" height="32" rx="2" fill="#f6eedb" stroke="#6f6354" stroke-width="2"/><path d="M12 12h16M12 18h16M12 24h10" stroke="#bfae88" stroke-width="2.4" stroke-linecap="round"/><circle cx="29" cy="30" r="7" fill="#b2412e"/><path d="M26 30l2 2 4-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
@@ -984,13 +1069,13 @@ const TAPS={subject:[[0,250,1100,.075,.6]],back:[[0,720,2400,.03,.36],[.06,430,1
  number:[[0,1300,4300,.024,.36]],start:[[0,400,1500,.045,.46],[.065,800,2700,.045,.46]],open:[[0,1050,3600,.024,.32],[.05,1050,3600,.024,.3]],
  answer:[[0,700,5200,.028,.48]],next:[[0,480,2200,.035,.4],[.05,640,2600,.04,.42]],skip:[[0,340,1700,.04,.42]],toggle:[[0,1650,5600,.02,.32]],other:[[0,800,2500,.03,.38]]};
 const TAPFOR=[['back','#back,#qx,#rclass,[data-rv="x"],[data-a="go"]'],['subject','[data-c]'],['week','[data-wk]'],['type','[data-kind],[data-mode]'],['number','[data-n]'],
- ['start','#start,#contc,#ragain,#rretry'],['open','#rev,[data-ri],[data-zoom],.rv-pdf,.rv-page'],['answer','[data-o],[data-tf],[data-qq]'],['next','#chk,#cont,[data-a="stay"]'],['skip','#skip']];
+ ['start','#start,#contc,#ragain,#rretry'],['open','#rev,[data-ri],[data-zoom],.rv-pdf,.rv-page'],['answer','[data-o],[data-tf],[data-qq]'],['next','#chk,#cont,[data-a="stay"]'],['skip','#skip'],['toggle','[data-nt-k]']];
 function tapOn(c,out,noise,t,name){for(const[d,f,nf,len,v]of TAPS[name]){const a=t+d;
  const n=c.createBufferSource(),bp=c.createBiquadFilter(),g=c.createGain();n.buffer=noise;bp.type='bandpass';bp.frequency.value=nf;bp.Q.value=1.1;
  g.gain.setValueAtTime(v*.8,a);g.gain.exponentialRampToValueAtTime(.0004,a+len*.45);n.connect(bp);bp.connect(g);g.connect(out);n.start(a);n.stop(a+len);
  const o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.setValueAtTime(f*1.35,a);o.frequency.exponentialRampToValueAtTime(f,a+len*.35);
  og.gain.setValueAtTime(0,a);og.gain.linearRampToValueAtTime(v,a+.0015);og.gain.exponentialRampToValueAtTime(.0004,a+len);o.connect(og);og.connect(out);o.start(a);o.stop(a+len+.01)}}
-const SND={on:store.get('sound',true),ctx:null,out:null,noise:null,last:-1,
+const SND={on:true,ctx:null,out:null,noise:null,last:-1,
  init(){if(this.ctx)return this.ctx;const c=this.ctx=new(window.AudioContext||window.webkitAudioContext)();
   const comp=c.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;const g=c.createGain();g.gain.value=.9;g.connect(comp);comp.connect(c.destination);this.out=g;
   const b=c.createBuffer(1,c.sampleRate*.25,c.sampleRate),d=b.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=Math.random()*2-1;this.noise=b;return c},
@@ -1058,11 +1143,9 @@ const SND={on:store.get('sound',true),ctx:null,out:null,noise:null,last:-1,
 const buzz=p=>{try{if(SND.on&&navigator.vibrate)navigator.vibrate(p)}catch(e){}};
 const xpTotal=()=>store.get('xp',0);
 function xpChip(){const c=$('#xpt');if(c){const v=xpTotal();c.textContent=v?v+' XP':''}}
-function sndBtn(){const b=$('#snd');b.innerHTML=SND.on?IC.sndOn:IC.sndOff;b.setAttribute('aria-label',SND.on?'Sound on. Tap to mute':'Sound off. Tap to turn on')}
-$('#snd').addEventListener('click',()=>{SND.on=!SND.on;store.set('sound',SND.on);sndBtn();SND.tap('toggle')});
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,a,.rv-page');if(!b||b.disabled||b.id==='snd'||b.dataset.go||b.dataset.open)return;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,a,.rv-page');if(!b||b.disabled||b.dataset.go||b.dataset.open)return;
  const g=TAPFOR.find(([,q])=>b.matches(q));SND.tap(g?g[0]:'other')},true);
-sndBtn();xpChip();
+xpChip();
 
 /* ---------- data ---------- */
 let IDX=null;const WEEKS=new Map();
@@ -1098,17 +1181,17 @@ $('#back').addEventListener('click',()=>{if(history.state&&history.state.home)lo
 
 function screen(html,dir){const el=document.createElement('div');el.className='screen'+(dir?' '+dir:'');el.innerHTML=html;if(isTab())el.addEventListener('animationend',e=>{if(e.target===el)el.style.animation='none'});$('#view').replaceChildren(el);$('#view').scrollTop=0;return el}
 function setTitle(t){$('#title').innerHTML=fig(t);document.title=t==='Study Guide'?t:t+' - Study Guide'}
-const fig=s=>esc(s).replace(/\d+%?/g,'<span class="fig">$&</span>');
+const fig=s=>esc(s).replace(/&#\d+;|\d+%?/g,m=>m[0]==='&'?m:`<span class="fig">${m}</span>`);
 const tilt=i=>[-.4,.3,-.2,.4,-.3,.2,-.4][i%7]+'deg';
 
 /* ---------- home ---------- */
 function rHome(dir){
- setTitle('Study Guide');xpChip();critterStop();$('#title').style.visibility='hidden';$('#bar').classList.remove('cls');$('#rev').hidden=true;
+ setTitle('Study Guide');xpChip();critterStop();$('#title').style.visibility='hidden';$('#bar').classList.remove('cls');$('#bar').classList.add('hm');$('#rev').hidden=true;
  const n=IDX.subjects.reduce((a,s)=>a+s.weeks.reduce((b,w)=>b+w.count,0),0);
  const cards=[...IDX.subjects].sort((a,b)=>(!a.weeks.length)-(!b.weeks.length)).map((s,i)=>{const q=s.weeks.reduce((a,w)=>a+w.count,0);
   const wk=s.weeks.length?`<span class="tag on">${s.weeks.length===1?'Week '+s.weeks[0].week:'Weeks '+s.weeks[0].week+' to '+s.weeks[s.weeks.length-1].week}</span><span><b>${q}</b> questions</span>`:`<span class="tag">No reviewer yet</span>${IC.pmark}`;
   return `<button class="ccard paper${s.weeks.length?'':' none'}" style="--r:${tilt(i)};animation-delay:${200+i*70}ms" data-c="${esc(s.folder)}">${i<9?`<kbd class="kbd">${i+1}</kbd>`:''}<div class="ctop"><div><h3>${fig(s.code)}</h3>${s.name?`<p class="nm">${esc(s.name)}</p>`:''}<p class="t">${esc(s.teacher)}</p></div>${pal(s,true,i)}</div><div class="cfoot">${wk}</div></button>`}).join('');
- const el=screen(`<div class="hello" id="hello">${OWL}<div class="say"><div class="ttl"><h2 class="wordmark">Study Guide</h2>${badgeHTML()}</div><div class="sayslot"><div class="speech paper" id="say"><span>${n} questions from your reviewers. ${pick(HELLO)}</span></div></div></div>${stkHTML()}</div><div class="grid">${cards}</div><p class="note" id="offnote" hidden>${IC.saved}Saved on this device. Works without internet.</p>`,dir);
+ const el=screen(`<div class="hello" id="hello">${OWL}<div class="say"><div class="ttl"><h2 class="wordmark">Study Guide</h2>${xpTotal()?`<span class="xpchip hxp">${xpTotal()} XP</span>`:''}${badgeHTML()}</div><div class="sayslot"><div class="speech paper" id="say"><span>${n} questions from your reviewers. ${pick(HELLO)}</span></div></div></div>${stkHTML()}</div><div class="grid">${cards}</div><div id="ntw"></div><p class="note" id="offnote" hidden>${IC.saved}Saved on this device. Works without internet.</p>`,dir);
  el.addEventListener('click',e=>{
   const qb=e.target.closest('[data-qq]');if(qb){answerQQ(qb);return}
   const sb=e.target.closest('.sbadge');if(sb){$('#hello').classList.toggle('stk-open');return}
@@ -1116,7 +1199,7 @@ function rHome(dir){
   if(!e.target.closest('.stk'))$('#hello')?.classList.remove('stk-open');
   const o=e.target.closest('.owl');if(o&&o.closest('.hello')){if(Date.now()-(owlT.dragged||0)<350)return;owlTap(o);return}
   const b=e.target.closest('[data-c]');if(b&&!b.dataset.go){b.dataset.go=1;const pp=b.querySelector('.pal');if(pp)pp.classList.add('hop');const go=()=>{location.hash=classHash(subjectBy(b.dataset.c))};if(isTab()&&!reduce.matches)unbox(b,subjectBy(b.dataset.c),go);else setTimeout(go,reduce.matches?0:320)}});
- fitSay();if(document.fonts)document.fonts.ready.then(fitSay);showSaved();critterStop();const ow=$('.hello .owl',el);if(ow)setupOwl(ow);
+ ntRow();fitSay();if(document.fonts)document.fonts.ready.then(fitSay);showSaved();critterStop();const ow=$('.hello .owl',el);if(ow)setupOwl(ow);
 }
 function showSaved(){const n=$('#offnote');if(n&&navigator.serviceWorker&&navigator.serviceWorker.controller)n.hidden=false}
 
@@ -1124,7 +1207,7 @@ function showSaved(){const n=$('#offnote');if(n&&navigator.serviceWorker&&naviga
 const KIND={mc:'Multiple choice',id:'Identification',tf:'True or false',enum:'Enumeration'};
 async function rClass(s,dir){
  setTitle(s.code);$('#title').style.visibility='';$('#title').innerHTML=`<span class="bid">${palHead(s)}<span class="bt"><b>${fig(s.code)}</b><small>${esc([s.name,s.teacher].filter(Boolean).join(', '))}</small></span></span>`;
- $('#bar').classList.add('cls');const rv=$('#rev');rv.hidden=!(s.reviewers&&s.reviewers.length);rv.onclick=()=>openReviewer(s,rv);
+ $('#bar').classList.remove('hm');$('#bar').classList.add('cls');const rv=$('#rev');rv.hidden=!(s.reviewers&&s.reviewers.length);rv.onclick=()=>openReviewer(s,rv);
  const ban=`<div class="banner paper">${pal(s,true,1)}<div><h2>${fig(s.code)}</h2>${s.name?`<p>${esc(s.name)}</p>`:''}<p class="t">${esc(s.teacher)}</p></div></div>`;
  if(!s.weeks.length){
   screen(ban+`<div class="empty paper">${OWL}<h3>No reviewer yet</h3><p>When a reviewer for ${esc(s.code)} is made, its practice questions will show up here, week by week.</p></div>`,dir);
@@ -1465,7 +1548,7 @@ function noteMiss(it,ok){if(!C||!it)return;const k='miss:'+C.s.folder,m=store.ge
 const dayKey=(d=new Date())=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 function streakInfo(){const days=new Set(store.get('days',[])),today=dayKey(),d=new Date();let n=0;if(!days.has(today))d.setDate(d.getDate()-1);
  while(days.has(dayKey(d))){n++;d.setDate(d.getDate()-1)}return{n,today:days.has(today),days}}
-function markStudied(){const a=store.get('days',[]),t=dayKey();if(!a.includes(t)){a.push(t);store.set('days',a.slice(-120))}}
+function markStudied(){const a=store.get('days',[]),t=dayKey();if(!a.includes(t)){a.push(t);store.set('days',a.slice(-120))}ntSync()}
 const modeLabel=(s,pr)=>`${modeName(s,pr.mode)}, ${pr.wk==='all'?'all weeks':'week '+String(pr.wk).slice(1)}`;
 function askLeave(){if($('.ask')||!Q)return;const a=document.createElement('div');a.className='ask';a.setAttribute('role','alertdialog');a.setAttribute('aria-modal','true');a.setAttribute('aria-label','Stop this practice?');
  a.innerHTML=`<div class="ask-card paper">${OWL}<h3>Stop this practice?</h3><p>You have answered ${fig(String(Q.log.length))} of ${fig(String(Q.items.length))}. If you stop now, this practice won't count toward your best score or your streak.</p><div class="ask-b"><button class="btn" data-a="stay">Keep practicing</button><button class="btn ghost danger" data-a="go">Stop practice</button></div></div>`;
@@ -1692,6 +1775,43 @@ const boot=$('#boot');
 function liftBoot(){if(!boot||!boot.isConnected)return;if(!isTab()||reduce.matches||getComputedStyle(boot).display==='none'){boot.remove();return}
  boot.animate([{transform:'none'},{transform:'translateY(-106%)'}],{duration:640,easing:IOS,fill:'forwards'}).finished.then(()=>boot.remove(),()=>boot.remove())}
 setTimeout(liftBoot,2500);
+
+/* ---------- notifications: sent by OneSignal (tools/notify.py). Nothing loads until someone turns them on. ---------- */
+const NT={cfg:null,os:null,loading:null};
+const NTK=[['daily','Daily study reminder','Every day at 7:00 AM'],['class','Class coming up','45 minutes before class'],['streak','Streak about to end','8:00 PM, only if you have not studied'],['new','New lesson added','When a new week is in the app']];
+const ntState=()=>Object.assign({on:false,nick:'',daily:1,class:1,streak:1,new:1},store.get('nt',{}));
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+/* what the sender needs to know: a nickname, which reminders are on (1 daily, 2 class, 4 streak, 8 new), and the last day studied */
+function ntTags(){const n=ntState();return{nick:n.nick,p:String((n.daily?1:0)+(n.class?2:0)+(n.streak?4:0)+(n.new?8:0)),last:(store.get('days',[]).slice(-1)[0])||''}}
+function ntLoad(){return NT.loading=NT.loading||new Promise((ok,no)=>{const base=location.pathname.replace(/[^/]*$/,'');window.OneSignalDeferred=window.OneSignalDeferred||[];
+ window.OneSignalDeferred.push(async os=>{try{await os.init({appId:NT.cfg.appId,serviceWorkerPath:base.slice(1)+'push/onesignal/OneSignalSDKWorker.js',serviceWorkerParam:{scope:base+'push/onesignal/'},autoResubscribe:true,notifyButton:{enable:false},welcomeNotification:{disable:true}});NT.os=os;ok(os)}catch(e){no(e)}});
+ const x=document.createElement('script');x.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';x.onerror=()=>no(new Error('load'));document.head.appendChild(x)}).catch(e=>{NT.loading=null;throw e})}
+async function ntSync(){if(!NT.cfg||!ntState().on||!navigator.onLine)return;try{const os=await ntLoad();os.User.addTags(ntTags())}catch(e){}}
+function ntRow(){const w=$('#ntw');if(!w)return;if(!NT.cfg||!NT.cfg.appId){w.innerHTML='';return}const n=ntState();
+ w.innerHTML=`<button class="ntrow paper" id="ntopen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10a6 6 0 0112 0c0 5 2 6 2 7H4c0-1 2-2 2-7z"/><path d="M10 20a2 2 0 004 0"/></svg><span><b>Notifications</b><small>${n.on?'On. Tap to change.':'Off. Let the owl remind you.'}</small></span>${IC.chev}</button>`;$('#ntopen').onclick=ntSheet}
+function ntSheet(){const a=document.createElement('div');a.className='ask nt';a.setAttribute('role','dialog');a.setAttribute('aria-label','Notifications');document.body.appendChild(a);
+ const can='Notification'in window&&'serviceWorker'in navigator&&'PushManager'in window;
+ const close=()=>{a.remove();document.removeEventListener('keydown',kd);ntRow()},kd=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',kd);
+ const draw=(msg='')=>{const n=ntState();let body;
+  if(!can||(isIOS&&!standalone))body=isIOS?`<p>On iPhone and iPad, notifications only work from the Home Screen app.</p><ol><li>Open this page in Safari.</li><li>Tap Share, then Add to Home Screen.</li><li>Open Study Guide from your Home Screen and come back here.</li></ol>`:`<p>This browser can't show notifications. Try Chrome on Android, or add the app to your Home Screen on iPhone.</p>`;
+  else if(Notification.permission==='denied')body=`<p>Notifications are blocked for Study Guide. Open your phone's Settings, then Notifications, then Study Guide, and allow them. Then come back here.</p>`;
+  else body=`<label class="ntn">What should the owl call you?<input class="ans" id="ntnick" maxlength="18" placeholder="Nickname" autocomplete="off" value="${esc(n.nick)}"></label>
+   <div class="ntl">${NTK.map(([k,t,d])=>`<button role="switch" aria-checked="${!!n[k]}" data-nt-k="${k}"><span><b>${t}</b><small>${k==='class'?d+'. For '+esc(NT.cfg.section)+'.':d}</small></span><i></i></button>`).join('')}</div>`;
+  const ok=body.includes('ntnick');
+  a.innerHTML=`<div class="ask-card paper"><h3>Notifications</h3>${body}<p class="ntm" role="status">${msg}</p><div class="ask-b">${ok?`<button class="btn" id="nton">${n.on?'Save':'Turn on'}</button>`:''}<button class="btn ghost" id="ntx">${ok&&n.on?'Turn off':'Close'}</button></div>${ok&&n.on?'<button class="ntc" id="ntc">Close</button>':''}</div>`};
+ const keep=x=>store.set('nt',Object.assign(ntState(),x));
+ const nick=()=>($('#ntnick',a)?.value||'').replace(/[{}%<>]/g,'').trim();
+ a.addEventListener('click',async e=>{if(e.target===a)return close();const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.ntK){const v=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',v);keep({[b.dataset.ntK]:v?1:0,nick:nick()});return}
+  if(b.id==='ntc')return close();
+  if(b.id==='ntx'){if(!ntState().on||!$('#ntnick',a))return close();keep({on:false});try{(await ntLoad()).User.PushSubscription.optOut()}catch(_){}close();return toast('Notifications are off.')}
+  if(b.id==='nton'){keep({nick:nick()});if(!navigator.onLine)return draw('Connect to the internet first.');
+   /* ask right on the tap: iPhone ignores the question if it comes later */
+   const was=ntState().on,pm=Notification.permission==='granted'?Promise.resolve('granted'):Notification.requestPermission();b.disabled=true;b.textContent='One moment...';
+   const res=await pm;if(res!=='granted')return draw(res==='denied'?'':'You need to tap Allow to get reminders.');
+   try{const os=await ntLoad();await os.User.PushSubscription.optIn();os.User.addTags(ntTags());keep({on:true});close();toast(was?'Saved.':'Notifications are on. Huwag kang tamad, ha.')}catch(_){draw('That did not work. Check your internet and try again.')}}});
+ draw();if(can&&(!isIOS||standalone)&&navigator.onLine)ntLoad().catch(()=>{})}
+getJSON('data/notify.json').then(c=>{if(!c.appId)return;NT.cfg=c;ntRow();setTimeout(ntSync,3000)}).catch(()=>{});
 
 /* ---------- start ---------- */
 history.replaceState({home:true},'',location.href);
