@@ -24,7 +24,7 @@
  --blue:#3f6684;--blue-d:#2b4a61;--blue-bg:#dde6e8;--blue-ink:#2b4a61;
  --gold:#c49a43;--tile:#d9cba9;
  --lift:0 2px 0 var(--line),0 10px 22px -14px rgba(70,50,25,.45);
- --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);
+ --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.36,.64,1);--soft:cubic-bezier(.3,1.18,.5,1);
  --land:url(img/ui/land-day.svg);
  --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
  --safe-l:env(safe-area-inset-left,0px);--safe-r:env(safe-area-inset-right,0px)}
@@ -57,10 +57,10 @@ button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulati
 .iconbtn svg{width:24px;height:24px}
 
 /* screens */
-.screen{padding:18px calc(var(--safe-r) + 16px) calc(var(--safe-b) + 140px) calc(var(--safe-l) + 16px);max-width:1040px;margin:0 auto;animation:in-fwd .4s var(--ease) both}
+.screen{will-change:transform,opacity;padding:18px calc(var(--safe-r) + 16px) calc(var(--safe-b) + 140px) calc(var(--safe-l) + 16px);max-width:1040px;margin:0 auto;animation:in-fwd .5s var(--ease) both}
 .screen.back{animation-name:in-back}
-@keyframes in-fwd{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
-@keyframes in-back{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+@keyframes in-fwd{from{opacity:0;transform:translateX(24px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes in-back{from{opacity:0;transform:translateX(-24px) scale(.99)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes deal{from{opacity:0;transform:translateY(40px) rotate(calc(var(--r,0deg) * 6)) scale(.92)}60%{opacity:1}to{opacity:1;transform:rotate(var(--r,0deg))}}
 
@@ -70,6 +70,7 @@ button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulati
 
 /* owl mascot */
 .owl{display:block;overflow:visible}
+.owl .o-all,.owl .o-wl,.owl .o-wr{will-change:transform}
 .owl .o-all{transform-box:view-box;transform-origin:60px 124px;animation:bob 3.2s ease-in-out infinite}
 .owl .o-body{transform-box:view-box;transform-origin:60px 120px}
 .owl .o-wl{transform-box:view-box;transform-origin:31px 64px}
@@ -96,6 +97,48 @@ button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulati
 @keyframes hop{0%,100%{transform:none}35%{transform:translateY(-12px) scale(.97,1.04)}70%{transform:translateY(0) scale(1.05,.95)}}
 @keyframes flapL{to{transform:rotate(38deg)}}
 @keyframes flapR{to{transform:rotate(-38deg)}}
+
+
+/* class animals holding their stamps */
+.pal{display:block;position:relative;width:108px;aspect-ratio:110/164;flex:none;margin:-22px -8px -26px 0;transform-origin:50% 90%}
+.pal svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pal .a-front{z-index:2}
+.pal .stamp{position:absolute;left:20%;width:60%;top:42.7%;height:46.3%;padding:4px}
+.pal .stamp svg{width:74%;height:auto}
+.a-lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 5.5s var(--bd,0s) infinite}
+.a-joy{opacity:0;transition:opacity .15s}
+.a-head{transform-box:view-box;transform-origin:55px 52px;animation:peer 8s ease-in-out var(--bd,0s) infinite}
+@keyframes peer{0%,22%,100%{transform:none}28%,40%{transform:rotate(-5deg) translateX(-1px)}48%,62%{transform:rotate(4deg)}70%{transform:none}}
+.pal.hop{animation:palhop .55s var(--soft)}
+.pal.hop .a-joy{opacity:1}.pal.hop .a-eye,.pal.hop .a-lid{opacity:0}
+@keyframes palhop{0%{transform:none}25%{transform:scale(1.06,.9)}55%{transform:translateY(-14px) scale(.96,1.06) rotate(-3deg)}80%{transform:translateY(0) scale(1.04,.96)}100%{transform:none}}
+.banner .pal{width:124px;margin:-18px 0 -22px -4px}
+/* the class animal peeks over the bottom bar during a quiz */
+.peek{position:absolute;right:calc(var(--safe-r) + 18px);bottom:100%;width:100px;height:80px;overflow:hidden;pointer-events:none;z-index:3;transform:translateY(var(--lift,0px));transition:transform .55s var(--soft)}
+.peek .pal{position:absolute;left:0;top:0;width:100px;margin:0;transform:translateY(var(--py,31px));transition:transform .5s var(--soft)}
+.peek.up{--py:12px}.peek.down{--py:84px}
+.peek.up .a-joy{opacity:1}.peek.up .a-eye,.peek.up .a-lid{opacity:0}
+.peek.up .pal{animation:pkhop .5s var(--soft) .1s var(--hops,1)}
+@keyframes pkhop{50%{transform:translateY(calc(var(--py) - 14px)) scale(.97,1.04)}}
+/* owl extra moves */
+.owl.spin .o-open,.owl.spin .o-lids,.owl.wave .o-open,.owl.wave .o-lids{opacity:0}
+.owl.spin .o-joy,.owl.wave .o-joy{opacity:1}
+.owl.spin .o-all{animation:owlspin .85s var(--soft)}
+@keyframes owlspin{0%{transform:none}35%{transform:translateY(-16px) rotate(-170deg) scale(.95)}100%{transform:rotate(-360deg)}}
+.owl.wave .o-wr{animation:wave .26s ease-in-out 6 alternate}
+.owl.wave .o-all{animation:hop .5s var(--ease)}
+@keyframes wave{from{transform:rotate(-20deg)}to{transform:rotate(-70deg)}}
+/* celebrations for a right answer */
+.fstar{position:absolute;left:var(--x);top:40%;width:20px;height:20px;color:var(--gold);pointer-events:none;animation:fstar .9s var(--ease) var(--dl) both}
+.fstar svg{width:100%;height:100%}
+@keyframes fstar{0%{opacity:0;transform:translateY(0) scale(.3)}25%{opacity:1;transform:translateY(-14px) scale(1.1)}100%{opacity:0;transform:translateY(-62px) translateX(var(--dx)) rotate(var(--rot)) scale(.7)}}
+.ripple{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;border:3px solid var(--green);pointer-events:none;animation:ripple .7s var(--ease) var(--dl,0s) both}
+@keyframes ripple{from{opacity:.9;transform:scale(.4)}to{opacity:0;transform:scale(9,3)}}
+.okmark{position:absolute;right:14px;top:50%;margin-top:-21px;width:42px;height:42px;border:3px double var(--green);border-radius:50%;color:var(--green);display:grid;place-items:center;pointer-events:none;animation:okmark .5s var(--soft) both}
+.okmark svg{width:24px;height:24px}
+@keyframes okmark{from{opacity:0;transform:scale(2.4) rotate(-30deg)}to{opacity:1;transform:rotate(-10deg)}}
+.flash{position:fixed;inset:0;pointer-events:none;z-index:35;box-shadow:inset 0 0 80px 20px color-mix(in srgb,var(--gold) 70%,transparent);animation:flash 1s var(--ease) forwards}
+@keyframes flash{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
 
 /* home */
 .hello{display:flex;align-items:flex-end;gap:12px;margin:4px 0 22px}
@@ -153,13 +196,13 @@ button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulati
 .row[aria-checked=true] .radio{border-color:var(--green)}
 .row[aria-checked=true] .radio::after{transform:scale(1)}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{border:2px solid var(--tile);border-bottom-width:5px;background:var(--paper);border-radius:14px;transition:transform .1s,border-color .2s,background .2s}
-.tile:active{transform:translateY(3px);border-bottom-width:2px;margin-bottom:3px}
+.tile{--sh:var(--tile);border:2px solid var(--tile);background:var(--paper);border-radius:14px;box-shadow:0 4px 0 var(--sh);transition:transform .14s var(--ease),box-shadow .14s var(--ease),border-color .25s,background-color .25s,color .25s}
+.tile:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 var(--sh)}
 .mode{padding:14px;text-align:left}
 .mode b{display:block;font-family:Fell;font-size:21px;font-weight:400;line-height:1.1}
 .mode span{color:var(--mut);font-size:14px;display:block;margin-top:4px}
 .mode svg{width:40px;height:40px;margin-bottom:6px;display:block}
-.tile[aria-checked=true]{border-color:var(--blue);background:var(--blue-bg);color:var(--blue-ink)}
+.tile[aria-checked=true]{--sh:var(--blue);border-color:var(--blue);background:var(--blue-bg);color:var(--blue-ink)}
 .tile[aria-checked=true] span{color:var(--blue-ink)}
 .seg{display:flex;gap:10px;flex-wrap:wrap}
 .seg button{padding:10px 24px;font-weight:900;font-size:17px}
@@ -203,11 +246,11 @@ button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulati
 .streak.bump{animation:bump .5s var(--spring)}
 @keyframes bump{40%{transform:scale(1.45) rotate(-8deg)}}
 .qbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overflow-x:hidden}
-.qin{max-width:680px;margin:0 auto;padding:10px calc(var(--safe-r) + 18px) 28px calc(var(--safe-l) + 18px)}
-.qin.go{animation:q-in .45s var(--ease) both}
-.qin.leave{animation:q-out .2s ease-in both}
-@keyframes q-in{from{opacity:0;transform:translateX(44px)}to{opacity:1;transform:none}}
-@keyframes q-out{to{opacity:0;transform:translateX(-44px)}}
+.qin{max-width:680px;margin:0 auto;padding:10px calc(var(--safe-r) + 18px) 96px calc(var(--safe-l) + 18px)}
+.qin.go{animation:q-in .55s var(--ease) both}
+.qin.leave{animation:q-out .22s cubic-bezier(.5,0,.75,0) both}
+@keyframes q-in{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes q-out{to{opacity:0;transform:translateX(-30px) scale(.98)}}
 .qlabel{font-weight:800;font-size:14px;color:var(--mut);display:flex;gap:8px;align-items:center}
 .qlabel .dot{width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,var(--accent) 62%,#8a7a5c)}
 .qtitle{font-size:30px;margin:4px 0 14px}
@@ -223,21 +266,22 @@ button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulati
 .pics img{display:block;width:100%;height:auto;max-height:260px;object-fit:contain}
 .opts{display:grid;gap:12px}
 .opt{display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:14px;font-size:18px;font-weight:800;position:relative;min-height:62px;
- animation:rise .4s var(--ease) both}
+ animation:optin .5s var(--ease) both}
+@keyframes optin{from{opacity:0;transform:translateY(14px) scale(.98)}}
 .opt .k{width:32px;height:32px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;font-size:15px;color:var(--mut);flex:none;font-weight:900}
 .opt[aria-checked=true] .k{border-color:var(--blue);color:var(--blue-ink)}
-.opt.ok{border-color:var(--green);background:var(--green-bg);color:var(--green-ink);animation:pop .5s var(--spring)}
+.opt.ok{--sh:var(--green);border-color:var(--green);background:var(--green-bg);color:var(--green-ink);animation:pop .5s var(--spring)}
 .opt.ok .k{border-color:var(--green);background:var(--green);color:#fff}
-.opt.bad{border-color:var(--red);background:var(--red-bg);color:var(--red-ink);animation:shake .45s}
+.opt.bad{--sh:var(--red);border-color:var(--red);background:var(--red-bg);color:var(--red-ink);animation:shake .45s}
 .opt.bad .k{border-color:var(--red);background:var(--red);color:#fff}
 .opt.dim{opacity:.45}
 .opt:disabled{cursor:default}
-.opt:disabled:active{transform:none;border-bottom-width:5px;margin-bottom:0}
 @keyframes pop{40%{transform:scale(1.05)}}
 @keyframes shake{15%,55%{transform:translateX(-8px)}35%,75%{transform:translateX(8px)}}
 .spark{position:absolute;left:var(--x);top:50%;width:9px;height:9px;border-radius:2px;background:var(--c);pointer-events:none;animation:spark .7s var(--ease) forwards}
 @keyframes spark{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(200deg) scale(0)}}
-.ans{width:100%;border:2px solid var(--tile);border-bottom-width:5px;border-radius:16px;padding:15px 16px;font-size:20px;font-weight:800;background:var(--paper);outline:none;transition:border-color .2s}
+#idf{position:relative}
+.ans{width:100%;border:2px solid var(--tile);box-shadow:0 4px 0 var(--tile);border-radius:16px;padding:15px 16px;font-size:20px;font-weight:800;background:var(--paper);outline:none;transition:border-color .2s}
 .ans:focus{border-color:var(--blue)}
 .ans.ok{border-color:var(--green);color:var(--green-ink);background:var(--green-bg);animation:pop .5s var(--spring)}
 .ans.bad{border-color:var(--red);color:var(--red-ink);background:var(--red-bg);animation:shake .45s}
@@ -248,7 +292,7 @@ button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulati
 .qfoot>.in{max-width:1040px;margin:0 auto;padding:16px calc(var(--safe-r) + 18px) calc(var(--safe-b) + 16px) calc(var(--safe-l) + 18px);display:flex;gap:14px;align-items:center;justify-content:space-between}
 .qfoot>.in .btn{width:auto;flex:1;max-width:240px}
 .qfoot>.in .btn#chk{flex:1.5}
-.sheet{position:absolute;left:0;right:0;bottom:0;transform:translateY(105%);transition:transform .5s var(--spring);max-height:78vh;overflow-y:auto;z-index:2}
+.sheet{position:absolute;left:0;right:0;bottom:0;transform:translateY(105%);transition:transform .55s var(--soft);will-change:transform;max-height:78vh;overflow-y:auto;z-index:2}
 .sheet.show{transform:none}
 .sheet.ok{background:var(--green-bg);color:var(--green-ink)}
 .sheet.bad{background:var(--red-bg);color:var(--red-ink)}
@@ -274,6 +318,7 @@ button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulati
 .hero{position:relative;width:240px;height:200px;margin:0 auto}
 .hero .owl{width:130px;position:absolute;left:0;bottom:0;animation:pop-in .6s var(--spring) both}
 .ring{width:150px;height:150px;position:absolute;right:0;top:0}
+.hpal{position:absolute;right:-6px;bottom:-24px;z-index:1}.hpal .pal{width:90px;margin:0}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:13;stroke-linecap:round}
 .ring .bg{stroke:var(--paper2)}
@@ -323,6 +368,7 @@ button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulati
  .grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:26px 24px}
  .ccard{min-height:190px;padding:22px 22px 16px}
  .ccard h3{font-size:34px}
+ .ccard .pal{width:126px;margin:-26px -10px -30px 0}
  .banner{padding:26px 28px;min-height:180px}
  .banner h2{font-size:52px}
  .modes{gap:16px}
@@ -386,6 +432,44 @@ const EM={
  _:`<svg viewBox="0 0 48 48"><path d="M8 10q8-3 16 2v28q-8-5-16-2z" fill="${P}"/><path d="M40 10q-8-3-16 2v28q8-5 16-2z" fill="${P}"/><path d="M24 12v28" stroke="${K}" stroke-width="1.4"/><path d="M12 17q5-1 8 1M12 23q5-1 8 1M28 18q3-2 8-1M28 24q3-2 8-1" stroke="${G}" stroke-width="1.4" fill="none"/></svg>`
 };
 const stamp=s=>`<span class="stamp" style="--sc:${esc(s.color)}" aria-hidden="true"><i>${EM[s.folder]||EM._}</i></span>`;
+/* class animals: each one holds its class stamp. Drawn in a 110 x 164 box (y from -24); the stamp sits at x 22-88, y 46-122 */
+const KL='#3a2f27',SK=`stroke="${KL}" stroke-width="1.4" stroke-linejoin="round"`;
+const eyes=(a,b,y,fur,r=3.4)=>`<g class="a-eye"><circle cx="${a}" cy="${y}" r="${r}" fill="#2e2a26"/><circle cx="${b}" cy="${y}" r="${r}" fill="#2e2a26"/><circle cx="${a+1.1}" cy="${y-1.2}" r="1.1" fill="#fff"/><circle cx="${b+1.1}" cy="${y-1.2}" r="1.1" fill="#fff"/></g><g class="a-lid"><circle cx="${a}" cy="${y}" r="${r+1}" fill="${fur}"/><circle cx="${b}" cy="${y}" r="${r+1}" fill="${fur}"/></g><g class="a-joy"><path d="M${a-r} ${y+1}q${r} -${r*1.7} ${2*r} 0M${b-r} ${y+1}q${r} -${r*1.7} ${2*r} 0" stroke="#2e2a26" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>`;
+const blush=(a,b,y)=>`<ellipse cx="${a}" cy="${y}" rx="3.4" ry="2" fill="#c86a5a" opacity=".45"/><ellipse cx="${b}" cy="${y}" rx="3.4" ry="2" fill="#c86a5a" opacity=".45"/>`;
+const paws=(c,toe='#00000033')=>{const one=`<ellipse cx="27" cy="49" rx="7.5" ry="6" fill="${c}" ${SK}/><path d="M24 45.5v3M27 45v3.4M30 45.5v3" stroke="${toe}" stroke-width="1.2" stroke-linecap="round"/>`;return one+`<g transform="translate(110 0) scale(-1 1)">${one}</g>`};
+const wings=(c,d)=>{const one=`<path d="M10 60c1-11 10-17 17-15l7 7c-6 6-15 11-22 9z" fill="${c}" ${SK}/><path d="M14 58l8-5M17 61l9-5" stroke="${d}" stroke-width="1.2" stroke-linecap="round"/>`;return one+`<g transform="translate(110 0) scale(-1 1)">${one}</g>`};
+const ANIMALS={
+ net101:{name:'carrier pigeon',fur:'#9aa5b0',tail:'',
+  head:`<path d="M36 46q19 10 38 0v6H36z" fill="#7c9a86"/><circle cx="55" cy="30" r="19" fill="#9aa5b0" ${SK}/><path d="M48 13q7-6 14 0" stroke="#7d8894" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="47" cy="29" r="5.6" fill="#d9a35a"/><circle cx="63" cy="29" r="5.6" fill="#d9a35a"/>${eyes(47,63,29,'#d9a35a',3.2)}<ellipse cx="55" cy="35" rx="3" ry="1.8" fill="#eef0ec"/><path d="M51.5 36.5l3.5 6.5 3.5-6.5q-3.5-1.6-7 0z" fill="#c9a04a" ${SK}/><g transform="rotate(14 64 42)"><rect x="57" y="38" width="13" height="8.5" rx="1" fill="#f6eedb" ${SK}/><path d="M57 38l6.5 5 6.5-5" stroke="${KL}" stroke-width="1" fill="none"/><circle cx="63.5" cy="44" r="1.3" fill="#b2412e"/></g>${blush(41,69,37)}`,
+  front:wings('#8a96a2','#6c7783')},
+ cc105:{name:'squirrel',fur:'#b0683a',
+  tail:`<path d="M84 118c24-8 28-44 12-66-8-12-4-30 9-27 9 3 6 15-3 15 11 15 15 52-11 78z" fill="#a85f33" ${SK}/><path d="M92 104c14-12 16-34 6-50" stroke="#c98652" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+  head:`<path d="M39 22l-3-17 12 10zM71 22l3-17-12 10z" fill="#b0683a" ${SK}/><path d="M36 5l-2-4M74 5l2-4" stroke="${KL}" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="55" cy="32" rx="20" ry="17" fill="#b0683a" ${SK}/><ellipse cx="55" cy="39" rx="10" ry="7" fill="#ecdcbc"/>${eyes(47,63,29,'#b0683a')}<path d="M53 36h4l-2 2.4z" fill="#2e2a26"/><path d="M55 38.4v2.2M52.5 41q2.5 2 5 0" stroke="${KL}" stroke-width="1.1" fill="none" stroke-linecap="round"/>${blush(41,69,37)}`,
+  front:paws('#9a5a30')},
+ ipt101:{name:'beaver',fur:'#7a5236',
+  tail:`<path d="M26 108c-20 2-30 13-24 21 8 7 23-5 28-15z" fill="#5b4636" ${SK}/><path d="M8 122l12-8M12 127l12-9M6 116l10-5" stroke="#46362a" stroke-width="1.1"/>`,
+  head:`<circle cx="38" cy="17" r="5.5" fill="#7a5236" ${SK}/><circle cx="72" cy="17" r="5.5" fill="#7a5236" ${SK}/><ellipse cx="55" cy="29" rx="21" ry="18" fill="#7a5236" ${SK}/><ellipse cx="55" cy="36" rx="11" ry="7" fill="#c9a37a"/>${eyes(47,63,25,'#7a5236')}<ellipse cx="55" cy="33" rx="4" ry="2.6" fill="#2e2a26"/><rect x="51.5" y="38.5" width="7" height="7" rx="1.2" fill="#fbf4e2" stroke="${KL}" stroke-width="1"/><path d="M55 38.5v7" stroke="${KL}" stroke-width=".8"/>${blush(40,70,33)}<path d="M41 13q14-10 28 0l1 3H40z" fill="#c49a43" ${SK}/><path d="M37 15.5h36" stroke="${KL}" stroke-width="2.2" stroke-linecap="round"/>`,
+  front:paws('#6a4630')},
+ 'gec-sts':{name:'hedgehog',fur:'#e7d6b4',tail:'',
+  head:`<path d="M30 44l-7-6 6-4-6-7 8-2-3-8 9 1v-9l8 5 4-8 6 7 6-7 4 8 8-5v9l9-1-3 8 8 2-6 7 6 4-7 6z" fill="#7d6a55" ${SK}/><ellipse cx="55" cy="33" rx="16" ry="15" fill="#e7d6b4" ${SK}/>${eyes(49,61,30,'#e7d6b4',2.8)}<circle cx="49" cy="30" r="5.4" fill="none" stroke="#c49a43" stroke-width="1.6"/><circle cx="61" cy="30" r="5.4" fill="none" stroke="#c49a43" stroke-width="1.6"/><path d="M54.4 30h1.2" stroke="#c49a43" stroke-width="1.6"/><path d="M50 37q5 6 10 0" fill="#d9c49c"/><circle cx="55" cy="39.5" r="2.4" fill="#2e2a26"/>${blush(44,66,37)}`,
+  front:paws('#c9a07a')},
+ 'gec-cworld':{name:'sea turtle',fur:'#86a374',
+  tail:'',
+  head:`<ellipse cx="55" cy="31" rx="17" ry="16" fill="#86a374" ${SK}/><circle cx="46" cy="20" r="2.2" fill="#6f8a5f"/><circle cx="64" cy="19" r="1.8" fill="#6f8a5f"/><circle cx="55" cy="16" r="1.6" fill="#6f8a5f"/>${eyes(48,62,29,'#86a374')}<path d="M50 37q5 4 10 0" stroke="${KL}" stroke-width="1.4" fill="none" stroke-linecap="round"/>${blush(43,67,35)}<path d="M42 42q13 6 26 0l1 5q-14 6-28 0z" fill="#b2412e" ${SK}/>`,
+  front:wings('#86a374','#6f8a5f')},
+ 'gec-art':{name:'cat',fur:'#c58f4e',tail:'',
+  head:`<path d="M37 24l-2-17 14 9zM73 24l2-17-14 9z" fill="#c58f4e" ${SK}/><path d="M39 19l-1-7 6 4zM71 19l1-7-6 4z" fill="#e2a99a"/><ellipse cx="55" cy="32" rx="20" ry="17" fill="#c58f4e" ${SK}/><path d="M51 18v5M55 17v6M59 18v5" stroke="#9c6a35" stroke-width="2" stroke-linecap="round"/><ellipse cx="55" cy="39" rx="9" ry="6" fill="#f1e4c8"/>${eyes(47,63,30,'#c58f4e')}<path d="M53 36h4l-2 2.4z" fill="#d07a7a"/><path d="M55 38.4v1.6M52.5 40.5q2.5 2 5 0M38 37h7M38 40l7-1M72 37h-7M72 40l-7-1" stroke="${KL}" stroke-width="1" fill="none" stroke-linecap="round"/><circle cx="69" cy="34" r="2.6" fill="#3f6684" opacity=".8"/>${blush(42,68,36)}<g transform="rotate(-12 55 16)"><path d="M33 19c4-13 38-15 44-4 2 4-5 6-22 6s-24 2-22-2z" fill="#a8412f" ${SK}/><path d="M55 6v-4" stroke="${KL}" stroke-width="2" stroke-linecap="round"/></g>`,
+  front:paws('#c58f4e')+`<path d="M17 38l11 12" stroke="#8a6a45" stroke-width="2.6" stroke-linecap="round"/><path d="M14 35l5 5-4 1z" fill="#c49a43" ${SK}/>`},
+ 'pathfit-4':{name:'rabbit',fur:'#ddd0b9',tail:'',
+  head:`<path d="M45 22c-7-18-6-36 1-38 7 0 9 19 7 38z" fill="#ddd0b9" ${SK}/><path d="M47 18c-4-12-3-26 0-28 3 1 4 16 3 28z" fill="#e8b4a6"/><path d="M63 22c3-19 10-33 16-31 5 4-2 20-9 33z" fill="#ddd0b9" ${SK}/><path d="M66 18c3-12 7-22 10-21 2 3-2 13-7 22z" fill="#e8b4a6"/><ellipse cx="55" cy="32" rx="18" ry="16" fill="#ddd0b9" ${SK}/><path d="M38 25q17-9 34 0v5q-17-9-34 0z" fill="#b2412e" ${SK}/>${eyes(48,62,32,'#ddd0b9')}<path d="M53 37h4l-2 2.4z" fill="#d07a7a"/><path d="M55 39.4v1.4M52.5 41q2.5 2 5 0" stroke="${KL}" stroke-width="1" fill="none" stroke-linecap="round"/>${blush(43,67,38)}`,
+  front:paws('#ddd0b9')},
+ _:{name:'mouse',fur:'#a39a90',tail:'',
+  head:`<circle cx="38" cy="16" r="10" fill="#a39a90" ${SK}/><circle cx="38" cy="16" r="5.5" fill="#e2a99a"/><circle cx="72" cy="16" r="10" fill="#a39a90" ${SK}/><circle cx="72" cy="16" r="5.5" fill="#e2a99a"/><ellipse cx="55" cy="32" rx="18" ry="16" fill="#a39a90" ${SK}/>${eyes(48,62,30,'#a39a90')}<circle cx="55" cy="38" r="2.4" fill="#d07a7a"/>${blush(43,67,36)}`,
+  front:paws('#a39a90')}
+};
+const palArt=f=>ANIMALS[f]||ANIMALS._;
+function pal(s,withStamp=true,i=0){const a=palArt(s.folder),d=`style="--bd:${(i*1.37)%5}s"`;
+ return `<span class="pal" ${d} aria-hidden="true" title="${a.name}"><svg class="a-back" viewBox="0 -24 110 164">${a.tail}<g class="a-head">${a.head}</g></svg>${withStamp?stamp(s):''}<svg class="a-front" viewBox="0 -24 110 164">${a.front}</svg></span>`}
 /* the owl: a c.1900 messenger owl in a postman's cap */
 const OWL=`<svg class="owl" viewBox="0 0 120 130" aria-hidden="true"><g class="o-all"><ellipse cx="60" cy="124" rx="30" ry="4" fill="#3a2f27" opacity=".18"/><g class="o-body">
 <g class="o-wl"><path d="M30 62c-12 8-15 28-8 44 4 4 9 3 12-2 2-14 2-28-4-42z" fill="#6f5a45" stroke="#3a2f27" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 80c3 2 6 2 8 0M24 90c3 2 6 2 8 0M26 99c2 2 5 2 7 0" stroke="#4e3f31" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>
@@ -409,13 +493,35 @@ const HELLO=['Pick a class and let us practice.','Ready for a little review?','A
 const CHEER=['Hoo! You can do this.','Every try makes you sharper.','Take your time, then tap Check.'];
 
 /* ---------- sound (tiny tones made in the browser, no files) ---------- */
-const SND={on:store.get('sound',true),ctx:null,
- play(kind){if(!this.on)return;try{
-  const c=this.ctx=this.ctx||new(window.AudioContext||window.webkitAudioContext)();if(c.state==='suspended')c.resume();
-  const seq={ok:[[784,0,.13],[1175,.09,.28]],bad:[[247,0,.16],[196,.12,.3]],tap:[[880,0,.05]],done:[[523,0,.14],[659,.11,.14],[784,.22,.14],[1047,.33,.45]]}[kind];
-  for(const[f,t,d]of seq){const o=c.createOscillator(),g=c.createGain(),s=c.currentTime+t;o.type='triangle';o.frequency.value=f;
-   g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(kind==='tap'?.06:kind==='bad'?.12:.16,s+.012);g.gain.exponentialRampToValueAtTime(.0004,s+d);
-   o.connect(g);g.connect(c.destination);o.start(s);o.stop(s+d+.05)}}catch(e){}}};
+const SND={on:store.get('sound',true),ctx:null,out:null,noise:null,last:-1,
+ init(){if(this.ctx)return this.ctx;const c=this.ctx=new(window.AudioContext||window.webkitAudioContext)();
+  const comp=c.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;const g=c.createGain();g.gain.value=.9;g.connect(comp);comp.connect(c.destination);this.out=g;
+  const b=c.createBuffer(1,c.sampleRate*.25,c.sampleRate),d=b.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=Math.random()*2-1;this.noise=b;return c},
+ /* a wooden click: a short knock of filtered noise plus a tiny tuned tock */
+ wood(t,f,v){const c=this.ctx,n=c.createBufferSource(),bp=c.createBiquadFilter(),g=c.createGain();n.buffer=this.noise;bp.type='bandpass';bp.frequency.value=f;bp.Q.value=7;
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0005,t+.05);n.connect(bp);bp.connect(g);g.connect(this.out);n.start(t);n.stop(t+.06);
+  const o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.setValueAtTime(f*.42,t);o.frequency.exponentialRampToValueAtTime(f*.3,t+.05);
+  og.gain.setValueAtTime(v*.5,t);og.gain.exponentialRampToValueAtTime(.0005,t+.07);o.connect(og);og.connect(this.out);o.start(t);o.stop(t+.08)},
+ /* a bell or music-box note: a few ringing overtones that fade */
+ bell(t,f,v,len=.9,box=false){const c=this.ctx;const parts=box?[[1,1],[3.98,.18],[8.1,.05]]:[[1,1],[2.01,.35],[2.76,.22],[5.4,.08]];
+  for(const[m,a]of parts){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*m*(1+(Math.random()-.5)*.003);
+   const L=len/(1+m*.35);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.006);g.gain.exponentialRampToValueAtTime(.0003,t+L);o.connect(g);g.connect(this.out);o.start(t);o.stop(t+L+.05)}},
+ play(kind,x=0){if(!this.on)return;try{const c=this.init();if(c.state==='suspended')c.resume();const t=c.currentTime+.01,r=()=>1+(Math.random()-.5)*.12;
+  const S=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51,1567.98,1760,2093];
+  switch(kind){
+   case 'tap':this.wood(t,2100*r(),.35);break;
+   case 'select':this.wood(t,1500*r(),.4);this.bell(t+.005,1568*r(),.05,.25,true);break;
+   case 'chirp':this.bell(t,1975,.06,.18,true);this.bell(t+.07,2349,.06,.2,true);break;
+   case 'ok':{ /* a happy chime: a random tune that starts higher with every answer in a row */
+    const base=Math.min(x-1,5),tunes=[[0,2],[0,4],[0,2,4],[2,0,4],[0,4,2,5],[4,2,5]];let k;do{k=Math.floor(Math.random()*tunes.length)}while(k===this.last&&tunes.length>1);this.last=k;
+    const tune=tunes[k],gap=.075+Math.random()*.03;tune.forEach((st,n)=>this.bell(t+n*gap,S[Math.min(base+st,S.length-1)],.16,.9));
+    if(x>=3)this.bell(t+tune.length*gap,S[Math.min(base+7,10)],.08,1.1,true);
+    if(x>=5)[0,1,2,3].forEach(n=>this.bell(t+tune.length*gap+.08+n*.05,S[Math.min(base+5+n,10)]*2,.035,.4,true));break}
+   case 'bad':this.wood(t,520,.45);this.bell(t+.06,392,.07,.5,true);this.bell(t+.2,349.23,.07,.6,true);break;
+   case 'skip':this.wood(t,700,.3);this.bell(t+.05,440,.05,.4,true);break;
+   case 'done':{const m=x>=100?[0,2,4,5,7,9,10]:x>=70?[0,2,4,7]:[0,2,4];m.forEach((st,n)=>this.bell(t+n*.12,S[Math.min(st,10)],.14,1.2,true));if(x>=70)this.bell(t+m.length*.12+.05,S[Math.min(m[m.length-1]+2,10)],.12,1.6);break}
+   case 'low':[4,2,0].forEach((st,n)=>this.bell(t+n*.16,S[st]/2,.12,1,true));break;
+  }}catch(e){}}};
 function sndBtn(){const b=$('#snd');b.innerHTML=SND.on?IC.sndOn:IC.sndOff;b.setAttribute('aria-label',SND.on?'Sound on. Tap to mute':'Sound off. Tap to turn on')}
 $('#snd').addEventListener('click',()=>{SND.on=!SND.on;store.set('sound',SND.on);sndBtn();SND.play('tap')});
 sndBtn();
@@ -462,11 +568,11 @@ function rHome(dir){
  const n=IDX.subjects.reduce((a,s)=>a+s.weeks.reduce((b,w)=>b+w.count,0),0);
  const cards=IDX.subjects.map((s,i)=>{const q=s.weeks.reduce((a,w)=>a+w.count,0);
   const wk=s.weeks.length?`<span class="tag on">${s.weeks.length===1?'Week '+s.weeks[0].week:'Weeks '+s.weeks[0].week+' to '+s.weeks[s.weeks.length-1].week}</span><span><b>${q}</b> questions</span>`:`<span class="tag">No reviewer yet</span>${IC.pmark}`;
-  return `<button class="ccard paper" style="--r:${tilt(i)};animation-delay:${200+i*70}ms" data-c="${esc(s.folder)}"><div class="ctop"><div><h3>${fig(s.code)}</h3>${s.name?`<p class="nm">${esc(s.name)}</p>`:''}<p class="t">${esc(s.teacher)}</p></div>${stamp(s)}</div><div class="cfoot">${wk}</div></button>`}).join('');
+  return `<button class="ccard paper" style="--r:${tilt(i)};animation-delay:${200+i*70}ms" data-c="${esc(s.folder)}"><div class="ctop"><div><h3>${fig(s.code)}</h3>${s.name?`<p class="nm">${esc(s.name)}</p>`:''}<p class="t">${esc(s.teacher)}</p></div>${pal(s,true,i)}</div><div class="cfoot">${wk}</div></button>`}).join('');
  const el=screen(`<div class="hello">${OWL}<div class="say"><h2 class="wordmark">Study Guide</h2><p class="speech paper" id="say">${n} questions from your reviewers. ${pick(HELLO)}</p></div></div><div class="grid">${cards}</div><p class="note" id="offnote" hidden>${IC.saved}Saved on this device. Works without internet.</p>`,dir);
  el.addEventListener('click',e=>{
-  const o=e.target.closest('.owl');if(o){mood(o,'happy',1000);SND.play('tap');$('#say').textContent=pick(HELLO.concat(CHEER));return}
-  const b=e.target.closest('[data-c]');if(b){SND.play('tap');location.hash=classHash(subjectBy(b.dataset.c))}});
+  const o=e.target.closest('.owl');if(o){mood(o,pick(['happy','spin','wave']),1100);SND.play('chirp');$('#say').textContent=pick(HELLO.concat(CHEER));return}
+  const b=e.target.closest('[data-c]');if(b&&!b.dataset.go){b.dataset.go=1;SND.play('tap');const pp=b.querySelector('.pal');if(pp)pp.classList.add('hop');SND.play('chirp');setTimeout(()=>{location.hash=classHash(subjectBy(b.dataset.c))},reduce.matches?0:320)}});
  showSaved();
 }
 function showSaved(){const n=$('#offnote');if(n&&navigator.serviceWorker&&navigator.serviceWorker.controller)n.hidden=false}
@@ -474,7 +580,7 @@ function showSaved(){const n=$('#offnote');if(n&&navigator.serviceWorker&&naviga
 /* ---------- class page ---------- */
 async function rClass(s,dir){
  setTitle(s.code);$('#title').style.visibility='';
- const ban=`<div class="banner paper">${stamp(s)}<div><h2>${fig(s.code)}</h2>${s.name?`<p>${esc(s.name)}</p>`:''}<p class="t">${esc(s.teacher)}</p></div></div>`;
+ const ban=`<div class="banner paper">${pal(s,true,1)}<div><h2>${fig(s.code)}</h2>${s.name?`<p>${esc(s.name)}</p>`:''}<p class="t">${esc(s.teacher)}</p></div></div>`;
  if(!s.weeks.length){
   screen(ban+`<div class="empty paper">${OWL}<h3>No reviewer yet</h3><p>When a reviewer for ${esc(s.code)} is made, its practice questions will show up here, week by week.</p></div>`,dir);
   return}
@@ -499,10 +605,10 @@ async function rClass(s,dir){
  const save=()=>store.set(pk,pr);
  const sel=(attr,val)=>$$(`[${attr}]`,el).forEach(b=>b.setAttribute('aria-checked',b.getAttribute(attr)===String(val)));
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.wk){pr.wk=b.dataset.wk;sel('data-wk',pr.wk);save();SND.play('tap')}
-  else if(b.dataset.mode){pr.mode=b.dataset.mode;sel('data-mode',pr.mode);save();SND.play('tap')}
-  else if(b.dataset.n){pr.n=b.dataset.n==='all'?'all':+b.dataset.n;sel('data-n',pr.n);save();SND.play('tap')}
-  else if(b.id==='start')startQuiz(pr)});
+  if(b.dataset.wk){pr.wk=b.dataset.wk;sel('data-wk',pr.wk);save();SND.play('select')}
+  else if(b.dataset.mode){pr.mode=b.dataset.mode;sel('data-mode',pr.mode);save();SND.play('select')}
+  else if(b.dataset.n){pr.n=b.dataset.n==='all'?'all':+b.dataset.n;sel('data-n',pr.n);save();SND.play('select')}
+  else if(b.id==='start'){SND.play('chirp');startQuiz(pr)}});
 }
 
 /* ---------- quiz ---------- */
@@ -516,7 +622,7 @@ function startQuiz(pr,only,inPlace){
  const q=document.createElement('div');q.className='quiz';q.style.setProperty('--accent',C.s.color);
  q.innerHTML=`<div class="qtop"><button class="iconbtn" id="qx" aria-label="Stop practice">${IC.close}</button><div class="prog" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><i id="pg"></i></div><span class="streak off" id="stk" aria-label="Correct in a row">${STAR}<span>0</span></span></div>
  <div class="qbody" id="qb"></div>
- <div class="qfoot" id="qf"><div class="in" id="qctl"><button class="btn ghost" id="skip">Skip</button><button class="btn" id="chk" disabled>Check</button></div><div class="sheet" id="sheet" aria-live="assertive"></div></div>`;
+ <div class="qfoot" id="qf"><div class="peek" id="peek">${pal(C.s,false)}</div><div class="in" id="qctl"><button class="btn ghost" id="skip">Skip</button><button class="btn" id="chk" disabled>Check</button></div><div class="sheet" id="sheet" aria-live="assertive"></div></div>`;
  document.body.appendChild(q);document.body.style.overflow='hidden';
  q.addEventListener('click',onQuizClick);
  q.addEventListener('input',e=>{if(e.target.id==='ans'&&Q&&!Q.cur.done){Q.cur.given=e.target.value;const c=$('#chk'),was=c.disabled;c.disabled=!e.target.value.trim();if(was&&!c.disabled){c.classList.remove('pulse');void c.offsetWidth;c.classList.add('pulse')}mood($('#qb .owl'),'think')}});
@@ -543,12 +649,22 @@ async function ask(first){
  $('#qb').innerHTML=`<div class="qin go"><p class="qlabel"><span class="dot"></span>${esc(C.s.code)}, week ${t.week}, question ${Q.i+1} of ${n}</p><h2 class="qtitle">${Q.mode==='mc'?'Which term matches?':'Type the term'}</h2>
  <div class="def">${OWL}<p class="bubble paper">${maskDef(t)}</p></div>${pics(t,'question')}${body}</div>`;
  $('#qb').scrollTop=0;sh.className='sheet';sh.innerHTML='';
- $('#qctl').style.visibility='';$('#chk').disabled=true;
+ $('#qctl').style.visibility='';$('#chk').disabled=true;const pk=$('#peek');pk.className='peek';pk.style.setProperty('--lift','0px');
  if(Q.mode==='id')setTimeout(()=>{const a=$('#ans');if(a)a.focus({preventScroll:true})},first?400:80);
 }
 function burst(el,color){if(reduce.matches)return;const r=el.getBoundingClientRect();
  for(let i=0;i<12;i++){const s=document.createElement('i');s.className='spark';const a=Math.PI*2*i/12+Math.random()*.4,d=50+Math.random()*50;
   s.style.cssText=`--x:${30+Math.random()*(r.width-60)}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d*.6}px;--c:${pick([color,'var(--gold)','var(--green)'])}`;el.appendChild(s);setTimeout(()=>s.remove(),800)}}
+let lastFx=-1;
+function celebrate(el,streak){if(reduce.matches||!el)return;
+ const fx=[()=>burst(el,'var(--green)'),
+  ()=>{const r=el.getBoundingClientRect();for(let k=0;k<6;k++){const s=document.createElement('i');s.className='fstar';s.innerHTML=STAR;s.style.cssText=`--x:${20+Math.random()*(r.width-40)}px;--dx:${(Math.random()-.5)*50}px;--rot:${(Math.random()-.5)*120}deg;--dl:${k*45}ms`;el.appendChild(s);setTimeout(()=>s.remove(),1300)}},
+  ()=>{[0,140].forEach(d=>{const s=document.createElement('i');s.className='ripple';s.style.setProperty('--dl',d+'ms');el.appendChild(s);setTimeout(()=>s.remove(),1000)})},
+  ()=>{if(el.tagName==='INPUT')return burst(el.parentNode,'var(--green)');const s=document.createElement('i');s.className='okmark';s.innerHTML=IC.check;el.appendChild(s)}];
+ let k;do{k=Math.floor(Math.random()*fx.length)}while(k===lastFx);lastFx=k;fx[k]();
+ if(streak>=3&&k!==0)burst(el.tagName==='INPUT'?el.parentNode:el,'var(--gold)');
+ if(streak>=5)confetti(streak>=8?40:18,0);
+ if(streak>=8){const f=document.createElement('div');f.className='flash';document.body.appendChild(f);setTimeout(()=>f.remove(),1100)}}
 function checkTyped(t,ans){const a=norm(ans);if(!a)return{ok:false};
  for(const o of C.terms)if(o.id!==t.id&&C.forms.get(o.id).has(a))return{ok:false,other:o};
  const f=C.forms.get(t.id);if(f.has(a))return{ok:true,exact:true};
@@ -563,9 +679,10 @@ function check(skipped){
  Object.assign(c,{done:true,ok,skipped:!!skipped});
  Q.log.push({id:t.id,ok,given:Q.mode==='mc'?(c.sel?C.by[c.sel].term:''):c.given,skipped:!!skipped});
  Q.streak=ok?Q.streak+1:0;setStreak(ok);
- if(Q.mode==='mc')$$('.opt').forEach(b=>{b.disabled=true;const o=b.dataset.o;b.style.animationDelay='0s';b.classList.add(o===t.id?'ok':o===c.sel?'bad':'dim');b.setAttribute('aria-checked','false');if(ok&&o===t.id)burst(b,'var(--green)')});
+ if(Q.mode==='mc')$$('.opt').forEach(b=>{b.disabled=true;const o=b.dataset.o;b.style.animationDelay='0s';b.classList.add(o===t.id?'ok':o===c.sel?'bad':'dim');b.setAttribute('aria-checked','false')});
  else{const i=$('#ans');i.readOnly=true;i.blur();i.classList.add(ok?'ok':'bad')}
- mood($('#qb .owl'),ok?'happy':'sad');SND.play(ok?'ok':'bad');
+ const ow=$('#qb .owl');if(ok){mood(ow,Q.streak>=3?pick(['spin','wave','happy']):pick(['happy','happy','wave']));SND.play('ok',Q.streak);celebrate(Q.mode==='mc'?$$('.opt').find(b=>b.dataset.o===t.id):$('#ans'),Q.streak)}else{mood(ow,'sad');SND.play(skipped?'skip':'bad')}
+ const pk=$('#peek');pk.style.setProperty('--hops',Q.streak>=3?2:1);pk.className='peek '+(ok?'up':'down');
  const pg=$('#pg');pg.style.width=((Q.i+1)/Q.ids.length*100)+'%';if(ok){pg.classList.remove('glow');void pg.offsetWidth;pg.classList.add('glow')}
  const sh=$('#sheet'),last=Q.i+1>=Q.ids.length;let h;
  const combo=ok&&Q.streak>=3?`<span class="combo">${STAR}${Q.streak} in a row</span>`:'';
@@ -574,7 +691,8 @@ function check(skipped){
  sh.className='sheet '+(ok?'ok':'bad');
  sh.innerHTML=`<div class="in">${h}<div class="acts"><button type="button" class="btn${ok?'':' red'}" id="cont">${last?'See results':'Continue'}</button></div></div>`;
  sh.scrollTop=0;
- requestAnimationFrame(()=>requestAnimationFrame(()=>sh.classList.add('show')));
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{sh.classList.add('show');pk.style.setProperty('--lift',-Math.max(0,sh.offsetHeight-$('#qctl').offsetHeight)+'px')}));
+ if(!ok)setTimeout(()=>{if(Q&&Q.cur===c)pk.className='peek'},900);
  $('#qctl').style.visibility='hidden';
  setTimeout(()=>{const b=$('#cont');if(b)b.focus({preventScroll:true})},reduce.matches?0:380);
 }
@@ -587,7 +705,7 @@ function onQuizClick(e){
  if(!Q)return;
  const z=e.target.closest('[data-zoom]');if(z)return zoom(z.dataset.zoom,z.querySelector('img').alt);
  const o=e.target.closest('[data-o]');
- if(o){if(!Q.cur.done){const was=!Q.cur.sel;Q.cur.sel=o.dataset.o;$$('.opt').forEach(b=>b.setAttribute('aria-checked',String(b===o)));const c=$('#chk');c.disabled=false;if(was){c.classList.remove('pulse');void c.offsetWidth;c.classList.add('pulse')}SND.play('tap');mood($('#qb .owl'),'think')}return}
+ if(o){if(!Q.cur.done){const was=!Q.cur.sel;Q.cur.sel=o.dataset.o;$$('.opt').forEach(b=>b.setAttribute('aria-checked',String(b===o)));const c=$('#chk');c.disabled=false;if(was){c.classList.remove('pulse');void c.offsetWidth;c.classList.add('pulse')}SND.play('select');mood($('#qb .owl'),'think')}return}
  const b=e.target.closest('button');if(!b)return;
  switch(b.id){
   case 'chk':return check();
@@ -613,9 +731,9 @@ document.addEventListener('keydown',e=>{
 function zoom(src,alt){const v=document.createElement('div');v.className='viewer';v.setAttribute('role','dialog');v.setAttribute('aria-label','Picture, tap to close');v.innerHTML=`<img src="${esc(src)}" alt="${esc(alt)}">`;v.addEventListener('click',()=>v.remove());document.body.appendChild(v)}
 
 /* ---------- results ---------- */
-function confetti(){if(reduce.matches)return;const c=document.createElement('div');c.className='confetti';
+function confetti(count=44,delay=.8){if(reduce.matches)return;$('.confetti')?.remove();const c=document.createElement('div');c.className='confetti';
  const cols=['#b2412e','#c49a43','#5f8a3e','#3f6684','#e3d3b0','#8a7259'];
- c.innerHTML=Array.from({length:44},()=>`<i style="--x:${Math.random()*100}vw;--w:${6+Math.random()*8}px;--c:${pick(cols)};--d:${2.2+Math.random()*1.6}s;--dl:${.8+Math.random()*.7}s;--dx:${(Math.random()-.5)*160}px;--rot:${(Math.random()-.5)*900}deg"></i>`).join('');
+ c.innerHTML=Array.from({length:count},()=>`<i style="--x:${Math.random()*100}vw;--w:${6+Math.random()*8}px;--c:${pick(cols)};--d:${2.2+Math.random()*1.6}s;--dl:${delay+Math.random()*.6}s;--dx:${(Math.random()-.5)*160}px;--rot:${(Math.random()-.5)*900}deg"></i>`).join('');
  document.body.appendChild(c);setTimeout(()=>c.remove(),5200)}
 function results(){
  Q.over=true;const L=Q.log,n=L.length,k=L.filter(x=>x.ok).length,pct=Math.round(k/n*100),miss=L.filter(x=>!x.ok);
@@ -624,18 +742,19 @@ function results(){
  const item=(x,i)=>{const t=C.by[x.id];return `<div class="ritem paper ${x.ok?'ok':'bad'}" style="animation-delay:${1400+Math.min(i,12)*50}ms"><span class="mk">${x.ok?'✓':'✕'}</span><div><b>${esc(t.term)}</b><p>${esc(t.def)}</p>${x.ok?'':`<p class="yo">${x.skipped?'Skipped':x.given?'You answered: '+esc(x.given):'No answer'}</p>`}</div></div>`};
  const col=pct>=70?'var(--green)':pct>=50?'var(--gold)':'var(--red)';
  $('.quiz').innerHTML=`<div class="qbody"><div class="res">
- <div class="hero">${OWL}<div class="ring"><svg viewBox="0 0 160 160"><circle class="bg" cx="80" cy="80" r="70"/><circle class="fg" id="rfg" cx="80" cy="80" r="70" style="stroke:${col}"/></svg><b id="rpct">0%</b></div></div>
+ <div class="hero">${OWL}<span class="hpal">${pal(C.s,false)}</span><div class="ring"><svg viewBox="0 0 160 160"><circle class="bg" cx="80" cy="80" r="70"/><circle class="fg" id="rfg" cx="80" cy="80" r="70" style="stroke:${col}"/></svg><b id="rpct">0%</b></div></div>
  <div class="rstamp" style="--sc:${col}">${msg}</div><p class="sub">${esc(C.s.code)}, ${esc(Q.label)}, ${Q.mode==='mc'?'multiple choice':'identification'}</p>
  <div class="stats"><div class="stat paper" style="--sc:var(--green)"><span>Correct</span><b>${fig(k)}</b></div><div class="stat paper" style="--sc:var(--red)"><span>Missed</span><b>${fig(n-k)}</b></div><div class="stat paper" style="--sc:var(--blue)"><span>Best</span><b>${fig(Math.max(pct,prev??0)+'%')}</b></div></div>
  <div class="racts">${miss.length?`<button type="button" class="btn" id="rretry">Practice the ${miss.length} missed</button>`:''}<button type="button" class="btn ${miss.length?'ghost':''}" id="ragain">Try again</button><button type="button" class="btn ghost" id="rclass">Back to ${esc(C.s.code)}</button></div>
  <div class="rlist">${miss.length?`<h3>Study these (${fig(miss.length)})</h3>${miss.map(item).join('')}`:''}${k?`<h3>You got these (${fig(k)})</h3>${L.filter(x=>x.ok).map(item).join('')}`:''}</div>
  </div></div>`;
  const ow=$('.hero .owl');mood(ow,pct>=70?'cheer':pct>=50?'happy':'sad');
+ const hp=$('.hero .pal');if(pct>=50)setTimeout(()=>{hp.classList.add('hop');setTimeout(()=>hp.classList.remove('hop'),600)},1000);if(pct>=70)setTimeout(()=>hp.classList.add('hop'),2400);
  const fg=$('#rfg'),len=2*Math.PI*70;fg.style.strokeDasharray=len;fg.style.strokeDashoffset=len;
  requestAnimationFrame(()=>requestAnimationFrame(()=>{fg.style.strokeDashoffset=len*(1-pct/100)}));
  const el=$('#rpct'),t0=performance.now(),dur=reduce.matches?1:1300;
  (function tick(now){const p=Math.min(1,Math.max(0,(now-t0-300)/dur));el.innerHTML='<span class="fig">'+Math.round(p*(2-p)*pct)+'%</span>';if(p<1)requestAnimationFrame(tick)})(t0);
- setTimeout(()=>SND.play(pct>=50?'done':'bad'),900);
+ setTimeout(()=>SND.play(pct>=50?'done':'low',pct),900);
  if(pct>=70)confetti();
  if(pct>=70)setTimeout(()=>mood(ow,'happy'),4000);
 }
