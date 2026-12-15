@@ -41,6 +41,22 @@
      "enum": 14,
      "source": "NET101 Week 2 & 3 Reviewer (Slide Order)"
     }
+   ],
+   "reviewers": [
+    {
+     "title": "NET101- 2ND SEM - WEEK 2 & 3 REVIEWER - BSIT -2",
+     "label": "Weeks 2 and 3",
+     "pdf": "reviewers/net101/week-02-03.pdf",
+     "pages": [
+      "reviewers/net101/week-02-03/p-1.jpg",
+      "reviewers/net101/week-02-03/p-2.jpg",
+      "reviewers/net101/week-02-03/p-3.jpg",
+      "reviewers/net101/week-02-03/p-4.jpg",
+      "reviewers/net101/week-02-03/p-5.jpg",
+      "reviewers/net101/week-02-03/p-6.jpg",
+      "reviewers/net101/week-02-03/p-7.jpg"
+     ]
+    }
    ]
   },
   {
@@ -83,6 +99,21 @@
      "enum": 32,
      "source": "CC105 Week 1 & 2 Reviewer"
     }
+   ],
+   "reviewers": [
+    {
+     "title": "CC105- 2ND SEM - WEEK 1 & 2 REVIEWER - BSIT -2",
+     "label": "Weeks 1 and 2",
+     "pdf": "reviewers/cc105/week-01-02.pdf",
+     "pages": [
+      "reviewers/cc105/week-01-02/p-1.jpg",
+      "reviewers/cc105/week-01-02/p-2.jpg",
+      "reviewers/cc105/week-01-02/p-3.jpg",
+      "reviewers/cc105/week-01-02/p-4.jpg",
+      "reviewers/cc105/week-01-02/p-5.jpg",
+      "reviewers/cc105/week-01-02/p-6.jpg"
+     ]
+    }
    ]
   },
   {
@@ -91,7 +122,8 @@
    "teacher": "P. Perez",
    "color": "#8430ce",
    "folder": "ipt101",
-   "weeks": []
+   "weeks": [],
+   "reviewers": []
   },
   {
    "code": "GEC-STS",
@@ -108,6 +140,29 @@
      "enum": 0,
      "source": "STS Week 2 Reviewer"
     }
+   ],
+   "reviewers": [
+    {
+     "title": "STS- 2ND SEM - WEEK 2 REVIEWER - BSIT -2",
+     "label": "Week 2",
+     "pdf": "reviewers/gec-sts/week-02.pdf",
+     "pages": [
+      "reviewers/gec-sts/week-02/p-01.jpg",
+      "reviewers/gec-sts/week-02/p-02.jpg",
+      "reviewers/gec-sts/week-02/p-03.jpg",
+      "reviewers/gec-sts/week-02/p-04.jpg",
+      "reviewers/gec-sts/week-02/p-05.jpg",
+      "reviewers/gec-sts/week-02/p-06.jpg",
+      "reviewers/gec-sts/week-02/p-07.jpg",
+      "reviewers/gec-sts/week-02/p-08.jpg",
+      "reviewers/gec-sts/week-02/p-09.jpg",
+      "reviewers/gec-sts/week-02/p-10.jpg",
+      "reviewers/gec-sts/week-02/p-11.jpg",
+      "reviewers/gec-sts/week-02/p-12.jpg",
+      "reviewers/gec-sts/week-02/p-13.jpg",
+      "reviewers/gec-sts/week-02/p-14.jpg"
+     ]
+    }
    ]
   },
   {
@@ -116,7 +171,8 @@
    "teacher": "K. Tabugan",
    "color": "#129eaf",
    "folder": "gec-cworld",
-   "weeks": []
+   "weeks": [],
+   "reviewers": []
   },
   {
    "code": "GEC-ART",
@@ -124,7 +180,8 @@
    "teacher": "N. Zabala",
    "color": "#d01884",
    "folder": "gec-art",
-   "weeks": []
+   "weeks": [],
+   "reviewers": []
   },
   {
    "code": "PATHFIT 4",
@@ -132,7 +189,8 @@
    "teacher": "R. Sanchez",
    "color": "#c5221f",
    "folder": "pathfit-4",
-   "weeks": []
+   "weeks": [],
+   "reviewers": []
   }
  ]
 }

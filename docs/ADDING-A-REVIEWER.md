@@ -138,3 +138,10 @@ are opened with internet; they show "New lessons are ready" with a Refresh butto
 
 Open https://farm-dirt.github.io/net101-quiz/ , open the class, pick the new week and answer a few
 questions, including one wrong answer, to see the "Why it's wrong" and "The difference" notes.
+
+## The reviewer PDF (the paper button at the top right of a class)
+
+1. Save the finished reviewer PDF as `reviewers/<class folder>/week-NN.pdf`. For a reviewer that covers two weeks, use both numbers, like `reviewers/net101/week-02-03.pdf`.
+2. Run `python3 tools/build.py`. It draws each PDF page into a picture once (it needs `pdftoppm`, from poppler) and lists the reviewer in `data/index.json`, so the app can show it offline.
+3. If a newer reviewer replaces an older one for the same weeks, delete the old PDF and its folder of pictures, then build again.
+4. Never put a student's real name in any file here. The repo is public.

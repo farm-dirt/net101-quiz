@@ -1,28 +1,29 @@
 #!/usr/bin/env node
-// Draws the app icons into icons/ from the owl in index.html: a close-up of the owl's face, centered on paper.
+// Draws the app icons into icons/: a bold cream owl on deep brown.
+// It is a simple light shape on a dark tile, so the iPad's clear and tinted icon looks turn it into clean white glass.
 // Run: node tools/make_icons.js
-const fs=require('fs'),path=require('path');const {chromium}=require('playwright');
+const path=require('path');const {chromium}=require('playwright');
 const root=path.join(__dirname,'..');
-const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-const owl=html.match(/const OWL=`([\s\S]*?)`;/)[1]
- .replace('viewBox="0 0 120 130"','viewBox="VB"')          // crop to the face
- .replace(/<ellipse cx="60" cy="124"[^>]*\/>/,'');          // no ground shadow
-const grain='data:image/png;base64,'+fs.readFileSync(path.join(root,'img/ui/grain.png')).toString('base64');
-// face box in owl units: x from 14 to 106, y from 2 to 94 (square, so it stays centered)
-const TOP=+(process.env.TOP||88);
-const page=(fill)=>{
- return `<html><body style="margin:0"><div id="i" style="width:512px;height:512px;position:relative;overflow:hidden;
- background:radial-gradient(circle at 50% 42%,#fbf5e6 0%,#f1e6cb 62%,#e2d3ae 100%)">
- <div style="position:absolute;inset:0;background:url(${grain});opacity:.5"></div>
- <div style="position:absolute;left:50%;top:50%;width:${512*fill*1.08}px;height:${512*fill*1.08}px;transform:translate(-50%,-46%);border-radius:50%;background:radial-gradient(circle,rgba(196,154,67,.22),transparent 68%)"></div>
- <div style="position:absolute;left:${(512-512*fill)/2}px;width:${512*fill}px;top:${TOP*fill/.8}px;height:${512*fill*1.3}px">${owl.replace('VB','VBOX')}</div></div></body></html>`};
+const C='#f4ead3',D='#33291f';
+const owl=`
+<path d="M29 33 L23 13 L41 25 Z M71 33 L77 13 L59 25 Z" fill="${C}"/>
+<path d="M50 21 C67 21 76 32 76 47 L76 63 C76 78 64 87 50 87 C36 87 24 78 24 63 L24 47 C24 32 33 21 50 21 Z" fill="${C}"/>
+<path d="M30 28 Q50 13 70 28 L70 33 Q50 25 30 33 Z" fill="${D}" opacity=".9"/>
+<circle cx="50" cy="20.5" r="2.6" fill="${D}" opacity=".9"/>
+<circle cx="39.5" cy="47" r="10.5" fill="${D}"/><circle cx="60.5" cy="47" r="10.5" fill="${D}"/>
+<circle cx="39.5" cy="47" r="7.2" fill="${C}"/><circle cx="60.5" cy="47" r="7.2" fill="${C}"/>
+<circle cx="40.5" cy="48" r="4.3" fill="${D}"/><circle cx="61.5" cy="48" r="4.3" fill="${D}"/>
+<circle cx="42" cy="46.3" r="1.4" fill="${C}"/><circle cx="63" cy="46.3" r="1.4" fill="${C}"/>
+<path d="M46 55 L54 55 L50 61.5 Z" fill="${D}"/>
+<path d="M41 68 q3 3.2 6 0 M47 68 q3 3.2 6 0 M53 68 q3 3.2 6 0 M44 75 q3 3.2 6 0 M50 75 q3 3.2 6 0" stroke="${D}" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+<path d="M27 56 q-2 14 6 24 M73 56 q2 14 -6 24" stroke="${D}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+const page=(scale)=>`<html style="background:#2a211a"><body style="margin:0;background:#2a211a"><svg id="i" style="display:block" width="512" height="512" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="bg" cx="50%" cy="32%" r="80%"><stop offset="0" stop-color="#5b4836"/><stop offset=".65" stop-color="#3a2f24"/><stop offset="1" stop-color="#2a211a"/></radialGradient></defs>
+<rect x="-2" y="-2" width="104" height="104" fill="url(#bg)"/>
+<g transform="translate(50 52) scale(${scale}) translate(-50 -50)">${owl}</g></svg></body></html>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:512,height:512}});
- const vb=process.env.VB||'10 12 100 130';
- // name, size, how much of the tile the face fills
- const out=[['icon-512.png',512,.80],['icon-192.png',192,.80],['apple-touch-icon.png',180,.80],['favicon-32.png',32,.96],['icon-maskable-512.png',512,.58]];
- for(const[n,sz,fill]of out){await p.setContent(page(fill).replace('VBOX',vb));
-  await p.addStyleTag({content:'.o-lids{transform:scaleY(0)!important;animation:none!important} .o-brows,.o-joy{display:none} .o-all{animation:none!important} .owl{width:100%;height:100%;display:block;overflow:visible}'});
-  const buf=await p.locator('#i').screenshot();
-  const q=await b.newPage({viewport:{width:sz,height:sz}});await q.setContent(`<img src="data:image/png;base64,${buf.toString('base64')}" style="width:${sz}px;height:${sz}px;display:block">`);
+ const out=[['icon-512.png',512,.92],['icon-192.png',192,.92],['apple-touch-icon.png',180,.92],['favicon-32.png',32,1.05],['icon-maskable-512.png',512,.7]];
+ for(const[n,sz,sc]of out){await p.setContent(page(sc));const buf=await p.locator('#i').screenshot();
+  const q=await b.newPage({viewport:{width:sz,height:sz}});await q.setContent(`<body style="margin:0"><img src="data:image/png;base64,${buf.toString('base64')}" style="width:${sz}px;height:${sz}px;display:block">`);
   await q.screenshot({path:path.join(root,'icons',n)});await q.close()}
  await b.close();console.log('icons done')})();

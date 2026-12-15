@@ -4,7 +4,7 @@
 Run from the repo folder:  python3 tools/build.py
 It stops with a list of problems if a lesson file is broken.
 """
-import glob, hashlib, json, os, re, sys
+import glob, hashlib, json, os, re, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
@@ -120,12 +120,42 @@ if problems:
         print(" -", p)
     sys.exit(1)
 
+def reviewer_pdfs(folder):
+    """Reviewer PDFs in reviewers/<folder>/. Each is drawn into page pictures once, so the app can show it offline."""
+    out = []
+    for pdf in sorted(glob.glob(f"reviewers/{folder}/*.pdf")):
+        stem = pdf[:-4]
+        pages = sorted(glob.glob(f"{stem}/p-*.jpg"))
+        stale = not pages or os.path.getmtime(pdf) > min(os.path.getmtime(x) for x in pages)
+        if stale and shutil.which("pdftoppm"):
+            shutil.rmtree(stem, ignore_errors=True); os.makedirs(stem)
+            subprocess.run(["pdftoppm", "-jpeg", "-jpegopt", "quality=74", "-scale-to-x", "1300", "-scale-to-y", "-1", pdf, f"{stem}/p"], check=True)
+            pages = sorted(glob.glob(f"{stem}/p-*.jpg"))
+        if not pages:
+            notes.append(f"{pdf}: install pdftoppm (poppler) so its pages can be drawn")
+            continue
+        title = os.path.basename(stem).replace("-", " ").capitalize()
+        try:
+            info = subprocess.run(["pdfinfo", pdf], capture_output=True, text=True).stdout
+            m = re.search(r"^Title:\s*(.+)$", info, re.M)
+            if m: title = m.group(1).strip()
+        except Exception:
+            pass
+        wk = re.findall(r"\d+", os.path.basename(stem))
+        label = ("Weeks " + " and ".join(str(int(x)) for x in wk)) if len(wk) > 1 else (f"Week {int(wk[0])}" if wk else title)
+        out.append({"title": title, "label": label, "pdf": pdf, "pages": pages})
+    return out
+
+
+for sub in index["subjects"]:
+    sub["reviewers"] = reviewer_pdfs(sub["folder"])
+
 with open("data/index.json", "w", encoding="utf-8") as f:
     json.dump(index, f, ensure_ascii=False, indent=1)
     f.write("\n")
 
 assets = ["./", "index.html", "manifest.webmanifest"]
-for pat in ("data/*.json", "data/*/*.json", "img/**/*.*", "icons/*.png", "fonts/*.woff2"):
+for pat in ("data/*.json", "data/*/*.json", "img/**/*.*", "icons/*.png", "fonts/*.woff2", "reviewers/*/*/p-*.jpg"):
     assets += sorted(p for p in glob.glob(pat, recursive=True) if os.path.isfile(p))
 assets = list(dict.fromkeys(assets))
 h = hashlib.sha256()
