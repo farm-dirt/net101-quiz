@@ -1,0 +1,31 @@
+name: Notifications
+on:
+  schedule:
+    - cron: "10 21 * * *" # 5:10 AM in the Philippines: sets up the 7:00 AM and class reminders
+    - cron: "25 11 * * *" # 7:25 PM: sets up the 8:00 PM streak reminder
+  push:
+    branches: [main]
+    paths: ["data/index.json"]
+  workflow_dispatch: # the "Run workflow" button sends one test message
+permissions:
+  contents: read
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+      EVENT: ${{ github.event_name }}
+      CRON: ${{ github.event.schedule }}
+      BEFORE: ${{ github.event.before }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          case "$EVENT:$CRON" in
+            "schedule:10 21 * * *") python3 tools/notify.py morning ;;
+            schedule:*) python3 tools/notify.py evening ;;
+            push:*) python3 tools/notify.py new "$BEFORE" ;;
+            *) python3 tools/notify.py test ;;
+          esac
