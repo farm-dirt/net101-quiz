@@ -18,37 +18,40 @@
   ["Sat", "08:00", "cc105"],
   ["Sat", "11:30", "ipt101"]
  ],
+ "callsHelp": "Used as {call} for people who typed no nickname. A different one each day.",
+ "calls": ["Hoy!", "Hoy, ikaw!", "Psst!", "Uy!", "Huy!", "Oy!", "Hep hep!", "Psst, ikaw nga!", "Hoy, gising!", "Uy, ikaw!", "Hala!", "Excuse me po!"],
+ "messagesHelp": "Each message: title with a nickname, title without one, text.",
  "messages": {
   "daily": [
-   ["Huy {nick}, huwag kang tamad!", "5 tanong lang sa {code}. Mas matagal ka pang mag-scroll kaysa dito."],
-   ["Gising na, {nick}!", "Nauna pang magising ang kuwago sa 'yo. Review muna ng {code} bago mag-TikTok."],
-   ["{nick}, tamad mode pa rin?", "Patayin na 'yan. Isang maikling quiz sa {code}, tapos balik ka na sa higa."],
-   ["Good morning, {nick}. Kumusta ang katamaran?", "Buhay na buhay ba? Sige, 5 minuto lang sa {code} para mabawasan."],
-   ["{nick}, nami-miss ka na ng {code}", "Ako hindi. Pero siya, oo. Mag-quiz ka na."],
-   ["Huwag kang tamad, {nick}. Sabi ng kuwago.", "Hindi mag-aaral ang {code} para sa 'yo. Sinubukan ko na."],
-   ["{nick}, bukas na lang ba ulit?", "Sinabi mo na 'yan kahapon. {code} na, ngayon na."],
-   ["Tulog pa si {nick}? Hala.", "Gising na, huwag kang tamad. Ilang tanong lang sa {code}."],
-   ["{nick}, libre ang mag-review", "Ang bagsak, may bayad. Sagutan mo na 'yung {code}."],
-   ["Kape muna, {nick}, tapos {code}", "O {code} muna, tapos kape. Basta huwag tulog ulit."],
-   ["Nakahiga ka pa, 'no, {nick}?", "Pwede namang mag-quiz nang nakahiga. Wala ka nang palusot. {code} tayo."],
-   ["{nick}, future you is crying", "Kasi tinamad si present you. Iligtas mo siya: 5 tanong sa {code}."]
+   ["Huy {nick}, huwag kang tamad!", "{call} Huwag kang tamad!", "5 tanong lang sa {code}. Mas matagal ka pang mag-scroll kaysa dito."],
+   ["Gising na, {nick}!", "{call} Gising na!", "Nauna pang magising ang kuwago sa 'yo. Review muna ng {code} bago mag-TikTok."],
+   ["{nick}, tamad mode pa rin?", "{call} Tamad mode pa rin?", "Patayin na 'yan. Isang maikling quiz sa {code}, tapos balik ka na sa higa."],
+   ["Good morning, {nick}. Kumusta ang katamaran?", "{call} Kumusta ang katamaran?", "Buhay na buhay ba? Sige, 5 minuto lang sa {code} para mabawasan."],
+   ["{nick}, nami-miss ka na ng {code}", "{call} Nami-miss ka na ng {code}", "Ako hindi. Pero siya, oo. Mag-quiz ka na."],
+   ["Huwag kang tamad, {nick}. Sabi ng kuwago.", "{call} Sabi ng kuwago, huwag tamad.", "Hindi mag-aaral ang {code} para sa 'yo. Sinubukan ko na."],
+   ["{nick}, bukas na lang ba ulit?", "{call} Bukas na lang ba ulit?", "Sinabi mo na 'yan kahapon. {code} na, ngayon na."],
+   ["Tulog pa si {nick}? Hala.", "{call} Tulog ka pa?", "Gising na, huwag kang tamad. Ilang tanong lang sa {code}."],
+   ["{nick}, libre ang mag-review", "{call} Libre ang mag-review", "Ang bagsak, may bayad. Sagutan mo na 'yung {code}."],
+   ["Kape muna, {nick}, tapos {code}", "{call} Kape muna, tapos {code}", "O {code} muna, tapos kape. Basta huwag tulog ulit."],
+   ["Nakahiga ka pa, 'no, {nick}?", "{call} Nakahiga ka pa, 'no?", "Pwede namang mag-quiz nang nakahiga. Wala ka nang palusot. {code} tayo."],
+   ["{nick}, future you is crying", "{call} Future you is crying", "Kasi tinamad si present you. Iligtas mo siya: 5 tanong sa {code}."]
   ],
   "class": [
-   ["{nick}, {code} na mamayang {time}!", "May 45 minuto ka pa. Huwag kang tamad, silipin mo muna ang reviewer."],
-   ["{code} mamayang {time}, {nick}", "Baka magtanong si teacher at ikaw ang tawagin. Mag-review ka na nang mabilis."],
-   ["Uy {nick}, ready ka na sa {code}?", "{time} na 'yan. 5 tanong lang para hindi ka mukhang nawawala sa klase."],
-   ["{nick}, malapit na ang {code}", "{time} ang klase. Mag-quiz habang nasa biyahe, huwag puro tulog."]
+   ["{nick}, {code} na mamayang {time}!", "{call} {code} na mamayang {time}!", "May 45 minuto ka pa. Huwag kang tamad, silipin mo muna ang reviewer."],
+   ["{code} mamayang {time}, {nick}", "{call} {code} mamayang {time}", "Baka magtanong si teacher at ikaw ang tawagin. Mag-review ka na nang mabilis."],
+   ["Uy {nick}, ready ka na sa {code}?", "{call} Ready ka na sa {code}?", "{time} na 'yan. 5 tanong lang para hindi ka mukhang nawawala sa klase."],
+   ["{nick}, malapit na ang {code}", "{call} Malapit na ang {code}", "{time} ang klase. Mag-quiz habang nasa biyahe, huwag puro tulog."]
   ],
   "streak": [
-   ["{nick}, mamamatay na ang streak mo!", "Isang quiz lang bago maghatinggabi. Sayang naman, huwag kang tamad."],
-   ["Huy {nick}, may nakalimutan ka", "Hindi ka pa nag-aaral ngayon. Iligtas mo ang streak mo, isang quiz lang."],
-   ["RIP streak ni {nick}?", "Hindi pa huli ang lahat. Isang maikling quiz, tapos matulog ka na."],
-   ["{nick}, pinaghirapan mo 'yang streak", "Tapos tatamarin ka lang ngayong gabi? Bilis, isang quiz lang."]
+   ["{nick}, mamamatay na ang streak mo!", "{call} Mamamatay na ang streak mo!", "Isang quiz lang bago maghatinggabi. Sayang naman, huwag kang tamad."],
+   ["Huy {nick}, may nakalimutan ka", "{call} May nakalimutan ka", "Hindi ka pa nag-aaral ngayon. Iligtas mo ang streak mo, isang quiz lang."],
+   ["RIP streak ni {nick}?", "{call} RIP streak mo?", "Hindi pa huli ang lahat. Isang maikling quiz, tapos matulog ka na."],
+   ["{nick}, pinaghirapan mo 'yang streak", "{call} Pinaghirapan mo 'yang streak", "Tapos tatamarin ka lang ngayong gabi? Bilis, isang quiz lang."]
   ],
   "new": [
-   ["Bagong lesson sa {code}, {nick}!", "{weeks} ay nasa app na. Unahan mo na ang mga kaklase mong tamad."],
-   ["{nick}, may bago sa {code}", "{weeks}, bagong luto. Sagutan mo na habang mainit pa."],
-   ["Huwag kang tamad, {nick}. May bagong {code}.", "Nasa app na ang {weeks}. Silipin mo na ang reviewer."]
+   ["Bagong lesson sa {code}, {nick}!", "{call} Bagong lesson sa {code}!", "{weeks} ay nasa app na. Unahan mo na ang mga kaklase mong tamad."],
+   ["{nick}, may bago sa {code}", "{call} May bago sa {code}", "{weeks}, bagong luto. Sagutan mo na habang mainit pa."],
+   ["Huwag kang tamad, {nick}. May bagong {code}.", "{call} Huwag tamad, may bagong {code}.", "Nasa app na ang {weeks}. Silipin mo na ang reviewer."]
   ]
  }
 }

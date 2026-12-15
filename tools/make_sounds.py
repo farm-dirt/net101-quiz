@@ -109,3 +109,10 @@ start(.3); add(S.sfx, tone(1500, .12, .004, .05, ((1, 1), (2, .2)), slide=4), 0,
 start(.4); add(S.sfx, tone(2600, .08, .003, .03, ((1, 1),), slide=-2), 0, 1); add(S.sfx, tone(3000, .08, .003, .03, ((1, 1),), slide=-2), .09, .8); add(S.sfx, tone(3300, .1, .003, .04, ((1, 1),), slide=-1.5), .18, .7); save('chirp', .42)
 start(.45); add(S.sfx, tone(260, .35, .003, .15, ((1, 1), (2, .3)), vib=.25, slide=1.4), 0, 1); save('boing', .5)
 print('sounds done:', len([f for f in os.listdir(OUT) if f.endswith('.mp3')]))
+# --- a subject opens like an envelope: the flap crackles up, the letter slides out, a soft pop and a warm two-note chime
+start(1.0); n = int(.1*SR)
+add(S.sfx, hp(lp(S.rng.standard_normal(n) * (S.rng.random(n) < .3), .5), .06) * env(n, .004, .035), 0, .55)
+swish(.07, .24, 1.0, .09); add(S.sfx, tone(330, .2, .02, .09, ((1, 1),), slide=3.2), .09, .14)
+add(S.sfx, tone(360, .12, .001, .035, ((1, 1), (2, .25)), slide=6), .25, .55); thud(.25, 120, .35, .12)
+add(S.sfx, note(G5, .4, .13), .29, .42); add(S.sfx, chime(G5, .4, .12), .29, .16)
+add(S.sfx, note(C6, .6, .22), .375, .5); add(S.sfx, chime(C6, .6, .22), .375, .22); sparkle(.4, 4, .05, 3000); save('open', .6)

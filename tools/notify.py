@@ -40,14 +40,19 @@ def nice(t):
 
 def choose(kind, key):
     """The same day always picks the same message, so a repeated run cannot send a second, different one."""
-    return random.Random(f"{TODAY}:{kind}:{key}").choice(CFG["messages"][kind])
+    m = CFG["messages"][kind]  # shuffled once, then one after another, so no message comes back too soon
+    return random.Random(len(m)).sample(m, len(m))[(TODAY.toordinal() + sum(map(ord, str(key)))) % len(m)]
 
 
 def send(kind, key, filters, when=None, folder="", **words):
-    title, body = choose(kind, key)
-    words["nick"] = '{{ nick | default: "beshie" }}'
+    named, unnamed, body = choose(kind, key)
+    # every day, and every kind of message, gets its own call: the list is shuffled once and walked through day by day
+    calls = random.Random(7).sample(CFG["calls"], len(CFG["calls"]))
+    words["call"] = calls[(TODAY.toordinal() + 5 * list(BIT).index(kind if kind in BIT else "daily")) % len(calls)]
+    words["nick"] = "{{ nick }}"
     for k, v in words.items():
-        title, body = title.replace("{" + k + "}", v), body.replace("{" + k + "}", v)
+        named, unnamed, body = (x.replace("{" + k + "}", v) for x in (named, unnamed, body))
+    title = '{% if nick and nick != "" %}' + named + "{% else %}" + unnamed + "{% endif %}"
     if when and when < NOW - dt.timedelta(minutes=40):
         print(f"Too late for {kind} {key}, skipped")
         return
@@ -58,7 +63,7 @@ def send(kind, key, filters, when=None, folder="", **words):
     if when and when > NOW + dt.timedelta(minutes=1):
         msg["send_after"] = when.isoformat()
     if DRY:
-        print(f"{kind:7} {when.strftime('%a %H:%M') if when else 'now':10} {title} | {body}  -> {filters}")
+        print(f"{kind:7} {when.strftime('%a %H:%M') if when else 'now':10} {named}  //  {unnamed}  |  {body}  -> {filters}")
         return
     q = urllib.request.Request("https://api.onesignal.com/notifications", json.dumps(msg).encode(),
                                {"Content-Type": "application/json; charset=utf-8", "Authorization": "Key " + os.environ["ONESIGNAL_API_KEY"]})
@@ -112,7 +117,7 @@ def new(old):
 
 
 def test():
-    CFG["messages"]["test"] = [["Huy {nick}, gumagana na!", "Test lang 'to mula sa kuwago. Huwag kang tamad, ha."]]
+    CFG["messages"]["test"] = [["Huy {nick}, gumagana na!", "{call} Gumagana na!", "Test lang 'to mula sa kuwago. Huwag kang tamad, ha."]]
     send("test", NOW.isoformat(), [{"field": "tag", "key": "p", "relation": "exists"}])
 
 

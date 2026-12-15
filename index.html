@@ -87,7 +87,7 @@ p{margin:0}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.ans:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.ans:focus-visible{outline:none}
 [hidden]{display:none!important}
 
 /* top bar */
@@ -212,6 +212,11 @@ html.sleepy .owl .o-zz text:nth-child(3),html.sleepy .a-zz text:nth-child(3){ani
 .enrow{display:flex;align-items:center;gap:10px;position:relative;animation:optin .5s var(--ease) both}
 .enrow .k{width:32px;height:32px;border-radius:50%;border:2px solid var(--ctl);display:grid;place-items:center;font-size:15px;color:var(--mut);flex:none;font-weight:900}
 .enrow .ans{padding:11px 14px;font-size:18px}
+.enrow .k{transition:background-color .26s ease,border-color .26s ease,color .26s ease,transform .34s cubic-bezier(.34,1.4,.64,1)}
+.enrow.has .k{background:var(--paper2);color:var(--ink)}
+.enrow:focus-within .k{background:var(--blue);border-color:var(--blue);color:#fff;transform:scale(1.1)}
+html.kbup .qfoot>.in{padding-top:9px;padding-bottom:11px}html.kbup .qfoot .btn{min-height:48px;padding:9px 18px}
+html.kbup .qin{padding-bottom:28px}
 .tfs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tfb{flex-direction:column;justify-content:center;gap:6px;min-height:112px;font-size:20px;animation:optin .5s var(--ease) both}
 .tfb:nth-child(2){animation-delay:70ms}
@@ -424,8 +429,9 @@ html.sleepy .owl .o-zz text:nth-child(3),html.sleepy .a-zz text:nth-child(3){ani
 .spark{position:absolute;left:var(--x);top:50%;width:9px;height:9px;border-radius:2px;background:var(--c);pointer-events:none;animation:spark .7s var(--ease) forwards}
 @keyframes spark{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(200deg) scale(0)}}
 #idf{position:relative}
-.ans{width:100%;border:2px solid var(--tile);box-shadow:0 4px 0 var(--tile);border-radius:16px;padding:15px 16px;font-size:20px;font-weight:800;background:var(--paper);outline:none;transition:border-color .2s}
-.ans:focus{border-color:var(--blue)}
+.ans{width:100%;border:2px solid var(--tile);box-shadow:0 4px 0 var(--tile),0 0 0 0 transparent;border-radius:16px;padding:15px 16px;font-size:20px;font-weight:800;background:var(--paper);outline:none;transition:border-color .26s ease,box-shadow .26s ease,transform .34s cubic-bezier(.34,1.4,.64,1),background-color .26s ease}
+.ans:focus{border-color:var(--blue);box-shadow:0 6px 0 color-mix(in srgb,var(--blue) 55%,var(--tile)),0 0 0 5px color-mix(in srgb,var(--blue) 16%,transparent);transform:translateY(-2px)}
+.ans:active:not(:focus):not(:read-only){transform:translateY(2px)}
 .ans.ok{border-color:var(--green);color:var(--green-ink);background:var(--green-bg);animation:pop .5s var(--spring)}
 .ans.bad{border-color:var(--red);color:var(--red-ink);background:var(--red-bg);animation:shake .45s}
 .hint{color:var(--mut);font-size:14px;margin-top:8px}
@@ -818,13 +824,17 @@ html.tab .ccard{transition:transform .35s var(--ios),box-shadow .35s var(--ios),
 html.tab .ccard:active{scale:.97;transition-duration:.12s}
 html.tab .ccard.lift{translate:0 -8px;scale:1.03;box-shadow:0 2px 0 var(--line),0 28px 40px -20px rgba(70,50,25,.6)}
 html.tab .tile:active:not(:disabled){transition-duration:.08s}
-/* the card opening: it fills the screen, then lifts away like a box lid */
-.lid{position:fixed;inset:0;z-index:60;will-change:transform}
-.lid .lidcard{transform-origin:50% 50%}
-.lidbg{position:absolute;inset:0;transform-origin:0 0;background:color-mix(in srgb,var(--paper) 92%,var(--accent,var(--gold)));will-change:transform}
-.lid.up{box-shadow:0 34px 60px -12px rgba(40,30,20,.45)}
-.lid .lidcard{position:absolute;margin:0;animation:none!important;transform:none;box-shadow:none;border-color:transparent}
-.lid .lidcard::after{display:none}
+/* a subject opens like an envelope: the flap lifts, the letter slides out with the pet, then it becomes the page */
+.lid{position:fixed;inset:0;z-index:60;overflow:hidden}
+.lid>*{position:absolute;margin:0;will-change:transform,opacity}
+.e-flap{transform-origin:50% 100%;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(color-mix(in srgb,var(--accent) 40%,var(--paper2)),color-mix(in srgb,var(--accent) 22%,var(--paper2)))}
+.e-back{border-radius:6px;background:color-mix(in srgb,var(--accent) 34%,var(--paper2));box-shadow:0 18px 34px -20px rgba(60,40,20,.6)}
+.e-letter{left:0;top:0;width:100%;height:100%;transform-origin:0 0;background:color-mix(in srgb,var(--paper) 88%,#fff);border-radius:14px;overflow:hidden;box-shadow:0 0 0 3px var(--line2),0 -14px 40px rgba(60,40,20,.28)}
+.e-letter i{position:absolute;inset:0;opacity:0;background:linear-gradient(var(--sky),var(--sky2) 70%)}
+.e-pet{width:72px;height:76px}.e-pet svg{width:100%;height:100%;overflow:visible;margin:0;display:block}
+.lid .e-front{animation:none!important;transform:none;z-index:3;filter:none;opacity:1}
+html.opening .screen{animation:pageup .42s var(--ios) both!important}
+@keyframes pageup{from{transform:translateY(34px)}to{transform:none}}
 /* the quiz opens like an iPhone sheet */
 html.tab .quiz{animation:sheet .55s var(--ios) both}
 html.tab .quiz.again{animation:in-fwd .4s var(--ease) both}
@@ -1075,6 +1085,7 @@ function tapOn(c,out,noise,t,name){for(const[d,f,nf,len,v]of TAPS[name]){const a
  g.gain.setValueAtTime(v*.8,a);g.gain.exponentialRampToValueAtTime(.0004,a+len*.45);n.connect(bp);bp.connect(g);g.connect(out);n.start(a);n.stop(a+len);
  const o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.setValueAtTime(f*1.35,a);o.frequency.exponentialRampToValueAtTime(f,a+len*.35);
  og.gain.setValueAtTime(0,a);og.gain.linearRampToValueAtTime(v,a+.0015);og.gain.exponentialRampToValueAtTime(.0004,a+len);o.connect(og);og.connect(out);o.start(a);o.stop(a+len+.01)}}
+const OPENSND=fetch('sfx/open.mp3').then(r=>r.arrayBuffer());OPENSND.catch(()=>{});
 const SND={on:true,ctx:null,out:null,noise:null,last:-1,
  init(){if(this.ctx)return this.ctx;const c=this.ctx=new(window.AudioContext||window.webkitAudioContext)();
   const comp=c.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;const g=c.createGain();g.gain.value=.9;g.connect(comp);comp.connect(c.destination);this.out=g;
@@ -1091,8 +1102,8 @@ const SND={on:true,ctx:null,out:null,noise:null,last:-1,
  /* sound files made with the vintage sound engine (tools/make_sounds.py). Loaded once, after the first tap. */
  files:{},loading:false,
  load(){if(this.loading)return;this.loading=true;const c=this.ctx;
-  ['ok','spark','bonk','skip','tap','select','tick','glide','pop','paper','xp','stamp','fan3','fan5','fan10','win','tryagain','hoot','hoot2','grr','dizzy','whee','flap','hmph','squeak','chirp','boing']
-  .forEach(n=>fetch('sfx/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>c.decodeAudioData(b,ok,no))).then(buf=>{this.files[n]=buf}).catch(()=>{}))},
+  ['ok','spark','bonk','skip','tap','select','tick','glide','pop','paper','xp','stamp','fan3','fan5','fan10','win','tryagain','hoot','hoot2','grr','dizzy','whee','flap','hmph','squeak','chirp','boing','open']
+  .forEach(n=>(n==='open'?OPENSND:fetch('sfx/'+n+'.mp3').then(r=>r.arrayBuffer())).then(b=>new Promise((ok,no)=>c.decodeAudioData(b,ok,no))).then(buf=>{this.files[n]=buf}).catch(()=>{}))},
  file(n,{rate=1,gain=1,delay=0}={}){const b=this.files[n];if(!b)return false;const c=this.ctx,src=c.createBufferSource(),g=c.createGain();
   src.buffer=b;src.playbackRate.value=rate;g.gain.value=gain;src.connect(g);g.connect(this.out);src.start(c.currentTime+.005+delay);return true},
  fx(kind,x){const r=()=>.96+Math.random()*.08,F=(n,o)=>this.file(n,o);
@@ -1115,6 +1126,7 @@ const SND={on:true,ctx:null,out:null,noise:null,last:-1,
    case 'hoot':return F(Math.random()<.5?'hoot':'hoot2',{rate:r(),gain:.6});
    case 'grr':case 'dizzy':case 'whee':case 'flap':case 'hmph':return F(kind,{rate:r(),gain:.6});
    case 'squeak':return F('squeak',{rate:.9+Math.random()*.25,gain:.7});
+   case 'open':return F('open',{gain:.9});
    case 'boing':return F('boing',{rate:r(),gain:.6});
   }return false},
  tap(name){if(!this.on)return;try{const c=this.init();if(c.state==='suspended')c.resume();this.load();tapOn(c,this.out,this.noise,c.currentTime+.004,name)}catch(e){}},
@@ -1143,7 +1155,9 @@ const SND={on:true,ctx:null,out:null,noise:null,last:-1,
 const buzz=p=>{try{if(SND.on&&navigator.vibrate)navigator.vibrate(p)}catch(e){}};
 const xpTotal=()=>store.get('xp',0);
 function xpChip(){const c=$('#xpt');if(c){const v=xpTotal();c.textContent=v?v+' XP':''}}
+document.addEventListener('pointerdown',()=>{try{SND.init();SND.load()}catch(e){}},{once:true,capture:true});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,a,.rv-page');if(!b||b.disabled||b.dataset.go||b.dataset.open)return;
+ if(b.dataset.c&&isTab()&&!reduce.matches&&SND.files.open){SND.play('open');return}
  const g=TAPFOR.find(([,q])=>b.matches(q));SND.tap(g?g[0]:'other')},true);
 xpChip();
 
@@ -1167,7 +1181,7 @@ const DEPTH={home:0,class:1,quiz:2};let lastDepth=0,Q=null,C=null;
 function route(){const h=location.hash.replace(/^#\/?/,'').split('/');
  if(h[0]==='c'&&h[1]&&subjectBy(decodeURIComponent(h[1])))return{name:h[2]==='quiz'?'quiz':'class',folder:decodeURIComponent(h[1])};
  return{name:'home'}}
-function closeQuiz(){if(!Q)return;Q=null;HTM.classList.remove('qz');{const w=$('#contw');if(w&&C&&route().folder===C.s.folder)w.innerHTML=contHTML(C.s)}if(C&&route().name==='class')setTimeout(()=>{if(!Q&&C&&route().name==='class'&&route().folder===C.s.folder)critterStart(C.s)},600);const q=$('.quiz:not(.closing)');if(q){if(isTab()&&!reduce.matches){q.classList.add('closing');q.style.pointerEvents='none';q.animate([{transform:'none'},{transform:'translateY(100%)'}],{duration:420,easing:IOS,fill:'forwards'}).finished.then(()=>q.remove(),()=>q.remove())}else q.remove()}$('.confetti')?.remove();document.body.style.overflow=''}
+function closeQuiz(){if(!Q)return;Q=null;HTM.classList.remove('qz','kbup');{const w=$('#contw');if(w&&C&&route().folder===C.s.folder)w.innerHTML=contHTML(C.s)}if(C&&route().name==='class')setTimeout(()=>{if(!Q&&C&&route().name==='class'&&route().folder===C.s.folder)critterStart(C.s)},600);const q=$('.quiz:not(.closing)');if(q){if(isTab()&&!reduce.matches){q.classList.add('closing');q.style.pointerEvents='none';q.animate([{transform:'none'},{transform:'translateY(100%)'}],{duration:420,easing:IOS,fill:'forwards'}).finished.then(()=>q.remove(),()=>q.remove())}else q.remove()}$('.confetti')?.remove();document.body.style.overflow=''}
 function render(){
  const r=route();
  if(r.name!=='quiz')closeQuiz();
@@ -1313,13 +1327,14 @@ function startQuiz(pr,only,inPlace){
  q.addEventListener('click',onQuizClick);
  q.addEventListener('input',e=>{if(!Q||Q.cur.done)return;const it=Q.items[Q.i];
   if(e.target.id==='ans')Q.cur.given=e.target.value;
-  else if(e.target.classList.contains('en'))Q.cur.entries=$$('.en').map(x=>x.value);
+  else if(e.target.classList.contains('en')){Q.cur.entries=$$('.en').map(x=>x.value);e.target.parentNode.classList.toggle('has',!!e.target.value.trim())}
   else return;
   const any=it.k==='enum'?Q.cur.entries.some(v=>v.trim()):Q.cur.given.trim();const c=$('#chk'),was=c.disabled;c.disabled=!any;
   if(was&&!c.disabled){c.classList.remove('pulse');void c.offsetWidth;c.classList.add('pulse')}mood($('#qb .owl'),'think')});
  q.addEventListener('submit',e=>{e.preventDefault();if(Q&&!Q.cur.done&&Q.cur.given.trim())check()});
  q.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.classList.contains('en'))return;e.preventDefault();e.stopPropagation();
-  const ins=$$('.en'),k=ins.indexOf(e.target);if(k<ins.length-1)ins[k+1].focus();else if(!$('#chk').disabled)check()});
+  const ins=$$('.en'),k=ins.indexOf(e.target);if(k<ins.length-1)ins[k+1].focus({preventScroll:true});else if(!$('#chk').disabled)check()});
+ smoothBoxes(q);
  ask(true);
 }
 function pickOpts(t){
@@ -1357,6 +1372,27 @@ async function ask(first){
  if(newPart&&!first)SND.play('chirp');
  if(it.k==='id'||it.k==='enum')setTimeout(()=>{const a=$('#ans')||$('.en');if(a)a.focus({preventScroll:true})},first?400:80);
 }
+/* answer boxes: the phone's own jump to a tapped box is switched off, and we glide there instead.
+   When the keyboard opens, the quiz moves into the space above it, so the question and the buttons stay on screen. */
+const VV=window.visualViewport,kbOpen=()=>!!VV&&innerHeight-VV.height>120;
+function glideTo(el){const b=$('#qb');if(!b||!el)return;const R=b.getBoundingClientRect(),t=(el.closest('.enrow')||el).getBoundingClientRect(),next=el.closest('.enrow')?.nextElementSibling,
+  bottom=(next?next.getBoundingClientRect().bottom:t.bottom)+14,top=t.top-14;let d=0;if(bottom>R.bottom)d=bottom-R.bottom;if(top-d<R.top)d=top-R.top;if(Math.abs(d)<2)return;
+ if(reduce.matches){b.scrollTop+=d;return}
+ const from=b.scrollTop,to=Math.max(0,Math.min(b.scrollHeight-b.clientHeight,from+d)),t0=performance.now(),id=glideTo.id=(glideTo.id||0)+1;
+ (function step(n){if(id!==glideTo.id)return;const k=Math.min(1,(n-t0)/320),e=1-Math.pow(1-k,3);b.scrollTop=from+(to-from)*e;if(k<1)requestAnimationFrame(step)})(t0)}
+function fitKeyboard(){const q=$('.quiz:not(.closing)');if(!q||!VV)return;const open=kbOpen()&&Q&&!Q.over,f=$('#qf'),was=f&&f.getBoundingClientRect().top;
+ if(!open&&!q.style.paddingBottom)return;
+ HTM.classList.toggle('kbup',open);q.style.paddingTop=open?VV.offsetTop+'px':'';q.style.paddingBottom=open?Math.max(0,innerHeight-VV.offsetTop-VV.height)+'px':'';
+ if(f&&!reduce.matches){const d=was-f.getBoundingClientRect().top;if(Math.abs(d)>24)f.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:260,easing:IOS})}
+ const a=document.activeElement;if(open&&a&&a.classList.contains('ans'))glideTo(a)}
+if(VV){VV.addEventListener('resize',fitKeyboard);VV.addEventListener('scroll',fitKeyboard)}
+function smoothBoxes(q){let touch=false;
+ q.addEventListener('pointerdown',e=>{touch=e.pointerType!=='mouse'});
+ q.addEventListener('mousedown',e=>{const row=e.target.closest('.enrow'),a=e.target.closest('.ans')||(row&&row.querySelector('.ans'));if(!touch||!a||a.readOnly)return;
+  const here=document.activeElement===a;if(here&&(kbOpen()||a.value))return; // already typing here: let the phone place the cursor
+  e.preventDefault();if(here)a.blur();a.focus({preventScroll:true});const n=a.value.length;try{a.setSelectionRange(n,n)}catch(_){}});
+ q.addEventListener('click',e=>{if(touch&&e.target.closest('.enrow')&&!e.target.closest('.ans'))e.preventDefault()});
+ q.addEventListener('focusin',e=>{if(e.target.classList.contains('ans'))glideTo(e.target)})}
 function burst(el,color){if(reduce.matches)return;const r=el.getBoundingClientRect();
  for(let i=0;i<12;i++){const s=document.createElement('i');s.className='spark';const a=Math.PI*2*i/12+Math.random()*.4,d=50+Math.random()*50;
   s.style.cssText=`--x:${30+Math.random()*(r.width-60)}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d*.6}px;--c:${pick([color,'var(--gold)','var(--green)'])}`;el.appendChild(s);setTimeout(()=>s.remove(),800)}}
@@ -1734,27 +1770,34 @@ addEventListener('scroll',onScroll,{passive:true,capture:true});addEventListener
 document.documentElement.classList.toggle('tab',isTab());
 
 function unbox(card,s,go){
- if(card.dataset.open)return;card.dataset.open=1;
- const r=card.getBoundingClientRect(),W=innerWidth,H=innerHeight;
- const lid=document.createElement('div');lid.className='lid';lid.style.setProperty('--accent',s.color||'#c49a43');
- const bg=document.createElement('i');bg.className='lidbg';bg.style.opacity='0';
- const cl=card.cloneNode(true);cl.className='ccard paper lidcard';cl.removeAttribute('data-c');cl.querySelector('.kbd')?.remove();
- Object.assign(cl.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
- lid.append(bg,cl);document.body.appendChild(lid);card.style.visibility='hidden';
- const dx=W/2-(r.left+r.width/2),dy=H/2-(r.top+r.height/2),k=Math.min(1.16,W*.86/r.width),at=`translate(${dx}px,${dy}px)`;
+ if(card.dataset.open)return;card.dataset.open=1;if(s.weeks.length)loadClass(s).catch(()=>{});
+ const r=card.getBoundingClientRect(),W=innerWidth,H=innerHeight,w=card.offsetWidth,h=card.offsetHeight,x=r.left+(r.width-w)/2,y=r.top+(r.height-h)/2,fh=Math.min(72,w*.2);
+ const E=(c,st,html='')=>{const e=document.createElement('div');e.className=c;Object.assign(e.style,st);e.innerHTML=html;return e},px=v=>v+'px';
+ const lid=E('lid env',{});lid.style.setProperty('--accent',s.color||'#c49a43');
+ const box={left:px(x),top:px(y),width:px(w),height:px(h)};
+ const flap=E('e-flap',{left:px(x),top:px(y-fh),width:px(w),height:px(fh)}),back=E('e-back',box);
+ /* the letter is as big as the screen and starts scaled down inside the envelope, so growing it stays smooth */
+ const lw=w-24,lh=h-14,sx=lw/W,sy=lh/H,at=(dy,a=sx,b=sy,dx=x+12)=>`translate(${dx}px,${dy}px) scale(${a},${b})`;
+ const letter=E('e-letter',{},'<i></i>'),pet=E('e-pet',{left:px(x+w/2-36),top:px(y-46)},palHead(s));
+ const front=card.cloneNode(true);front.className='ccard paper e-front'+(s.weeks.length?'':' none');front.removeAttribute('data-c');front.querySelector('.kbd')?.remove();Object.assign(front.style,box);
+ lid.append(flap,back,pet,letter,front);document.body.appendChild(lid);card.style.visibility='hidden';
  let over=false;const done=()=>{if(over)return;over=true;lid.remove();card.style.visibility=''};
- 
- lid.animate([{backgroundColor:'rgba(40,30,20,0)'},{backgroundColor:'rgba(40,30,20,.3)'}],{duration:340,fill:'forwards'});
- cl.animate([{transform:'none',boxShadow:'0 0 0 rgba(0,0,0,0)'},{transform:`${at} scale(${k})`,boxShadow:'0 30px 60px -20px rgba(40,30,20,.6)'}],{duration:340,easing:IOS,fill:'forwards'}).finished
- .then(()=>cl.animate([{transform:`${at} scale(${k})`},{transform:`${at} scale(${k*.94},${k*.9})`}],{duration:110,easing:'ease-in',fill:'forwards'}).finished)
- .then(()=>{const w=r.width*k,h=r.height*k,x0=W/2-w/2,y0=H/2-h/2;bg.style.opacity='1';
-  cl.animate([{transform:`${at} scale(${k*.94},${k*.9})`,opacity:1},{transform:`${at} scale(${k*1.45})`,opacity:0}],{duration:280,easing:'ease-out',fill:'forwards'});
-  return bg.animate([{transform:`translate(${x0}px,${y0}px) scale(${w/W},${h/H})`,borderRadius:'12px'},{transform:'none',borderRadius:'0px'}],{duration:300,easing:'cubic-bezier(.2,.9,.3,1.04)',fill:'forwards'}).finished})
- .then(()=>{go();requestAnimationFrame(()=>requestAnimationFrame(()=>{lid.style.pointerEvents='none';lid.animate([{opacity:1},{opacity:0}],{duration:280,easing:'ease-out',fill:'forwards'}).finished.then(done,done)}))})
+ const A=(e,k,duration,delay=0,easing='ease-out')=>e.animate(k,{duration,delay,easing,fill:'both'});
+ const up=y-lh*.5,soft='cubic-bezier(.34,1.45,.64,1)';
+ A(front,[{transform:'none'},{transform:'scale(.985,.965)',offset:.35},{transform:'none'}],150);
+ A(flap,[{transform:'scaleY(0)'},{transform:'scaleY(1)'}],170,20,soft);
+ A(pet,[{transform:'translateY(60px) scale(.7)'},{transform:`translateY(${-lh*.5+3}px) scale(1.2)`}],240,80,soft);
+ A(pet,[{opacity:1},{opacity:0}],110,330);
+ A(letter,[{transform:at(y+10)},{transform:at(up)}],210,90,'cubic-bezier(.3,1.2,.5,1)').finished
+ .then(()=>{const d=230,ez='cubic-bezier(.3,.8,.25,1)';
+  [front,back,flap].forEach(e=>A(e,[{translate:'0 0',opacity:1},{translate:'0 70px',opacity:0}],170,0,'ease-in'));
+  letter.style.zIndex=5;A(letter.firstChild,[{opacity:0},{opacity:1}],150,80);return A(letter,[{transform:at(up),borderRadius:'14px'},{transform:'none',borderRadius:'0px'}],d,0,ez).finished})
+ .then(()=>{HTM.classList.add('opening');go();setTimeout(()=>HTM.classList.remove('opening'),700);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{lid.style.pointerEvents='none';A(lid,[{opacity:1},{opacity:0}],200).finished.then(done,done)}))})
  .catch(()=>{go();done()});
- setTimeout(()=>{if(lid.isConnected){done()}},3000)}
+ setTimeout(()=>{if(lid.isConnected)done()},3000)}
 
-/* no edge swipe: the page never slides sideways (Lee's choice, Dec 15) */
+/* no edge swipe: the page never slides sideways */
 
 /* keyboard: hints appear once a key is pressed, and go away when you touch the screen */
 addEventListener('pointerdown',e=>{if(e.pointerType==='touch')document.documentElement.classList.remove('kb')},{passive:true});
@@ -1795,7 +1838,7 @@ function ntSheet(){const a=document.createElement('div');a.className='ask nt';a.
  const draw=(msg='')=>{const n=ntState();let body;
   if(!can||(isIOS&&!standalone))body=isIOS?`<p>On iPhone and iPad, notifications only work from the Home Screen app.</p><ol><li>Open this page in Safari.</li><li>Tap Share, then Add to Home Screen.</li><li>Open Study Guide from your Home Screen and come back here.</li></ol>`:`<p>This browser can't show notifications. Try Chrome on Android, or add the app to your Home Screen on iPhone.</p>`;
   else if(Notification.permission==='denied')body=`<p>Notifications are blocked for Study Guide. Open your phone's Settings, then Notifications, then Study Guide, and allow them. Then come back here.</p>`;
-  else body=`<label class="ntn">What should the owl call you?<input class="ans" id="ntnick" maxlength="18" placeholder="Nickname" autocomplete="off" value="${esc(n.nick)}"></label>
+  else body=`<label class="ntn">What should the owl call you?<input class="ans" id="ntnick" maxlength="18" placeholder="Nickname (optional)" autocomplete="off" value="${esc(n.nick)}"></label>
    <div class="ntl">${NTK.map(([k,t,d])=>`<button role="switch" aria-checked="${!!n[k]}" data-nt-k="${k}"><span><b>${t}</b><small>${k==='class'?d+'. For '+esc(NT.cfg.section)+'.':d}</small></span><i></i></button>`).join('')}</div>`;
   const ok=body.includes('ntnick');
   a.innerHTML=`<div class="ask-card paper"><h3>Notifications</h3>${body}<p class="ntm" role="status">${msg}</p><div class="ask-b">${ok?`<button class="btn" id="nton">${n.on?'Save':'Turn on'}</button>`:''}<button class="btn ghost" id="ntx">${ok&&n.on?'Turn off':'Close'}</button></div>${ok&&n.on?'<button class="ntc" id="ntc">Close</button>':''}</div>`};
