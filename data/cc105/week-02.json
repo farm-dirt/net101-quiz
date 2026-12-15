@@ -165,5 +165,120 @@
  "groupNotes": {
   "func": "The four functions of management are Planning, Organizing, Leading and Controlling.",
   "hist": "The three historical foundations are Classical, Behavioral and Modern."
- }
+ },
+ "enum": [
+  {
+   "id": "e-func",
+   "prompt": "List the 4 functions of management.",
+   "items": [
+    "Planning",
+    "Organizing",
+    "Leading",
+    "Controlling"
+   ]
+  },
+  {
+   "id": "e-hist",
+   "prompt": "List the 3 historical foundations of management.",
+   "items": [
+    "Classical",
+    "Behavioral",
+    "Modern"
+   ]
+  },
+  {
+   "id": "e-gen",
+   "prompt": "List the 4 forces of the general environment.",
+   "items": [
+    "Economic",
+    "Legal",
+    "Technological",
+    "Socio-cultural"
+   ],
+   "accept": {
+    "Socio-cultural": [
+     "sociocultural",
+     "social",
+     "socio cultural"
+    ]
+   }
+  },
+  {
+   "id": "e-task",
+   "prompt": "List the 4 parts of the task environment.",
+   "items": [
+    "Customers",
+    "Suppliers",
+    "Competitors",
+    "Regulators"
+   ]
+  },
+  {
+   "id": "e-env",
+   "prompt": "Give the 2 types of environment.",
+   "items": [
+    "General environment",
+    "Task environment"
+   ],
+   "accept": {
+    "General environment": [
+     "general"
+    ],
+    "Task environment": [
+     "task"
+    ]
+   }
+  },
+  {
+   "id": "e-it",
+   "prompt": "List the 4 IT issues.",
+   "items": [
+    "Cost",
+    "Security",
+    "Strategic alignment",
+    "User adoption"
+   ]
+  },
+  {
+   "id": "e-jd",
+   "prompt": "Job design defines 3 things. List them.",
+   "items": [
+    "Tasks",
+    "Responsibilities",
+    "Relationships"
+   ]
+  },
+  {
+   "id": "e-classical",
+   "prompt": "Classical management covers 2 ideas. Give both.",
+   "items": [
+    "Scientific management",
+    "Administrative principles"
+   ]
+  },
+  {
+   "id": "e-modern",
+   "prompt": "Modern management covers 3 approaches. List them.",
+   "items": [
+    "Systems thinking",
+    "Contingency",
+    "Information-age approaches"
+   ],
+   "accept": {
+    "Information-age approaches": [
+     "information age",
+     "information-age"
+    ]
+   }
+  },
+  {
+   "id": "e-sr",
+   "prompt": "Social responsibility considers effects on 3 groups. List them.",
+   "items": [
+    "Employees",
+    "Community",
+    "Environment"
+   ]
+  }
+ ]
 }

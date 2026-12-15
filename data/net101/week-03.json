@@ -147,5 +147,82 @@
  "pairs": {
   "t30|t31": "Straight-through connects different device types, like computer to switch. Crossover connects similar device types, like switch to switch, and crosses the transmit and receive pairs."
  },
- "groupNotes": {}
+ "groupNotes": {},
+ "enum": [
+  {
+   "id": "e-ptfeat",
+   "prompt": "List the 3 Packet Tracer features.",
+   "items": [
+    "Drag and drop",
+    "CLI and GUI",
+    "Activities"
+   ],
+   "accept": {
+    "CLI and GUI": [
+     "cli",
+     "gui",
+     "cli gui"
+    ]
+   }
+  },
+  {
+   "id": "e-ptuse",
+   "prompt": "List the 3 uses of Packet Tracer.",
+   "items": [
+    "Education",
+    "Certification prep",
+    "Design"
+   ],
+   "accept": {
+    "Certification prep": [
+     "certification",
+     "ccna"
+    ]
+   }
+  },
+  {
+   "id": "e-cable",
+   "prompt": "Give the 2 types of Ethernet cables from Week 3.",
+   "items": [
+    "Straight-through",
+    "Crossover"
+   ],
+   "accept": {
+    "Straight-through": [
+     "straight through cable",
+     "straight-through cable",
+     "straight"
+    ],
+    "Crossover": [
+     "crossover cable",
+     "cross over",
+     "cross-over"
+    ]
+   }
+  },
+  {
+   "id": "e-std",
+   "prompt": "Give the 2 wiring standards used on Ethernet cables.",
+   "items": [
+    "T568A",
+    "T568B"
+   ]
+  },
+  {
+   "id": "e-vdev",
+   "prompt": "List the 4 virtual devices you place on the Packet Tracer workspace.",
+   "items": [
+    "Routers",
+    "Switches",
+    "PCs",
+    "Servers"
+   ],
+   "accept": {
+    "PCs": [
+     "computers",
+     "pc"
+    ]
+   }
+  }
+ ]
 }

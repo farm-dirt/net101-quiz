@@ -93,13 +93,26 @@ for s in cfg["subjects"]:
                 json.dump(d, f, ensure_ascii=False, indent=1)
                 f.write("\n")
             notes.append(f"{path}: sorted the pair names")
+        enum_pts = 0
+        for i, e in enumerate(d.get("enum") or []):
+            ew = f"{where} enum {i + 1}"
+            if not isinstance(e.get("id"), str) or not e.get("prompt") or not isinstance(e.get("items"), list) or len(e["items"]) < 2:
+                problems.append(f"{ew}: needs 'id', 'prompt' and at least 2 'items'")
+                continue
+            if e["id"] in ids:
+                problems.append(f"{ew}: id '{e['id']}' is already used in {ids[e['id']]}")
+            ids[e["id"]] = path
+            for k in (e.get("accept") or {}):
+                if k not in e["items"]:
+                    problems.append(f"{ew}: accept key '{k}' is not one of its items")
+            enum_pts += len(e["items"])
         weeks.append({"week": wk, "title": d.get("title", ""), "file": path,
-                      "count": len(terms), "source": d.get("source", "")})
+                      "count": len(terms), "enum": enum_pts, "source": d.get("source", "")})
     weeks.sort(key=lambda w: w["week"] if isinstance(w["week"], int) else 0)
     seen = [w["week"] for w in weeks]
     if len(seen) != len(set(seen)):
         problems.append(f"{s['code']}: two files have the same week number")
-    index["subjects"].append({k: s.get(k, "") for k in ("code", "name", "teacher", "color", "folder")} | {"weeks": weeks})
+    index["subjects"].append({k: s.get(k, "") for k in ("code", "name", "teacher", "color", "folder")} | ({"quiz": s["quiz"]} if s.get("quiz") else {}) | {"weeks": weeks})
 
 if problems:
     print("Nothing was built. Fix these first:")

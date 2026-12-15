@@ -7,12 +7,30 @@
    "teacher": "A. Diego",
    "color": "#e8710a",
    "folder": "net101",
+   "quiz": {
+    "name": "Long quiz",
+    "parts": [
+     [
+      "enum",
+      20
+     ],
+     [
+      "tf",
+      10
+     ],
+     [
+      "id",
+      30
+     ]
+    ]
+   },
    "weeks": [
     {
      "week": 2,
      "title": "Networking terms, types and topologies",
      "file": "data/net101/week-02.json",
      "count": 25,
+     "enum": 33,
      "source": "NET101 Week 2 & 3 Reviewer (Slide Order)"
     },
     {
@@ -20,6 +38,7 @@
      "title": "Introduction to Cisco Packet Tracer",
      "file": "data/net101/week-03.json",
      "count": 13,
+     "enum": 14,
      "source": "NET101 Week 2 & 3 Reviewer (Slide Order)"
     }
    ]
@@ -30,12 +49,30 @@
    "teacher": "A. Diego",
    "color": "#1967d2",
    "folder": "cc105",
+   "quiz": {
+    "name": "Long quiz",
+    "parts": [
+     [
+      "enum",
+      20
+     ],
+     [
+      "tf",
+      10
+     ],
+     [
+      "id",
+      30
+     ]
+    ]
+   },
    "weeks": [
     {
      "week": 1,
      "title": "Course orientation and syllabus",
      "file": "data/cc105/week-01.json",
      "count": 12,
+     "enum": 18,
      "source": "CC105 Week 1 & 2 Reviewer"
     },
     {
@@ -43,6 +80,7 @@
      "title": "Fundamentals of management and business",
      "file": "data/cc105/week-02.json",
      "count": 18,
+     "enum": 32,
      "source": "CC105 Week 1 & 2 Reviewer"
     }
    ]
@@ -67,6 +105,7 @@
      "title": "Intellectual revolutions and S&T in the Philippines",
      "file": "data/gec-sts/week-02.json",
      "count": 60,
+     "enum": 0,
      "source": "STS Week 2 Reviewer"
     }
    ]

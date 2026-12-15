@@ -253,5 +253,135 @@
  },
  "groupNotes": {
   "area": "Coverage is the main difference between network types."
- }
+ },
+ "enum": [
+  {
+   "id": "e-area",
+   "prompt": "List the 5 types of networks by coverage area.",
+   "items": [
+    "PAN",
+    "LAN",
+    "CAN",
+    "MAN",
+    "WAN"
+   ]
+  },
+  {
+   "id": "e-proto",
+   "prompt": "List the 4 protocols from Week 2.",
+   "items": [
+    "HTTP",
+    "HTTPS",
+    "TCP",
+    "IP"
+   ]
+  },
+  {
+   "id": "e-topo",
+   "prompt": "List the 5 network topologies (layouts).",
+   "items": [
+    "Star",
+    "Bus",
+    "Ring",
+    "Mesh",
+    "Hybrid"
+   ]
+  },
+  {
+   "id": "e-topotype",
+   "prompt": "Give the 2 types of network topology.",
+   "items": [
+    "Physical",
+    "Logical"
+   ]
+  },
+  {
+   "id": "e-packet",
+   "prompt": "Give the 2 parts of a packet.",
+   "items": [
+    "Header",
+    "Payload"
+   ]
+  },
+  {
+   "id": "e-links",
+   "prompt": "Links between nodes come in 2 kinds. Give both.",
+   "items": [
+    "Physical cables",
+    "Wireless connections"
+   ],
+   "accept": {
+    "Physical cables": [
+     "cable",
+     "cables",
+     "physical",
+     "wired",
+     "ethernet cable",
+     "ethernet"
+    ],
+    "Wireless connections": [
+     "wireless",
+     "wifi",
+     "wi-fi"
+    ]
+   }
+  },
+  {
+   "id": "e-host",
+   "prompt": "Give 4 examples of hosts.",
+   "items": [
+    "PC",
+    "Laptop",
+    "Server",
+    "Smartphone"
+   ],
+   "accept": {
+    "PC": [
+     "computer"
+    ],
+    "Smartphone": [
+     "phone",
+     "cellphone",
+     "mobile phone"
+    ]
+   }
+  },
+  {
+   "id": "e-node",
+   "prompt": "Give 5 examples of nodes.",
+   "items": [
+    "Computers",
+    "Printers",
+    "Routers",
+    "Switches",
+    "Servers"
+   ],
+   "accept": {
+    "Computers": [
+     "pc",
+     "pcs"
+    ]
+   }
+  },
+  {
+   "id": "e-protorules",
+   "prompt": "A protocol's rules govern 4 things. List them.",
+   "items": [
+    "Formatting",
+    "Addressing",
+    "Sending data",
+    "Receiving data"
+   ],
+   "accept": {
+    "Sending data": [
+     "sending",
+     "send"
+    ],
+    "Receiving data": [
+     "receiving",
+     "receive"
+    ]
+   }
+  }
+ ]
 }

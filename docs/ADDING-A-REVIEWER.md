@@ -82,6 +82,31 @@ What each field means:
 - `img` (optional): pictures. Save them under `img/<folder>/`.
 - `pairs` (optional): the two ids joined with `|`. Order does not matter; the build sorts them.
 
+### Enumeration lists (`enum`)
+
+NET101 and CC105 (both A. Diego) use this long quiz format: **20 enumeration, 10 true or false and
+30 identification**. True or false questions are made by the app from the terms. Enumeration needs
+lists, so every week file for these classes should also get an `enum` list built only from lists that
+the reviewer itself has (types, parts, examples, functions, steps):
+
+```json
+ "enum": [
+  {"id": "e-area", "prompt": "List the 5 types of networks by coverage area.",
+   "items": ["PAN", "LAN", "CAN", "MAN", "WAN"]},
+  {"id": "e-rta", "prompt": "What does RTA stand for? Give the 3 words in order.",
+   "items": ["Receive", "Think", "Answer"], "ordered": true,
+   "accept": {"Receive": ["recieve"]}}
+ ]
+```
+
+- `id`: unique in the class, like term ids. Start it with `e-`.
+- `items`: each one is one point. Aim for at least 20 points per class so a full long quiz fits.
+- `ordered` (optional): `true` when the order matters.
+- `accept` (optional): other spellings for an item; the key must be one of the `items`.
+
+A class gets the "Long quiz" button when `data/subjects.json` gives it a `quiz` entry:
+`"quiz": {"name": "Long quiz", "parts": [["enum", 20], ["tf", 10], ["id", 30]]}`.
+
 ## 3. Add the class (only for a new class)
 
 The seven classes are listed in `data/subjects.json` with code, name, teacher, color and folder.

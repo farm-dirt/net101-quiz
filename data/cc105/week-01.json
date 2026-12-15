@@ -137,5 +137,72 @@
  },
  "groupNotes": {
   "outputs": "Prelim is Business Process Management, Midterm is Project Planning and Development, and Finals is a DBMS-backed web application."
- }
+ },
+ "enum": [
+  {
+   "id": "e-is",
+   "prompt": "List the 4 parts of an information system.",
+   "items": [
+    "People",
+    "Data",
+    "Processes",
+    "Technology"
+   ]
+  },
+  {
+   "id": "e-rta",
+   "prompt": "What does RTA stand for? Give the 3 words in order.",
+   "items": [
+    "Receive",
+    "Think",
+    "Answer"
+   ],
+   "ordered": true
+  },
+  {
+   "id": "e-outputs",
+   "prompt": "Give the term outputs of Prelim, Midterm and Finals, in order.",
+   "items": [
+    "Business Process Management",
+    "Project Planning and Development",
+    "DBMS-backed web application"
+   ],
+   "accept": {
+    "Business Process Management": [
+     "bpm"
+    ],
+    "DBMS-backed web application": [
+     "dbms web application",
+     "web application",
+     "dbms backed web app"
+    ]
+   },
+   "ordered": true
+  },
+  {
+   "id": "e-bpm",
+   "prompt": "The Prelim output covers 2 things. Give both.",
+   "items": [
+    "Risk assessment",
+    "IRM policy"
+   ],
+   "accept": {
+    "IRM policy": [
+     "irm"
+    ]
+   }
+  },
+  {
+   "id": "e-co1",
+   "prompt": "CO1 analyzes a database for 6 things. List them.",
+   "items": [
+    "Quality",
+    "Reliability",
+    "Scalability",
+    "Efficiency",
+    "Effectiveness",
+    "Security"
+   ]
+  }
+ ]
 }
