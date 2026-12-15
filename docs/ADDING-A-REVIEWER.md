@@ -145,3 +145,20 @@ questions, including one wrong answer, to see the "Why it's wrong" and "The diff
 2. Run `python3 tools/build.py`. It draws each PDF page into a picture once (it needs `pdftoppm`, from poppler) and lists the reviewer in `data/index.json`, so the app can show it offline.
 3. If a newer reviewer replaces an older one for the same weeks, delete the old PDF and its folder of pictures, then build again.
 4. Never put a student's real name in any file here. The repo is public.
+
+## The daily Drive check
+
+Once a day the app is brought in line with the reviewer folder in Google Drive, whoever put the files there.
+
+1. List the folder (PDFs directly in it, not the QUIZ folder) and save title, modifiedTime and fileSize of each file as `list.json`, outside the repo.
+2. Run `python3 tools/drive_sync.py check list.json`. It prints what is `NEW` or `CHANGED` and the file name to use. If it says `0 to do`, stop.
+3. For each one, download the PDF from Drive to the path it prints, then read the whole PDF.
+   - **NEW**: make the week file or files as described above: terms, pairs, pictures and, for NET101 and CC105, `enum` lists. A PDF that covers two weeks makes two week files.
+   - **CHANGED**: make the week match the PDF. Add new terms, fix changed ones, and take out terms and lists the PDF no longer has.
+     **Keep the `id` of every term that stays**, because students' saved mistakes use it.
+   - If a new PDF covers weeks that an older PDF in the app also covers, the newer one replaces it: delete the old PDF and its folder of pictures.
+4. Before pushing, search the PDF's text and properties for the student's real name. The repo is public. If it is there, do not push that file.
+5. Run `python3 tools/build.py`, then `python3 tools/drive_sync.py mark list.json`. Compare every term with the PDF once more.
+6. Commit everything, with `tools/drive-sync.json`, and push to `main`. If one file cannot be done, push the others and say which one was left out; it will show up again the next day.
+
+A file that is gone from Drive stays in the app. Only mention it.
