@@ -17,13 +17,21 @@ const owl=`
 <path d="M46 55 L54 55 L50 61.5 Z" fill="${D}"/>
 <path d="M41 68 q3 3.2 6 0 M47 68 q3 3.2 6 0 M53 68 q3 3.2 6 0 M44 75 q3 3.2 6 0 M50 75 q3 3.2 6 0" stroke="${D}" stroke-width="2.8" fill="none" stroke-linecap="round"/>
 <path d="M27 56 q-2 14 6 24 M73 56 q2 14 -6 24" stroke="${D}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-const page=(scale)=>`<html style="background:#2a211a"><body style="margin:0;background:#2a211a"><svg id="i" style="display:block" width="512" height="512" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+const page=(scale,mono)=>mono?`<html><body style="margin:0;background:transparent"><svg id="i" style="display:block" width="512" height="512" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g transform="translate(50 52) scale(${scale}) translate(-50 -50)">${owl.replaceAll(C,'#ffffff').replaceAll(D,'#000000')}</g></svg></body></html>`:`<html style="background:#2a211a"><body style="margin:0;background:#2a211a"><svg id="i" style="display:block" width="512" height="512" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
 <defs><radialGradient id="bg" cx="50%" cy="32%" r="80%"><stop offset="0" stop-color="#5b4836"/><stop offset=".65" stop-color="#3a2f24"/><stop offset="1" stop-color="#2a211a"/></radialGradient></defs>
 <rect x="-2" y="-2" width="104" height="104" fill="url(#bg)"/>
 <g transform="translate(50 52) scale(${scale}) translate(-50 -50)">${owl}</g></svg></body></html>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:512,height:512}});
- const out=[['icon-512.png',512,.92],['icon-192.png',192,.92],['apple-touch-icon.png',180,.92],['favicon-32.png',32,1.05],['icon-maskable-512.png',512,.7]];
- for(const[n,sz,sc]of out){await p.setContent(page(sc));const buf=await p.locator('#i').screenshot();
-  const q=await b.newPage({viewport:{width:sz,height:sz}});await q.setContent(`<body style="margin:0"><img src="data:image/png;base64,${buf.toString('base64')}" style="width:${sz}px;height:${sz}px;display:block">`);
-  await q.screenshot({path:path.join(root,'icons',n)});await q.close()}
+ // name, size in pixels, owl size, monochrome (white owl on clear, for Android themed icons)
+ const out=[['icon-512.png',512,.92],['icon-384.png',384,.92],['icon-256.png',256,.92],['icon-192.png',192,.92],['icon-144.png',144,.92],['icon-128.png',128,.92],['icon-96.png',96,.92],['icon-72.png',72,.95],['icon-48.png',48,1],
+  ['apple-touch-icon.png',180,.92],['apple-touch-icon-167.png',167,.92],['apple-touch-icon-152.png',152,.92],['apple-touch-icon-120.png',120,.92],
+  ['favicon-32.png',32,1.05],['favicon-16.png',16,1.1],['icon-maskable-512.png',512,.7],['icon-maskable-192.png',192,.7],['icon-monochrome-512.png',512,.7,true]];
+ for(const[n,sz,sc,mono]of out){await p.setContent(page(sc,mono));const buf=await p.locator('#i').screenshot({omitBackground:!!mono});
+  const q=await b.newPage({viewport:{width:sz,height:sz}});await q.setContent(`<body style="margin:0;background:transparent"><img src="data:image/png;base64,${buf.toString('base64')}" style="width:${sz}px;height:${sz}px;display:block">`);
+  await q.screenshot({path:path.join(root,'icons',n),omitBackground:!!mono});await q.close()}
  await b.close();console.log('icons done')})();
+// Android themed icon: keep only the light owl shape, with the dark marks cut out.
+process.on('beforeExit',()=>{if(globalThis._monoDone)return;globalThis._monoDone=1;require('child_process').execSync(`python3 -c "
+from PIL import Image,ImageChops
+im=Image.open('icons/icon-monochrome-512.png').convert('RGBA');r,g,b,a=im.split()
+out=Image.new('RGBA',im.size,(255,255,255,0));out.putalpha(ImageChops.multiply(a,r));out.save('icons/icon-monochrome-512.png')"`,{cwd:root})});

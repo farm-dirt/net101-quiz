@@ -1,17 +1,168 @@
 {
-  "name": "Study Guide",
-  "short_name": "Study Guide",
-  "description": "Practice quizzes for every class, week by week. Works offline.",
-  "start_url": "./",
-  "scope": "./",
-  "id": "./",
-  "display": "standalone",
-  "orientation": "any",
-  "background_color": "#33291f",
-  "theme_color": "#f4ecd9",
-  "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
-  ]
+ "name": "Study Guide",
+ "short_name": "Study Guide",
+ "description": "Practice quizzes and reviewers for every class, week by week. Works offline.",
+ "start_url": "./",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#f6eedb",
+ "theme_color": "#d8e0dc",
+ "icons": [
+  {
+   "src": "icons/icon-48.png",
+   "sizes": "48x48",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-72.png",
+   "sizes": "72x72",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-96.png",
+   "sizes": "96x96",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-128.png",
+   "sizes": "128x128",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-144.png",
+   "sizes": "144x144",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-256.png",
+   "sizes": "256x256",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-384.png",
+   "sizes": "384x384",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icons/icon-monochrome-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "monochrome"
+  }
+ ],
+ "lang": "en",
+ "dir": "ltr",
+ "categories": [
+  "education",
+  "productivity"
+ ],
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "prefer_related_applications": false,
+ "shortcuts": [
+  {
+   "name": "NET101",
+   "short_name": "NET101",
+   "description": "Networking 1 practice",
+   "url": "./#/c/net101",
+   "icons": [
+    {
+     "src": "icons/icon-96.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "CC105",
+   "short_name": "CC105",
+   "description": "Information Management practice",
+   "url": "./#/c/cc105",
+   "icons": [
+    {
+     "src": "icons/icon-96.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "GEC-STS",
+   "short_name": "STS",
+   "description": "Science, Technology and Society practice",
+   "url": "./#/c/gec-sts",
+   "icons": [
+    {
+     "src": "icons/icon-96.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "icons/screens/phone-home.png",
+   "sizes": "780x1688",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Your classes and daily streak"
+  },
+  {
+   "src": "icons/screens/phone-class.png",
+   "sizes": "780x1688",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Pick the week and question type"
+  },
+  {
+   "src": "icons/screens/tablet-home.png",
+   "sizes": "2360x1640",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "Study Guide on a tablet"
+  },
+  {
+   "src": "icons/screens/tablet-class.png",
+   "sizes": "2360x1640",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "Class page with the reviewer"
+  }
+ ]
 }
