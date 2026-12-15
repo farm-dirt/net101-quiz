@@ -1,7 +1,7 @@
 # Study Guide
 
 Practice quizzes for every class, week by week, built from the class reviewers.
-Each class has a card. Inside, pick one week or all weeks, then multiple choice or identification.
+Each class has a card. Inside, pick one week or all weeks, then one question type or a shuffled mix of several.
 Wrong answers explain why they are wrong and how the two terms differ.
 
 It is a Progressive Web App: open it once, add it to the home screen, and it works without internet.
