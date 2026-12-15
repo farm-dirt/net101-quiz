@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Practice quizzes for every class, week by week. Works offline.">
+<meta name="theme-color" content="#d8e0dc" media="(min-width: 740px) and (prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f282f" media="(min-width: 740px) and (prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f4ecd9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#262e35" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
@@ -443,12 +445,78 @@ button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulati
  .hero .owl{width:160px}
 }
 @media (min-width:1000px) and (min-height:600px){.opts{grid-template-columns:1fr 1fr}.qin{max-width:820px}}
-@media (prefers-reduced-motion:reduce){.mile .rays{display:none}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}.confetti{display:none}}
+
+/* ================= iPad only (740px and wider). The phone layout above is unchanged. ================= */
+:root{--ios:cubic-bezier(.32,.72,0,1)}
+.boot,.kbd,.bk{display:none}
+@media (min-width:740px){
+ /* the opening screen: an app icon on paper, lifted away like a box lid */
+ .boot{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:20px;background:var(--paper) url(img/ui/grain.png);box-shadow:0 30px 60px -10px rgba(40,30,20,.35)}
+ .boot img{width:136px;height:136px;border-radius:31px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 18px 40px -16px rgba(60,40,20,.55);animation:bootin .7s var(--ios) both}
+ .boot p{font-family:Fell,Georgia,serif;font-size:36px;color:var(--ink);animation:bootin .7s var(--ios) .08s both}
+}
+@keyframes bootin{from{opacity:0;transform:translateY(14px) scale(.94)}}
+html.tab{background:var(--sky);-webkit-font-smoothing:antialiased}
+/* the hills stay put on screen, so there is never blank paper when you scroll or bounce */
+html.tab body{background:none}
+html.tab body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--land) center bottom/max(100%,1180px) auto no-repeat,linear-gradient(var(--sky),var(--sky2) 70%)}
+html.tab #offnote{display:none!important}
+html.tab button,html.tab .ccard{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html.tab img{-webkit-user-drag:none}
+/* iPhone-style top bar: see-through at the top, frosted paper with a small title once you scroll */
+html.tab .bar{position:fixed;left:0;right:0;top:0;background:transparent;border-bottom:0;min-height:0;padding-top:calc(var(--safe-t) + 8px);padding-bottom:8px}
+html.tab .bar::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--paper) 74%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(20px);backdrop-filter:saturate(1.5) blur(20px);border-bottom:1px solid color-mix(in srgb,var(--line2) 70%,transparent);opacity:0;transition:opacity .28s var(--ios)}
+html.tab .bar.solid::before{opacity:1}
+html.tab #title{visibility:visible!important;position:absolute;left:160px;right:160px;bottom:12px;text-align:center;font-size:21px;padding:0;opacity:0;transform:translateY(8px);transition:opacity .22s,transform .35s var(--ios);pointer-events:none}
+html.tab .bar.titled #title{opacity:1;transform:none}
+html.tab .bar{justify-content:flex-end}
+html.tab #back{margin-right:auto}
+html.tab #back{width:auto;height:44px;padding:0 14px 0 6px;border-radius:99px;gap:2px;display:flex;color:var(--blue-ink);font-weight:800;font-size:17px}
+html.tab #back .bk{display:inline}
+html.tab #back svg{width:26px;height:26px}
+html.tab .screen{will-change:auto;padding-top:calc(var(--safe-t) + 72px);animation:tin .5s var(--ios) both}
+html.tab .screen.back{animation-name:tback}
+@keyframes tin{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}
+@keyframes tback{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+html.tab .wordmark,html.tab .banner h2{transform-origin:0 100%;transition:scale .1s linear}
+/* press and lift */
+html.tab .ccard{transition:transform .35s var(--ios),box-shadow .35s var(--ios),translate .22s var(--ios),scale .22s var(--ios)}
+html.tab .ccard:active{scale:.97;transition-duration:.12s}
+html.tab .ccard.lift{translate:0 -8px;scale:1.03;box-shadow:0 2px 0 var(--line),0 28px 40px -20px rgba(70,50,25,.6)}
+html.tab .tile:active:not(:disabled){transition-duration:.08s}
+/* the card opening: it fills the screen, then lifts away like a box lid */
+.lid{position:fixed;inset:0;z-index:60;background:color-mix(in srgb,var(--paper) 92%,var(--accent,var(--gold))) url(img/ui/grain.png);will-change:transform,clip-path}
+.lid.up{box-shadow:0 34px 60px -12px rgba(40,30,20,.45)}
+.lid .lidcard{position:absolute;margin:0;animation:none!important;transform:none;box-shadow:none;border-color:transparent}
+.lid .lidcard::after{display:none}
+/* the quiz opens like an iPhone sheet */
+html.tab .quiz{animation:sheet .55s var(--ios) both}
+html.tab .quiz.again{animation:in-fwd .4s var(--ease) both}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+/* swipe from the left edge to go back */
+html.swiping .screen{box-shadow:-18px 0 40px -18px rgba(40,30,20,.35)}
+/* keyboard hints show up only after you press a key on a keyboard */
+html.tab.kb .kbd{display:inline-grid;place-items:center;min-width:26px;height:24px;padding:0 7px;border-radius:7px;font:800 12px/1 Nunito,system-ui,sans-serif;color:var(--mut);background:var(--paper2);border:1px solid var(--line2);box-shadow:0 2px 0 var(--line2)}
+html.tab.kb .ccard .kbd{position:absolute;left:12px;top:12px;z-index:3}
+html.tab.kb .btn .kbd{background:rgba(255,255,255,.2);color:inherit;border-color:rgba(255,255,255,.35);box-shadow:none;margin-left:6px}
+html.tab.kb .btn.ghost .kbd{background:var(--paper2);border-color:var(--line2)}
+html.tab.kb .tfb .kbd{margin-left:8px}
+/* trackpad and mouse: things lift when the pointer is over them */
+@media (min-width:740px) and (hover:hover) and (pointer:fine){
+ html.tab .ccard:hover{transform:rotate(0) translateY(-5px);box-shadow:0 2px 0 var(--line),0 24px 36px -20px rgba(70,50,25,.55)}
+ html.tab .tile:hover:not(:disabled):not([aria-checked=true]){border-color:var(--line2);background:color-mix(in srgb,var(--paper) 86%,var(--blue-bg));transform:translateY(-2px);box-shadow:0 6px 0 var(--sh)}
+ html.tab .row:hover{background:color-mix(in srgb,var(--paper2) 60%,transparent)}
+ html.tab .btn:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 6px 0 var(--cd,var(--green-d))}
+ html.tab .iconbtn:hover,html.tab #back:hover{background:color-mix(in srgb,var(--paper2) 80%,transparent)}
+ html.tab .hello .owl:hover{scale:1.05;transition:scale .3s var(--spring)}
+}
+@media (prefers-reduced-motion:reduce){.lid,.boot{display:none!important}.mile .rays{display:none}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}.confetti{display:none}}
 </style>
 </head>
 <body>
+<div class="boot" id="boot" aria-hidden="true"><img src="icons/apple-touch-icon.png" alt=""><p>Study Guide</p></div>
 <header class="bar" id="bar">
- <button class="iconbtn" id="back" aria-label="Back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+ <button class="iconbtn" id="back" aria-label="Back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span class="bk">Home</span></button>
  <h1 id="title">Study Guide</h1>
  <span class="xpchip" id="xpt" aria-label="Your total XP"></span>
  <button class="iconbtn" id="snd" aria-label="Sound"></button>
@@ -575,6 +643,8 @@ const SND={on:store.get('sound',true),ctx:null,out:null,noise:null,last:-1,
   const S=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51,1567.98,1760,2093];
   switch(kind){
    case 'tap':this.wood(t,2100*r(),.35);break;
+   case 'lid':{const n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();n.buffer=this.noise;n.loop=true;f.type='bandpass';f.Q.value=.9;f.frequency.setValueAtTime(450,t);f.frequency.exponentialRampToValueAtTime(2600,t+.34);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.09);g.gain.exponentialRampToValueAtTime(.001,t+.42);n.connect(f);f.connect(g);g.connect(this.out);n.start(t);n.stop(t+.45);this.bell(t+.1,1046.5,.035,.7,true);break}
    case 'select':this.wood(t,1500*r(),.4);this.bell(t+.005,1568*r(),.05,.25,true);break;
    case 'chirp':this.bell(t,1975,.06,.18,true);this.bell(t+.07,2349,.06,.2,true);break;
    case 'ok':{ /* a happy chime: a random tune that starts higher with every answer in a row */
@@ -618,7 +688,7 @@ const DEPTH={home:0,class:1,quiz:2};let lastDepth=0,Q=null,C=null;
 function route(){const h=location.hash.replace(/^#\/?/,'').split('/');
  if(h[0]==='c'&&h[1]&&subjectBy(decodeURIComponent(h[1])))return{name:h[2]==='quiz'?'quiz':'class',folder:decodeURIComponent(h[1])};
  return{name:'home'}}
-function closeQuiz(){if(!Q)return;Q=null;const q=$('.quiz');if(q)q.remove();$('.confetti')?.remove();document.body.style.overflow=''}
+function closeQuiz(){if(!Q)return;Q=null;const q=$('.quiz:not(.closing)');if(q){if(isTab()&&!reduce.matches){q.classList.add('closing');q.style.pointerEvents='none';q.animate([{transform:'none'},{transform:'translateY(100%)'}],{duration:420,easing:IOS,fill:'forwards'}).finished.then(()=>q.remove(),()=>q.remove())}else q.remove()}$('.confetti')?.remove();document.body.style.overflow=''}
 function render(){
  const r=route();
  if(r.name!=='quiz')closeQuiz();
@@ -627,10 +697,10 @@ function render(){
  $('#back').hidden=r.name==='home';
  if(r.name==='home')rHome(dir);else rClass(subjectBy(r.folder),dir);
 }
-addEventListener('hashchange',render);
+addEventListener('hashchange',()=>{render();onScroll()});
 $('#back').addEventListener('click',()=>{if(history.state&&history.state.home)location.hash='#/';else history.back()});
 
-function screen(html,dir){const el=document.createElement('div');el.className='screen'+(dir?' '+dir:'');el.innerHTML=html;$('#view').replaceChildren(el);scrollTo(0,0);return el}
+function screen(html,dir){const el=document.createElement('div');el.className='screen'+(dir?' '+dir:'');el.innerHTML=html;if(isTab())el.addEventListener('animationend',e=>{if(e.target===el)el.style.animation='none'});$('#view').replaceChildren(el);scrollTo(0,0);return el}
 function setTitle(t){$('#title').innerHTML=fig(t);document.title=t==='Study Guide'?t:t+' - Study Guide'}
 const fig=s=>esc(s).replace(/\d+%?/g,'<span class="fig">$&</span>');
 const tilt=i=>[-.8,.6,-.4,.9,-.6,.4,-.9][i%7]+'deg';
@@ -641,11 +711,11 @@ function rHome(dir){
  const n=IDX.subjects.reduce((a,s)=>a+s.weeks.reduce((b,w)=>b+w.count,0),0);
  const cards=IDX.subjects.map((s,i)=>{const q=s.weeks.reduce((a,w)=>a+w.count,0);
   const wk=s.weeks.length?`<span class="tag on">${s.weeks.length===1?'Week '+s.weeks[0].week:'Weeks '+s.weeks[0].week+' to '+s.weeks[s.weeks.length-1].week}</span><span><b>${q}</b> questions</span>`:`<span class="tag">No reviewer yet</span>${IC.pmark}`;
-  return `<button class="ccard paper" style="--r:${tilt(i)};animation-delay:${200+i*70}ms" data-c="${esc(s.folder)}"><div class="ctop"><div><h3>${fig(s.code)}</h3>${s.name?`<p class="nm">${esc(s.name)}</p>`:''}<p class="t">${esc(s.teacher)}</p></div>${pal(s,true,i)}</div><div class="cfoot">${wk}</div></button>`}).join('');
+  return `<button class="ccard paper" style="--r:${tilt(i)};animation-delay:${200+i*70}ms" data-c="${esc(s.folder)}">${i<9?`<kbd class="kbd">${i+1}</kbd>`:''}<div class="ctop"><div><h3>${fig(s.code)}</h3>${s.name?`<p class="nm">${esc(s.name)}</p>`:''}<p class="t">${esc(s.teacher)}</p></div>${pal(s,true,i)}</div><div class="cfoot">${wk}</div></button>`}).join('');
  const el=screen(`<div class="hello">${OWL}<div class="say"><h2 class="wordmark">Study Guide</h2><p class="speech paper" id="say">${n} questions from your reviewers. ${pick(HELLO)}</p></div></div><div class="grid">${cards}</div><p class="note" id="offnote" hidden>${IC.saved}Saved on this device. Works without internet.</p>`,dir);
  el.addEventListener('click',e=>{
   const o=e.target.closest('.owl');if(o){mood(o,pick(['happy','spin','wave']),1100);SND.play('chirp');$('#say').textContent=pick(HELLO.concat(CHEER));return}
-  const b=e.target.closest('[data-c]');if(b&&!b.dataset.go){b.dataset.go=1;SND.play('tap');const pp=b.querySelector('.pal');if(pp)pp.classList.add('hop');SND.play('chirp');setTimeout(()=>{location.hash=classHash(subjectBy(b.dataset.c))},reduce.matches?0:320)}});
+  const b=e.target.closest('[data-c]');if(b&&!b.dataset.go){b.dataset.go=1;SND.play('tap');const pp=b.querySelector('.pal');if(pp)pp.classList.add('hop');SND.play('chirp');const go=()=>{location.hash=classHash(subjectBy(b.dataset.c))};if(isTab()&&!reduce.matches)unbox(b,subjectBy(b.dataset.c),go);else setTimeout(go,reduce.matches?0:320)}});
  showSaved();
 }
 function showSaved(){const n=$('#offnote');if(n&&navigator.serviceWorker&&navigator.serviceWorker.controller)n.hidden=false}
@@ -679,7 +749,7 @@ async function rClass(s,dir){
   <button class="mode tile" role="radio" aria-checked="${pr.mode==='tf'}" data-mode="tf">${IC.tf}<b>True or false</b><span>Does the meaning fit the term?</span></button></div>
   <p class="avail" id="avail"></p></section>
  <section class="sec" id="howmany" style="animation-delay:280ms"><h3>How many questions</h3><div class="seg" role="radiogroup" aria-label="How many questions">${[10,20,'all'].map(n=>`<button class="tile" role="radio" aria-checked="${pr.n==n}" data-n="${n}">${n==='all'?'All':n}</button>`).join('')}</div></section>
- <div class="startbar"><button class="btn" id="start">Start practice</button></div>`;
+ <div class="startbar"><button class="btn" id="start">Start practice<kbd class="kbd">Enter</kbd></button></div>`;
  el.querySelector('.sec').replaceWith(...wrap.children);
  const save=()=>store.set(pk,pr);
  const sel=(attr,val)=>$$(`[${attr}]`,el).forEach(b=>b.setAttribute('aria-checked',b.getAttribute(attr)===String(val)));
@@ -719,7 +789,7 @@ function startQuiz(pr,only,inPlace){
  Q={pr,pool:b.pool,items,i:0,log:[],cur:null,mode:pr.mode,streak:0,xp:0,label:pr.wk==='all'?(C.s.weeks.length>1?'All weeks':'Whole reviewer'):'Week '+pr.wk.slice(1)};
  if(!inPlace)history.pushState(null,'',classHash(C.s)+'/quiz');
  lastDepth=2;
- const q=document.createElement('div');q.className='quiz';q.style.setProperty('--accent',C.s.color);
+ const q=document.createElement('div');q.className='quiz'+(inPlace?' again':'');q.style.setProperty('--accent',C.s.color);
  q.innerHTML=`<div class="qtop"><button class="iconbtn" id="qx" aria-label="Stop practice">${IC.close}</button><div class="prog" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><i id="pg"></i></div><span class="streak off" id="stk" aria-label="Correct in a row">${STAR}<span>0</span></span><span class="xp" id="xp">0 XP</span></div>
  <div class="qbody" id="qb"></div>
  <div class="qfoot" id="qf"><div class="peek" id="peek">${pal(C.s,false)}</div><div class="in" id="qctl"><button class="btn ghost" id="skip">Skip</button><button class="btn" id="chk" disabled>Check</button></div><div class="sheet" id="sheet" aria-live="assertive"></div></div>`;
@@ -758,7 +828,7 @@ async function ask(first){
   body=`<div class="enums">${e.items.map((_,k)=>`<label class="enrow" style="animation-delay:${120+k*50}ms"><span class="k">${k+1}</span><input class="en ans" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="${k<e.items.length-1?'next':'done'}" aria-label="Answer ${k+1}"></label>`).join('')}</div><p class="hint">Small spelling slips are okay.</p>`}
  else{const t=C.by[it.id];week=t.week;
   if(it.k==='tf'){const sd=C.by[it.f||it.id];title='True or false?';say=`This is the meaning of <b>${esc(t.term)}</b>: ${it.f?maskDef(sd):esc(sd.def)}`;
-   body=`<div class="tfs" role="radiogroup" aria-label="True or false"><button type="button" class="opt tile tfb" data-tf="1">${IC.check}<span>True</span></button><button type="button" class="opt tile tfb" data-tf="0">${IC.cross}<span>False</span></button></div>`}
+   body=`<div class="tfs" role="radiogroup" aria-label="True or false"><button type="button" class="opt tile tfb" data-tf="1">${IC.check}<span>True</span><kbd class="kbd">T</kbd></button><button type="button" class="opt tile tfb" data-tf="0">${IC.cross}<span>False</span><kbd class="kbd">F</kbd></button></div>`}
   else{title=it.k==='mc'?'Which term matches?':'Type the term';say=maskDef(t);extra=pics(t,'question');
    if(it.k==='mc'){Q.cur.opts=pickOpts(t);body=`<div class="opts" role="radiogroup" aria-label="Choices">${Q.cur.opts.map((o,k)=>`<button type="button" class="opt tile" role="radio" aria-checked="false" data-o="${esc(o)}" style="animation-delay:${120+k*60}ms"><span class="k">${k+1}</span><span>${esc(C.by[o].term)}</span></button>`).join('')}</div>`}
    else body='<form id="idf" autocomplete="off"><input class="ans" id="ans" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Type the term" aria-label="Your answer"></form><p class="hint">Small spelling slips are okay.</p>'}}
@@ -839,7 +909,7 @@ function check(skipped){
  const pg=$('#pg');pg.style.width=((Q.i+1)/Q.items.length*100)+'%';if(ok){pg.classList.remove('glow');void pg.offsetWidth;pg.classList.add('glow')}
  const sh=$('#sheet');
  sh.className='sheet '+(ok?'ok':'bad');
- sh.innerHTML=`<div class="in">${h}<div class="acts"><button type="button" class="btn${ok?'':' red'}" id="cont">${last?'See results':'Continue'}</button></div></div>`;
+ sh.innerHTML=`<div class="in">${h}<div class="acts"><button type="button" class="btn${ok?'':' red'}" id="cont">${last?'See results':'Continue'}<kbd class="kbd">Enter</kbd></button></div></div>`;
  sh.scrollTop=0;
  requestAnimationFrame(()=>requestAnimationFrame(()=>{sh.classList.add('show');pk.style.setProperty('--lift',-Math.max(0,sh.offsetHeight-$('#qctl').offsetHeight)+'px')}));
  if(!ok)setTimeout(()=>{if(Q&&Q.cur===c)pk.className='peek'},900);
@@ -873,7 +943,7 @@ function onQuizClick(e){
   case 'ragain':return restart();
  }
 }
-function restart(only){const pr=Object.assign({},Q.pr,{retry:!!only});const q=$('.quiz');if(q)q.remove();$('.confetti')?.remove();Q=null;startQuiz(pr,only,true)}
+function restart(only){const pr=Object.assign({},Q.pr,{retry:!!only});const q=$('.quiz:not(.closing)');if(q)q.remove();$('.confetti')?.remove();Q=null;startQuiz(pr,only,true)}
 document.addEventListener('keydown',e=>{
  const v=$('.viewer');if(v){if(e.key==='Escape'||e.key==='Enter'){v.remove();e.preventDefault()}return}
  if(!Q||!Q.cur||Q.over)return;
@@ -906,7 +976,7 @@ function results(){
  const kinds=[...new Set(L.map(x=>x.k))];
  const parts=kinds.length>1?`<div class="parts paper">${kinds.map(kd=>{const xs=L.filter(x=>x.k===kd),a=xs.reduce((s,x)=>s+x.pts,0),b=xs.reduce((s,x)=>s+x.max,0);return `<div class="prow"><span>${KIND[kd]}</span><span class="bar"><i style="--w:${b?a/b*100:0}%"></i></span><b>${fig(a+'/'+b)}</b></div>`}).join('')}</div>`:'';
  const modeName=Q.mode==='long'?C.s.quiz.name.toLowerCase():KIND[Q.mode].toLowerCase();
- $('.quiz').innerHTML=`<div class="qbody"><div class="res">
+ $('.quiz:not(.closing)').innerHTML=`<div class="qbody"><div class="res">
  <div class="hero">${OWL}<span class="hpal">${pal(C.s,false)}</span><div class="ring"><svg viewBox="0 0 160 160"><circle class="bg" cx="80" cy="80" r="70"/><circle class="fg" id="rfg" cx="80" cy="80" r="70" style="stroke:${col}"/></svg><b id="rpct">0%</b></div></div>
  <div class="rstamp" style="--sc:${col}">${msg}</div>${Q.xp?`<div><span class="rxp" id="rxp">+0 XP</span></div>`:''}<p class="sub">${esc(C.s.code)}, ${esc(Q.label)}, ${modeName}</p>
  <div class="stats"><div class="stat paper" style="--sc:var(--green)"><span>Points</span><b>${fig(k)}</b></div><div class="stat paper" style="--sc:var(--red)"><span>Missed</span><b>${fig(n-k)}</b></div><div class="stat paper" style="--sc:var(--blue)"><span>Best</span><b>${fig(Math.max(pct,prev??0)+'%')}</b></div></div>
@@ -935,9 +1005,78 @@ if('serviceWorker' in navigator){
  navigator.serviceWorker.addEventListener('controllerchange',()=>{showSaved();if(had)toast('A new version is ready.','Refresh',()=>location.reload())});
 }
 
+
+/* ---------- iPad: large title, card opening, swipe back, keyboard ---------- */
+const IOS='cubic-bezier(.32,.72,0,1)';
+const tabMQ=matchMedia('(min-width: 740px)');
+function isTab(){return tabMQ.matches}
+const setTab=()=>{document.documentElement.classList.toggle('tab',isTab());onScroll()};
+tabMQ.addEventListener?tabMQ.addEventListener('change',setTab):tabMQ.addListener(setTab);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+document.addEventListener('touchstart',()=>{},{passive:true}); // lets iPad show the pressed look the moment you touch
+let ticking=false;
+function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;const bar=$('#bar');
+ if(!isTab()){bar.classList.remove('solid','titled');return}
+ const big=$('#view .wordmark')||$('#view .banner h2'),y=scrollY,bb=bar.getBoundingClientRect().bottom;
+ bar.classList.toggle('solid',y>4);
+ bar.classList.toggle('titled',big?big.getBoundingClientRect().bottom<bb:y>40);
+ if(big)big.style.scale=y<0?String(1+Math.min(-y,140)/520):''})}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+document.documentElement.classList.toggle('tab',isTab());
+
+function unbox(card,s,go){
+ if(card.dataset.open)return;card.dataset.open=1;
+ const r=card.getBoundingClientRect(),W=innerWidth,H=innerHeight;
+ card.classList.add('lift');
+ const lid=document.createElement('div');lid.className='lid';lid.style.setProperty('--accent',s.color||'#c49a43');
+ const cl=card.cloneNode(true);cl.className='ccard paper lidcard';cl.removeAttribute('data-c');cl.querySelector('.kbd')?.remove();
+ Object.assign(cl.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+ lid.appendChild(cl);
+ const from=`inset(${r.top}px ${W-r.right}px ${H-r.bottom}px ${r.left}px round 8px)`,to='inset(0px 0px 0px 0px round 0px)';
+ lid.style.clipPath=from;document.body.appendChild(lid);
+ const grow=lid.animate([{clipPath:from},{clipPath:to}],{duration:440,delay:110,easing:IOS,fill:'forwards'});
+ cl.animate([{transform:'none'},{transform:`translateY(${Math.max(-r.top+90,-40)}px) scale(1.04)`}],{duration:560,delay:110,easing:IOS,fill:'forwards'});
+ const done=()=>{lid.remove();card.classList.remove('lift')};
+ grow.finished.then(()=>{go();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{grow.cancel();lid.style.clipPath='none';lid.classList.add('up');lid.style.pointerEvents='none';SND.play('lid');
+   lid.animate([{transform:'none'},{transform:'translateY(-106%)'}],{duration:600,easing:IOS,fill:'forwards'}).finished.then(done,done)}))},done);
+ setTimeout(()=>{if(lid.isConnected)done()},2500)}
+
+/* swipe from the left edge to go back (only in the Home Screen app, where Safari has no back swipe of its own) */
+let sw=null;
+addEventListener('touchstart',e=>{if(!isTab()||!standalone||Q||reduce.matches||route().name!=='class'||e.touches.length>1)return;const t=e.touches[0];if(t.clientX>30)return;
+ sw={x0:t.clientX,y0:t.clientY,on:false,dx:0,v:0,lx:t.clientX,lt:performance.now(),el:$('#view .screen')}},{passive:true});
+addEventListener('touchmove',e=>{if(!sw)return;const t=e.touches[0],dx=t.clientX-sw.x0,dy=t.clientY-sw.y0;
+ if(!sw.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){sw=null;return}if(dx<10)return;sw.on=true;sw.el.style.animation='none';sw.el.style.transition='none';document.documentElement.classList.add('swiping')}
+ e.preventDefault();const now=performance.now();sw.v=(t.clientX-sw.lx)/Math.max(1,now-sw.lt);sw.lx=t.clientX;sw.lt=now;
+ sw.dx=Math.max(0,dx);sw.el.style.transform=`translateX(${sw.dx}px)`},{passive:false});
+const swEnd=()=>{if(!sw)return;const g=sw;sw=null;if(!g.on)return;const W=innerWidth,leave=g.dx>W*.32||g.v>.45;
+ const a=g.el.animate([{transform:`translateX(${g.dx}px)`},{transform:leave?`translateX(${W}px)`:'none'}],{duration:leave?300:420,easing:IOS,fill:'forwards'});
+ a.finished.then(()=>{document.documentElement.classList.remove('swiping');if(leave){SND.play('tap');lastDepth=1;location.hash='#/'}else{a.cancel();g.el.style.transform=''}})};
+addEventListener('touchend',swEnd);addEventListener('touchcancel',swEnd);
+
+/* keyboard: hints appear once a key is pressed, and go away when you touch the screen */
+addEventListener('pointerdown',e=>{if(e.pointerType==='touch')document.documentElement.classList.remove('kb')},{passive:true});
+document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented)return;const inInput=e.target.matches&&e.target.matches('input,textarea');
+ if(e.metaKey&&e.key==='['){if(!Q&&route().name==='class'){e.preventDefault();$('#back').click()}return}
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if(!inInput&&e.key.length===1||e.key==='Enter'||e.key==='Escape'||e.key==='Tab')document.documentElement.classList.add('kb');
+ if(e.key==='Escape'){if($('.viewer'))return;if(Q&&!Q.over){$('#qx')?.click();e.preventDefault()}else if(Q&&Q.over){$('#rclass')?.click()}else if(route().name==='class'){$('#back').click()}return}
+ if(Q||inInput)return;
+ if(route().name==='home'){const k=parseInt(e.key,10);if(k>=1&&k<=9){const c=$$('#view [data-c]')[k-1];if(c){e.preventDefault();c.click()}}return}
+ if(route().name==='class'&&e.key==='Enter'&&!(e.target.closest&&e.target.closest('button'))){const b=$('#start');if(b){e.preventDefault();b.click()}}
+});
+
+/* the opening screen lifts away once the home page is drawn */
+const boot=$('#boot');
+function liftBoot(){if(!boot||!boot.isConnected)return;if(!isTab()||reduce.matches||getComputedStyle(boot).display==='none'){boot.remove();return}
+ boot.animate([{transform:'none'},{transform:'translateY(-106%)'}],{duration:640,easing:IOS,fill:'forwards'}).finished.then(()=>boot.remove(),()=>boot.remove())}
+setTimeout(liftBoot,2500);
+
 /* ---------- start ---------- */
 history.replaceState({home:true},'',location.href);
-getJSON('data/index.json').then(d=>{IDX=d;render()}).catch(()=>{screen(`<div class="empty paper">${OWL}<h3>Could not open the study guide</h3><p>Connect to the internet once so your lessons can be saved on this device.</p></div>`)});
+getJSON('data/index.json').then(d=>{IDX=d;render();onScroll();setTimeout(liftBoot,550)}).catch(()=>{screen(`<div class="empty paper">${OWL}<h3>Could not open the study guide</h3><p>Connect to the internet once so your lessons can be saved on this device.</p></div>`)});
 })();
 </script>
 </body>
