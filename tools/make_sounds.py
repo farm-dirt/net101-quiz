@@ -109,10 +109,21 @@ start(.3); add(S.sfx, tone(1500, .12, .004, .05, ((1, 1), (2, .2)), slide=4), 0,
 start(.4); add(S.sfx, tone(2600, .08, .003, .03, ((1, 1),), slide=-2), 0, 1); add(S.sfx, tone(3000, .08, .003, .03, ((1, 1),), slide=-2), .09, .8); add(S.sfx, tone(3300, .1, .003, .04, ((1, 1),), slide=-1.5), .18, .7); save('chirp', .42)
 start(.45); add(S.sfx, tone(260, .35, .003, .15, ((1, 1), (2, .3)), vib=.25, slide=1.4), 0, 1); save('boing', .5)
 print('sounds done:', len([f for f in os.listdir(OUT) if f.endswith('.mp3')]))
-# --- a subject opens like an envelope: the flap crackles up, the letter slides out, a soft pop and a warm two-note chime
-start(1.0); n = int(.1*SR)
-add(S.sfx, hp(lp(S.rng.standard_normal(n) * (S.rng.random(n) < .3), .5), .06) * env(n, .004, .035), 0, .55)
-swish(.07, .24, 1.0, .09); add(S.sfx, tone(330, .2, .02, .09, ((1, 1),), slide=3.2), .09, .14)
-add(S.sfx, tone(360, .12, .001, .035, ((1, 1), (2, .25)), slide=6), .25, .55); thud(.25, 120, .35, .12)
-add(S.sfx, note(G5, .4, .13), .29, .42); add(S.sfx, chime(G5, .4, .12), .29, .16)
-add(S.sfx, note(C6, .6, .22), .375, .5); add(S.sfx, chime(C6, .6, .22), .375, .22); sparkle(.4, 4, .05, 3000); save('open', .6)
+# --- a subject opens (1 second): the card flies to the middle, lands, the flap crackles up, the letter slides out, pop, and three warm notes
+start(1.75); swish(0, .34, 1.0, .06); add(S.sfx, tone(260, .3, .05, .12, ((1, 1),), slide=1.6), .02, .12)
+thud(.33, 110, .5, .14); soft_click(.335, 1500, .35)
+n = int(.12*SR); add(S.sfx, hp(lp(S.rng.standard_normal(n) * (S.rng.random(n) < .3), .5), .06) * env(n, .004, .04), .4, .6)
+swish(.48, .22, .9, .1); add(S.sfx, tone(360, .12, .001, .035, ((1, 1), (2, .25)), slide=6), .58, .5)
+for f, t0, g in ((G5, .6, .4), (C6, .7, .45), (E6, .86, .5)): add(S.sfx, note(f, .7, .13 if t0 < .8 else .26), t0, g); add(S.sfx, chime(f, .7, .12 if t0 < .8 else .26), t0, g * .42)
+sparkle(.88, 6, .05, 3200); save('open', .6)
+# --- streak scenes: a small steam train, fireworks, a flame catching
+start(1.1)
+for t0, d in ((0, .16), (.22, .55)):
+    for f in (466, 587, 698): add(S.sfx, tone(f, d, .02, d * .8, ((1, 1), (2, .3), (3, .12)), vib=.006), t0, .35)
+    swish(t0, d, .18, .3)
+save('toot', .45)
+start(1.2)
+for t0, f, g in ((0, 90, .8), (.3, 75, 1), (.62, 100, .7)):
+    thud(t0, f, g, .25); n = int(.4*SR); add(S.sfx, hp(S.rng.standard_normal(n) * (S.rng.random(n) < .05), .2) * env(n, .03, .14), t0 + .05, .8 * g); sparkle(t0 + .04, 4, .05, 3400)
+save('fwork', .6)
+start(1.0); swish(0, .7, 1, .05); n = int(.9*SR); add(S.sfx, hp(S.rng.standard_normal(n) * (S.rng.random(n) < .006), .2) * np.sin(np.linspace(0, np.pi, n)), 0, .9); save('flame', .5)
