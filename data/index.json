@@ -122,8 +122,36 @@
    "teacher": "P. Perez",
    "color": "#8430ce",
    "folder": "ipt101",
-   "weeks": [],
-   "reviewers": []
+   "weeks": [
+    {
+     "week": 1,
+     "title": "Orientation and Integrative Programming",
+     "file": "data/ipt101/week-01.json",
+     "count": 7,
+     "enum": 0,
+     "source": "IPT101 Week 1 & 2 Reviewer"
+    },
+    {
+     "week": 2,
+     "title": "Modules and Reusable Code",
+     "file": "data/ipt101/week-02.json",
+     "count": 12,
+     "enum": 0,
+     "source": "IPT101 Week 1 & 2 Reviewer"
+    }
+   ],
+   "reviewers": [
+    {
+     "title": "IPT101- 2ND SEM - WEEK 1 & 2 REVIEWER - BSIT -2",
+     "label": "Weeks 1 and 2",
+     "pdf": "reviewers/ipt101/week-01-02.pdf",
+     "pages": [
+      "reviewers/ipt101/week-01-02/p-1.jpg",
+      "reviewers/ipt101/week-01-02/p-2.jpg",
+      "reviewers/ipt101/week-01-02/p-3.jpg"
+     ]
+    }
+   ]
   },
   {
    "code": "GEC-STS",
@@ -139,28 +167,40 @@
      "count": 60,
      "enum": 0,
      "source": "STS Week 2 Reviewer"
+    },
+    {
+     "week": 3,
+     "title": "Intellectual Revolutions That Defined Society",
+     "file": "data/gec-sts/week-03.json",
+     "count": 17,
+     "enum": 0,
+     "source": "STS Week 2 & 3 Reviewer"
     }
    ],
    "reviewers": [
     {
-     "title": "STS- 2ND SEM - WEEK 2 REVIEWER - BSIT -2",
-     "label": "Week 2",
-     "pdf": "reviewers/gec-sts/week-02.pdf",
+     "title": "STS- 2ND SEM - WEEK 2 & 3 REVIEWER - BSIT -2",
+     "label": "Weeks 2 and 3",
+     "pdf": "reviewers/gec-sts/week-02-03.pdf",
      "pages": [
-      "reviewers/gec-sts/week-02/p-01.jpg",
-      "reviewers/gec-sts/week-02/p-02.jpg",
-      "reviewers/gec-sts/week-02/p-03.jpg",
-      "reviewers/gec-sts/week-02/p-04.jpg",
-      "reviewers/gec-sts/week-02/p-05.jpg",
-      "reviewers/gec-sts/week-02/p-06.jpg",
-      "reviewers/gec-sts/week-02/p-07.jpg",
-      "reviewers/gec-sts/week-02/p-08.jpg",
-      "reviewers/gec-sts/week-02/p-09.jpg",
-      "reviewers/gec-sts/week-02/p-10.jpg",
-      "reviewers/gec-sts/week-02/p-11.jpg",
-      "reviewers/gec-sts/week-02/p-12.jpg",
-      "reviewers/gec-sts/week-02/p-13.jpg",
-      "reviewers/gec-sts/week-02/p-14.jpg"
+      "reviewers/gec-sts/week-02-03/p-01.jpg",
+      "reviewers/gec-sts/week-02-03/p-02.jpg",
+      "reviewers/gec-sts/week-02-03/p-03.jpg",
+      "reviewers/gec-sts/week-02-03/p-04.jpg",
+      "reviewers/gec-sts/week-02-03/p-05.jpg",
+      "reviewers/gec-sts/week-02-03/p-06.jpg",
+      "reviewers/gec-sts/week-02-03/p-07.jpg",
+      "reviewers/gec-sts/week-02-03/p-08.jpg",
+      "reviewers/gec-sts/week-02-03/p-09.jpg",
+      "reviewers/gec-sts/week-02-03/p-10.jpg",
+      "reviewers/gec-sts/week-02-03/p-11.jpg",
+      "reviewers/gec-sts/week-02-03/p-12.jpg",
+      "reviewers/gec-sts/week-02-03/p-13.jpg",
+      "reviewers/gec-sts/week-02-03/p-14.jpg",
+      "reviewers/gec-sts/week-02-03/p-15.jpg",
+      "reviewers/gec-sts/week-02-03/p-16.jpg",
+      "reviewers/gec-sts/week-02-03/p-17.jpg",
+      "reviewers/gec-sts/week-02-03/p-18.jpg"
      ]
     }
    ]
@@ -189,8 +229,41 @@
    "teacher": "R. Sanchez",
    "color": "#c5221f",
    "folder": "pathfit-4",
-   "weeks": [],
-   "reviewers": []
+   "weeks": [
+    {
+     "week": 1,
+     "title": "Class Orientation",
+     "file": "data/pathfit-4/week-01.json",
+     "count": 20,
+     "enum": 0,
+     "source": "PATHFit 4 Week 1 & 2 Reviewer"
+    },
+    {
+     "week": 2,
+     "title": "Arnis",
+     "file": "data/pathfit-4/week-02.json",
+     "count": 25,
+     "enum": 0,
+     "source": "PATHFit 4 Week 1 & 2 Reviewer"
+    }
+   ],
+   "reviewers": [
+    {
+     "title": "PATHFIT 4- 2ND SEM - WEEK 1 & 2 REVIEWER - BSIT -2",
+     "label": "Weeks 1 and 2",
+     "pdf": "reviewers/pathfit-4/week-01-02.pdf",
+     "pages": [
+      "reviewers/pathfit-4/week-01-02/p-1.jpg",
+      "reviewers/pathfit-4/week-01-02/p-2.jpg",
+      "reviewers/pathfit-4/week-01-02/p-3.jpg",
+      "reviewers/pathfit-4/week-01-02/p-4.jpg",
+      "reviewers/pathfit-4/week-01-02/p-5.jpg",
+      "reviewers/pathfit-4/week-01-02/p-6.jpg",
+      "reviewers/pathfit-4/week-01-02/p-7.jpg",
+      "reviewers/pathfit-4/week-01-02/p-8.jpg"
+     ]
+    }
+   ]
   }
  ]
 }

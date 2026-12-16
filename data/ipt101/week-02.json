@@ -1,0 +1,155 @@
+{
+ "subject": "IPT101",
+ "week": 2,
+ "title": "Modules and Reusable Code",
+ "source": "IPT101 Week 1 & 2 Reviewer",
+ "terms": [
+  {
+   "id": "ipt_module",
+   "group": "modules",
+   "term": "Module",
+   "def": "Just a .py file. Your own file can be a module too.",
+   "gist": "is just a .py file"
+  },
+  {
+   "id": "ipt_import",
+   "group": "modules",
+   "term": "import",
+   "def": "Brings a module's code into your file.",
+   "gist": "brings a module's code into your file"
+  },
+  {
+   "id": "ipt_std",
+   "group": "modules",
+   "term": "Standard modules",
+   "accept": [
+    "Standard module"
+   ],
+   "def": "Modules that come with Python, such as time and random.",
+   "gist": "are the modules that come with Python"
+  },
+  {
+   "id": "ipt_connect",
+   "group": "device",
+   "term": "connect()",
+   "accept": [
+    "connect"
+   ],
+   "def": "In device.py, chooses the fake device or the real port.",
+   "gist": "chooses the fake device or the real port",
+   "img": [
+    {
+     "src": "img/ipt101/device-module.png",
+     "alt": "Using device.py, from the Week 2 slides",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "ipt_dist",
+   "group": "device",
+   "term": "get_distance(ser)",
+   "accept": [
+    "get_distance"
+   ],
+   "def": "In device.py, asks for a distance.",
+   "gist": "asks for a distance"
+  },
+  {
+   "id": "ipt_led",
+   "group": "device",
+   "term": "led_on(ser) and led_off(ser)",
+   "accept": [
+    "led_on",
+    "led_off",
+    "led_on and led_off"
+   ],
+   "def": "In device.py, they send a letter.",
+   "gist": "send a letter to the device"
+  },
+  {
+   "id": "ipt_def",
+   "group": "func",
+   "term": "def",
+   "def": "Starts a function.",
+   "gist": "starts a function",
+   "img": [
+    {
+     "src": "img/ipt101/average.png",
+     "alt": "The average function, from the Week 2 slides",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "ipt_args",
+   "group": "func",
+   "term": "Arguments",
+   "accept": [
+    "Argument"
+   ],
+   "def": "They go in the brackets of a function.",
+   "gist": "go in the brackets"
+  },
+  {
+   "id": "ipt_return",
+   "group": "func",
+   "term": "return",
+   "def": "Sends a value back from a function.",
+   "gist": "sends a value back"
+  },
+  {
+   "id": "ipt_default",
+   "group": "func",
+   "term": "Default value",
+   "accept": [
+    "Default values"
+   ],
+   "def": "Like times=3: use 3 unless told otherwise.",
+   "gist": "is the value used unless told otherwise, like times=3",
+   "img": [
+    {
+     "src": "img/ipt101/blink.png",
+     "alt": "The blink function, from the Week 2 slides",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "ipt_main",
+   "group": "main",
+   "term": "if __name__ == '__main__'",
+   "accept": [
+    "if __name__ == \"__main__\"",
+    "__main__"
+   ],
+   "def": "A block that runs only when you run the file directly. When another file imports it, the block does not run.",
+   "gist": "is the block that runs only when you run the file directly",
+   "img": [
+    {
+     "src": "img/ipt101/main-block.png",
+     "alt": "The main block, from the Week 2 slides",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "ipt_name",
+   "group": "main",
+   "term": "__name__",
+   "accept": [
+    "name"
+   ],
+   "def": "Python sets it to '__main__' when you run the file directly.",
+   "gist": "is what Python sets to '__main__' when you run the file directly"
+  }
+ ],
+ "pairs": {
+  "ipt_import|ipt_module": "A module is the .py file itself. import is how you bring its code into your file.",
+  "ipt_def|ipt_return": "def starts a function. return sends a value back from it.",
+  "ipt_main|ipt_name": "__name__ is the value Python sets. The if __name__ == '__main__' block checks it, so the block runs only when the file is run directly."
+ },
+ "groupNotes": {
+  "main": "Order matters: Python reads top to bottom, so functions go above the main block, and the main block goes last."
+ }
+}

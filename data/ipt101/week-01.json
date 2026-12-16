@@ -1,0 +1,81 @@
+{
+ "subject": "IPT101",
+ "week": 1,
+ "title": "Orientation and Integrative Programming",
+ "source": "IPT101 Week 1 & 2 Reviewer",
+ "terms": [
+  {
+   "id": "ipt_integ",
+   "group": "basics",
+   "term": "Integrative Programming",
+   "def": "Making different tools and technologies work together as one solution.",
+   "gist": "means making different tools and technologies work together as one solution",
+   "img": [
+    {
+     "src": "img/ipt101/flow.png",
+     "alt": "How the pieces fit, from the Week 1 slides",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "ipt_python",
+   "group": "tools",
+   "term": "Python",
+   "def": "In our toolset, it runs your code.",
+   "gist": "runs your code"
+  },
+  {
+   "id": "ipt_vscode",
+   "group": "tools",
+   "term": "VS Code",
+   "accept": [
+    "Visual Studio Code",
+    "VSCode"
+   ],
+   "def": "Where you write your code (with the Python extension).",
+   "gist": "is where you write your code"
+  },
+  {
+   "id": "ipt_tkinter",
+   "group": "tools",
+   "term": "Tkinter",
+   "def": "Used for windows and buttons.",
+   "gist": "makes windows and buttons"
+  },
+  {
+   "id": "ipt_device",
+   "group": "tools",
+   "term": "device.py",
+   "accept": [
+    "device"
+   ],
+   "def": "A fake device, so labs work without hardware.",
+   "gist": "is the fake device file, so labs work without hardware"
+  },
+  {
+   "id": "ipt_schedule",
+   "group": "tools",
+   "term": "schedule",
+   "accept": [
+    "schedule module"
+   ],
+   "def": "The module that repeats the work automatically.",
+   "gist": "is the module that repeats the work automatically"
+  },
+  {
+   "id": "ipt_ctrl",
+   "group": "setup",
+   "term": "Ctrl+Shift+P",
+   "accept": [
+    "Ctrl Shift P",
+    "Ctrl + Shift + P"
+   ],
+   "def": "The keys to press in VS Code to select the interpreter, then choose Python: Select Interpreter.",
+   "gist": "opens the command box where you choose Python: Select Interpreter"
+  }
+ ],
+ "pairs": {
+  "ipt_tkinter|ipt_vscode": "VS Code is where you write the code. Tkinter makes the windows and buttons your program shows."
+ }
+}

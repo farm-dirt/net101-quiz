@@ -1,0 +1,249 @@
+{
+ "subject": "PATHFIT 4",
+ "week": 2,
+ "title": "Arnis",
+ "source": "PATHFit 4 Week 1 & 2 Reviewer",
+ "terms": [
+  {
+   "id": "pf_arnes",
+   "group": "words",
+   "term": "Arnés",
+   "accept": [
+    "Arnes"
+   ],
+   "def": "The Spanish word, meaning armor or protective equipment, that the name Arnis comes from. It refers to the colorful trappings or defensive armor used by performers in traditional moro-moro plays.",
+   "gist": "is the Spanish word for armor that the name Arnis comes from"
+  },
+  {
+   "id": "pf_escrima",
+   "group": "words",
+   "term": "Escrima",
+   "accept": [
+    "Eskrima"
+   ],
+   "def": "A traditional Filipino fighting system that focuses on the use of sticks, swords, knives and other weapons, as well as empty-hand techniques for attack and defense.",
+   "gist": "is the Filipino fighting system with sticks, swords, knives and empty-hand techniques"
+  },
+  {
+   "id": "pf_kali",
+   "group": "words",
+   "term": "Kali",
+   "def": "A traditional Filipino martial art that emphasizes the use of bladed weapons, such as swords and knives.",
+   "gist": "is the Filipino martial art that emphasizes bladed weapons"
+  },
+  {
+   "id": "pf_bathoan",
+   "group": "words",
+   "term": "Bathoan",
+   "def": "A traditional Filipino training ground or school where students learn and practice martial arts.",
+   "gist": "is the traditional training ground or school for martial arts"
+  },
+  {
+   "id": "pf_espada",
+   "group": "words",
+   "term": "Espada y daga",
+   "accept": [
+    "Espada y Daga",
+    "Espada"
+   ],
+   "def": "A technique that uses two weapons: a long sword (espada) and a short dagger (daga).",
+   "gist": "is the technique with a long sword and a short dagger"
+  },
+  {
+   "id": "pf_solo",
+   "group": "words",
+   "term": "Solo baston",
+   "accept": [
+    "Solo Baston"
+   ],
+   "def": "A technique that uses a single long stick (baston) as the main weapon for striking, blocking and defending.",
+   "gist": "is the technique with one long stick"
+  },
+  {
+   "id": "pf_sinawali",
+   "group": "words",
+   "term": "Sinawali",
+   "def": "An Arnis technique with coordinated, continuous movement of two baston in an alternating and interwoven pattern, like the weaving of a mat.",
+   "gist": "is the two-stick technique that looks like weaving a mat"
+  },
+  {
+   "id": "pf_mactan",
+   "group": "history",
+   "term": "Battle of Mactan",
+   "accept": [
+    "Mactan"
+   ],
+   "def": "The 1521 event linked to Filipino fighting traditions, where Lapulapu's warriors defeated the forces of Ferdinand Magellan.",
+   "gist": "is the 1521 battle where Lapulapu's warriors defeated Magellan's forces"
+  },
+  {
+   "id": "pf_presas",
+   "group": "history",
+   "term": "Remy Amador Presas",
+   "accept": [
+    "Remy Presas",
+    "Presas"
+   ],
+   "def": "The Grandmaster known as the Father of Modern Arnis. He helped modernize, preserve and promote Filipino martial arts locally and internationally.",
+   "gist": "is the Grandmaster called the Father of Modern Arnis"
+  },
+  {
+   "id": "pf_modern",
+   "group": "history",
+   "term": "Modern Arnis",
+   "def": "The system Remy Presas established in 1957, emphasizing stick fighting, empty-hand techniques and self-defense.",
+   "gist": "is the system Remy Presas set up in 1957"
+  },
+  {
+   "id": "pf_mafp",
+   "group": "history",
+   "term": "Modern Arnis Federation of the Philippines",
+   "def": "The group Presas established in 1969 when he brought Modern Arnis to Manila, to promote and organize the art.",
+   "gist": "is the federation Presas set up in Manila in 1969"
+  },
+  {
+   "id": "pf_ra9850",
+   "group": "history",
+   "term": "Republic Act No. 9850",
+   "accept": [
+    "RA 9850",
+    "R.A. 9850",
+    "Republic Act 9850",
+    "9850"
+   ],
+   "def": "The law that officially declared Arnis the national martial art and sport of the Philippines in 2009.",
+   "gist": "is the 2009 law that made Arnis the national martial art and sport"
+  },
+  {
+   "id": "pf_playing",
+   "group": "area",
+   "term": "Playing area",
+   "def": "The 8 by 8 meters area inside the Arnis competition area.",
+   "gist": "is the 8 by 8 meters area"
+  },
+  {
+   "id": "pf_comparea",
+   "group": "area",
+   "term": "Competition area",
+   "def": "The 10 by 10 meters area in Arnis competition.",
+   "gist": "is the 10 by 10 meters area"
+  },
+  {
+   "id": "pf_baston",
+   "group": "equip",
+   "term": "Arnis sticks",
+   "accept": [
+    "Baston",
+    "Arnis stick"
+   ],
+   "def": "The main training weapon in Arnis, commonly made of rattan. Used to perform the 12 basic strikes, blocking, counterattacking and defensive techniques.",
+   "gist": "are the rattan sticks used for the 12 basic strikes"
+  },
+  {
+   "id": "pf_padded",
+   "group": "equip",
+   "term": "Stick padded",
+   "accept": [
+    "Padded stick"
+   ],
+   "def": "A training stick covered with foam or soft padding, used during controlled sparring and partner drills to reduce the impact of strikes.",
+   "gist": "is the foam-covered stick for controlled sparring"
+  },
+  {
+   "id": "pf_headgear",
+   "group": "equip",
+   "term": "Headgear",
+   "def": "Protects the head, face and other vulnerable areas from accidental strikes during sparring.",
+   "gist": "protects the head and face"
+  },
+  {
+   "id": "pf_body",
+   "group": "equip",
+   "term": "Body protector",
+   "def": "Worn around the upper body to protect the chest, abdomen and torso from the impact of strikes.",
+   "gist": "protects the chest, abdomen and torso"
+  },
+  {
+   "id": "pf_gloves",
+   "group": "equip",
+   "term": "Hand gloves",
+   "accept": [
+    "Gloves"
+   ],
+   "def": "Protect the hands and fingers and improve grip and control of training weapons.",
+   "gist": "protect the hands and fingers and improve grip"
+  },
+  {
+   "id": "pf_groin",
+   "group": "equip",
+   "term": "Groin protector",
+   "accept": [
+    "Groin"
+   ],
+   "def": "Protects the groin area from accidental strikes. Worn under the uniform, especially during full-contact activities.",
+   "gist": "protects the groin area"
+  },
+  {
+   "id": "pf_armguard",
+   "group": "equip",
+   "term": "Arm guards",
+   "accept": [
+    "Arm guard"
+   ],
+   "def": "Protect the arms, elbows and forearms. Useful when practicing blocking.",
+   "gist": "protect the arms, elbows and forearms"
+  },
+  {
+   "id": "pf_legguard",
+   "group": "equip",
+   "term": "Leg guards",
+   "accept": [
+    "Leg guard"
+   ],
+   "def": "Protect the lower legs and shin area during defensive movements and controlled sparring.",
+   "gist": "protect the lower legs and shins"
+  },
+  {
+   "id": "pf_fullgear",
+   "group": "equip",
+   "term": "Arnis full gear",
+   "accept": [
+    "Full gear"
+   ],
+   "def": "Full protective gear that lets competitors perform Arnis techniques with more confidence while lowering the risk of serious injuries.",
+   "gist": "is the full set of protective gear"
+  },
+  {
+   "id": "pf_pugay",
+   "group": "pos",
+   "term": "Pugay",
+   "accept": [
+    "Salutation"
+   ],
+   "def": "The salutation or gesture of respect in Arnis, done before and after training, demonstrations or competitions by placing the weapon hand across the chest and bowing at the waist.",
+   "gist": "is the Arnis salute: weapon hand across the chest and a bow"
+  },
+  {
+   "id": "pf_handa",
+   "group": "pos",
+   "term": "Handa",
+   "accept": [
+    "Handa position"
+   ],
+   "def": "The ready position in Arnis. The starting stance before striking, blocking, footwork or other techniques.",
+   "gist": "is the ready position"
+  }
+ ],
+ "pairs": {
+  "pf_escrima|pf_kali": "Escrima uses sticks, swords, knives and empty hands. Kali emphasizes bladed weapons such as swords and knives.",
+  "pf_sinawali|pf_solo": "Solo baston uses one long stick. Sinawali uses two sticks moving in a woven pattern.",
+  "pf_espada|pf_solo": "Espada y daga uses a long sword and a short dagger. Solo baston uses one long stick.",
+  "pf_handa|pf_pugay": "Handa is the ready position. Pugay is the salute of respect, done from handa: weapon hand across the chest and a bow.",
+  "pf_comparea|pf_playing": "The playing area is 8 by 8 meters. The competition area is 10 by 10 meters.",
+  "pf_mafp|pf_modern": "Modern Arnis is the system (1957). The federation was set up in Manila in 1969 to promote and organize it."
+ },
+ "groupNotes": {
+  "words": "These are the Arnis terminologies.",
+  "equip": "These are the Arnis equipment and protective gear."
+ }
+}

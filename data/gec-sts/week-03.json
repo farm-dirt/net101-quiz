@@ -1,0 +1,169 @@
+{
+ "subject": "GEC-STS",
+ "week": 3,
+ "title": "Intellectual Revolutions That Defined Society",
+ "source": "STS Week 2 & 3 Reviewer",
+ "terms": [
+  {
+   "id": "meso",
+   "group": "place",
+   "term": "Mesoamerica",
+   "def": "Includes the entire area of Central America from Southern Mexico up to the border of South America. Rich in culture and knowledge before the arrival of its European colonizers.",
+   "gist": "is the area from Southern Mexico to the border of South America"
+  },
+  {
+   "id": "asia",
+   "group": "place",
+   "term": "Asia",
+   "def": "The biggest continent in the world and the home of many ancient civilizations.",
+   "gist": "is the biggest continent and home of many ancient civilizations"
+  },
+  {
+   "id": "maya",
+   "group": "civ",
+   "term": "Mayan civilization",
+   "accept": [
+    "Mayan",
+    "Maya",
+    "Mayans"
+   ],
+   "def": "One of the famous civilizations, it lasted for about 2,000 years. Known for two calendar systems, hieroglyphics and a number system based on 20.",
+   "gist": "lasted about 2,000 years and used a number system based on 20"
+  },
+  {
+   "id": "inca",
+   "group": "civ",
+   "term": "Inca civilization",
+   "accept": [
+    "Inca",
+    "Incas"
+   ],
+   "def": "Built stone-paved roads, earthquake-proof stone buildings, the first suspension bridge, a 12-month calendar and the quipo.",
+   "gist": "built the first suspension bridge and used the quipo"
+  },
+  {
+   "id": "aztec",
+   "group": "civ",
+   "term": "Aztec civilization",
+   "accept": [
+    "Aztec",
+    "Aztecs"
+   ],
+   "def": "Its contributions include mandatory education, chocolates, antispasmodic medication, the chinampa, the Aztec calendar and the canoe.",
+   "gist": "gave mandatory education, chocolates, the chinampa and the canoe"
+  },
+  {
+   "id": "mica",
+   "group": "maya",
+   "term": "Mica",
+   "def": "The mineral the Mayans used to make a rainbow of glitter paint.",
+   "gist": "is the mineral used for the Mayans' glitter paint"
+  },
+  {
+   "id": "hiero",
+   "group": "maya",
+   "term": "Mayan hieroglyphics",
+   "accept": [
+    "Hieroglyphics"
+   ],
+   "def": "The writing system that made the Mayans one of the world's first civilizations to use writing.",
+   "gist": "is the Mayan writing system"
+  },
+  {
+   "id": "quipo",
+   "group": "inca",
+   "term": "Quipo",
+   "accept": [
+    "Quipu"
+   ],
+   "def": "A system of knotted ropes the Incas used to keep records that only experts can interpret.",
+   "gist": "is the Inca system of knotted ropes for records"
+  },
+  {
+   "id": "ayurveda",
+   "group": "india",
+   "term": "Ayurveda",
+   "def": "A system of traditional medicine that started in ancient India before 2500 BC and is still practiced as alternative medicine.",
+   "gist": "is the traditional medicine of ancient India"
+  },
+  {
+   "id": "mohenjo",
+   "group": "india",
+   "term": "Mohenjo-Daro ruler",
+   "accept": [
+    "Mohenjo Daro ruler"
+   ],
+   "def": "The ruler designed by the people of the Indus Valley Civilization to standardize the measurement of length.",
+   "gist": "is the ruler from the Indus Valley Civilization"
+  },
+  {
+   "id": "aryabhata",
+   "group": "india",
+   "term": "Aryabhata",
+   "def": "Indian astronomer and mathematician who, in his Aryabhatiya, introduced trigonometric functions, tables and techniques, and algorithms of algebra.",
+   "gist": "is the Indian astronomer and mathematician who wrote the Aryabhatiya"
+  },
+  {
+   "id": "goldenislam",
+   "group": "mideast",
+   "term": "Golden Age of Islam",
+   "def": "The period of Muslim scholarship that followed the spread of Islam in the 7th and 8th centuries and lasted until the 13th century.",
+   "gist": "is the period of Muslim scholarship that lasted until the 13th century"
+  },
+  {
+   "id": "haytham",
+   "group": "mideast",
+   "term": "Ibn al-Haytham",
+   "accept": [
+    "Ibn al Haytham",
+    "al-Haytham"
+   ],
+   "def": "Regarded as the Father of Optics, especially for his empirical proof of the intromission theory of light.",
+   "gist": "is the Father of Optics"
+  },
+  {
+   "id": "khwarizmi",
+   "group": "mideast",
+   "term": "Muhammad ibn Musa al-Khwarizmi",
+   "accept": [
+    "al-Khwarizmi",
+    "Al Khwarizmi"
+   ],
+   "def": "Gave his name to the concept of the algorithm; the term algebra comes from al-jabr, the start of the title of one of his publications.",
+   "gist": "gave his name to the algorithm"
+  },
+  {
+   "id": "jabir",
+   "group": "mideast",
+   "term": "Jabir ibn Hayyan",
+   "def": "Considered the Father of Chemistry.",
+   "gist": "is the Father of Chemistry"
+  },
+  {
+   "id": "ibnsina",
+   "group": "mideast",
+   "term": "Ibn Sina",
+   "def": "Pioneered experimental medicine and was the first physician to conduct clinical trials. Wrote the Book of Healing and the Canon of Medicine.",
+   "gist": "pioneered experimental medicine and wrote the Canon of Medicine"
+  },
+  {
+   "id": "lebombo",
+   "group": "africa",
+   "term": "Lebombo Bone",
+   "accept": [
+    "Lebombo"
+   ],
+   "def": "From the mountains between Swaziland and South Africa, dated from 35,000 BCE; the oldest known mathematical artifact.",
+   "gist": "is the oldest known mathematical artifact, from 35,000 BCE"
+  }
+ ],
+ "pairs": {
+  "haytham|jabir": "Ibn al-Haytham is the Father of Optics. Jabir ibn Hayyan is the Father of Chemistry.",
+  "aztec|inca": "The Incas built the first suspension bridge and used the quipo. The Aztecs gave mandatory education, chocolates, the chinampa and the canoe.",
+  "inca|maya": "The Mayans used hieroglyphics and a number system based on 20. The Incas used the quipo and built the first suspension bridge.",
+  "hiero|quipo": "Mayan hieroglyphics are a writing system. The Inca quipo is knotted ropes for keeping records."
+ },
+ "groupNotes": {
+  "mideast": "These are the four Middle East contributors in the lesson."
+ }
+}

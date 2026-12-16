@@ -1,0 +1,184 @@
+{
+ "subject": "PATHFIT 4",
+ "week": 1,
+ "title": "Class Orientation",
+ "source": "PATHFit 4 Week 1 & 2 Reviewer",
+ "terms": [
+  {
+   "id": "pf_pathfit4",
+   "group": "course",
+   "term": "PATHFit 4",
+   "accept": [
+    "PATHFIT",
+    "PATHFit 4",
+    "Pathfit4"
+   ],
+   "def": "Physical Activities Toward Health and Fitness 4 (Individual, Dual, Team Sports). A continuation of the program that emphasizes lifelong engagement in physical activities through selected sports and recreational activities.",
+   "gist": "is the continuation of the Physical Activity Towards Health and Fitness program, built on selected sports and recreation"
+  },
+  {
+   "id": "pf_arnis_sport",
+   "group": "sport",
+   "term": "Arnis",
+   "def": "The national martial art and sport of the Philippines. A traditional Filipino fighting art that focuses on the use of sticks, knives, bladed weapons and empty-hand techniques for self-defense.",
+   "gist": "is the national martial art and sport of the Philippines"
+  },
+  {
+   "id": "pf_badminton",
+   "group": "sport",
+   "term": "Badminton",
+   "def": "A racket sport played by two opposing players (singles) or two opposing pairs (doubles). The objective is to hit the shuttlecock over the net and land it inside the opponent's court.",
+   "gist": "is the racket sport with a shuttlecock, played in singles or doubles"
+  },
+  {
+   "id": "pf_volleyball",
+   "group": "sport",
+   "term": "Volleyball",
+   "def": "A team sport played by two opposing teams, with six players on each side of the court. The objective is to send the ball over the net and make it land inside the opponent's court.",
+   "gist": "is the team sport with six players on each side"
+  },
+  {
+   "id": "pf_policies",
+   "group": "policy",
+   "term": "Class policies",
+   "accept": [
+    "Class policy"
+   ],
+   "def": "A set of rules, guidelines and expectations that students must follow to maintain discipline, respect, safety and an effective learning environment inside and outside the classroom.",
+   "gist": "are the rules, guidelines and expectations students follow in class"
+  },
+  {
+   "id": "pf_attendance",
+   "group": "policy",
+   "term": "Attendance",
+   "def": "Students are required to attend all scheduled classes. Absences must be properly explained with a valid excuse.",
+   "gist": "is the policy about attending all scheduled classes and explaining absences"
+  },
+  {
+   "id": "pf_punctuality",
+   "group": "policy",
+   "term": "Punctuality",
+   "def": "Students must arrive on time and be prepared before the class begins.",
+   "gist": "is the policy about arriving on time and prepared"
+  },
+  {
+   "id": "pf_uniform",
+   "group": "policy",
+   "term": "Proper uniform",
+   "accept": [
+    "Uniform"
+   ],
+   "def": "Students must wear the prescribed PE uniform and appropriate footwear during physical activities.",
+   "gist": "is the policy about the PE uniform and footwear"
+  },
+  {
+   "id": "pf_participation",
+   "group": "policy",
+   "term": "Active participation",
+   "accept": [
+    "Participation"
+   ],
+   "def": "Students are expected to participate in all discussions, activities, exercises and practical demonstrations.",
+   "gist": "is the policy about joining all discussions, activities and demonstrations"
+  },
+  {
+   "id": "pf_respect",
+   "group": "policy",
+   "term": "Respect and discipline",
+   "def": "Students must respect their instructor, classmates and school facilities at all times.",
+   "gist": "is the policy about respecting the instructor, classmates and facilities"
+  },
+  {
+   "id": "pf_safety",
+   "group": "policy",
+   "term": "Safety first",
+   "accept": [
+    "Safety"
+   ],
+   "def": "Students must follow all safety instructions and proper procedures during physical activities.",
+   "gist": "is the policy about following safety instructions and procedures"
+  },
+  {
+   "id": "pf_submission",
+   "group": "policy",
+   "term": "Submission of requirements",
+   "def": "All assignments, activities and performance tasks must be submitted on or before the given deadline.",
+   "gist": "is the policy about handing in work on or before the deadline"
+  },
+  {
+   "id": "pf_gadgets",
+   "group": "policy",
+   "term": "Use of gadgets",
+   "def": "Mobile phones and other gadgets should only be used for academic purposes when permitted by the instructor.",
+   "gist": "is the policy about phones only for academic use when allowed"
+  },
+  {
+   "id": "pf_clean",
+   "group": "policy",
+   "term": "Cleanliness and orderliness",
+   "def": "Students must keep the classroom, gymnasium and activity areas clean and organized.",
+   "gist": "is the policy about keeping the rooms and gym clean and organized"
+  },
+  {
+   "id": "pf_comm",
+   "group": "policy",
+   "term": "Proper communication",
+   "def": "Students must communicate respectfully and use the official class communication channels for academic concerns.",
+   "gist": "is the policy about respectful talk and official class channels"
+  },
+  {
+   "id": "pf_pretest",
+   "group": "grade",
+   "term": "Pre-test",
+   "def": "5% of the grade. A short assessment given at the beginning of a lesson or unit to find out students' prior knowledge of the topic.",
+   "gist": "is the 5% short assessment given at the start of a lesson to check prior knowledge"
+  },
+  {
+   "id": "pf_attitude",
+   "group": "grade",
+   "term": "Class attitude",
+   "def": "5% of the grade. Evaluates students' behavior, discipline, respect, cooperation, punctuality and willingness to participate.",
+   "gist": "is the 5% part that rates behavior, discipline and cooperation"
+  },
+  {
+   "id": "pf_ptask",
+   "group": "grade",
+   "term": "Performance tasks",
+   "accept": [
+    "Performance task"
+   ],
+   "def": "40% of the grade. Individual and group activities, skill demonstrations, physical exercises and other practical requirements.",
+   "gist": "is the 40% part made of skill demonstrations and practical activities"
+  },
+  {
+   "id": "pf_written",
+   "group": "grade",
+   "term": "Written works",
+   "accept": [
+    "Written work"
+   ],
+   "def": "20% of the grade. Quizzes, written activities, worksheets, assignments and other written assessments.",
+   "gist": "is the 20% part made of quizzes, worksheets and assignments"
+  },
+  {
+   "id": "pf_practicum",
+   "group": "grade",
+   "term": "Practicum examination",
+   "accept": [
+    "Practicum exam",
+    "Practicum"
+   ],
+   "def": "30% of the grade. Evaluates students' actual performance and mastery of the physical skills learned throughout the course.",
+   "gist": "is the 30% exam of actual performance and mastery of physical skills"
+  }
+ ],
+ "pairs": {
+  "pf_pretest|pf_written": "The pre-test is 5% and checks what you know before the lesson. Written works are 20%: quizzes, worksheets and assignments.",
+  "pf_practicum|pf_ptask": "Performance tasks (40%) are activities and skill demos through the term. The practicum exam (30%) checks mastery of the skills learned in the whole course.",
+  "pf_badminton|pf_volleyball": "Badminton is a racket sport for singles or doubles with a shuttlecock. Volleyball is a team sport with six players on each side."
+ },
+ "groupNotes": {
+  "policy": "These are the 10 class policies.",
+  "grade": "These are the 5 grading criteria: pre-test 5%, class attitude 5%, performance tasks 40%, written works 20%, practicum exam 30%."
+ }
+}
