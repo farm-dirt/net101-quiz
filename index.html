@@ -2050,9 +2050,15 @@ function results(){
 /* ---------- toast and offline ---------- */
 function toast(msg,btn,fn){$('#toastmsg').textContent=msg;const b=$('#toastbtn');b.hidden=!btn;b.textContent=btn||'';b.onclick=()=>{$('#toast').classList.remove('show');if(fn)fn()};$('#toast').classList.add('show');if(!btn)setTimeout(()=>$('#toast').classList.remove('show'),3500)}
 if('serviceWorker' in navigator){
- const had=!!navigator.serviceWorker.controller;
- navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>setTimeout(showSaved,300)).catch(()=>{});
- navigator.serviceWorker.addEventListener('controllerchange',()=>{showSaved();if(had)toast('A new version is ready.','Refresh',()=>location.reload())});
+ const had=!!navigator.serviceWorker.controller;let fresh=false;
+ const busy=()=>!!Q||route().name==='cards';
+ const swap=()=>{if(!fresh)return;if(busy()){toast('A new version is ready.','Refresh',()=>location.reload());return}fresh=false;location.reload()};
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
+  const chk=()=>reg.update().catch(()=>{});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(fresh&&!busy())swap();else chk()});
+  setInterval(chk,20*60*1000);
+  return navigator.serviceWorker.ready}).then(()=>setTimeout(showSaved,300)).catch(()=>{});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{showSaved();if(had){fresh=true;swap()}});
 }
 
 
