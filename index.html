@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Practice quizzes for every class, week by week. Works offline.">
-<meta name="theme-color" content="#f6eedb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#2f3740" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" id="tcolor" content="#f6eedb">
+<script>(function(){var t="light";try{t=JSON.parse(localStorage.getItem("studyguide:theme"))||"light"}catch(e){}var d=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=t;document.getElementById("tcolor").content=d?"#2f3740":"#f6eedb"})()</script>
 <meta name="format-detection" content="telephone=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -70,7 +70,13 @@
  --land:url(img/ui/land-day.svg);
  --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
  --safe-l:env(safe-area-inset-left,0px);--safe-r:env(safe-area-inset-right,0px)}
-@media (prefers-color-scheme:dark){:root{
+:root[data-theme=dark]{color-scheme:dark;
+ --sky:#1f282f;--sky2:#28323a;--paper:#2f3740;--paper2:#38424b;--ink:#f0e7d3;--mut:#c2b8a3;--line:#46515b;--line2:#58646e;
+ --green:#7fa85a;--green-d:#5a7d3c;--green-bg:#2f3d27;--green-ink:#b9d896;
+ --red:#c9594a;--red-d:#94392c;--red-bg:#462b28;--red-ink:#f1a597;
+ --blue:#6f97b5;--blue-d:#4b6f8b;--blue-bg:#2a3a46;--blue-ink:#b4d1e6;
+ --tile:#4a555f;--gold-ink:#d9b66a;--ctl:#7a8791;--lift:0 2px 0 #1a2025,0 10px 22px -14px rgba(0,0,0,.7);--land:url(img/ui/land-night.svg)}
+@media (prefers-color-scheme:dark){:root[data-theme=auto]{color-scheme:dark;
  --sky:#1f282f;--sky2:#28323a;--paper:#2f3740;--paper2:#38424b;--ink:#f0e7d3;--mut:#c2b8a3;--line:#46515b;--line2:#58646e;
  --green:#7fa85a;--green-d:#5a7d3c;--green-bg:#2f3d27;--green-ink:#b9d896;
  --red:#c9594a;--red-d:#94392c;--red-bg:#462b28;--red-ink:#f1a597;
@@ -81,7 +87,8 @@ html,body{margin:0}
 body{color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:hidden;min-height:100vh;min-height:100dvh;
  background:var(--land) center bottom/max(100%,900px) auto no-repeat fixed,linear-gradient(var(--sky),var(--sky2) 70%) fixed}
 body::before{content:"";position:fixed;inset:0;background:url(img/ui/grain.png);opacity:.35;pointer-events:none;z-index:65;transform:translateZ(0)}
-@media (prefers-color-scheme:dark){body::before{opacity:.12}}
+:root[data-theme=dark] body::before{opacity:.12}
+@media (prefers-color-scheme:dark){:root[data-theme=auto] body::before{opacity:.12}}
 h1,h2,h3,h4{font-family:Fell,Georgia,serif;font-weight:400;line-height:1.12;margin:0}
 p{margin:0}
 button,input{font:inherit;color:inherit}
@@ -1069,7 +1076,8 @@ html.tab .sh-pets .bhead,.sh-pets .bhead{width:40px;height:44px;margin:0;max-wid
 .sh-it b{font-size:13.5px;font-weight:800;line-height:1.15;min-height:2.3em;display:grid;place-items:center}
 .sh-it small{font-size:12.5px;font-weight:900;color:var(--mut);border-radius:99px;padding:1px 9px}
 .sh-it .pr{background:var(--blue-bg);color:var(--blue-ink)}.sh-it .own{color:var(--green-ink)}.sh-it .on{background:var(--green);color:#fff}
-@media (prefers-color-scheme:dark){.sh-it .on{color:#17210f}}
+:root[data-theme=dark] .sh-it .on{color:#17210f}
+@media (prefers-color-scheme:dark){:root[data-theme=auto] .sh-it .on{color:#17210f}}
 .sh-it[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--blue),var(--lift)}
 .puff{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#f0c765}.puff svg{grid-area:1/1;width:26px;height:26px;animation:puff .8s ease-out both}
 .puff svg:nth-child(1){--x:-50px;--y:-30px}.puff svg:nth-child(2){--x:50px;--y:-34px}.puff svg:nth-child(3){--x:-40px;--y:34px}.puff svg:nth-child(4){--x:44px;--y:30px}.puff svg:nth-child(5){--x:0;--y:-58px}
@@ -1179,7 +1187,7 @@ html.tab .ccard{transition:transform .35s var(--ios),box-shadow .35s var(--ios),
 html.tab .ccard:active{scale:.97;transition:transform .35s var(--ios),box-shadow .35s var(--ios),translate .3s var(--ios),scale .1s ease-out}
 @media (prefers-reduced-motion:reduce){.btn,.tile,.chip,.iconbtn,.revbtn,.hubt,.contc,.dk-sm,.dk-un,.ntrow{transition-duration:.01s!important}}
 /* ---------- bottom tab bar: a dark wooden bar with a curved hump that slides to the open tab ---------- */
-.tabbar{--tbh:64px;position:fixed;z-index:50;left:0;right:0;bottom:calc(var(--safe-b) + 10px);margin:0 auto;width:min(calc(100vw - 24px - var(--safe-l) - var(--safe-r)),440px);height:var(--tbh);display:grid;grid-template-columns:repeat(3,1fr);padding:0 12px;
+.tabbar{--tbh:64px;position:fixed;z-index:50;left:0;right:0;bottom:calc(var(--safe-b) + 10px);margin:0 auto;width:min(calc(100vw - 24px - var(--safe-l) - var(--safe-r)),440px);height:var(--tbh);display:grid;grid-template-columns:repeat(4,1fr);padding:0 10px;
  transform:translateY(calc(100% + var(--safe-b) + 48px));opacity:0;pointer-events:none;transition:transform .55s var(--ios),opacity .25s .1s;-webkit-user-select:none;user-select:none}
 html.nav .tabbar{transform:none;opacity:1;pointer-events:auto;transition:transform .6s var(--spring),opacity .2s}
 html.nav.qz .tabbar,html.nav.typing .tabbar{transform:translateY(calc(100% + var(--safe-b) + 48px));opacity:0;pointer-events:none}
@@ -1314,6 +1322,23 @@ a.gqa{background:color-mix(in srgb,var(--blue-bg) 55%,transparent)}a.gqa:active{
 @media (min-width:700px){.gd-foot{grid-template-columns:1fr 1fr}.gday{padding:16px 20px}}
 @media (max-width:359px){.gqt small{display:none}.gd-foot{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.gsack.ready .gsk,.gboss .gbs-b,.gbb-hp.low i{animation:none}}
+/* home header, settings and the class guide */
+.hhead{display:flex;align-items:center;gap:10px;margin:4px 0 2px}
+.hhead .wordmark{flex:1}
+.hhead .gear{background:var(--paper);border:1px solid var(--line2);box-shadow:var(--lift);color:var(--ink)}
+.hsub{color:var(--mut);font-weight:700;margin:0 0 16px 2px}
+html.tab .screen:has(.hhead){padding-top:calc(var(--safe-t) + 18px)}
+.setg{max-width:560px;margin:0 auto;display:grid;gap:14px}
+.sbox{padding:16px 18px;border-radius:16px;border:1px solid var(--line2);margin:0}
+.sbox h3{font-size:24px;margin-bottom:4px}
+.sbox .cap{margin:4px 0 10px}.sbox .btn{width:100%}
+.sbox .chips{flex-wrap:wrap}
+.gguide{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:2px solid var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--paper));margin-bottom:16px;animation:rise .5s var(--ease) both}
+.gguide .gg-ic{width:46px;height:46px;flex:none}
+.gg-t{flex:1}.gg-t b{display:block;font-family:Fell,Georgia,serif;font-weight:400;font-size:21px;line-height:1.15}
+.gg-t span{display:block;color:var(--mut);font-weight:700;font-size:14px;line-height:1.3;margin-top:2px}
+.gguide .btn.sm{flex:none;width:auto;padding:10px 14px;font-size:15px;min-height:0;text-decoration:none}
+@media (max-width:479px){.gguide{flex-wrap:wrap}.gguide .btn.sm{width:100%}}
 </style>
 </head>
 <body>
@@ -1330,6 +1355,7 @@ a.gqa{background:color-mix(in srgb,var(--blue-bg) 55%,transparent)}a.gqa:active{
  <div class="tb-orb" id="tborb" aria-hidden="true"></div>
  <a class="tb" data-tab="home" href="#/"><span class="tb-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="32" width="38" height="10" rx="2.5" fill="#3f6684" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 35.5h26M10 38.5h20" stroke="#dbe6ee" stroke-width="1.6" stroke-linecap="round"/><g transform="rotate(-5 24 26)"><rect x="8" y="22" width="32" height="10" rx="2.5" fill="#b2412e" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 27h22" stroke="#f3d3c4" stroke-width="1.8" stroke-linecap="round"/></g><g transform="rotate(4 22 15)"><rect x="9" y="12" width="27" height="10" rx="2.5" fill="#5f8a3e" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><rect x="15" y="12" width="5" height="10" fill="#f1c75b" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/></g><path d="M36 13c-.3-3.4 1.3-6 4.4-6.6 2.6-.5 4.6 1.4 4.3 4.3-.4 3.4-3.2 5.3-5.6 5.2-1.6-.1-2.9-1.1-3.1-2.9z" fill="#d6473a" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><path d="M40 6.8c.2-1.8 1-3.2 2.4-4" stroke="#251c15" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M41.6 4.6c1.6-.8 3.2-.4 4 .6-1.4 1-2.8 1-4 -.6z" fill="#7fb04c" stroke="#251c15" stroke-width="1.4" stroke-linejoin="round"/><circle cx="39" cy="10" r="1.1" fill="#fff" opacity=".8"/></svg></span><span class="tb-lb">Classes</span></a>
  <a class="tb" data-tab="review" href="#/review"><span class="tb-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="12" width="26" height="31" rx="4" fill="#d9c9a3" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round" transform="rotate(-11 17 27)"/><rect x="11" y="7" width="27" height="33" rx="4" fill="#fbf6ea" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 15h17M16 21h17M16 27h10" stroke="#bfae88" stroke-width="2.4" stroke-linecap="round"/><circle cx="35" cy="35" r="10" fill="#4a7fb3" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><circle cx="35" cy="35" r="6.6" fill="#eaf2f8"/><path d="M35 30.5V35l3.2 2.2" stroke="#251c15" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M27.6 26.4l-2.4-2.4M42.4 26.4l2.4-2.4" stroke="#251c15" stroke-width="2.2" stroke-linecap="round"/></svg><b class="tb-dot" id="tbdue" hidden></b></span><span class="tb-lb">Review</span></a>
+ <a class="tb" data-tab="goals" href="#/progress"><span class="tb-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 3h9l5 15h-9z" fill="#b2412e" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><path d="M34 3h-9l-5 15h9z" fill="#3f6684" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><circle cx="24" cy="30" r="13.5" fill="#e2b552" stroke="#251c15" stroke-width="2.2"/><circle cx="24" cy="30" r="9" fill="none" stroke="#a87a26" stroke-width="1.6" stroke-dasharray="2 2.2"/><path d="M24 23.6l2 4.1 4.5.6-3.3 3.1.8 4.4-4-2.1-4 2.1.8-4.4-3.3-3.1 4.5-.6z" fill="#fff6dc" stroke="#7a5a1c" stroke-width="1.1" stroke-linejoin="round"/></svg><b class="tb-dot" id="tbgoal" hidden></b></span><span class="tb-lb">Progress</span></a>
  <a class="tb" data-tab="shop" href="#/shop"><span class="tb-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 17v-4a7 7 0 0114 0v4" fill="none" stroke="#251c15" stroke-width="3" stroke-linecap="round"/><path d="M8.5 16.5h31l2.6 25.2a2.6 2.6 0 01-2.6 2.8h-31a2.6 2.6 0 01-2.6-2.8z" fill="#4f9a8a" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.5 16.5h31l.5 5h-32z" fill="#3f7f72"/><path d="M8.5 16.5h31l2.6 25.2a2.6 2.6 0 01-2.6 2.8h-31a2.6 2.6 0 01-2.6-2.8z" fill="none" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><g fill="#fbf1da"><ellipse cx="24" cy="35.5" rx="5.2" ry="4.3"/><ellipse cx="17.6" cy="29.4" rx="2.2" ry="2.7"/><ellipse cx="21.6" cy="26.2" rx="2.2" ry="2.8"/><ellipse cx="26.4" cy="26.2" rx="2.2" ry="2.8"/><ellipse cx="30.4" cy="29.4" rx="2.2" ry="2.7"/></g><circle cx="17" cy="17.2" r="1.9" fill="#f1c75b" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><circle cx="31" cy="17.2" r="1.9" fill="#f1c75b" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="tb-lb">Pet shop</span></a>
 </nav>
 <div class="toast" id="toast" role="status"><span id="toastmsg"></span><button id="toastbtn" hidden></button></div>
@@ -1632,11 +1658,13 @@ const subjectBy=f=>IDX.subjects.find(s=>s.folder===f);
 const classHash=s=>'#/c/'+encodeURIComponent(s.folder);
 
 /* ---------- routing ---------- */
-const DEPTH={home:0,class:1,shop:1.5,review:1,quiz:2,cards:2};let lastDepth=0,Q=null,C=null;
+const DEPTH={home:0,class:1,shop:1.5,review:1,goals:1.25,settings:1,quiz:2,cards:2};let lastDepth=0,Q=null,C=null;
 function route(){const h=location.hash.replace(/^#\/?/,'').split('/');
  if(h[0]==='c'&&h[1]&&subjectBy(decodeURIComponent(h[1])))return{name:h[2]==='quiz'?'quiz':h[2]==='cards'&&subjectBy(decodeURIComponent(h[1])).weeks.length?'cards':'class',folder:decodeURIComponent(h[1])};
  if(h[0]==='shop'){const f=h[1]&&decodeURIComponent(h[1]);return{name:'shop',folder:f&&subjectBy(f)?f:null}}
  if(h[0]==='review')return{name:'review'};
+ if(h[0]==='progress')return{name:'goals'};
+ if(h[0]==='settings')return{name:'settings'};
  return{name:'home'}}
 function closeQuiz(){if(!Q)return;Q=null;HTM.classList.remove('qz','kbup');{const w=$('#contw');if(w&&C&&route().folder===C.s.folder)w.innerHTML=contHTML(C.s)}if(C&&route().name==='class')setTimeout(()=>{if(!Q&&C&&route().name==='class'&&route().folder===C.s.folder)critterStart(C.s)},600);const q=$('.quiz:not(.closing)');if(q){if(isTab()&&!reduce.matches){q.classList.add('closing');q.style.pointerEvents='none';q.animate([{transform:'none'},{transform:'translateY(100%)'}],{duration:420,easing:IOS,fill:'forwards'}).finished.then(()=>q.remove(),()=>q.remove())}else q.remove()}$('.confetti')?.remove();document.body.style.overflow=''}
 function render(){
@@ -1646,7 +1674,7 @@ function render(){
  const dir=TB.jump?'tabin':DEPTH[r.name]<lastDepth?'back':'';TB.jump=false;lastDepth=DEPTH[r.name];
  $('#back').hidden=r.name==='home';
  DK=null;
- if(r.name==='home')rHome(dir);else if(r.name==='shop')rShop(dir);else if(r.name==='cards'||r.name==='review')rCards(r,dir);else rClass(subjectBy(r.folder),dir);
+ if(r.name==='home')rHome(dir);else if(r.name==='goals')rGoals(dir);else if(r.name==='settings')rSettings(dir);else if(r.name==='shop')rShop(dir);else if(r.name==='cards'||r.name==='review')rCards(r,dir);else rClass(subjectBy(r.folder),dir);
  tbSync(r);
 }
 addEventListener('hashchange',()=>{render();onScroll()});
@@ -1664,15 +1692,23 @@ function rHome(dir){
  const cards=[...IDX.subjects].sort((a,b)=>(!a.weeks.length)-(!b.weeks.length)).map((s,i)=>{const q=s.weeks.reduce((a,w)=>a+w.count,0);
   const wk=s.weeks.length?`<span class="tag on">${s.weeks.length===1?'Week '+s.weeks[0].week:'Weeks '+s.weeks[0].week+' to '+s.weeks[s.weeks.length-1].week}</span><span><b>${q}</b> questions</span>`:`<span class="tag">No reviewer yet</span>${IC.pmark}`;
   return `<button class="ccard paper${s.weeks.length?'':' none'}" style="--r:${tilt(i)};animation-delay:${200+i*70}ms" data-c="${esc(s.folder)}">${i<9?`<kbd class="kbd">${i+1}</kbd>`:''}<div class="ctop"><div><h3>${fig(s.code)}</h3>${s.name?`<p class="nm">${esc(s.name)}</p>`:''}<p class="t">${esc(s.teacher)}</p></div>${pal(s,true,i)}</div><div class="cfoot">${wk}</div>${gCardBar(s)}</button>`}).join('');
- const el=screen(`<div class="hello" id="hello">${OWL}<div class="say"><div class="ttl"><h2 class="wordmark">Study Guide</h2>${xpTotal()?`<span class="xpchip hxp">${wallet()} XP</span>`:''}${badgeHTML()}</div><div class="sayslot"><div class="speech paper" id="say"><span>${n} questions from your reviewers. ${pick(HELLO)}</span></div></div></div>${stkHTML()}</div>${hubHTML()}${gHomeHTML()}<div class="grid">${cards}</div><div id="ntw"></div><p class="note" id="offnote" hidden>${IC.saved}Saved on this device. Works without internet.</p>`,dir);
+ const el=screen(`<div class="hhead"><h2 class="wordmark">Study Guide</h2>${xpTotal()?`<span class="xpchip hxp">${wallet()} XP</span>`:''}<button class="iconbtn gear" id="gear" aria-label="Settings">${GEAR}</button></div><p class="hsub">${n} questions. Pick a subject.</p><div class="grid">${cards}</div><p class="note" id="offnote" hidden>${IC.saved}Saved on this device. Works without internet.</p>`,dir);
+ el.addEventListener('click',e=>{
+  if(e.target.closest('#gear')){buzz(8);location.hash='#/settings';return}
+  const b=e.target.closest('[data-c]');if(b&&!b.dataset.go){b.dataset.go=1;const pp=b.querySelector('.pal');if(pp)pp.classList.add('hop');const go=()=>{location.hash=classHash(subjectBy(b.dataset.c))};if(isTab()&&!reduce.matches)unbox(b,subjectBy(b.dataset.c),go);else setTimeout(go,reduce.matches?0:320)}});
+ showSaved();critterStop();
+}
+/* ---------- my progress: the owl, the streak, rank, today's deliveries, mail sack and stamps ---------- */
+function rGoals(dir){
+ setTitle('My progress');xpChip();critterStop();$('#title').style.visibility='hidden';$('#bar').classList.remove('cls','shp');$('#bar').classList.add('hm');$('#rev').hidden=true;
+ const el=screen(`<div class="hello" id="hello">${OWL}<div class="say"><div class="ttl"><h2 class="wordmark">My progress</h2>${xpTotal()?`<span class="xpchip hxp">${wallet()} XP</span>`:''}${badgeHTML()}</div><div class="sayslot"><div class="speech paper" id="say"><span>${gSayLine()}</span></div></div></div>${stkHTML()}</div>${gHomeHTML()}`,dir);
  el.addEventListener('click',e=>{
   const qb=e.target.closest('[data-qq]');if(qb){answerQQ(qb);return}
   const sb=e.target.closest('.sbadge');if(sb){$('#hello').classList.toggle('stk-open');return}
-  if(!e.target.closest('.owl')&&$('#say.big')){say(pick(HELLO));return}
+  if(!e.target.closest('.owl')&&$('#say.big')){say(gSayLine());return}
   if(!e.target.closest('.stk'))$('#hello')?.classList.remove('stk-open');
-  const o=e.target.closest('.owl');if(o&&o.closest('.hello')){if(Date.now()-(owlT.dragged||0)<350)return;owlTap(o);return}
-  const b=e.target.closest('[data-c]');if(b&&!b.dataset.go){b.dataset.go=1;const pp=b.querySelector('.pal');if(pp)pp.classList.add('hop');const go=()=>{location.hash=classHash(subjectBy(b.dataset.c))};if(isTab()&&!reduce.matches)unbox(b,subjectBy(b.dataset.c),go);else setTimeout(go,reduce.matches?0:320)}});
- gHomeBind(el);ntRow();fitSay();if(document.fonts)document.fonts.ready.then(fitSay);showSaved();critterStop();const ow=$('.hello .owl',el);if(ow)setupOwl(ow);
+  const o=e.target.closest('.owl');if(o&&o.closest('.hello')){if(Date.now()-(owlT.dragged||0)<350)return;owlTap(o);return}});
+ gHomeBind(el);fitSay();if(document.fonts)document.fonts.ready.then(fitSay);const ow=$('.hello .owl',el);if(ow)setupOwl(ow);
 }
 function showSaved(){const n=$('#offnote');if(n&&navigator.serviceWorker&&navigator.serviceWorker.controller)n.hidden=false}
 
@@ -1702,12 +1738,12 @@ async function rClass(s,dir){
  const mN=misses(),mq=mN?`<button class="type wide" role="radio" data-mode="miss">${IC.miss}<span class="tt"><b>My mistakes</b><span>${mN} ${mN===1?'question':'questions'} you missed before. Get each one right twice and it leaves this list.</span></span></button>`:'';
  const TYPES=[['mc','Read the meaning, tap the term'],['id','Read the meaning, type the term'],['enum','List down every answer'],['tf','Does the meaning fit the term?']];
  const wrap=document.createElement('div');wrap.innerHTML=`
- <div class="cols"><div class="colL"><section class="sec" style="--accent:${esc(s.color)};animation-delay:120ms"><h3>What to study</h3><div class="chips glide" role="radiogroup" aria-label="Weeks">${rows}</div><p class="wkinfo" id="wkinfo"></p></section>${gBossTile(s)}
+ <div class="cols"><div class="colL">${gGuide(s,mN)}<section class="sec" style="--accent:${esc(s.color)};animation-delay:120ms"><h3>What to study</h3><div class="chips glide" role="radiogroup" aria-label="Weeks">${rows}</div><p class="wkinfo" id="wkinfo"></p></section>${gBossTile(s)}
  <a class="hubt paper cn" href="${classHash(s)}/cards">${palHead(s).replace('bhead','bhead ic')}<span><b>Swipe cards</b><small class="cardsub"></small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
  <section class="sec" style="animation-delay:200ms"><h3>Question type</h3><p class="cap" id="tcap">You can pick more than one type to mix them.</p><div class="types paper" role="group" aria-labelledby="tcap">${lq}${mq}${TYPES.map(([k,d])=>`<button class="type" role="checkbox" data-kind="${k}">${IC[k]}<span class="tt"><b>${KIND[k]}</b><span>${d}</span></span></button>`).join('')}</div></section>
  <section class="sec" id="howmany" style="animation-delay:280ms"><h3>How many questions</h3><div class="chips glide" role="radiogroup" aria-label="How many questions">${[10,20,'all'].map(n=>`<button class="chip" role="radio" aria-checked="${pr.n==n}" data-n="${n}">${n==='all'?'All':n}</button>`).join('')}</div><p class="avail" id="avail" aria-live="polite"></p></section>
  </div>
- <aside class="colR">${gMasteryHTML(s)}<div class="scores paper"><h3>Your best scores</h3><p class="cap" id="scwk"></p><div class="sclist" id="sclist"></div></div><div id="contw">${contHTML(s)}</div><a class="hubt paper cw" href="${classHash(s)}/cards">${palHead(s).replace('bhead','bhead ic')}<span><b>Swipe cards</b><small class="cardsub"></small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a><a class="hubt paper dressb" href="${'#/shop/'+encodeURIComponent(s.folder)}"><svg class="ic" viewBox="-30 -36 60 66" aria-hidden="true"><g transform="translate(0 4)">${ITEM['hat:tophat'].art}</g><g transform="translate(0 20)">${ITEM['neck:bow'].art}</g></svg><span><b>Dress up ${esc(store.get('name:'+s.folder,'')||'your pet')}</b><small>${wallet()} XP to spend</small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+ <aside class="colR"><div class="scores paper"><h3>Your best scores</h3><p class="cap" id="scwk"></p><div class="sclist" id="sclist"></div></div>${gMasteryHTML(s)}<div id="contw">${contHTML(s)}</div><a class="hubt paper cw" href="${classHash(s)}/cards">${palHead(s).replace('bhead','bhead ic')}<span><b>Swipe cards</b><small class="cardsub"></small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a><a class="hubt paper dressb" href="${'#/shop/'+encodeURIComponent(s.folder)}"><svg class="ic" viewBox="-30 -36 60 66" aria-hidden="true"><g transform="translate(0 4)">${ITEM['hat:tophat'].art}</g><g transform="translate(0 20)">${ITEM['neck:bow'].art}</g></svg><span><b>Dress up ${esc(store.get('name:'+s.folder,'')||'your pet')}</b><small>${wallet()} XP to spend</small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
  <div class="startbar"><button class="btn" id="start"><span id="startt">Start practice</span><small id="startd"></small><kbd class="kbd">Enter</kbd></button></div></aside></div>`;
  el.querySelector('.sec').replaceWith(...wrap.children);
  const save=()=>store.set(pk,pr);
@@ -1743,7 +1779,9 @@ async function rClass(s,dir){
   else if(b.dataset.n){const n=b.dataset.n==='all'?'all':+b.dataset.n;if(pr.n===n)return;pr.n=n;sel('data-n',pr.n);sync()}
   else if(b.id==='contc'){const L=lastIn(s.folder);if(!L)return;if(L.mode==='miss'&&!misses())return toast('No mistakes left to practice.');Object.assign(pr,L);sel('data-wk',pr.wk);sel('data-n',pr.n);sync();startQuiz(pr)}
   else if(b.id==='start'){startQuiz(pr)}
-  else if(b.id==='gboss'){startQuiz({wk:'all',mode:'boss',n:'all'})}});
+  else if(b.id==='gboss'||b.dataset.gg==='boss'){startQuiz({wk:'all',mode:'boss',n:'all'})}
+  else if(b.dataset.gg==='miss'){pr.mode='miss';sync();startQuiz(pr)}
+  else if(b.dataset.gg==='start'){startQuiz(pr)}});
 }
 
 /* ---------- quiz ---------- */
@@ -2049,6 +2087,7 @@ function results(){
 
 /* ---------- toast and offline ---------- */
 function toast(msg,btn,fn){$('#toastmsg').textContent=msg;const b=$('#toastbtn');b.hidden=!btn;b.textContent=btn||'';b.onclick=()=>{$('#toast').classList.remove('show');if(fn)fn()};$('#toast').classList.add('show');if(!btn)setTimeout(()=>$('#toast').classList.remove('show'),3500)}
+if(/[?&]v=/.test(location.search))history.replaceState(history.state,'',location.pathname+location.hash);
 if('serviceWorker' in navigator){
  const had=!!navigator.serviceWorker.controller;let fresh=false;
  const busy=()=>!!Q||route().name==='cards';
@@ -2071,7 +2110,7 @@ function glide(host,sel,cls){let g=host.querySelector(':scope>.glider');const fi
  Object.assign(g.style,{opacity:1,width:b.offsetWidth+'px',height:b.offsetHeight+'px',transform:`translate(${b.offsetLeft}px,${b.offsetTop}px)`});
  if(first){void g.offsetWidth;g.style.transition=''}}
 function glideAll(el){if(!el)return;$$('.chips',el).forEach(h=>glide(h,':scope>[aria-checked=true]','g-pill'))}
-addEventListener('resize',()=>{if(route().name==='class')glideAll($('#view .screen'))});
+addEventListener('resize',()=>{if(route().name==='class'||route().name==='settings')glideAll($('#view .screen'))});
 function popIcon(b){const i=b.querySelector('svg');if(i&&!reduce.matches)i.animate([{transform:'scale(1)'},{transform:'scale(1.22)'},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.34,1.5,.64,1)'})}
 function noteMiss(it,ok){if(!C||!it)return;const k='miss:'+C.s.folder,m=store.get(k,{}),key=it.k+':'+it.id;
  if(ok){if(m[key]){m[key]-=1;if(m[key]<=0)delete m[key]}else return}else m[key]=2;store.set(k,m)}
@@ -2590,7 +2629,7 @@ getJSON('data/notify.json').then(c=>{if(!c.appId)return;NT.cfg=c;ntRow();setTime
 /* Classes, Smart review and Pet shop. It shows on those three pages and slides away inside a class, a quiz or the swipe cards.
    The orange orb and the hump in the bar follow the open tab with a small spring, so they stretch a little as they move. */
 const TB={x:null,v:0,t:0,raf:0,jump:false,tab:null,last:0,g:null,p:$('#tbpath'),h:$('#tbhl'),o:$('#tborb'),cx:{}};
-const tabOf=r=>r.name==='home'?'home':r.name==='review'?'review':r.name==='shop'?'shop':null;
+const tabOf=r=>r.name==='home'?'home':r.name==='review'?'review':r.name==='goals'?'goals':r.name==='shop'?'shop':null;
 function tbGeo(){const n=$('#tabbar'),tw=$('.tb',n).offsetWidth,g={W:n.clientWidth,H:n.clientHeight,ow:Math.min(tw-14,88)};$('#tborb').style.width=g.ow+'px';$('#tbshape').setAttribute('viewBox',`0 0 ${g.W} ${g.H+26}`);return TB.g=g}
 /* drawn every frame of the slide: only the hump's path and the orb's transform change, nothing that makes the page lay out again */
 function tbDraw(x,v){const g=TB.g||tbGeo(),{W,H,ow}=g,B=26,R=24,P=2.5,w=76;
@@ -2604,7 +2643,7 @@ function tbStep(now){const dt=Math.min(.032,(now-(TB.last||now))/1000)||.016;TB.
  const acc=380*(TB.t-TB.x)-24*TB.v;TB.v+=acc*dt;TB.x+=TB.v*dt;
  if(Math.abs(TB.t-TB.x)<.4&&Math.abs(TB.v)<6){TB.x=TB.t;TB.v=0;tbDraw(TB.x,0);TB.raf=0;return}
  tbDraw(TB.x,TB.v);TB.raf=requestAnimationFrame(tbStep)}
-function tbBadge(){const d=$('#tbdue');if(d&&IDX){const k=dueAll();d.hidden=!k;d.textContent=k>99?'99+':k}}
+function tbBadge(){const d=$('#tbdue');if(d&&IDX){const k=dueAll();d.hidden=!k;d.textContent=k>99?'99+':k}gBadge()}
 function tbSync(r,snap){const n=$('#tabbar');if(!n)return;const t=tabOf(r||route()),was=HTM.classList.contains('nav');
  HTM.classList.toggle('nav',!!t);
  tbBadge();
@@ -2662,7 +2701,7 @@ function gEv(type,v=1,f){if(!IDX)return;const g=gG(),dq=gDay(g),got=[];
   if(q.p>=D.n){q.p=D.n;q.done=1;got.push(q)}});
  gS(g);if(!got.length)return;
  got.forEach(q=>{giveXP(QDEF[q.k].xp);gPop({kind:'quest',title:QDEF[q.k].t(q),xp:QDEF[q.k].xp})});
- if(dq.q.every(q=>q.done))gPop({kind:'quest',title:'All 3 deliveries done',sub:'Your mail sack is ready to open on Home.',sack:1});
+ if(dq.q.every(q=>q.done))gPop({kind:'quest',title:'All 3 deliveries done',sub:'Your mail sack is ready on My progress.',sack:1});
  gRank()}
 
 /* ---- stamps you collect ---- */
@@ -2791,6 +2830,53 @@ function gResultsPost(pct,n){if(!Q||!C)return;const g=gG(),f=C.s.folder;g.st.don
  if(Q.boss){const B=Q.boss,st=$('.res .rstamp');if(st)st.insertAdjacentHTML('beforebegin',`<div class="gbres ${B.win?'win':'lose'}">${bossSVG(C.s.color)}<div><b>${B.win?`${esc(B.name)} is beaten!`:`${esc(B.name)} got away`}</b><span>${B.win?`+${B.xp} XP for the win.`:B.hearts<=0?'You ran out of hearts. Study the missed terms below, then try again.':'You ran out of questions. Try again with a longer run of right answers.'}</span></div></div>`);if(B.win)gEv('boss')}
  gEv('finish',1,f);if(pct>=80&&n>=10)gEv('score');gCheck();setTimeout(gRank,2600)}
 function gDeckEnd(){gCheck();setTimeout(gRank,1800)}
+
+/* ---------- settings: light or dark, sounds, reminders, and getting the latest version ---------- */
+const GEAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>';
+SND.on=store.get('sound',true);
+const darkMQ=matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(t){const h=document.documentElement;h.dataset.theme=t;const d=t==='dark'||(t==='auto'&&darkMQ.matches);const m=$('#tcolor');if(m)m.content=d?'#2f3740':'#f6eedb'}
+applyTheme(store.get('theme','light'));
+if(darkMQ.addEventListener)darkMQ.addEventListener('change',()=>applyTheme(store.get('theme','light')));
+function gSayLine(){if(!IDX)return pick(HELLO);const g=gG(),dq=gDay(g);gS(g);const left=dq.q.filter(q=>!q.done).length;
+ if(dq.sack)return'All done for today. New deliveries come tomorrow.';
+ if(!left)return'All 3 deliveries are done. Open your mail sack below!';
+ return`${left} ${left===1?'delivery':'deliveries'} left today. Finish all 3 to open the mail sack.`}
+function gBadge(){const d=$('#tbgoal');if(!d||!IDX)return;const g=gG(),dq=gDay(g),left=dq.q.filter(q=>!q.done).length,ready=!left&&!dq.sack;d.hidden=!(left||ready);d.textContent=ready?'!':left}
+/* the class page's first card: one plain next step, picked from how this class is going */
+function gGuide(s,mN){const du=dueIds(s.folder).length,g=gG(),tried=!!g.seen[s.folder],bossToday=g.bday[s.folder]===dayKey();
+ let h,t,btn='';
+ if(!tried){h='New here? Start easy.';t='1. Pick a week. 2. Pick a question type. 3. Tap Start practice.';btn=`<button class="btn sm" data-gg="start">Start practice</button>`}
+ else if(du){h=`${du} ${du===1?'term is':'terms are'} ready to review.`;t='Reviewing on time is how terms turn gold. Swipe cards is the quickest way.';btn=`<a class="btn sm" href="${classHash(s)}/cards">Review now</a>`}
+ else if(mN){h=`You have ${mN} ${mN===1?'mistake':'mistakes'} to fix.`;t='Get each one right twice and it leaves the list. Fixing one gives +5 XP.';btn=`<button class="btn sm" data-gg="miss">Fix my mistakes</button>`}
+ else if(!bossToday&&C&&C.terms.length>=5){h='Ready for a challenge?';t='Beat the boss made of your weakest terms for bonus XP.';btn=`<button class="btn sm" data-gg="boss">Fight the boss</button>`}
+ else{h='Nice work today.';t='Try a new question type, or come back tomorrow for your review.'}
+ return `<div class="gguide paper">${palHead(s).replace('bhead','bhead gg-ic')}<div class="gg-t"><b>${esc(h)}</b><span>${esc(t)}</span></div>${btn}</div>`}
+function rSettings(dir){
+ setTitle('Settings');xpChip();critterStop();$('#title').style.visibility='';$('#bar').classList.remove('hm','shp');$('#bar').classList.add('cls');$('#rev').hidden=true;
+ const th=store.get('theme','light'),chip=(k,l)=>`<button class="chip" role="radio" aria-checked="${th===k}" data-th="${k}">${l}</button>`;
+ const el=screen(`<div class="setg">
+ <section class="sec paper sbox"><h3>Look</h3><p class="cap">Light is the default.</p><div class="chips" role="radiogroup" aria-label="Look">${chip('light','Light')}${chip('dark','Dark')}${chip('auto','Match my device')}</div></section>
+ <section class="sec paper sbox"><h3>Sounds</h3><div class="chips" role="radiogroup" aria-label="Sounds"><button class="chip" role="radio" aria-checked="${SND.on}" data-snd="1">On</button><button class="chip" role="radio" aria-checked="${!SND.on}" data-snd="0">Off</button></div></section>
+ <div id="ntw"></div>
+ <section class="sec paper sbox"><h3>App version</h3><p class="cap" id="vinfo">Checking...</p><button class="btn" id="hardup">Get the latest version</button><p class="cap">Use this if something looks old or broken. It reloads the app fresh from the internet. Your XP, streak, pets and stamps stay.</p></section>
+ </div>`,dir);
+ ntRow();glideAll(el);if(document.fonts)document.fonts.ready.then(()=>glideAll(el));
+ (async()=>{const v=$('#vinfo',el);let mine='';try{mine=(await caches.keys()).find(k=>k.startsWith('study-guide-'))||''}catch(e){}
+  let live='';if(navigator.onLine){try{live=((await(await fetch('sw.js',{cache:'no-store'})).text()).match(/CACHE='([^']+)'/)||[])[1]||''}catch(e){}}
+  if(!v.isConnected)return;const id=x=>x.replace('study-guide-','').slice(0,6);
+  v.textContent=!mine?'This version is not saved for offline use yet.':!live?`Version ${id(mine)}. Connect to the internet to check for a newer one.`:live===mine?`Version ${id(mine)}. You have the latest version.`:`A newer version (${id(live)}) is ready. Tap the button to get it.`})();
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.th){store.set('theme',b.dataset.th);applyTheme(b.dataset.th);$$('[data-th]',el).forEach(x=>x.setAttribute('aria-checked',x===b));glideAll(el);buzz(8);return}
+  if(b.dataset.snd){SND.on=b.dataset.snd==='1';store.set('sound',SND.on);$$('[data-snd]',el).forEach(x=>x.setAttribute('aria-checked',x===b));glideAll(el);if(SND.on)SND.play('pop');return}
+  if(b.id==='hardup')hardUpdate(b)});
+}
+async function hardUpdate(b){if(!navigator.onLine)return toast('Connect to the internet first.');
+ b.disabled=true;b.textContent='Getting the latest version...';
+ try{const scope=new URL('./',location.href).href;const rs=navigator.serviceWorker?await navigator.serviceWorker.getRegistrations():[];
+  await Promise.all(rs.filter(r=>r.scope===scope).map(r=>r.unregister()));
+  const ks=await caches.keys();await Promise.all(ks.filter(k=>k.startsWith('study-guide-')||k.startsWith('net101-quiz-')).map(k=>caches.delete(k)))}catch(e){}
+ location.replace(location.pathname+'?v='+Date.now()+'#/')}
 
 /* ---------- start ---------- */
 history.replaceState({home:true},'',location.href);
