@@ -161,6 +161,14 @@
    "folder": "gec-sts",
    "weeks": [
     {
+     "week": 1,
+     "title": "Historical Antecedents of Science and Technology",
+     "file": "data/gec-sts/week-01.json",
+     "count": 40,
+     "enum": 0,
+     "source": "STS Week 1 Reviewer"
+    },
+    {
      "week": 2,
      "title": "Intellectual revolutions and S&T in the Philippines",
      "file": "data/gec-sts/week-02.json",
@@ -178,6 +186,20 @@
     }
    ],
    "reviewers": [
+    {
+     "title": "STS- 2ND SEM - WEEK 1 REVIEWER - BSIT -2",
+     "label": "Week 1",
+     "pdf": "reviewers/gec-sts/week-01.pdf",
+     "pages": [
+      "reviewers/gec-sts/week-01/p-1.jpg",
+      "reviewers/gec-sts/week-01/p-2.jpg",
+      "reviewers/gec-sts/week-01/p-3.jpg",
+      "reviewers/gec-sts/week-01/p-4.jpg",
+      "reviewers/gec-sts/week-01/p-5.jpg",
+      "reviewers/gec-sts/week-01/p-6.jpg",
+      "reviewers/gec-sts/week-01/p-7.jpg"
+     ]
+    },
     {
      "title": "STS- 2ND SEM - WEEK 2 & 3 REVIEWER - BSIT -2",
      "label": "Weeks 2 and 3",

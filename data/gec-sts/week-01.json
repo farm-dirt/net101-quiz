@@ -1,0 +1,534 @@
+{
+ "subject": "GEC-STS",
+ "week": 1,
+ "title": "Historical Antecedents of Science and Technology",
+ "source": "STS Week 1 Reviewer",
+ "terms": [
+  {
+   "id": "sts",
+   "group": "basics",
+   "term": "Science, Technology and Society",
+   "key": "STS",
+   "accept": [
+    "STS"
+   ],
+   "def": "An interdisciplinary field that studies the conditions under which the production, distribution and utilization of scientific knowledge and technological systems occur; the consequences of these activities upon different groups of people.",
+   "gist": "is the interdisciplinary field that studies how scientific knowledge and technology are produced, distributed and used, and what that does to people"
+  },
+  {
+   "id": "antecedents",
+   "group": "basics",
+   "term": "Antecedents",
+   "accept": [
+    "Antecedent"
+   ],
+   "def": "The events, circumstances, or conditions that happened before a particular event, behavior, or situation.",
+   "gist": "are the events or conditions that happened before a particular event"
+  },
+  {
+   "id": "transport",
+   "group": "concern",
+   "term": "Transportation",
+   "def": "An ancient concern that was significant because people were trying to go places and discover new horizons.",
+   "gist": "mattered because people were trying to go places and discover new horizons"
+  },
+  {
+   "id": "navigation",
+   "group": "concern",
+   "term": "Navigation",
+   "def": "An ancient concern that assisted people in their journeys to unfamiliar and strange areas in the world.",
+   "gist": "helped people on journeys to unfamiliar and strange areas"
+  },
+  {
+   "id": "communication",
+   "group": "concern",
+   "term": "Communication",
+   "def": "An ancient concern that was essential in people's endeavors to discover and occupy new places.",
+   "gist": "was essential to discovering and occupying new places"
+  },
+  {
+   "id": "recordkeeping",
+   "group": "concern",
+   "term": "Record-keeping",
+   "accept": [
+    "Record keeping",
+    "Recordkeeping"
+   ],
+   "def": "An ancient concern that was important since people needed to remember the places they had been to and document the trades they made with each other.",
+   "gist": "helped people remember places they had been and document their trades"
+  },
+  {
+   "id": "stonetools",
+   "group": "ancient",
+   "term": "Chipped stone tools",
+   "accept": [
+    "Chipped stone tool",
+    "Stone tools"
+   ],
+   "def": "The technology during the earliest community, when humans lived in small nomadic communities.",
+   "gist": "were the technology of the earliest nomadic communities"
+  },
+  {
+   "id": "wheel",
+   "group": "ancient",
+   "term": "Ancient wheel",
+   "accept": [
+    "Wheel",
+    "Wheels"
+   ],
+   "def": "First appeared in ancient Mesopotamia, modern-day Iraq, more than 5,000 years ago (others suggest Eastern Europe). Made of wood and made of stone.",
+   "gist": "first appeared in Mesopotamia more than 5,000 years ago, made of wood and stone",
+   "img": [
+    {
+     "src": "img/gec-sts/w1_wheel.jpg",
+     "alt": "Ancient wheels made of wood and stone (Week 1 slides)",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "shadoof",
+   "group": "ancient",
+   "term": "Shadoof",
+   "accept": [
+    "Sweep",
+    "Shaduf"
+   ],
+   "def": "An early crane-like tool with a lever mechanism, used in irrigation. A long pole with a bucket on one end and a counterweight on the other, used to lift water.",
+   "gist": "is the crane-like lever tool with a bucket and counterweight used in irrigation",
+   "img": [
+    {
+     "src": "img/gec-sts/w1_shadoof.jpg",
+     "alt": "Shadoof lifting water (Week 1 slides)",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "papyrus",
+   "group": "ancient",
+   "term": "Paper (papyrus)",
+   "key": "Papyrus",
+   "accept": [
+    "Papyrus",
+    "Paper"
+   ],
+   "def": "One of the earlier contributions of Egyptian civilization. It made writing easier for the world; before it, clay tablets were used.",
+   "gist": "is the Egyptian contribution that made writing easier, replacing clay tablets",
+   "img": [
+    {
+     "src": "img/gec-sts/w1_papyrus.jpg",
+     "alt": "Papyrus with writing and a papyrus scroll (Week 1 slides)",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "antikythera",
+   "group": "ancient",
+   "term": "Antikythera Mechanism",
+   "accept": [
+    "Antikythera"
+   ],
+   "def": "An ancient hand-powered Greek analogue computer, described as the first example of such a device used to predict astronomical positions and eclipses for calendar and astrological purposes decades in advance.",
+   "gist": "is the ancient hand-powered Greek analogue computer that predicted astronomical positions and eclipses",
+   "img": [
+    {
+     "src": "img/gec-sts/w1_antikythera.jpg",
+     "alt": "Antikythera Mechanism reconstruction and fragments (Week 1 slides)",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "aeolipile",
+   "group": "ancient",
+   "term": "Aeolipile",
+   "accept": [
+    "Hero's engine",
+    "Heros engine",
+    "Aeolipile (Hero's engine)"
+   ],
+   "def": "Hero's engine. A simple, bladeless radial steam turbine which spins when the central water container is heated; torque is produced by steam jets exiting the turbine.",
+   "gist": "is Hero's engine, a bladeless steam turbine that spins when its water container is heated",
+   "img": [
+    {
+     "src": "img/gec-sts/w1_aeolipile.jpg",
+     "alt": "Aeolipile and its labelled diagram (Week 1 slides)",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "middleages",
+   "group": "medieval",
+   "term": "Middle Ages",
+   "accept": [
+    "Medieval period",
+    "Medieval Advance"
+   ],
+   "def": "The period (500-1500 CE) whose start was marred by massive invasions and migrations; wars were prevalent, so great technology was needed in weaponry, navigation, mass food and farm production, and health.",
+   "gist": "is the period (500-1500 CE) that began with invasions and migrations and needed technology for weaponry, navigation, farming and health"
+  },
+  {
+   "id": "innovation",
+   "group": "medieval",
+   "term": "Innovation",
+   "def": "Strictly, something entirely new; but there is no such thing as an unprecedented one, because it is impossible for an inventor to work in a vacuum. Its process: idea, process, development, creativity, inspiration, vision and growth.",
+   "gist": "is strictly something entirely new, though no inventor works in a vacuum",
+   "img": [
+    {
+     "src": "img/gec-sts/w1_innovation.jpg",
+     "alt": "Process of innovation diagram (Week 1 slides)",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "plough",
+   "group": "medieval",
+   "term": "Heavy plough",
+   "accept": [
+    "Heavy plow"
+   ],
+   "def": "Its invention made it possible to harness areas with clay soil, which was more fertile than the lighter soil types.",
+   "gist": "made it possible to farm the more fertile clay soil",
+   "img": [
+    {
+     "src": "img/gec-sts/w1_plough.jpg",
+     "alt": "Heavy plough (Week 1 slides)",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "gunpowder",
+   "group": "medieval",
+   "term": "Gunpowder",
+   "accept": [
+    "Black powder"
+   ],
+   "def": "The earliest known chemical explosive, a mixture of sulfur (S), charcoal (C), and potassium nitrate (saltpeter, KNO3).",
+   "gist": "is the earliest known chemical explosive, made of sulfur, charcoal and saltpeter"
+  },
+  {
+   "id": "papermoney",
+   "group": "medieval",
+   "term": "Paper money",
+   "def": "An invention of the Song Dynasty in China in the 11th century CE, nearly 20 centuries after the earliest known use of metal coins.",
+   "gist": "was invented by China's Song Dynasty in the 11th century CE"
+  },
+  {
+   "id": "mechclock",
+   "group": "medieval",
+   "term": "Mechanical clock",
+   "def": "It has an oscillating mechanism that marks the passing of time, and an escapement that counts its beats.",
+   "gist": "has an oscillating mechanism and an escapement that counts its beats",
+   "img": [
+    {
+     "src": "img/gec-sts/w1_mech_clock.jpg",
+     "alt": "Old Chinese clock tower with a water wheel and gears (Week 1 slides)",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "spinwheel",
+   "group": "medieval",
+   "term": "Spinning wheel",
+   "def": "An early machine for turning fibre into thread or yarn, which was then woven into cloth on a loom. Probably invented in India, though its origins are obscure.",
+   "gist": "is the early machine for turning fibre into thread or yarn, probably from India",
+   "img": [
+    {
+     "src": "img/gec-sts/w1_spinning_wheel.jpg",
+     "alt": "Spinning wheel (Week 1 slides)",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "microscope",
+   "group": "modern",
+   "term": "Compound microscope",
+   "accept": [
+    "Microscope"
+   ],
+   "def": "Invented by a Dutch father-son team in the late 16th century, who found that a lens at the top and bottom of a tube magnified objects on the other end.",
+   "gist": "was invented by a Dutch father-son team using a lens at each end of a tube",
+   "img": [
+    {
+     "src": "img/gec-sts/w1_microscope.jpg",
+     "alt": "Compound microscope (Week 1 slides)",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "cellphone",
+   "group": "modern",
+   "term": "Cellular phone",
+   "accept": [
+    "Cellular phones",
+    "Cell phone",
+    "Cellphone",
+    "Mobile phone"
+   ],
+   "def": "Communication has always been a key to success, from wars to relationships. Its development was led by a team that brought it to market in 1983.",
+   "gist": "was brought to market in 1983",
+   "img": [
+    {
+     "src": "img/gec-sts/w1_cellphones.jpg",
+     "alt": "From early mobile phones to smartphones (Week 1 slides)",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "airplane",
+   "group": "modern",
+   "term": "Airplane",
+   "accept": [
+    "Aeroplane",
+    "Plane"
+   ],
+   "def": "The Wright brothers spent many years building balloons and kites before they built the first one.",
+   "gist": "was first built by the Wright brothers after years of balloons and kites"
+  },
+  {
+   "id": "pc",
+   "group": "modern",
+   "term": "Personal computer",
+   "key": "PC",
+   "accept": [
+    "PC",
+    "Computer"
+   ],
+   "def": "No list of the greatest technologies ever invented is complete without it. It was invented in the 1970s and revolutionized the entire world.",
+   "gist": "was invented in the 1970s and revolutionized the world"
+  },
+  {
+   "id": "gps",
+   "group": "modern",
+   "term": "Global Positioning System",
+   "key": "GPS",
+   "accept": [
+    "GPS"
+   ],
+   "def": "Has been used to pinpoint any ship or submarine on the ocean.",
+   "gist": "has been used to pinpoint any ship or submarine on the ocean"
+  },
+  {
+   "id": "internet",
+   "group": "modern",
+   "term": "Internet",
+   "accept": [
+    "World Wide Web",
+    "WWW"
+   ],
+   "def": "The modern invention whose World Wide Web and HTML (hypertext markup language) were developed under the lead of Tim Berners-Lee.",
+   "gist": "is the invention whose World Wide Web and HTML Tim Berners-Lee led"
+  },
+  {
+   "id": "car",
+   "group": "modern",
+   "term": "Car",
+   "accept": [
+    "Automobile"
+   ],
+   "def": "Henry Ford designed the first one and used factories to build many of them in a short amount of time.",
+   "gist": "was designed by Henry Ford, who built many in factories"
+  },
+  {
+   "id": "fridge",
+   "group": "modern",
+   "term": "Refrigerator",
+   "accept": [
+    "Fridge",
+    "Ref"
+   ],
+   "def": "Invented to help keep food from spoiling in the heat. Invented in 1876 by a German.",
+   "gist": "keeps food from spoiling in the heat and was invented in 1876"
+  },
+  {
+   "id": "telescope",
+   "group": "modern",
+   "term": "Telescope",
+   "def": "An optical instrument using lenses, curved mirrors, or both to observe distant objects; also, various devices that observe distant objects by their emission, absorption, or reflection of electromagnetic radiation.",
+   "gist": "is the optical instrument that uses lenses or curved mirrors to observe distant objects"
+  },
+  {
+   "id": "tv",
+   "group": "modern",
+   "term": "Television",
+   "key": "TV",
+   "accept": [
+    "TV"
+   ],
+   "def": "A telecommunication medium used for transmitting moving images in monochrome (black and white) or in color, in two or three dimensions, and sound.",
+   "gist": "transmits moving images and sound"
+  },
+  {
+   "id": "janssen",
+   "group": "people",
+   "term": "Hans and Zacharias Janssen",
+   "accept": [
+    "Janssen",
+    "Zacharias Janssen",
+    "Hans Janssen",
+    "Janssens"
+   ],
+   "def": "The Dutch father-son team who invented the compound microscope in the late 16th century.",
+   "gist": "invented the compound microscope"
+  },
+  {
+   "id": "cooper",
+   "group": "people",
+   "term": "Martin Cooper",
+   "accept": [
+    "Cooper"
+   ],
+   "def": "Led the team that developed the cellular phone and brought it to market in 1983; considered the \"father of the cell phone\".",
+   "gist": "is the father of the cell phone"
+  },
+  {
+   "id": "wright",
+   "group": "people",
+   "term": "Wilbur and Orville Wright",
+   "accept": [
+    "Wright brothers",
+    "Wright"
+   ],
+   "def": "Spent many years building balloons and kites before they built the first airplane.",
+   "gist": "built the first airplane"
+  },
+  {
+   "id": "bernerslee",
+   "group": "people",
+   "term": "Tim Berners-Lee",
+   "accept": [
+    "Berners-Lee",
+    "Tim Berners Lee",
+    "Berners Lee"
+   ],
+   "def": "Led the development of the World Wide Web and the defining of HTML (hypertext markup language). Quote on the slide: \"We can get the web we want.\"",
+   "gist": "led the development of the World Wide Web and HTML"
+  },
+  {
+   "id": "ford",
+   "group": "people",
+   "term": "Henry Ford",
+   "accept": [
+    "Ford"
+   ],
+   "def": "Wanted to change transportation in the world. He designed the first car and used factories to build many cars in a short amount of time.",
+   "gist": "designed the first car and built many in factories"
+  },
+  {
+   "id": "linde",
+   "group": "people",
+   "term": "Carl von Linde",
+   "accept": [
+    "Von Linde",
+    "Linde",
+    "Carl Linde"
+   ],
+   "def": "Invented the refrigerator in 1876. He was from Germany.",
+   "gist": "invented the refrigerator in 1876"
+  },
+  {
+   "id": "salamander",
+   "group": "filipino",
+   "term": "Salamander amphibious tricycle",
+   "key": "Salamander",
+   "accept": [
+    "Salamander",
+    "Amphibious tricycle"
+   ],
+   "def": "Invented by Victor Llave and his team at H20 technologies: an amphibious tricycle that can cross flooded streets, rivers and lakes.",
+   "gist": "is the amphibious tricycle that can cross flooded streets, rivers and lakes",
+   "img": [
+    {
+     "src": "img/gec-sts/w1_salamander.jpg",
+     "alt": "Salamander amphibious tricycle (Week 1 slides)",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "llave",
+   "group": "filipino",
+   "term": "Victor Llave",
+   "accept": [
+    "Llave"
+   ],
+   "def": "He and his team at H20 technologies invented the Salamander, an amphibious tricycle.",
+   "gist": "led the team that invented the Salamander amphibious tricycle"
+  },
+  {
+   "id": "erythromycin",
+   "group": "filipino",
+   "term": "Erythromycin",
+   "accept": [
+    "Iloson"
+   ],
+   "def": "The antibiotic Abelardo Aguilar discovered from the Aspergillus species of fungi in 1949; the firm Eli Lilly Co. allegedly registered the name Iloson for it, in honor of Iloilo province.",
+   "gist": "is the antibiotic Aguilar discovered from Aspergillus fungi in 1949, also called Iloson"
+  },
+  {
+   "id": "incubator",
+   "group": "filipino",
+   "term": "Incubator",
+   "def": "Fe Del Mundo is credited for studies that led to its invention. Its main purpose is to maintain conditions suitable for a newborn, usually a preterm baby; hers was made of bamboo.",
+   "gist": "keeps conditions suitable for a newborn, usually a preterm baby",
+   "img": [
+    {
+     "src": "img/gec-sts/w1_incubator.jpg",
+     "alt": "Incubator made of bamboo (Week 1 slides)",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "ejeepney",
+   "group": "filipino",
+   "term": "Electronic jeepney",
+   "key": "E-jeepney",
+   "accept": [
+    "E-jeepney",
+    "Jeepney",
+    "Ejeepney",
+    "E jeepney"
+   ],
+   "def": "Its base, the jeepney, was built using the military jeeps left by the Americans after World War II, with the chassis and body extended to carry more load and passengers. The jeepney is the primary mode of transportation of most Filipinos.",
+   "gist": "comes from the jeepney, built from extended American military jeeps after World War II",
+   "img": [
+    {
+     "src": "img/gec-sts/w1_ejeepney.jpg",
+     "alt": "Electronic jeepney (Week 1 slides)",
+     "when": "after"
+    }
+   ]
+  }
+ ],
+ "pairs": {
+  "microscope|telescope": "A compound microscope uses a lens at each end of a tube to magnify objects. A telescope uses lenses, curved mirrors, or both to observe distant objects.",
+  "navigation|transport": "Transportation was about going places and discovering new horizons. Navigation helped people on their journeys to unfamiliar and strange areas.",
+  "communication|recordkeeping": "Communication helped people discover and occupy new places. Record-keeping helped them remember places they had been and document their trades.",
+  "papermoney|papyrus": "Paper (papyrus) was an Egyptian contribution for writing. Paper money was invented by China's Song Dynasty in the 11th century CE.",
+  "spinwheel|wheel": "The ancient wheel first appeared in Mesopotamia and was made of wood or stone. The spinning wheel is a medieval machine for turning fibre into thread or yarn.",
+  "aeolipile|antikythera": "The Antikythera Mechanism is a hand-powered Greek analogue computer that predicted astronomical positions. The aeolipile is a steam turbine that spins when its water is heated.",
+  "aeolipile|shadoof": "The shadoof is a lever tool with a bucket and counterweight used to lift water for irrigation. The aeolipile is a steam turbine that spins when heated.",
+  "ejeepney|salamander": "The Salamander is an amphibious tricycle that can cross floods. The e-jeepney comes from the jeepney, made from extended American military jeeps.",
+  "erythromycin|incubator": "Erythromycin is the antibiotic Abelardo Aguilar discovered. The incubator, from Fe Del Mundo's studies, keeps a newborn in suitable conditions.",
+  "bernerslee|cooper": "Martin Cooper is the father of the cell phone. Tim Berners-Lee led the development of the World Wide Web and HTML.",
+  "ford|wright": "The Wright brothers built the first airplane. Henry Ford designed the first car and built many in factories.",
+  "antecedents|innovation": "Antecedents are the events or conditions that came before something. An innovation is strictly something entirely new."
+ },
+ "groupNotes": {
+  "concern": "These are the 4 ancient-period concerns explained in the slides.",
+  "medieval": "These are Middle Ages ideas and technologies (500-1500 CE).",
+  "modern": "These are among the 10 modern inventions in the slides.",
+  "people": "These are the people behind the modern inventions.",
+  "filipino": "These are the Filipino inventions in the slides."
+ }
+}
