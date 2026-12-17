@@ -1218,6 +1218,102 @@ html.tab .screen.tabin{animation:tabin .42s var(--ios) both}
  html.tab.nav .screen.full{padding-bottom:calc(var(--safe-b) + 82px)}
 }
 @media (prefers-reduced-motion:reduce){.tabbar,.tb-ic,.tb-lb,.tb::before{transition:none!important}.tb.pop .tb-ic,.tb.boing .tb-ic{animation:none}}
+/* ---------- game layer ---------- */
+.gbar{display:block;height:8px;border-radius:99px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden;position:relative}
+.gbar i{display:block;height:100%;width:var(--w,0%);border-radius:inherit;background:linear-gradient(90deg,var(--green),color-mix(in srgb,var(--green) 70%,#d9e88a));transition:width .8s var(--ease)}
+.gbar.gold i{background:linear-gradient(90deg,#b8862e,#e2be62)}
+.gday{border-radius:10px;padding:14px 16px 14px;margin:0 0 22px;animation:rise .5s var(--ease) .16s both}
+.gd-rank{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px dashed var(--line2)}
+.gd-rank>div{flex:1}.gd-rank small{display:block;color:var(--mut);font-weight:700;font-size:13px}
+.gd-rank b{display:block;font-family:Fell,Georgia,serif;font-weight:400;font-size:22px;line-height:1.1;margin:1px 0 5px}
+.gd-rank .gbar{margin-bottom:4px}
+.gpi{width:46px;height:46px;flex:none}
+.gd-h{display:flex;align-items:baseline;justify-content:space-between;margin:12px 2px 6px}.gd-h h3{font-size:23px}.gd-h span{font-weight:800;color:var(--mut)}
+.gq{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.gqa{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:10px;color:inherit;text-decoration:none;transition:background .2s,transform .25s var(--ios)}
+a.gqa{background:color-mix(in srgb,var(--blue-bg) 55%,transparent)}a.gqa:active{transform:scale(.98)}
+.gqi{width:38px;height:38px;flex:none}
+.gqt{flex:1}.gqt b{display:block;font-weight:800;line-height:1.25}.gqt small{display:block;color:var(--mut);font-size:13px;line-height:1.3;margin:1px 0 5px}
+.gqn{font-weight:900;font-size:14px;min-width:42px;text-align:right}
+.gqx{font-weight:900;font-size:13px;color:var(--blue-ink);background:var(--blue-bg);border-radius:99px;padding:2px 8px}
+.gql.done .gqt b{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--green) 70%,transparent);text-decoration-thickness:2px}
+.gql.done .gqn{color:var(--green-ink)}.gql.done .gqx{background:var(--green-bg);color:var(--green-ink)}
+.gd-foot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.gsack,.galb{display:flex;align-items:center;gap:10px;text-align:left;border-radius:12px;padding:8px 10px;border:1px solid var(--line2);background:var(--paper2);transition:transform .25s var(--ios)}
+.gsack:active,.galb:active{transform:scale(.97)}
+.gsack span,.galb span{flex:1}.gsack b,.galb b{display:block;font-family:Fell,Georgia,serif;font-weight:400;font-size:20px;line-height:1.1}
+.gsack small,.galb small{display:block;color:var(--mut);font-weight:700;font-size:12.5px;line-height:1.25}
+.gsk{width:46px;height:48px;flex:none;overflow:visible}
+.gsack[aria-disabled] .gsk{filter:saturate(.4);opacity:.75}
+.gsack.ready{background:color-mix(in srgb,var(--gold) 26%,var(--paper));border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 30%,transparent)}
+.gsack.ready .gsk{animation:gwig 1.6s var(--spring) infinite;transform-origin:50% 90%}
+.gsack.opened .gsk{opacity:.7}
+@keyframes gwig{0%,55%,100%{transform:none}62%{transform:rotate(-9deg) scale(1.06)}70%{transform:rotate(8deg) scale(1.06)}78%{transform:rotate(-5deg)}86%{transform:rotate(3deg)}}
+.galb .gst{width:34px;height:40px;flex:none;transform:rotate(-6deg)}
+.gst{display:block;filter:drop-shadow(0 2px 1px rgba(60,40,20,.25))}.gst.lock{filter:grayscale(1) opacity(.45)}
+.gmrow{display:flex;align-items:center;gap:10px;margin-top:10px}.gmrow .gbar{flex:1;height:7px}.gmrow small{font-weight:800;color:var(--mut);font-size:13px;white-space:nowrap}
+/* pop-ups */
+.gpop{position:fixed;z-index:120;left:50%;top:calc(var(--safe-t) + 12px);width:min(440px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;
+ transform:translateX(-50%);animation:gpin .55s var(--spring) both;cursor:pointer;box-shadow:0 2px 0 var(--line),0 18px 36px -14px rgba(40,25,10,.55)}
+.gpop.out{animation:gpout .3s ease-in both}
+@keyframes gpin{from{opacity:0;transform:translate(-50%,-30px) scale(.9)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes gpout{to{opacity:0;transform:translate(-50%,-24px) scale(.96)}}
+.gpop>div{flex:1}.gpop small{display:block;font-weight:900;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-ink)}
+.gpop b{display:block;font-family:Fell,Georgia,serif;font-weight:400;font-size:21px;line-height:1.15}.gpop span{display:block;color:var(--mut);font-size:13.5px;font-weight:700;line-height:1.3}
+.gpop em{font-style:normal;font-weight:900;color:var(--green-ink);background:var(--green-bg);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.gpop .gst{width:46px;height:55px;flex:none;animation:gslam .5s var(--spring) .1s both}
+.gpop .gqi,.gpop .gsk{width:44px;height:44px;flex:none}
+.gpop.k-rank{border:2px solid var(--gold)}
+@keyframes gslam{from{transform:scale(2.2) rotate(-20deg);opacity:0}60%{opacity:1}to{transform:rotate(-7deg)}}
+/* sack and album dialogs */
+.gsackc .gsk-w{width:130px;margin:0 auto 6px}.gsackc .gsk{width:130px;height:136px}
+.gsk-w.shake{animation:gshake .65s ease-in-out both;transform-origin:50% 90%}
+@keyframes gshake{0%,100%{transform:none}15%{transform:rotate(-10deg)}30%{transform:rotate(9deg)}45%{transform:rotate(-7deg)}60%{transform:rotate(6deg) scale(1.06)}80%{transform:scale(1.12) translateY(-6px)}}
+.gsr{margin:4px 0 6px!important}.gsr .rxp{font-size:22px;animation:pop-in .5s var(--spring) .7s both;display:inline-block}
+.galbum{max-width:620px;max-height:min(86vh,900px);display:flex;flex-direction:column;text-align:left;padding:18px 16px}
+.gal-h{display:flex;gap:8px;align-items:flex-start}.gal-h>div{flex:1}.gal-h p{margin:4px 0 10px!important}
+.gal-g{overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px 10px;padding:4px 2px 6px}
+.gal-i{text-align:center;padding:8px 4px;border-radius:10px}.gal-i .gst{width:62px;height:74px;margin:0 auto 6px;transform:rotate(-3deg)}
+.gal-i:nth-child(2n) .gst{transform:rotate(3deg)}
+.gal-i b{display:block;font-family:Fell,Georgia,serif;font-weight:400;font-size:18px;line-height:1.1}.gal-i small{display:block;color:var(--mut);font-size:12.5px;line-height:1.3;font-weight:700;margin-top:2px}
+.gal-i:not(.got) b{color:var(--mut)}
+/* class page */
+.gboss{margin:16px 0 0;border:1px solid color-mix(in srgb,#2d2a35 40%,var(--line2));background:linear-gradient(100deg,color-mix(in srgb,#2d2a35 10%,var(--paper)),var(--paper))}
+.gboss .gbs{width:52px;height:56px;flex:none}.gboss small{display:block;color:var(--mut);font-weight:700;font-size:13.5px;line-height:1.3}
+.gboss .go{width:22px;height:22px;flex:none;color:var(--mut)}
+.gboss .gbs-b{animation:gbob 2.4s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes gbob{50%{transform:translateY(-3px) scale(1.03,.97)}}
+.gmast{border-radius:10px;padding:14px 16px;margin:0 0 16px}.gmast h3{font-size:22px}.gmast .cap{font-size:13px;margin:4px 0 8px}
+.gmw{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px dashed var(--line)}
+.gmw>div{flex:1}.gmw b{display:block;font-weight:800;font-size:14.5px;margin-bottom:3px}.gmw small{display:block;color:var(--mut);font-size:12px;font-weight:700;margin-top:3px}
+.gmw em{font-style:normal;font-weight:900;font-size:14px;min-width:38px;text-align:right}
+.gms{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:Fell,Georgia,serif;font-size:17px;color:#fbf6ea;border:2px dashed var(--line2);background:transparent}
+.gms.s1{background:#a0673a;border:3px double #fbf6ea;box-shadow:0 0 0 1.5px #6e4424}.gms.s2{background:#8e98a1;border:3px double #fbf6ea;box-shadow:0 0 0 1.5px #5d666e}
+.gms.s3{background:#c49a43;border:3px double #fbf6ea;box-shadow:0 0 0 1.5px #7e5f1d;animation:gslam .5s var(--spring) both}
+/* boss fight inside the quiz */
+.gbb{position:relative;display:flex;align-items:center;gap:10px;max-width:760px;width:calc(100% - 24px);margin:2px auto 4px;padding:6px 12px;border-radius:14px;background:color-mix(in srgb,#2d2a35 9%,var(--paper));border:1px solid var(--line2)}
+.gbb .gbs{width:54px;height:58px;flex:none;overflow:visible}
+.gbb-m{flex:1}.gbb-t{display:flex;align-items:center;justify-content:space-between;gap:8px}.gbb-t b{font-family:Fell,Georgia,serif;font-weight:400;font-size:20px}
+.gbb-t span{display:flex;gap:3px}.ght{width:22px;height:20px}.ght.lose{animation:glose .6s ease-out}
+@keyframes glose{0%{transform:scale(1.4)}40%{transform:scale(.7) rotate(-15deg)}100%{transform:none}}
+.gbb-hp{height:12px;border-radius:99px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden;margin:4px 0 2px;border:1px solid var(--line2)}
+.gbb-hp i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#7c3b8a,#b2412e);border-radius:inherit;transition:width .6s var(--spring)}
+.gbb-hp.low i{background:linear-gradient(90deg,#b2412e,#e0663f);animation:glow 1s ease-in-out infinite}
+@keyframes glow{50%{filter:brightness(1.35)}}
+.gbb small{display:block;color:var(--mut);font-size:11.5px;font-weight:700;line-height:1.2}
+.gbs.hit .gbs-b{animation:ghit .5s ease-out}.gbs.laugh .gbs-b{animation:glaugh .7s ease-in-out}.gbs.poof .gbs-b{animation:gpoof .8s .35s ease-in forwards}
+@keyframes ghit{0%{transform:none}20%{transform:translateX(-6px) rotate(-8deg) scale(.92);filter:brightness(2)}45%{transform:translateX(5px) rotate(6deg)}70%{transform:translateX(-2px)}100%{transform:none}}
+@keyframes glaugh{20%,60%{transform:translateY(-6px) scale(1.06,.95)}40%,80%{transform:translateY(0) scale(.97,1.03)}}
+@keyframes gpoof{to{transform:scale(1.6) rotate(25deg);opacity:0}}
+.gdmg{position:absolute;left:44px;top:-4px;font-weight:900;font-size:20px;color:var(--red);pointer-events:none;animation:gdmg 1.1s ease-out forwards;text-shadow:0 2px 0 var(--paper)}
+@keyframes gdmg{from{opacity:0;transform:translateY(10px) scale(.6)}20%{opacity:1;transform:translateY(-4px) scale(1.2)}to{opacity:0;transform:translateY(-34px)}}
+.gbres{display:flex;align-items:center;gap:12px;text-align:left;max-width:460px;margin:10px auto;padding:10px 14px;border-radius:14px;border:2px solid var(--line2);background:var(--paper)}
+.gbres.win{border-color:var(--green);background:var(--green-bg)}.gbres.lose{border-color:var(--red);background:var(--red-bg)}
+.gbres .gbs{width:52px;height:56px;flex:none}.gbres.win .gbs{transform:rotate(-12deg);opacity:.55;filter:grayscale(.6)}
+.gbres b{display:block;font-family:Fell,Georgia,serif;font-weight:400;font-size:22px;line-height:1.1}.gbres span{display:block;font-weight:700;font-size:14px;color:var(--mut);line-height:1.3}
+@media (min-width:700px){.gd-foot{grid-template-columns:1fr 1fr}.gday{padding:16px 20px}}
+@media (max-width:359px){.gqt small{display:none}.gd-foot{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.gsack.ready .gsk,.gboss .gbs-b,.gbb-hp.low i{animation:none}}
 </style>
 </head>
 <body>
@@ -1567,8 +1663,8 @@ function rHome(dir){
  const n=IDX.subjects.reduce((a,s)=>a+s.weeks.reduce((b,w)=>b+w.count,0),0);
  const cards=[...IDX.subjects].sort((a,b)=>(!a.weeks.length)-(!b.weeks.length)).map((s,i)=>{const q=s.weeks.reduce((a,w)=>a+w.count,0);
   const wk=s.weeks.length?`<span class="tag on">${s.weeks.length===1?'Week '+s.weeks[0].week:'Weeks '+s.weeks[0].week+' to '+s.weeks[s.weeks.length-1].week}</span><span><b>${q}</b> questions</span>`:`<span class="tag">No reviewer yet</span>${IC.pmark}`;
-  return `<button class="ccard paper${s.weeks.length?'':' none'}" style="--r:${tilt(i)};animation-delay:${200+i*70}ms" data-c="${esc(s.folder)}">${i<9?`<kbd class="kbd">${i+1}</kbd>`:''}<div class="ctop"><div><h3>${fig(s.code)}</h3>${s.name?`<p class="nm">${esc(s.name)}</p>`:''}<p class="t">${esc(s.teacher)}</p></div>${pal(s,true,i)}</div><div class="cfoot">${wk}</div></button>`}).join('');
- const el=screen(`<div class="hello" id="hello">${OWL}<div class="say"><div class="ttl"><h2 class="wordmark">Study Guide</h2>${xpTotal()?`<span class="xpchip hxp">${wallet()} XP</span>`:''}${badgeHTML()}</div><div class="sayslot"><div class="speech paper" id="say"><span>${n} questions from your reviewers. ${pick(HELLO)}</span></div></div></div>${stkHTML()}</div>${hubHTML()}<div class="grid">${cards}</div><div id="ntw"></div><p class="note" id="offnote" hidden>${IC.saved}Saved on this device. Works without internet.</p>`,dir);
+  return `<button class="ccard paper${s.weeks.length?'':' none'}" style="--r:${tilt(i)};animation-delay:${200+i*70}ms" data-c="${esc(s.folder)}">${i<9?`<kbd class="kbd">${i+1}</kbd>`:''}<div class="ctop"><div><h3>${fig(s.code)}</h3>${s.name?`<p class="nm">${esc(s.name)}</p>`:''}<p class="t">${esc(s.teacher)}</p></div>${pal(s,true,i)}</div><div class="cfoot">${wk}</div>${gCardBar(s)}</button>`}).join('');
+ const el=screen(`<div class="hello" id="hello">${OWL}<div class="say"><div class="ttl"><h2 class="wordmark">Study Guide</h2>${xpTotal()?`<span class="xpchip hxp">${wallet()} XP</span>`:''}${badgeHTML()}</div><div class="sayslot"><div class="speech paper" id="say"><span>${n} questions from your reviewers. ${pick(HELLO)}</span></div></div></div>${stkHTML()}</div>${hubHTML()}${gHomeHTML()}<div class="grid">${cards}</div><div id="ntw"></div><p class="note" id="offnote" hidden>${IC.saved}Saved on this device. Works without internet.</p>`,dir);
  el.addEventListener('click',e=>{
   const qb=e.target.closest('[data-qq]');if(qb){answerQQ(qb);return}
   const sb=e.target.closest('.sbadge');if(sb){$('#hello').classList.toggle('stk-open');return}
@@ -1576,7 +1672,7 @@ function rHome(dir){
   if(!e.target.closest('.stk'))$('#hello')?.classList.remove('stk-open');
   const o=e.target.closest('.owl');if(o&&o.closest('.hello')){if(Date.now()-(owlT.dragged||0)<350)return;owlTap(o);return}
   const b=e.target.closest('[data-c]');if(b&&!b.dataset.go){b.dataset.go=1;const pp=b.querySelector('.pal');if(pp)pp.classList.add('hop');const go=()=>{location.hash=classHash(subjectBy(b.dataset.c))};if(isTab()&&!reduce.matches)unbox(b,subjectBy(b.dataset.c),go);else setTimeout(go,reduce.matches?0:320)}});
- ntRow();fitSay();if(document.fonts)document.fonts.ready.then(fitSay);showSaved();critterStop();const ow=$('.hello .owl',el);if(ow)setupOwl(ow);
+ gHomeBind(el);ntRow();fitSay();if(document.fonts)document.fonts.ready.then(fitSay);showSaved();critterStop();const ow=$('.hello .owl',el);if(ow)setupOwl(ow);
 }
 function showSaved(){const n=$('#offnote');if(n&&navigator.serviceWorker&&navigator.serviceWorker.controller)n.hidden=false}
 
@@ -1606,12 +1702,12 @@ async function rClass(s,dir){
  const mN=misses(),mq=mN?`<button class="type wide" role="radio" data-mode="miss">${IC.miss}<span class="tt"><b>My mistakes</b><span>${mN} ${mN===1?'question':'questions'} you missed before. Get each one right twice and it leaves this list.</span></span></button>`:'';
  const TYPES=[['mc','Read the meaning, tap the term'],['id','Read the meaning, type the term'],['enum','List down every answer'],['tf','Does the meaning fit the term?']];
  const wrap=document.createElement('div');wrap.innerHTML=`
- <div class="cols"><div class="colL"><section class="sec" style="--accent:${esc(s.color)};animation-delay:120ms"><h3>What to study</h3><div class="chips glide" role="radiogroup" aria-label="Weeks">${rows}</div><p class="wkinfo" id="wkinfo"></p></section>
+ <div class="cols"><div class="colL"><section class="sec" style="--accent:${esc(s.color)};animation-delay:120ms"><h3>What to study</h3><div class="chips glide" role="radiogroup" aria-label="Weeks">${rows}</div><p class="wkinfo" id="wkinfo"></p></section>${gBossTile(s)}
  <a class="hubt paper cn" href="${classHash(s)}/cards">${palHead(s).replace('bhead','bhead ic')}<span><b>Swipe cards</b><small class="cardsub"></small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
  <section class="sec" style="animation-delay:200ms"><h3>Question type</h3><p class="cap" id="tcap">You can pick more than one type to mix them.</p><div class="types paper" role="group" aria-labelledby="tcap">${lq}${mq}${TYPES.map(([k,d])=>`<button class="type" role="checkbox" data-kind="${k}">${IC[k]}<span class="tt"><b>${KIND[k]}</b><span>${d}</span></span></button>`).join('')}</div></section>
  <section class="sec" id="howmany" style="animation-delay:280ms"><h3>How many questions</h3><div class="chips glide" role="radiogroup" aria-label="How many questions">${[10,20,'all'].map(n=>`<button class="chip" role="radio" aria-checked="${pr.n==n}" data-n="${n}">${n==='all'?'All':n}</button>`).join('')}</div><p class="avail" id="avail" aria-live="polite"></p></section>
  </div>
- <aside class="colR"><div class="scores paper"><h3>Your best scores</h3><p class="cap" id="scwk"></p><div class="sclist" id="sclist"></div></div><div id="contw">${contHTML(s)}</div><a class="hubt paper cw" href="${classHash(s)}/cards">${palHead(s).replace('bhead','bhead ic')}<span><b>Swipe cards</b><small class="cardsub"></small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a><a class="hubt paper dressb" href="${'#/shop/'+encodeURIComponent(s.folder)}"><svg class="ic" viewBox="-30 -36 60 66" aria-hidden="true"><g transform="translate(0 4)">${ITEM['hat:tophat'].art}</g><g transform="translate(0 20)">${ITEM['neck:bow'].art}</g></svg><span><b>Dress up ${esc(store.get('name:'+s.folder,'')||'your pet')}</b><small>${wallet()} XP to spend</small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+ <aside class="colR">${gMasteryHTML(s)}<div class="scores paper"><h3>Your best scores</h3><p class="cap" id="scwk"></p><div class="sclist" id="sclist"></div></div><div id="contw">${contHTML(s)}</div><a class="hubt paper cw" href="${classHash(s)}/cards">${palHead(s).replace('bhead','bhead ic')}<span><b>Swipe cards</b><small class="cardsub"></small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a><a class="hubt paper dressb" href="${'#/shop/'+encodeURIComponent(s.folder)}"><svg class="ic" viewBox="-30 -36 60 66" aria-hidden="true"><g transform="translate(0 4)">${ITEM['hat:tophat'].art}</g><g transform="translate(0 20)">${ITEM['neck:bow'].art}</g></svg><span><b>Dress up ${esc(store.get('name:'+s.folder,'')||'your pet')}</b><small>${wallet()} XP to spend</small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
  <div class="startbar"><button class="btn" id="start"><span id="startt">Start practice</span><small id="startd"></small><kbd class="kbd">Enter</kbd></button></div></aside></div>`;
  el.querySelector('.sec').replaceWith(...wrap.children);
  const save=()=>store.set(pk,pr);
@@ -1646,13 +1742,14 @@ async function rClass(s,dir){
   else if(b.dataset.mode){if(pr.mode===b.dataset.mode)return;pr.mode=b.dataset.mode;popIcon(b);sync()}
   else if(b.dataset.n){const n=b.dataset.n==='all'?'all':+b.dataset.n;if(pr.n===n)return;pr.n=n;sel('data-n',pr.n);sync()}
   else if(b.id==='contc'){const L=lastIn(s.folder);if(!L)return;if(L.mode==='miss'&&!misses())return toast('No mistakes left to practice.');Object.assign(pr,L);sel('data-wk',pr.wk);sel('data-n',pr.n);sync();startQuiz(pr)}
-  else if(b.id==='start'){startQuiz(pr)}});
+  else if(b.id==='start'){startQuiz(pr)}
+  else if(b.id==='gboss'){startQuiz({wk:'all',mode:'boss',n:'all'})}});
 }
 
 /* ---------- quiz ---------- */
 /* a mode is "long", "miss", or one or more types joined with +, like "mc+tf" */
 const KINDS=['mc','id','enum','tf'],kindsOf=m=>KINDS.filter(k=>String(m).split('+').includes(k));
-const modeName=(s,m)=>{if(m==='long')return s.quiz?s.quiz.name:'Long quiz';if(m==='miss')return'My mistakes';const a=kindsOf(m);return a.length===4?'All four types':a.map((k,i)=>i?KIND[k].toLowerCase():KIND[k]).join(' + ')||'Practice'};
+const modeName=(s,m)=>{if(m==='boss')return'Boss round';if(m==='long')return s.quiz?s.quiz.name:'Long quiz';if(m==='miss')return'My mistakes';const a=kindsOf(m);return a.length===4?'All four types':a.map((k,i)=>i?KIND[k].toLowerCase():KIND[k]).join(' + ')||'Practice'};
 /* a mix: one total shared evenly, each term used once before any comes back as another type, then everything shuffled */
 function mixItems(ks,pool,epool,n){const tk=ks.filter(k=>k!=='enum'),out=[],hasE=ks.includes('enum');
  let total=n==='all'?pool.length+(hasE?epool.length:0):n,ne=hasE?(n==='all'?epool.length:Math.min(epool.length,Math.round(total/ks.length))):0;
@@ -1668,6 +1765,7 @@ function pickEnums(list,n){const out=[];let pts=0;for(const e of shuf(list)){if(
  if(pts<n-1){const rest=list.filter(e=>!out.includes(e)).sort((a,b)=>Math.abs(pts+a.items.length-n)-Math.abs(pts+b.items.length-n));if(rest[0]&&pts+rest[0].items.length-n<=3)out.push(rest[0])}
  return out}
 function buildItems(pr){
+ if(pr.mode==='boss')return{pool:C.terms,items:bossItems()};
  const pool=C.terms.filter(t=>pr.wk==='all'||'w'+t.week===pr.wk),epool=C.enums.filter(e=>pr.wk==='all'||'w'+e.week===pr.wk);
  const lim=a=>pr.n==='all'?a:a.slice(0,pr.n);
  if(pr.mode==='long'){const out=[];C.s.quiz.parts.forEach(([k,n],p)=>{
@@ -1681,13 +1779,13 @@ function startQuiz(pr,only,inPlace){
  const b=buildItems(pr),items=only?only.map(x=>Object.assign({},x)):b.items;
  if(!items.length)return toast('No questions for this choice yet.');
  Q={pr,pool:b.pool,items,i:0,log:[],cur:null,mode:pr.mode,streak:0,xp:0,label:pr.wk==='all'?(C.s.weeks.length>1?'All weeks':'Whole reviewer'):'Week '+pr.wk.slice(1)};
- if(!inPlace)history.pushState(null,'',classHash(C.s)+'/quiz');if(!only)store.set('last:'+C.s.folder,{wk:pr.wk,mode:pr.mode,n:pr.n});
+ if(!inPlace)history.pushState(null,'',classHash(C.s)+'/quiz');if(!only&&pr.mode!=='boss')store.set('last:'+C.s.folder,{wk:pr.wk,mode:pr.mode,n:pr.n});
  lastDepth=2;
  const q=document.createElement('div');q.className='quiz'+(inPlace?' again':'');q.style.setProperty('--accent',C.s.color);
  q.innerHTML=`<div class="qtop"><button class="iconbtn" id="qx" aria-label="Stop practice">${IC.close}</button><div class="prog" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><i id="pg"></i></div><span class="streak off" id="stk" aria-label="Correct in a row">${STAR}<span>0</span></span><span class="xp" id="xp">0 XP</span></div>
  <div class="qbody" id="qb"></div>
  <div class="qfoot" id="qf"><div class="in" id="qctl"><button class="btn ghost" id="skip">Skip</button><button class="btn" id="chk" disabled>Check</button></div><div class="sheet" id="sheet" aria-live="assertive"></div></div>`;
- document.body.appendChild(q);document.body.style.overflow='hidden';critterStop();HTM.classList.add('qz');
+ document.body.appendChild(q);if(pr.mode==='boss'&&!only)bossStart(q);document.body.style.overflow='hidden';critterStop();HTM.classList.add('qz');
  q.addEventListener('click',onQuizClick);
  q.addEventListener('input',e=>{if(!Q||Q.cur.done)return;const it=Q.items[Q.i];
   if(e.target.id==='ans')Q.cur.given=e.target.value;
@@ -1815,10 +1913,10 @@ function check(skipped){
    const combo=ok&&Q.streak>=2?`<span class="combo">${STAR}${Q.streak+1} in a row</span>`:'';
    if(ok)h=`<div class="head"><span class="badge">${IC.check}</span><h3>${pick(PRAISE)}</h3>${combo}</div><div class="body">${exact?'':`<p class="lead">Accepted. Watch the spelling: ${esc(t.term)}</p>`}<p><b>${esc(t.term)}:</b> ${esc(t.def)}</p>${pics(t,'after')}</div>`;
    else h=`${wrongTerm(t,other,{given:c.given,skipped:!!skipped},it.k)}${pics(t,'after')}`}}
- Object.assign(c,{done:true,ok,skipped:!!skipped});noteMiss(it,ok);if(it.k!=='enum')srsNote(C.s.folder,it.id,ok);
- Q.streak=ok?Q.streak+1:0;setStreak(ok);
+ Object.assign(c,{done:true,ok,skipped:!!skipped});const gp=gPre(it);noteMiss(it,ok);if(it.k!=='enum')srsNote(C.s.folder,it.id,ok);
+ Q.streak=ok?Q.streak+1:0;setStreak(ok);const gb=gAns(it,ok,gp,Q.streak);
  const mile=ok&&(Q.streak===3||Q.streak===5||Q.streak===10||(Q.streak>10&&Q.streak%5===0));
- const gain=(it.k==='enum'?pts*2:ok?10:0)+(mile?(Q.streak>=10?20:Q.streak>=5?10:5):0);
+ const gain=(it.k==='enum'?pts*2:ok?(it.k==='id'?15:10):0)+(mile?(Q.streak>=10?20:Q.streak>=5?10:5):0)+gb;
  if(gain)addXP(gain);
  if(ok)buzz(12);else{buzz(pts?12:28);const qi=$('.qin');if(qi){qi.classList.remove('shk');void qi.offsetWidth;qi.classList.add('shk')}}
  if(mile)setTimeout(()=>milestone(Q.streak,gain),420);
@@ -1830,7 +1928,7 @@ function check(skipped){
  sh.scrollTop=0;{const gx=Q.xp-xp0,hd=sh.querySelector('.head');if(ok&&gx>0&&hd)hd.insertAdjacentHTML('beforeend',`<span class="xpgain">+${gx} XP</span>`)}
  {const qz=$('.quiz:not(.closing)');if(qz&&!reduce.matches){qz.classList.remove('fl-ok','fl-bad');void qz.offsetWidth;qz.classList.add(ok?'fl-ok':'fl-bad')}}
  requestAnimationFrame(()=>requestAnimationFrame(()=>{sh.classList.add('show')}));
- $('#qctl').style.visibility='hidden';
+ $('#qctl').style.visibility='hidden';if(Q.boss)bossHit(ok,it.k);
  setTimeout(()=>{const b=$('#cont');if(b)b.focus({preventScroll:true})},reduce.matches?0:380);
 }
 function addXP(n){Q.xp+=n;store.set('xp',xpTotal()+n);const x=$('#xp');if(!x)return;x.textContent=Q.xp+' XP';x.classList.remove('bump');void x.offsetWidth;x.classList.add('bump');
@@ -1874,7 +1972,7 @@ function wrongTerm(t,o,c,k){
  if(!o)return duel(du(0,'You answered',esc(c.given),'<p>This is not one of the terms in this class.</p>'),right);
  const pair=C.pairs[[t.id,o.id].sort().join('|')],g=o.group===t.group&&o.week===t.week&&C.notes[t.week+':'+t.group],d=[pair,g].filter(Boolean).map(esc).join(' ');
  return duel(du(0,k==='mc'?'You picked':'You answered',esc(o.term),`<p>${cap(o.gist)}</p>`),right,d?`<p class="diff"><b>The difference:</b> ${d}</p>`:'')}
-function next(){if(!Q)return;Q.i++;if(Q.i>=Q.items.length)return results();ask()}
+function next(){if(!Q)return;Q.i++;if(Q.i>=Q.items.length||(Q.boss&&Q.boss.over))return results();ask()}
 function onQuizClick(e){
  if(!Q)return;
  const z=e.target.closest('[data-zoom]');if(z)return zoom(z.dataset.zoom,z.querySelector('img').alt);
@@ -1913,7 +2011,7 @@ function confetti(count=44,delay=.8){if(reduce.matches)return;$('.confetti')?.re
  c.innerHTML=Array.from({length:count},()=>`<i style="--x:${Math.random()*100}vw;--w:${6+Math.random()*8}px;--c:${pick(cols)};--d:${2.2+Math.random()*1.6}s;--dl:${delay+Math.random()*.6}s;--dx:${(Math.random()-.5)*160}px;--rot:${(Math.random()-.5)*900}deg"></i>`).join('');
  document.body.appendChild(c);setTimeout(()=>c.remove(),5200)}
 function results(){
- Q.over=true;const L=Q.log,n=L.reduce((a,x)=>a+x.max,0),k=L.reduce((a,x)=>a+x.pts,0),pct=Math.round(k/n*100),miss=L.filter(x=>!x.ok);
+ Q.over=true;gResultsPre();const L=Q.log,n=L.reduce((a,x)=>a+x.max,0),k=L.reduce((a,x)=>a+x.pts,0),pct=Math.round(k/n*100),miss=L.filter(x=>!x.ok);
  const key=`best:${C.s.folder}:${Q.pr.wk}:${Q.mode}`,prev=store.get(key,null);if(!Q.pr.retry&&(prev==null||pct>prev))store.set(key,pct);
  const msg=pct===100?'Perfect!':pct>=85?'Splendid':pct>=70?'Passed':pct>=50?'Almost':'Keep going';
  const item=(x,i)=>{const d=`style="animation-delay:${1400+Math.min(i,12)*50}ms"`;
@@ -1935,6 +2033,7 @@ function results(){
  <div class="racts">${miss.length?`<button type="button" class="btn" id="rretry">Practice the ${miss.length} missed</button>`:''}<button type="button" class="btn ${miss.length?'ghost':''}" id="ragain">Try again</button><button type="button" class="btn ghost" id="rclass">Back to ${esc(C.s.code)}</button></div>
  <div class="rlist">${miss.length?`<h3>Study these (${fig(miss.length)})</h3>${miss.map(item).join('')}`:''}${L.length-miss.length?`<h3>You got these (${fig(L.length-miss.length)})</h3>${L.filter(x=>x.ok).map(item).join('')}`:''}</div>
  </div></div>`;
+ gResultsPost(pct,L.length);
  const ow=$('.hero .owl');mood(ow,pct>=70?'cheer':pct>=50?'happy':'sad');
  const hp=$('.hero .pal');if(pct>=50)setTimeout(()=>{hp.classList.add('hop');setTimeout(()=>hp.classList.remove('hop'),600)},1000);if(pct>=70)setTimeout(()=>hp.classList.add('hop'),2400);
  const fg=$('#rfg'),len=2*Math.PI*70;fg.style.strokeDasharray=len;fg.style.strokeDashoffset=len;
@@ -1973,7 +2072,7 @@ function noteMiss(it,ok){if(!C||!it)return;const k='miss:'+C.s.folder,m=store.ge
 const dayKey=(d=new Date())=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 function streakInfo(){const days=new Set([...store.get('days',[]),...store.get('kept',[])]),today=dayKey(),d=new Date();let n=0;if(!days.has(today))d.setDate(d.getDate()-1);
  while(days.has(dayKey(d))){n++;d.setDate(d.getDate()-1)}return{n,today:days.has(today),days}}
-function markStudied(){const a=store.get('days',[]),t=dayKey();if(!a.includes(t)){a.push(t);store.set('days',a.slice(-120))}ntSync()}
+function markStudied(){const a=store.get('days',[]),t=dayKey();if(!a.includes(t)){a.push(t);store.set('days',a.slice(-120))}gStudied();ntSync()}
 const modeLabel=(s,pr)=>`${modeName(s,pr.mode)}, ${pr.wk==='all'?'all weeks':'week '+String(pr.wk).slice(1)}`;
 function askLeave(){if($('.ask')||!Q)return;const a=document.createElement('div');a.className='ask';a.setAttribute('role','alertdialog');a.setAttribute('aria-modal','true');a.setAttribute('aria-label','Stop this practice?');
  a.innerHTML=`<div class="ask-card paper">${OWL}<h3>Stop this practice?</h3><p>You have answered ${fig(String(Q.log.length))} of ${fig(String(Q.items.length))}. If you stop now, this practice won't count toward your best score or your streak.</p><div class="ask-b"><button class="btn" data-a="stay">Keep practicing</button><button class="btn ghost danger" data-a="go">Stop practice</button></div></div>`;
@@ -2413,7 +2512,7 @@ function dkGo(ok){const K=DK;if(!K||K.busy||!K.q.length)return;K.busy=true;const
  const h={q:K.q.slice(),e:m[c.t.id],k,id:c.t.id,done:K.done,first:K.first,miss:new Set(K.miss),xp:0};
  if(ok){if(!K.miss.has(key)){K.first++;if(srsNote(c.s.folder,c.t.id,true)){h.xp=3;K.xp+=3;giveXP(3)}}K.q.shift();K.done++}
  else{if(!K.miss.has(key))srsNote(c.s.folder,c.t.id,false);K.miss.add(key);K.q.shift();K.q.splice(Math.min(4,K.q.length),0,c)}
- K.hist.push(h);const e=K.top;e.querySelector(ok?'.yes':'.no').style.opacity=1;SND.file(ok?'stamp':'glide',{gain:ok?.55:.6,rate:ok?1.15:1});buzz(ok?10:6);
+ K.hist.push(h);gCard(ok);const e=K.top;e.querySelector(ok?'.yes':'.no').style.opacity=1;SND.file(ok?'stamp':'glide',{gain:ok?.55:.6,rate:ok?1.15:1});buzz(ok?10:6);
  const next=()=>{K.busy=false;if(DK!==K||!K.host.isConnected)return;if(!K.q.length)return dkEnd();dkDraw()};
  if(reduce.matches)return next();
  const T=e.style.transform||'none',X=(innerWidth/2+e.offsetWidth)*(ok?1:-1);
@@ -2426,7 +2525,7 @@ function dkEnd(){const K=DK;DK=null;markStudied();const s=K.s||pick(K.hist).q[0]
  K.host.innerHTML=`<div class="dk-end paper"><div class="dk-room">${roomSVG(w.room)}<span class="pt">${walkerSVG(s)}</span></div><h3>${m?pick(['Deck done!','All sorted!','Nicely done!']):'You knew them all!'}</h3>
  <p>${fig(`You knew ${K.first} of ${K.n} on the first try.`)} ${m?fig(`${m===1?'The other one comes':`The other ${m} come`} back tomorrow.`):'They come back later, so you keep them.'}</p>${xp?`<span class="rxp">+${xp} XP</span>`:''}
  <div class="racts">${again?`<button class="btn" id="dkag">${K.s?'Another deck':fig(`Review ${K.left} more`)}</button>`:''}<button class="btn${again?' ghost':''}" id="dkbk">${K.s?'Back to '+esc(K.s.code):'Back home'}</button></div></div>`;
- SND.play('done',100);if(!m)confetti();setTimeout(()=>doTrick($('.dk-room .pt'),w.trick),500);
+ gDeckEnd();SND.play('done',100);if(!m)confetti();setTimeout(()=>doTrick($('.dk-room .pt'),w.trick),500);
  const ag=$('#dkag');if(ag)ag.onclick=()=>rCards(route(),'');$('#dkbk').onclick=()=>{location.hash=K.s?classHash(K.s):'#/'}}
 document.addEventListener('keydown',e=>{if(!DK||$('.ask')||$('.viewer')||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
  if(k==='ArrowRight'){e.preventDefault();dkGo(true)}else if(k==='ArrowLeft'){e.preventDefault();dkGo(false)}else if(k==='z'||k==='u')dkUndo();
@@ -2520,6 +2619,172 @@ $$('#tabbar .tb').forEach(a=>a.addEventListener('animationend',()=>a.classList.r
 addEventListener('resize',()=>{if(IDX)tbSync(route(),true)});
 document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea,[contenteditable]'))HTM.classList.add('typing')});
 document.addEventListener('focusout',()=>HTM.classList.remove('typing'));
+
+/* ---------- game layer: daily deliveries, mail sack, mastery stamps, boss rounds, stamp album, promotions.
+   Everything is saved on this device under "game". It only reads the lesson files; it never changes them. ---------- */
+const gG=()=>{const g=store.get('game',{});g.st=g.st||{};g.bd=g.bd||{};g.boss=g.boss||{};g.bday=g.bday||{};g.seen=g.seen||{};g.gw=g.gw||{};return g};
+const gS=g=>store.set('game',g);
+const gRng=s=>{s=(s%2147483646)+1;return()=>(s=s*16807%2147483647)/2147483647};
+/* a term's mastery: 1 right once, 2 still right two days later, 3 still right a week later (from Smart review) */
+const termLv=e=>!e?0:e[0]>=3?3:e[0]>=2?2:e[0]>=1?1:0;
+const STAMPN=['Not stamped yet','Bronze stamp','Silver stamp','Gold stamp'];
+function gMastery(f,ids){const m=store.get('srs:'+f,{}),lv=[0,0,0,0];let sum=0;ids.forEach(id=>{const l=termLv(m[id]);sum+=l;lv[l]++});
+ return{pct:ids.length?Math.round(sum/(3*ids.length)*100):0,lv,n:ids.length,stamp:!ids.length||lv[0]?0:lv[1]?1:lv[2]?2:3}}
+function gClassPct(s){const n=s.weeks.reduce((a,w)=>a+w.count,0);if(!n)return 0;let sum=0;Object.values(store.get('srs:'+s.folder,{})).forEach(e=>sum+=termLv(e));return Math.min(100,Math.round(sum/(3*n)*100))}
+const gGold=()=>IDX.subjects.reduce((a,s)=>a+Object.values(store.get('srs:'+s.folder,{})).filter(e=>termLv(e)===3).length,0);
+
+/* ---- daily deliveries ---- */
+const QDEF={
+ right:{n:15,xp:25,t:()=>'Get 15 answers right',s:'Any class, any question type'},
+ typed:{n:6,xp:30,t:()=>'Type 6 answers right',s:'Typing an answer from memory makes it stick better than tapping'},
+ combo:{n:5,xp:25,t:()=>'Get 5 right in a row',s:'In any practice'},
+ cards:{n:10,xp:20,t:()=>'Sort 10 swipe cards',s:'Smart review or any class deck'},
+ fix:{n:3,xp:30,t:()=>'Fix 3 old mistakes',s:'Answer right a question you missed before'},
+ score:{n:1,xp:30,t:()=>'Score 80% or more',s:'On a practice of 10 or more questions'},
+ boss:{n:1,xp:40,t:()=>'Beat a boss round',s:'Open a class and tap Boss round'},
+ cls:{n:1,xp:25,t:q=>`Finish a practice in ${(subjectBy(q.f)||{code:'a class'}).code}`,s:'The class you have not studied in a while'}};
+function gDay(g){const d=dayKey();if(g.dq&&g.dq.day===d&&g.dq.q.every(q=>q.k!=='cls'||subjectBy(q.f)))return g.dq;
+ const r=gRng(dayNo()*7+3),subs=IDX.subjects.filter(s=>s.weeks.length);
+ const cls=subs.map(s=>[g.seen[s.folder]||'',r(),s]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1])[0];
+ const missy=IDX.subjects.some(s=>Object.keys(store.get('miss:'+s.folder,{})).length);
+ const pool=['right','typed','combo','cards','score',...(missy?['fix','fix']:[]),...(r()<.3?['boss']:[])],out=[];
+ while(out.length<2&&pool.length){const k=pool.splice(Math.floor(r()*pool.length),1)[0];if(!out.includes(k))out.push(k)}
+ g.dq={day:d,q:[...out.map(k=>({k,p:0})),...(cls?[{k:'cls',f:cls[2].folder,p:0}]:[])],sack:0};return g.dq}
+function gEv(type,v=1,f){if(!IDX)return;const g=gG(),dq=gDay(g),got=[];
+ dq.q.forEach(q=>{if(q.done)return;const D=QDEF[q.k];
+  if(q.k==='cls'){if(type==='finish'&&f===q.f)q.p=1}else if(q.k===type)q.p=type==='combo'?Math.max(q.p,v):q.p+v;
+  if(q.p>=D.n){q.p=D.n;q.done=1;got.push(q)}});
+ gS(g);if(!got.length)return;
+ got.forEach(q=>{giveXP(QDEF[q.k].xp);gPop({kind:'quest',title:QDEF[q.k].t(q),xp:QDEF[q.k].xp})});
+ if(dq.q.every(q=>q.done))gPop({kind:'quest',title:'All 3 deliveries done',sub:'Your mail sack is ready to open on Home.',sack:1});
+ gRank()}
+
+/* ---- stamps you collect ---- */
+const BADGES=[
+ ['first','First letter','Finish your first practice.','1','#4f7a30',g=>g.st.done>=1],
+ ['perfect','Perfect paper','Score 100% on 10 or more questions.','100','#b2412e',g=>g.st.perfect>=1],
+ ['combo10','Hot streak','Get 10 right in a row.','10','#c46a2b',g=>g.st.combo>=10],
+ ['combo25','Unstoppable','Get 25 right in a row.','25','#8a3a7a',g=>g.st.combo>=25],
+ ['day3','Three-day route','Study 3 days in a row.','3','#3f6684',()=>streakInfo().n>=3],
+ ['day7','Weekly route','Study 7 days in a row.','7','#2b4a61',()=>streakInfo().n>=7],
+ ['day30','Monthly route','Study 30 days in a row.','30','#1d3343',()=>streakInfo().n>=30],
+ ['r100','Hundred right','Answer 100 questions right.','C','#4f7a30',g=>g.st.right>=100],
+ ['r1000','Thousand right','Answer 1,000 questions right.','M','#3a5a22',g=>g.st.right>=1000],
+ ['typed50','Sharp pen','Type 50 answers right from memory.','50','#7a5c2e',g=>g.st.typed>=50],
+ ['fix20','Second chances','Fix 20 old mistakes.','20','#c49a43',g=>g.st.fixed>=20],
+ ['gold1','Gold week','Get a gold stamp on every term of one week.','W','#b8860b',g=>g.st.goldWeek>=1],
+ ['gold25','Memory vault','Get 25 terms to gold.','25','#9a7412',()=>gGold()>=25],
+ ['boss1','Blot buster','Beat a boss round.','B','#2d2a33',g=>Object.values(g.boss).some(n=>n>0)],
+ ['boss3','Boss hunter','Beat the boss in 3 different classes.','3B','#4a3f5c',g=>Object.values(g.boss).filter(n=>n>0).length>=3],
+ ['sack7','Busy courier','Open the mail sack on 7 days.','7','#6b4f2a',g=>g.st.sacks>=7],
+ ['early','Early bird','Study before 7 in the morning.','AM','#d08a3c',g=>g.st.early],
+ ['night','Night owl','Study after 10 at night.','PM','#3b3f6e',g=>g.st.night],
+ ['cls5','All-rounder','Finish a practice in 5 different classes.','5','#4f9a8a',g=>Object.keys(g.seen).length>=5]];
+function stampArt(b,got){const[,,,gl,col]=b,fs=gl.length>2?17:gl.length>1?21:26;
+ return `<svg class="gst${got?'':' lock'}" viewBox="0 0 64 76" aria-hidden="true"><rect x="3" y="3" width="58" height="70" rx="2" fill="#fbf6ea"/><rect x="3" y="3" width="58" height="70" rx="2" fill="none" stroke="#d9c9a3" stroke-width="5" stroke-dasharray="0 6.2" stroke-linecap="round"/><rect x="9" y="9" width="46" height="58" fill="${got?col:'#a39a90'}"/><rect x="12" y="12" width="40" height="52" fill="none" stroke="#fbf6ea" stroke-width="1.3" opacity=".75"/><circle cx="32" cy="34" r="15" fill="#fbf6ea" opacity=".16"/><text x="32" y="${34+fs*.36}" text-anchor="middle" font-family="Fell,Georgia,serif" font-size="${fs}" fill="#fbf6ea">${got?esc(gl):'?'}</text><path d="M14 58h36" stroke="#fbf6ea" stroke-width="1.2" opacity=".6"/></svg>`}
+function gCheck(){if(!IDX)return;const g=gG();let n=0;BADGES.forEach(b=>{if(!g.bd[b[0]]&&b[5](g)){g.bd[b[0]]=dayKey();n++;gPop({kind:'stamp',b})}});if(n)gS(g)}
+function gStudied(){const g=gG(),h=new Date().getHours();if(h<7)g.st.early=1;if(h>=22)g.st.night=1;gS(g);gCheck()}
+
+/* ---- promotions ---- */
+function gRank(){if(!IDX)return;const g=gG(),r=rankNo();if(g.rank==null||r<g.rank){g.rank=r;gS(g);return}if(r>g.rank){g.rank=r;gS(g);
+ const items=(typeof ITEMS!=='undefined'?ITEMS:[]).filter(i=>i.rank===r).length;gPop({kind:'rank',title:RANKS[r][1],sub:items?`${items} new ${items===1?'item':'items'} in the Pet shop.`:'Keep going for the next rank.'})}}
+
+/* ---- pop-ups, one at a time ---- */
+const GQ=[];let gBusy=false;
+function gPop(p){GQ.push(p);if(!gBusy)gNext()}
+function gNext(){const p=GQ.shift();if(!p){gBusy=false;return}gBusy=true;const el=document.createElement('div');el.className='gpop paper k-'+p.kind;el.setAttribute('role','status');
+ const ic=p.kind==='stamp'?stampArt(p.b,true):p.kind==='rank'?`<svg class="gpi" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#c49a43" stroke="#6b4f1a" stroke-width="2.4"/><circle cx="24" cy="24" r="14" fill="none" stroke="#fbf1da" stroke-width="1.6" stroke-dasharray="2 3"/><path d="M24 13l3.2 6.6 7.2 1-5.2 5 1.3 7.2L24 29.4l-6.5 3.4 1.3-7.2-5.2-5 7.2-1z" fill="#fbf1da"/></svg>`:p.sack?SACK(true):LETTER(true);
+ const head=p.kind==='stamp'?'New stamp!':p.kind==='rank'?'Promoted!':p.sack?'Mail sack ready':'Delivery done';
+ const sub=p.kind==='stamp'?p.b[2]:p.sub||'';
+ el.innerHTML=`${ic}<div><small>${head}</small><b>${fig(p.kind==='stamp'?p.b[1]:p.kind==='rank'?'You are now a '+p.title.toLowerCase():p.title)}</b>${sub?`<span>${esc(sub)}</span>`:''}</div>${p.xp?`<em>+${p.xp} XP</em>`:''}`;
+ document.body.appendChild(el);SND.play(p.kind==='quest'?'xp':p.kind==='rank'?'mile':'thud',p.kind==='rank'?10:0);buzz(p.kind==='stamp'?[20,60,20]:14);
+ if(p.kind==='rank')confetti(36,.2);
+ let gone=false;const close=()=>{if(gone)return;gone=true;el.classList.add('out');setTimeout(()=>{el.remove();setTimeout(gNext,120)},300)};
+ el.addEventListener('click',close);setTimeout(close,p.kind==='rank'?4200:3000)}
+
+/* ---- little pictures ---- */
+const LETTER=done=>`<svg class="gqi" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-6 20 20)"><rect x="5" y="10" width="30" height="21" rx="2" fill="#fbf6ea" stroke="#5f5446" stroke-width="2"/><path d="M6 11l14 11 14-11" fill="none" stroke="#5f5446" stroke-width="2" stroke-linejoin="round"/><rect x="26" y="13" width="6" height="7" fill="#b2412e"/></g>${done?'<circle cx="31" cy="29" r="8" fill="#4f7a30" stroke="#fbf6ea" stroke-width="2"/><path d="M27.5 29l2.5 2.5 4.5-5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':''}</svg>`;
+const SACK=open=>`<svg class="gsk" viewBox="0 0 80 84" aria-hidden="true"><path d="M22 28c-12 10-16 26-12 40 3 10 14 13 30 13s27-3 30-13c4-14 0-30-12-40z" fill="#b48a55" stroke="#4a3420" stroke-width="2.6" stroke-linejoin="round"/><path d="M18 52c10 4 34 4 44 0M15 64c12 5 38 5 50 0" stroke="#8a6436" stroke-width="2" fill="none" stroke-dasharray="3 4"/>${open?'<g transform="rotate(-14 30 16)"><rect x="18" y="6" width="22" height="15" rx="1.5" fill="#fbf6ea" stroke="#4a3420" stroke-width="2"/><path d="M19 7l10 8 10-8" fill="none" stroke="#4a3420" stroke-width="1.8"/></g><g transform="rotate(12 50 14)"><rect x="40" y="5" width="20" height="14" rx="1.5" fill="#e6d3a8" stroke="#4a3420" stroke-width="2"/><rect x="53" y="7" width="5" height="6" fill="#3f6684"/></g>':''}<path d="M24 26c6-4 26-4 32 0l-3 5c-7-3-19-3-26 0z" fill="#9c7444" stroke="#4a3420" stroke-width="2.4" stroke-linejoin="round"/><path d="M34 30c-3 4-9 5-12 3M46 30c3 4 9 5 12 3" stroke="#b2412e" stroke-width="2.6" fill="none" stroke-linecap="round"/><rect x="30" y="44" width="20" height="14" rx="2" fill="#fbf1da" stroke="#4a3420" stroke-width="1.8"/><path d="M34 49h12M34 53h8" stroke="#8a6436" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+const BOSSN=['Smudge','Blotch','Splodge','Inkwell','Drip','Splat','Murk'];
+const bossName=s=>BOSSN[Math.max(0,IDX.subjects.indexOf(s))%BOSSN.length];
+const bossSVG=c=>`<svg class="gbs" viewBox="0 0 100 104" aria-hidden="true"><g class="gbs-b"><path d="M30 84q-3 12 2 15 5-3 2-15M66 86q-2 9 2 11 4-2 2-11M48 90q-1 6 2 7 3-1 2-7" fill="#24212b" stroke="#120f14" stroke-width="2"/><path d="M50 7c9 0 13 8 21 9 10 1 17 6 18 15 1 8-6 12-5 19 1 8 9 12 6 21-3 10-14 9-21 14-7 4-9 11-19 11s-12-7-19-11c-7-5-18-4-21-14-3-9 5-13 6-21 1-7-6-11-5-19 1-9 8-14 18-15 8-1 12-9 21-9z" fill="#2d2a35" stroke="#120f14" stroke-width="2.6" stroke-linejoin="round"/><path d="M26 30c5-9 14-12 22-12" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".75"/><ellipse cx="71" cy="70" rx="6" ry="3.5" fill="${c}" opacity=".5"/>
+<g class="gbs-e"><ellipse cx="37" cy="45" rx="9" ry="10" fill="#fbf6ea"/><ellipse cx="63" cy="45" rx="9" ry="10" fill="#fbf6ea"/><circle cx="39" cy="47" r="4.3" fill="#120f14"/><circle cx="61" cy="47" r="4.3" fill="#120f14"/><circle cx="40.5" cy="45.5" r="1.4" fill="#fff"/><circle cx="62.5" cy="45.5" r="1.4" fill="#fff"/></g>
+<path d="M27 33l15 6M73 33l-15 6" stroke="#120f14" stroke-width="4" stroke-linecap="round"/>
+<path class="gbs-m" d="M35 64q15 10 30 0q-15 4-30 0z" fill="#fbf6ea" stroke="#120f14" stroke-width="2" stroke-linejoin="round"/><path d="M41 66.5l2 3M50 67.5v3.5M59 66.5l-2 3" stroke="#120f14" stroke-width="1.6"/></g></svg>`;
+const HEART=on=>`<svg class="ght${on?'':' off'}" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5S2 14.4 2 7.6A5 5 0 0112 5.3a5 5 0 0110 2.3c0 6.8-10 12.9-10 12.9z" fill="${on?'#b2412e':'#a39a90'}" stroke="#4a2018" stroke-width="1.6"/></svg>`;
+
+/* ---- Home ---- */
+function gHomeHTML(){if(!IDX)return'';const g=gG(),dq=gDay(g);gS(g);if(g.rank==null){g.rank=rankNo();gS(g)}
+ const r=rankNo(),x=xpTotal(),nx=RANKS[r+1],lo=RANKS[r][0],pc=nx?Math.round((x-lo)/(nx[0]-lo)*100):100,done=dq.q.filter(q=>q.done).length,ready=done===dq.q.length&&!dq.sack;
+ const rows=dq.q.map(q=>{const D=QDEF[q.k],w=Math.round(q.p/D.n*100);
+  return `<li class="gql${q.done?' done':''}">${q.k==='cls'&&!q.done?`<a href="${classHash(subjectBy(q.f))}" class="gqa">`:'<div class="gqa">'}${LETTER(q.done)}<div class="gqt"><b>${fig(D.t(q))}</b><small>${esc(D.s)}</small><span class="gbar"><i style="--w:${w}%"></i></span></div><span class="gqn">${q.done?'Done':fig(q.p+'/'+D.n)}</span><span class="gqx">+${D.xp}</span>${q.k==='cls'&&!q.done?'</a>':'</div>'}</li>`}).join('');
+ const nb=Object.keys(g.bd).length;
+ return `<section class="gday paper" aria-label="Today's deliveries">
+ <div class="gd-rank"><svg class="gpi" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#c49a43" stroke="#6b4f1a" stroke-width="2.4"/><circle cx="24" cy="24" r="14" fill="none" stroke="#fbf1da" stroke-width="1.6" stroke-dasharray="2 3"/><text x="24" y="31" text-anchor="middle" font-family="Fell,Georgia,serif" font-size="20" fill="#fbf1da">${r+1}</text></svg><div><small>Your rank</small><b>${esc(RANKS[r][1])}</b><span class="gbar gold"><i style="--w:${pc}%"></i></span><small>${nx?fig(`${nx[0]-x} XP to ${nx[1]}`):'Top rank reached'}</small></div></div>
+ <div class="gd-h"><h3>Today's deliveries</h3><span>${fig(done+' of '+dq.q.length)}</span></div>
+ <ul class="gq">${rows}</ul>
+ <div class="gd-foot"><button class="gsack${ready?' ready':''}${dq.sack?' opened':''}" data-gsack ${ready?'':'aria-disabled="true"'}>${SACK(ready||dq.sack)}<span><b>Mail sack</b><small>${dq.sack?'Opened today. New one tomorrow.':ready?'Tap to open your prize':'Finish all 3 to open'}</small></span></button>
+ <button class="galb" data-galb>${stampArt(BADGES[0],nb>0)}<span><b>Stamp album</b><small>${fig(nb+' of '+BADGES.length)}</small></span></button></div></section>`}
+function gHomeBind(el){el.addEventListener('click',e=>{const s=e.target.closest('[data-gsack]');if(s){e.stopPropagation();gSack(s);return}
+ if(e.target.closest('[data-galb]')){e.stopPropagation();gAlbum()}})}
+function gCardBar(s){if(!s.weeks.length)return'';const p=gClassPct(s);return `<div class="gmrow" aria-label="${p}% mastered"><span class="gbar"><i style="--w:${p}%"></i></span><small>${fig(p+'%')} mastered</small></div>`}
+
+function gSack(btn){const g=gG(),dq=gDay(g);if(dq.sack){toast('You opened today\'s sack. A new one comes tomorrow.');return}
+ if(!dq.q.every(q=>q.done)){toast(`Finish all ${dq.q.length} deliveries to open the sack.`);return}
+ const r=Math.random();let xp=40+Math.floor(Math.random()*81),saver=0,big=0;if(r<.08){saver=1;xp=50}else if(r<.2){big=1;xp=150+Math.floor(Math.random()*101)}
+ dq.sack=1;g.st.sacks=(g.st.sacks||0)+1;gS(g);giveXP(xp);if(saver)store.set('savers',store.get('savers',0)+1);
+ const a=document.createElement('div');a.className='ask';a.setAttribute('role','dialog');a.setAttribute('aria-modal','true');a.setAttribute('aria-label','Mail sack');
+ a.innerHTML=`<div class="ask-card paper gsackc"><div class="gsk-w shake">${SACK(true)}</div><h3>${big?'A heavy sack!':saver?'Something rare!':'Your mail sack'}</h3><p class="gsr"><span class="rxp">+${xp} XP</span>${saver?'<br>and a streak saver. It covers a day you miss.':''}</p><p>${big?'Lucky day. Come back tomorrow for another sack.':'A new sack comes tomorrow with 3 new deliveries.'}</p><div class="ask-b"><button class="btn" data-a="ok">Nice</button></div></div>`;
+ document.body.appendChild(a);SND.play('lid');setTimeout(()=>{SND.play('done',big||saver?100:70);confetti(big?60:36,.1)},650);buzz([10,40,10,40,30]);
+ const close=()=>{a.classList.add('out');setTimeout(()=>a.remove(),200);if(route().name==='home'){const s=$('.gday');if(s)s.outerHTML=gHomeHTML();xpChip();const hx=$('.hxp');if(hx)hx.textContent=wallet()+' XP'}gCheck();gRank()};
+ a.addEventListener('click',e=>{if(e.target.closest('[data-a]')||e.target===a)close()});a.querySelector('[data-a]').focus()}
+function gAlbum(){const g=gG(),nb=Object.keys(g.bd).length;const a=document.createElement('div');a.className='ask';a.setAttribute('role','dialog');a.setAttribute('aria-modal','true');a.setAttribute('aria-label','Stamp album');
+ a.innerHTML=`<div class="ask-card paper galbum"><div class="gal-h"><div><h3>Stamp album</h3><p>${fig(nb+' of '+BADGES.length)} collected. Locked stamps show how to get them.</p></div><button class="iconbtn" data-a="x" aria-label="Close">${IC.close}</button></div><div class="gal-g">${BADGES.map(b=>`<div class="gal-i${g.bd[b[0]]?' got':''}">${stampArt(b,!!g.bd[b[0]])}<b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`).join('')}</div></div>`;
+ document.body.appendChild(a);SND.play('paper');const close=()=>{a.classList.add('out');setTimeout(()=>a.remove(),200)};
+ a.addEventListener('click',e=>{if(e.target.closest('[data-a]')||e.target===a)close()});a.querySelector('[data-a]').focus()}
+
+/* ---- class page ---- */
+function gMasteryHTML(s){if(!C||C.s!==s)return'';const ws=s.weeks.map(w=>{const ids=C.terms.filter(t=>t.week===w.week).map(t=>t.id),m=gMastery(s.folder,ids);
+  return `<div class="gmw"><span class="gms s${m.stamp}" title="${STAMPN[m.stamp]}" aria-label="${STAMPN[m.stamp]}">${m.stamp?['','B','S','G'][m.stamp]:''}</span><div><b>Week ${fig(String(w.week))}</b><span class="gbar"><i style="--w:${m.pct}%"></i></span><small>${fig(`${m.lv[3]} gold, ${m.lv[2]} silver, ${m.lv[1]} bronze, ${m.lv[0]} to go`)}</small></div><em>${fig(m.pct+'%')}</em></div>`}).join('');
+ return `<div class="gmast paper"><h3>Mastery stamps</h3><p class="cap">Bronze: you got it right. Silver: still right 2 days later. Gold: still right a week later. Smart review brings each term back at the right time.</p>${ws}</div>`}
+function gBossTile(s){if(!C||C.terms.length<5)return'';const g=gG(),w=g.boss[s.folder]||0,n=Math.min(12,C.terms.length),today=g.bday[s.folder]===dayKey();
+ return `<button type="button" class="hubt paper gboss" id="gboss">${bossSVG(s.color)}<span><b>Boss round</b><small>${w?`Beaten ${w} ${w===1?'time':'times'}. `:''}Fight ${bossName(s)} with your ${n} weakest terms. ${today?'Done today: +25 XP a win.':'First win today: +80 XP.'}</small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>`}
+
+/* ---- boss round: your weakest terms against an ink blot. Right answers hit it (harder in a row and when typed), wrong ones cost a heart. ---- */
+function bossItems(){const f=C.s.folder,m=store.get('srs:'+f,{}),mi=store.get('miss:'+f,{}),now=dayNo(),missed=new Set(Object.keys(mi).map(k=>k.slice(k.indexOf(':')+1)));
+ const sc=t=>{const e=m[t.id];let v=Math.random()*1.5;if(missed.has(t.id))v+=3;if(!e)v+=1.2;else{if(e[1]<=now)v+=2;v+=(3-Math.min(3,e[0]))*.7}return v};
+ const ts=C.terms.map(t=>[sc(t),t]).sort((a,b)=>b[0]-a[0]).slice(0,Math.min(12,C.terms.length)).map(x=>x[1]);
+ return shuf(ts).map(t=>{const r=Math.random();return r<.2?makeTF(t,C.terms):{k:r<.6?'mc':'id',id:t.id}})}
+function bossStart(q){const n=Q.items.length,need=Math.max(3,Math.ceil(n*.7));Q.boss={hp:100,dmg:Math.ceil(100/need),hearts:3,over:0,win:0,name:bossName(C.s)};
+ q.querySelector('.qtop').insertAdjacentHTML('afterend',`<div class="gbb" id="gbb">${bossSVG(C.s.color)}<div class="gbb-m"><div class="gbb-t"><b>${esc(Q.boss.name)}</b><span id="gbbh" aria-label="3 hearts left">${HEART(1)+HEART(1)+HEART(1)}</span></div><div class="gbb-hp" role="progressbar" aria-label="Boss health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="gbbhp"></i></div><small>Hits get stronger in a row, and typed answers hit harder.</small></div></div>`);
+ q.classList.add('bossq');SND.play('grr')}
+function bossHit(ok,k){const B=Q.boss;if(!B||B.over)return;const bb=$('#gbb');if(!bb)return;const bs=bb.querySelector('.gbs');
+ if(ok){const mult=(Q.streak>=5?2:Q.streak>=3?1.5:1)*(k==='id'||k==='enum'?1.25:1),d=Math.round(B.dmg*mult);B.hp=Math.max(0,B.hp-d);
+  const f=document.createElement('span');f.className='gdmg';f.textContent='-'+d+(mult>1?` x${mult}`:'');bb.appendChild(f);setTimeout(()=>f.remove(),1100);
+  bs.classList.remove('hit','laugh');void bs.offsetWidth;bs.classList.add('hit');setTimeout(()=>SND.play('pop'),120);
+  if(B.hp<=0){B.over=1;B.win=1;bs.classList.add('poof');setTimeout(()=>{SND.play('fwork');confetti(50,.1)},300)}}
+ else{B.hearts--;bs.classList.remove('hit','laugh');void bs.offsetWidth;bs.classList.add('laugh');setTimeout(()=>SND.play('hmph'),200);
+  const h=$('#gbbh');if(h){h.innerHTML=[0,1,2].map(i=>HEART(i<B.hearts)).join('');h.setAttribute('aria-label',`${B.hearts} ${B.hearts===1?'heart':'hearts'} left`);const lost=h.children[B.hearts];if(lost)lost.classList.add('lose')}
+  if(B.hearts<=0)B.over=1}
+ if(!B.over&&Q.i+1>=Q.items.length)B.over=1;
+ const hp=$('#gbbhp');if(hp){hp.style.width=B.hp+'%';hp.parentNode.setAttribute('aria-valuenow',B.hp);hp.parentNode.classList.toggle('low',B.hp<=30)}
+ if(B.over){const c=$('#cont');if(c&&c.firstChild&&c.firstChild.nodeType===3)c.firstChild.textContent='See results'}}
+
+/* ---- hooks the quiz calls ---- */
+function gPre(it){if(!C)return{};const id=it.id,mi=store.get('miss:'+C.s.folder,{}),e=store.get('srs:'+C.s.folder,{})[id];return{miss:Object.keys(mi).some(k=>k.slice(k.indexOf(':')+1)===id),lv:termLv(e)}}
+function gAns(it,ok,pre,streak){if(!C)return 0;const g=gG(),st=g.st,typed=it.k==='id'||it.k==='enum';let bonus=0;
+ if(ok){st.right=(st.right||0)+1;if(typed)st.typed=(st.typed||0)+1;if(pre.miss){st.fixed=(st.fixed||0)+1;bonus=5}st.combo=Math.max(st.combo||0,streak)}
+ if(ok&&it.k!=='enum'&&pre.lv<3&&termLv(store.get('srs:'+C.s.folder,{})[it.id])===3){const t=C.by[it.id],key=C.s.folder+':'+t.week;
+  if(!g.gw[key]&&gMastery(C.s.folder,C.terms.filter(x=>x.week===t.week).map(x=>x.id)).stamp===3){g.gw[key]=1;st.goldWeek=(st.goldWeek||0)+1;gPop({kind:'quest',title:`Gold stamp for ${C.s.code} week ${t.week}`,sub:'You remembered every term of the week for over a week.'})}}
+ gS(g);
+ if(ok){gEv('right');if(typed)gEv('typed');if(pre.miss)gEv('fix')}gEv('combo',ok?streak:0);gCheck();return bonus}
+function gCard(ok){const g=gG();g.st.cards=(g.st.cards||0)+1;gS(g);gEv('cards')}
+function gResultsPre(){if(!Q||!Q.boss||Q.boss.paid)return;const B=Q.boss,g=gG(),f=C.s.folder;B.paid=1;
+ if(B.win){B.xp=g.bday[f]===dayKey()?25:80;g.bday[f]=dayKey();g.boss[f]=(g.boss[f]||0)+1;gS(g);Q.xp+=B.xp;giveXP(B.xp)}}
+function gResultsPost(pct,n){if(!Q||!C)return;const g=gG(),f=C.s.folder;g.st.done=(g.st.done||0)+1;g.seen[f]=dayKey();if(pct===100&&n>=10)g.st.perfect=(g.st.perfect||0)+1;gS(g);
+ if(Q.boss){const B=Q.boss,st=$('.res .rstamp');if(st)st.insertAdjacentHTML('beforebegin',`<div class="gbres ${B.win?'win':'lose'}">${bossSVG(C.s.color)}<div><b>${B.win?`${esc(B.name)} is beaten!`:`${esc(B.name)} got away`}</b><span>${B.win?`+${B.xp} XP for the win.`:B.hearts<=0?'You ran out of hearts. Study the missed terms below, then try again.':'You ran out of questions. Try again with a longer run of right answers.'}</span></div></div>`);if(B.win)gEv('boss')}
+ gEv('finish',1,f);if(pct>=80&&n>=10)gEv('score');gCheck();setTimeout(gRank,2600)}
+function gDeckEnd(){gCheck();setTimeout(gRank,1800)}
 
 /* ---------- start ---------- */
 history.replaceState({home:true},'',location.href);
