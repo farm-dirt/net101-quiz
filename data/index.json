@@ -236,33 +236,22 @@
    "folder": "gec-cworld",
    "weeks": [
     {
-     "week": 1,
-     "title": "Welcome to GEC-CWORLD",
-     "file": "data/gec-cworld/week-01.json",
-     "count": 17,
-     "enum": 0,
-     "source": "CWORLD Week 1 & 2 Reviewer"
-    },
-    {
      "week": 2,
      "title": "Globalization",
      "file": "data/gec-cworld/week-02.json",
      "count": 24,
      "enum": 0,
-     "source": "CWORLD Week 1 & 2 Reviewer"
+     "source": "CWORLD Globalization Reviewer"
     }
    ],
    "reviewers": [
     {
-     "title": "GEC-CWORLD- 2ND SEM - WEEK 1 & 2 REVIEWER - BSIT -2",
-     "label": "Weeks 1 and 2",
-     "pdf": "reviewers/gec-cworld/week-01-02.pdf",
+     "title": "GEC-CWORLD- 2ND SEM - GLOBALIZATION REVIEWER - BSIT -2",
+     "label": "Week 2",
+     "pdf": "reviewers/gec-cworld/week-02.pdf",
      "pages": [
-      "reviewers/gec-cworld/week-01-02/p-1.jpg",
-      "reviewers/gec-cworld/week-01-02/p-2.jpg",
-      "reviewers/gec-cworld/week-01-02/p-3.jpg",
-      "reviewers/gec-cworld/week-01-02/p-4.jpg",
-      "reviewers/gec-cworld/week-01-02/p-5.jpg"
+      "reviewers/gec-cworld/week-02/p-1.jpg",
+      "reviewers/gec-cworld/week-02/p-2.jpg"
      ]
     }
    ]
