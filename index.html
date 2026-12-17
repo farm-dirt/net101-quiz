@@ -1187,15 +1187,19 @@ html.tab .ccard{transition:transform .35s var(--ios),box-shadow .35s var(--ios),
 html.tab .ccard:active{scale:.97;transition:transform .35s var(--ios),box-shadow .35s var(--ios),translate .3s var(--ios),scale .1s ease-out}
 @media (prefers-reduced-motion:reduce){.btn,.tile,.chip,.iconbtn,.revbtn,.hubt,.contc,.dk-sm,.dk-un,.ntrow{transition-duration:.01s!important}}
 /* ---------- bottom tab bar: a dark wooden bar with a curved hump that slides to the open tab ---------- */
-.tabbar{--tbh:64px;position:fixed;z-index:50;left:0;right:0;bottom:calc(var(--safe-b) + 10px);margin:0 auto;width:min(calc(100vw - 24px - var(--safe-l) - var(--safe-r)),440px);height:var(--tbh);display:grid;grid-template-columns:repeat(4,1fr);padding:0 10px;
- transform:translateY(calc(100% + var(--safe-b) + 48px));opacity:0;pointer-events:none;transition:transform .55s var(--ios),opacity .25s .1s;-webkit-user-select:none;user-select:none}
-html.nav .tabbar{transform:none;opacity:1;pointer-events:auto;transition:transform .6s var(--spring),opacity .2s}
-html.nav.qz .tabbar,html.nav.typing .tabbar{transform:translateY(calc(100% + var(--safe-b) + 48px));opacity:0;pointer-events:none}
+/* the bar is its own strip at the bottom of the screen: the page ends above it, so nothing hides behind it */
+:root{--navh:66px}
+.tabbar{position:fixed;z-index:50;left:0;right:0;bottom:0;height:calc(var(--navh) + var(--safe-b));display:grid;grid-template-columns:repeat(4,1fr);
+ padding:0 max(8px,var(--safe-r),calc((100vw - 520px)/2)) var(--safe-b) max(8px,var(--safe-l),calc((100vw - 520px)/2));
+ transform:translateY(calc(100% + 40px));opacity:0;pointer-events:none;transition:transform .5s var(--ios),opacity .25s .1s;-webkit-user-select:none;user-select:none}
+html.nav .tabbar{transform:none;opacity:1;pointer-events:auto;transition:transform .55s var(--ios),opacity .2s}
+html.tab.nav:not(.qz):not(.typing) #view{bottom:calc(var(--navh) + var(--safe-b))}
+html.nav.qz .tabbar,html.nav.typing .tabbar{transform:translateY(calc(100% + 40px));opacity:0;pointer-events:none}
 .tb-shape{position:absolute;left:0;top:-26px;width:100%;height:calc(100% + 26px);overflow:visible;pointer-events:none}
-.tabbar::before{content:"";position:absolute;inset:6px 4px -2px;border-radius:26px;box-shadow:0 14px 22px -6px rgba(40,26,14,.42);pointer-events:none}
+.tabbar::before{content:"";position:absolute;inset:0;box-shadow:0 -10px 18px -12px rgba(40,26,14,.45);pointer-events:none}
 .tb-shape path{stroke:#251c15;stroke-width:3;stroke-linejoin:round}
 .tb-shape .hl{fill:none;stroke:rgba(255,232,196,.2);stroke-width:2}
-.tb-orb{position:absolute;left:0;bottom:7px;height:62px;will-change:transform;border-radius:24px 24px 20px 20px;transform-origin:50% 100%;pointer-events:none;
+.tb-orb{position:absolute;left:0;bottom:calc(var(--safe-b) + 7px);height:calc(var(--navh) - 4px);will-change:transform;border-radius:24px 24px 20px 20px;transform-origin:50% 100%;pointer-events:none;
  background:linear-gradient(#f9bb63,#ec913a 55%,#de7a2b);box-shadow:0 0 0 3px #251c15,inset 0 -7px 0 #b65a1d,inset 0 3px 0 rgba(255,246,222,.55),inset 0 0 0 1px rgba(255,255,255,.18)}
 .tb-orb::after{content:"";position:absolute;left:14%;right:14%;top:7px;height:9px;border-radius:99px;background:rgba(255,250,235,.35)}
 .tb{position:relative;z-index:2;display:grid;place-items:center;height:100%;color:#fff;text-decoration:none;outline:none;touch-action:manipulation;cursor:pointer}
@@ -1215,15 +1219,17 @@ html.nav.qz .tabbar,html.nav.typing .tabbar{transform:translateY(calc(100% + var
 .tb-dot{position:absolute;top:-6px;right:-9px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;display:grid;place-items:center;background:#c9443a;color:#fff;font:900 11.5px/1 Nunito,system-ui,sans-serif;box-shadow:0 0 0 2.5px #251c15;transition:transform .3s var(--spring)}
 .tb-dot[hidden]{display:none}
 .tb.on .tb-dot{transform:scale(.72)}
-html.tab.nav .screen:not(.full){padding-bottom:calc(var(--safe-b) + 140px)}
-html.tab.nav .screen.full{padding-bottom:calc(var(--safe-b) + 104px)}
-html.nav .toast{bottom:calc(var(--safe-b) + 112px)}
+html.tab.nav:not(.qz):not(.typing) .screen:not(.full){padding-bottom:40px}
+html.tab.nav:not(.qz):not(.typing) .screen.full{height:100%;padding-bottom:32px}
+html.nav .toast{bottom:calc(var(--navh) + var(--safe-b) + 44px)}
 html.tab .screen.tabin{animation:tabin .42s var(--ios) both}
 @keyframes tabin{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 /* short screens, like a phone turned sideways: a smaller bar */
 @media (max-height:520px){
- .tabbar{--tbh:56px;scale:.84;transform-origin:50% 100%;bottom:calc(var(--safe-b) + 4px)}
- html.tab.nav .screen.full{padding-bottom:calc(var(--safe-b) + 82px)}
+ :root{--navh:54px}
+ .tb-ic{width:34px;height:34px}
+ .tb.on .tb-ic{transform:translateY(-24px) scale(1.3)}
+ .tb-lb{bottom:9px;font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){.tabbar,.tb-ic,.tb-lb,.tb::before{transition:none!important}.tb.pop .tb-ic,.tb.boing .tb-ic{animation:none}}
 /* ---------- game layer ---------- */
@@ -2633,10 +2639,10 @@ const tabOf=r=>r.name==='home'?'home':r.name==='review'?'review':r.name==='goals
 function tbGeo(){const n=$('#tabbar'),tw=$('.tb',n).offsetWidth,g={W:n.clientWidth,H:n.clientHeight,ow:Math.min(tw-14,88)};$('#tborb').style.width=g.ow+'px';$('#tbshape').setAttribute('viewBox',`0 0 ${g.W} ${g.H+26}`);return TB.g=g}
 /* drawn every frame of the slide: only the hump's path and the orb's transform change, nothing that makes the page lay out again */
 function tbDraw(x,v){const g=TB.g||tbGeo(),{W,H,ow}=g,B=26,R=24,P=2.5,w=76;
- const L=Math.max(x-w,R),Rt=Math.min(x+w,W-R),a=x-L,b=Rt-x,y=v=>B+v,r=n=>Math.round(n*10)/10;
+ const L=Math.max(x-w,0),Rt=Math.min(x+w,W),a=x-L,b=Rt-x,y=v=>B+v,r=n=>Math.round(n*10)/10;
  const hump=`C${r(L+a*.48)} ${B} ${r(x-a*.5)} ${P} ${r(x)} ${P}C${r(x+b*.5)} ${P} ${r(Rt-b*.48)} ${B} ${r(Rt)} ${B}`;
- TB.p.setAttribute('d',`M0 ${y(R)}A${R} ${R} 0 0 1 ${R} ${B}H${r(L)}${hump}H${W-R}A${R} ${R} 0 0 1 ${W} ${y(R)}V${y(H-R)}A${R} ${R} 0 0 1 ${W-R} ${y(H)}H${R}A${R} ${R} 0 0 1 0 ${y(H-R)}Z`);
- TB.h.setAttribute('d',`M${R} ${B+3}H${r(L)}C${r(L+a*.48)} ${B+3} ${r(x-a*.5)} ${P+3} ${r(x)} ${P+3}C${r(x+b*.5)} ${P+3} ${r(Rt-b*.48)} ${B+3} ${r(Rt)} ${B+3}H${W-R}`);
+ TB.p.setAttribute('d',`M-4 ${B}H${r(L)}${hump}H${W+4}V${y(H+6)}H-4Z`);
+ TB.h.setAttribute('d',`M0 ${B+3}H${r(L)}C${r(L+a*.48)} ${B+3} ${r(x-a*.5)} ${P+3} ${r(x)} ${P+3}C${r(x+b*.5)} ${P+3} ${r(Rt-b*.48)} ${B+3} ${r(Rt)} ${B+3}H${W}`);
  const sp=Math.min(1,Math.abs(v)/2400);
  TB.o.style.transform=`translate3d(${r(x-ow/2)}px,0,0) scale(${(1+sp*.2).toFixed(3)},${(1-sp*.12).toFixed(3)})`}
 function tbStep(now){const dt=Math.min(.032,(now-(TB.last||now))/1000)||.016;TB.last=now;
