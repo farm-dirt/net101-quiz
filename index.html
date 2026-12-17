@@ -1159,6 +1159,46 @@ html.tab .sh-pets .bhead,.sh-pets .bhead{width:40px;height:44px;margin:0;max-wid
 .dk-ft span{white-space:nowrap}
 @media (max-width:319px){.dk-ft{justify-content:center}.dk-ft .mk{display:none}}
 @media (prefers-reduced-motion:reduce){.lid,.boot{display:none!important}.mile .rays{display:none}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}.confetti{display:none}}
+
+/* ---------- bottom tab bar: a dark wooden bar with a curved hump that slides to the open tab ---------- */
+.tabbar{--tbh:64px;position:fixed;z-index:50;left:0;right:0;bottom:calc(var(--safe-b) + 10px);margin:0 auto;width:min(calc(100vw - 24px - var(--safe-l) - var(--safe-r)),440px);height:var(--tbh);display:grid;grid-template-columns:repeat(3,1fr);padding:0 12px;
+ transform:translateY(calc(100% + var(--safe-b) + 48px));opacity:0;pointer-events:none;transition:transform .55s var(--ios),opacity .25s .1s;-webkit-user-select:none;user-select:none}
+html.nav .tabbar{transform:none;opacity:1;pointer-events:auto;transition:transform .6s var(--spring),opacity .2s}
+html.nav.qz .tabbar,html.nav.typing .tabbar{transform:translateY(calc(100% + var(--safe-b) + 48px));opacity:0;pointer-events:none}
+.tb-shape{position:absolute;left:0;top:-26px;width:100%;height:calc(100% + 26px);overflow:visible;pointer-events:none;filter:drop-shadow(0 12px 14px rgba(40,26,14,.38))}
+.tb-shape path{stroke:#251c15;stroke-width:3;stroke-linejoin:round}
+.tb-shape .hl{fill:none;stroke:rgba(255,232,196,.2);stroke-width:2}
+.tb-orb{position:absolute;left:0;bottom:7px;height:62px;border-radius:24px 24px 20px 20px;transform-origin:50% 100%;pointer-events:none;
+ background:linear-gradient(#f9bb63,#ec913a 55%,#de7a2b);box-shadow:0 0 0 3px #251c15,inset 0 -7px 0 #b65a1d,inset 0 3px 0 rgba(255,246,222,.55),inset 0 0 0 1px rgba(255,255,255,.18)}
+.tb-orb::after{content:"";position:absolute;left:14%;right:14%;top:7px;height:9px;border-radius:99px;background:rgba(255,250,235,.35)}
+.tb{position:relative;z-index:2;display:grid;place-items:center;height:100%;color:#fff;text-decoration:none;outline:none;touch-action:manipulation;cursor:pointer}
+.tb::before{content:"";position:absolute;inset:8px 6px;border-radius:20px 20px 18px 18px;background:rgba(255,236,204,.075);box-shadow:inset 0 -4px 0 rgba(0,0,0,.28),inset 0 1px 0 rgba(255,240,214,.14);transition:opacity .2s,transform .3s var(--spring)}
+.tb.on::before{opacity:0;transform:scale(.8)}
+.tb:focus-visible::before{box-shadow:0 0 0 3px #f9bb63}
+.tb-ic{position:relative;width:40px;height:40px;display:block;transition:transform .55s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(0 2px 0 rgba(20,12,6,.35))}
+.tb-ic>svg{width:100%;height:100%;display:block;overflow:visible}
+.tb:not(.on):active .tb-ic{transform:scale(.86);transition-duration:.1s}
+.tb.on .tb-ic{transform:translateY(-31px) scale(1.42)}
+.tb.pop .tb-ic{animation:tbpop .62s var(--ios) both}
+@keyframes tbpop{0%{transform:translateY(0) scale(1)}38%{transform:translateY(-44px) scale(1.58) rotate(-9deg)}62%{transform:translateY(-27px) scale(1.36) rotate(5deg)}82%{transform:translateY(-33px) scale(1.45) rotate(-2deg)}100%{transform:translateY(-31px) scale(1.42)}}
+.tb.boing .tb-ic{animation:tbboing .5s var(--ios)}
+@keyframes tbboing{0%,100%{transform:translateY(-31px) scale(1.42)}35%{transform:translateY(-29px) scale(1.58,1.24)}65%{transform:translateY(-36px) scale(1.32,1.52)}}
+.tb-lb{position:absolute;left:0;right:0;bottom:15px;text-align:center;font:900 13.5px/1 Nunito,system-ui,sans-serif;letter-spacing:.2px;color:#fff;text-shadow:0 1.5px 0 #9e4a14,0 0 6px rgba(120,50,10,.35);white-space:nowrap;opacity:0;transform:translateY(7px) scale(.7);transition:opacity .15s,transform .2s}
+.tb.on .tb-lb{opacity:1;transform:none;transition:opacity .25s .14s,transform .45s var(--spring) .1s}
+.tb-dot{position:absolute;top:-6px;right:-9px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;display:grid;place-items:center;background:#c9443a;color:#fff;font:900 11.5px/1 Nunito,system-ui,sans-serif;box-shadow:0 0 0 2.5px #251c15;transition:transform .3s var(--spring)}
+.tb-dot[hidden]{display:none}
+.tb.on .tb-dot{transform:scale(.72)}
+html.tab.nav .screen:not(.full){padding-bottom:calc(var(--safe-b) + 140px)}
+html.tab.nav .screen.full{padding-bottom:calc(var(--safe-b) + 104px)}
+html.nav .toast{bottom:calc(var(--safe-b) + 112px)}
+html.tab .screen.tabin{animation:tabin .42s var(--ios) both}
+@keyframes tabin{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+/* short screens, like a phone turned sideways: a smaller bar */
+@media (max-height:520px){
+ .tabbar{--tbh:56px;scale:.84;transform-origin:50% 100%;bottom:calc(var(--safe-b) + 4px)}
+ html.tab.nav .screen.full{padding-bottom:calc(var(--safe-b) + 82px)}
+}
+@media (prefers-reduced-motion:reduce){.tabbar,.tb-ic,.tb-lb,.tb::before{transition:none!important}.tb.pop .tb-ic,.tb.boing .tb-ic{animation:none}}
 </style>
 </head>
 <body>
@@ -1170,6 +1210,13 @@ html.tab .sh-pets .bhead,.sh-pets .bhead{width:40px;height:44px;margin:0;max-wid
  <button class="revbtn" id="rev" hidden aria-label="Open the reviewer"><svg viewBox="0 0 44 52" aria-hidden="true"><g transform="rotate(7 22 28)"><path d="M8 7h22l8 8v33H8z" fill="#fbf6e8" stroke="#a8977a" stroke-width="1.3"/><path d="M30 7v8h8" fill="#e9dcbd" stroke="#a8977a" stroke-width="1.3" stroke-linejoin="round"/><path d="M13 14h11" stroke="#43662a" stroke-width="2.6" stroke-linecap="round"/><path d="M13 21h20M13 26h21M13 31h17M13 36h20M13 41h13" stroke="#9c8f78" stroke-width="1.7" stroke-linecap="round"/></g><rect x="13" y="1" width="18" height="8" rx="1" fill="#d8c48e" opacity=".85" transform="rotate(-8 22 5)"/></svg><span>Reviewer</span></button>
 </header>
 <main id="view"></main>
+<nav class="tabbar" id="tabbar" aria-label="Main">
+ <svg class="tb-shape" id="tbshape" aria-hidden="true"><defs><linearGradient id="tbwood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55473b"/><stop offset=".55" stop-color="#3f342b"/><stop offset="1" stop-color="#30271f"/></linearGradient></defs><path id="tbpath" fill="url(#tbwood)"/><path id="tbhl" class="hl"/></svg>
+ <div class="tb-orb" id="tborb" aria-hidden="true"></div>
+ <a class="tb" data-tab="home" href="#/"><span class="tb-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="32" width="38" height="10" rx="2.5" fill="#3f6684" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 35.5h26M10 38.5h20" stroke="#dbe6ee" stroke-width="1.6" stroke-linecap="round"/><g transform="rotate(-5 24 26)"><rect x="8" y="22" width="32" height="10" rx="2.5" fill="#b2412e" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 27h22" stroke="#f3d3c4" stroke-width="1.8" stroke-linecap="round"/></g><g transform="rotate(4 22 15)"><rect x="9" y="12" width="27" height="10" rx="2.5" fill="#5f8a3e" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><rect x="15" y="12" width="5" height="10" fill="#f1c75b" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/></g><path d="M36 13c-.3-3.4 1.3-6 4.4-6.6 2.6-.5 4.6 1.4 4.3 4.3-.4 3.4-3.2 5.3-5.6 5.2-1.6-.1-2.9-1.1-3.1-2.9z" fill="#d6473a" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><path d="M40 6.8c.2-1.8 1-3.2 2.4-4" stroke="#251c15" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M41.6 4.6c1.6-.8 3.2-.4 4 .6-1.4 1-2.8 1-4 -.6z" fill="#7fb04c" stroke="#251c15" stroke-width="1.4" stroke-linejoin="round"/><circle cx="39" cy="10" r="1.1" fill="#fff" opacity=".8"/></svg></span><span class="tb-lb">Classes</span></a>
+ <a class="tb" data-tab="review" href="#/review"><span class="tb-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="12" width="26" height="31" rx="4" fill="#d9c9a3" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round" transform="rotate(-11 17 27)"/><rect x="11" y="7" width="27" height="33" rx="4" fill="#fbf6ea" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 15h17M16 21h17M16 27h10" stroke="#bfae88" stroke-width="2.4" stroke-linecap="round"/><circle cx="35" cy="35" r="10" fill="#4a7fb3" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><circle cx="35" cy="35" r="6.6" fill="#eaf2f8"/><path d="M35 30.5V35l3.2 2.2" stroke="#251c15" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M27.6 26.4l-2.4-2.4M42.4 26.4l2.4-2.4" stroke="#251c15" stroke-width="2.2" stroke-linecap="round"/></svg><b class="tb-dot" id="tbdue" hidden></b></span><span class="tb-lb">Review</span></a>
+ <a class="tb" data-tab="shop" href="#/shop"><span class="tb-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 17v-4a7 7 0 0114 0v4" fill="none" stroke="#251c15" stroke-width="3" stroke-linecap="round"/><path d="M8.5 16.5h31l2.6 25.2a2.6 2.6 0 01-2.6 2.8h-31a2.6 2.6 0 01-2.6-2.8z" fill="#4f9a8a" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.5 16.5h31l.5 5h-32z" fill="#3f7f72"/><path d="M8.5 16.5h31l2.6 25.2a2.6 2.6 0 01-2.6 2.8h-31a2.6 2.6 0 01-2.6-2.8z" fill="none" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><g fill="#fbf1da"><ellipse cx="24" cy="35.5" rx="5.2" ry="4.3"/><ellipse cx="17.6" cy="29.4" rx="2.2" ry="2.7"/><ellipse cx="21.6" cy="26.2" rx="2.2" ry="2.8"/><ellipse cx="26.4" cy="26.2" rx="2.2" ry="2.8"/><ellipse cx="30.4" cy="29.4" rx="2.2" ry="2.7"/></g><circle cx="17" cy="17.2" r="1.9" fill="#f1c75b" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><circle cx="31" cy="17.2" r="1.9" fill="#f1c75b" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="tb-lb">Pet shop</span></a>
+</nav>
 <div class="toast" id="toast" role="status"><span id="toastmsg"></span><button id="toastbtn" hidden></button></div>
 <script>
 (()=>{
@@ -1370,7 +1417,7 @@ const CHEER=['Hoo! You can do this.','Every try makes you sharper.','Take your t
 const TAPS={subject:[[0,250,1100,.075,.6]],back:[[0,720,2400,.03,.36],[.06,430,1500,.045,.42]],week:[[0,900,3000,.03,.42]],type:[[0,560,2000,.04,.5]],
  number:[[0,1300,4300,.024,.36]],start:[[0,400,1500,.045,.46],[.065,800,2700,.045,.46]],open:[[0,1050,3600,.024,.32],[.05,1050,3600,.024,.3]],
  answer:[[0,700,5200,.028,.48]],next:[[0,480,2200,.035,.4],[.05,640,2600,.04,.42]],skip:[[0,340,1700,.04,.42]],toggle:[[0,1650,5600,.02,.32]],shelf:[[0,1150,3900,.028,.4]],item:[[0,620,2900,.034,.46]],buy:[[0,520,2000,.04,.46],[.07,1040,3400,.05,.44]],card:[[0,430,1900,.04,.44]],door:[[0,300,1300,.06,.54]],other:[[0,800,2500,.03,.38]]};
-const TAPFOR=[['shelf','[data-cat],[data-pet]'],['item','[data-item]'],['buy','#buy,[data-w],[data-s]'],['card','#dkyes,#dkno,#dkun,#dkswap'],['door','.hubt'],['back','#back,#qx,#rclass,[data-rv="x"],[data-a="go"]'],['subject','[data-c]'],['week','[data-wk]'],['type','[data-kind],[data-mode]'],['number','[data-n]'],
+const TAPFOR=[['shelf','[data-cat],[data-pet],.tb'],['item','[data-item]'],['buy','#buy,[data-w],[data-s]'],['card','#dkyes,#dkno,#dkun,#dkswap'],['door','.hubt'],['back','#back,#qx,#rclass,[data-rv="x"],[data-a="go"]'],['subject','[data-c]'],['week','[data-wk]'],['type','[data-kind],[data-mode]'],['number','[data-n]'],
  ['start','#start,#contc,#ragain,#rretry'],['open','#rev,[data-ri],[data-zoom],.rv-pdf,.rv-page'],['answer','[data-o],[data-tf],[data-qq]'],['next','#chk,#cont,[data-a="stay"]'],['skip','#skip'],['toggle','[data-nt-k]']];
 function tapOn(c,out,noise,t,name){for(const[d,f,nf,len,v]of TAPS[name]){const a=t+d;
  const n=c.createBufferSource(),bp=c.createBiquadFilter(),g=c.createGain();n.buffer=noise;bp.type='bandpass';bp.frequency.value=nf;bp.Q.value=1.1;
@@ -1481,10 +1528,11 @@ function render(){
  const r=route();
  if(r.name!=='quiz')closeQuiz();
  if(r.name==='quiz'){if(!Q){history.replaceState(null,'',classHash(subjectBy(r.folder)));render()}return}
- const dir=DEPTH[r.name]<lastDepth?'back':'';lastDepth=DEPTH[r.name];
+ const dir=TB.jump?'tabin':DEPTH[r.name]<lastDepth?'back':'';TB.jump=false;lastDepth=DEPTH[r.name];
  $('#back').hidden=r.name==='home';
  DK=null;
  if(r.name==='home')rHome(dir);else if(r.name==='shop')rShop(dir);else if(r.name==='cards'||r.name==='review')rCards(r,dir);else rClass(subjectBy(r.folder),dir);
+ tbSync(r);
 }
 addEventListener('hashchange',()=>{render();onScroll()});
 $('#back').addEventListener('click',()=>{if(history.state&&history.state.home)location.hash='#/';else history.back()});
@@ -2159,7 +2207,7 @@ const petName=f=>store.get('name:'+f,'')||(ANIMALS[f]||ANIMALS._).name.replace(/
 
 /* ---------- Smart review: every term has a step and a day it comes back. Wrong: tomorrow. Right: later and later. ---------- */
 const GAP=[1,2,4,8,16,32],dayNo=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
-function srsNote(f,id,ok){const k='srs:'+f,m=store.get(k,{}),e=m[id],now=dayNo();
+function srsNote(f,id,ok){setTimeout(tbBadge,0);const k='srs:'+f,m=store.get(k,{}),e=m[id],now=dayNo();
  if(!ok)m[id]=[0,now+1];else if(!e)m[id]=[1,now+GAP[1]];else if(e[1]<=now){const b=Math.min(5,e[0]+1);m[id]=[b,now+GAP[b]]}else return false;
  store.set(k,m);return true}
 const dueIds=f=>{const now=dayNo();return Object.entries(store.get('srs:'+f,{})).filter(([,e])=>e[1]<=now).map(([id])=>id)};
@@ -2413,6 +2461,44 @@ function ntSheet(){const a=document.createElement('div');a.className='ask nt';a.
    try{const os=await ntLoad();await os.User.PushSubscription.optIn();os.User.addTags(ntTags());keep({on:true});close();toast(was?'Saved.':'Notifications are on. Huwag kang tamad, ha.')}catch(_){draw('That did not work. Check your internet and try again.')}}});
  draw();if(can&&(!isIOS||standalone)&&navigator.onLine)ntLoad().catch(()=>{})}
 getJSON('data/notify.json').then(c=>{if(!c.appId)return;NT.cfg=c;ntRow();setTimeout(ntSync,3000)}).catch(()=>{});
+
+/* ---------- bottom tab bar ---------- */
+/* Classes, Smart review and Pet shop. It shows on those three pages and slides away inside a class, a quiz or the swipe cards.
+   The orange orb and the hump in the bar follow the open tab with a small spring, so they stretch a little as they move. */
+const TB={x:null,v:0,t:0,raf:0,jump:false,tab:null,last:0};
+const tabOf=r=>r.name==='home'?'home':r.name==='review'?'review':r.name==='shop'?'shop':null;
+function tbDraw(x,v){const n=$('#tabbar'),W=n.clientWidth,H=n.clientHeight,B=26,R=24,P=2.5,w=76,orb=$('#tborb');
+ const tw=$('.tb',n).offsetWidth,ow=Math.min(tw-14,88);
+ const L=Math.max(x-w,R),Rt=Math.min(x+w,W-R),a=x-L,b=Rt-x,y=v=>B+v;
+ const top=`M${L} ${B}C${L+a*.48} ${B} ${x-a*.5} ${P} ${x} ${P}C${x+b*.5} ${P} ${Rt-b*.48} ${B} ${Rt} ${B}`;
+ $('#tbpath').setAttribute('d',`M0 ${y(R)}A${R} ${R} 0 0 1 ${R} ${B}H${L}${top.slice(top.indexOf('C'))}H${W-R}A${R} ${R} 0 0 1 ${W} ${y(R)}V${y(H-R)}A${R} ${R} 0 0 1 ${W-R} ${y(H)}H${R}A${R} ${R} 0 0 1 0 ${y(H-R)}Z`);
+ $('#tbhl').setAttribute('d',`M${R} ${B+3}H${L}C${L+a*.48} ${B+3} ${x-a*.5} ${P+3} ${x} ${P+3}C${x+b*.5} ${P+3} ${Rt-b*.48} ${B+3} ${Rt} ${B+3}H${W-R}`);
+ const sp=Math.min(1,Math.abs(v)/2400);
+ orb.style.width=ow+'px';orb.style.transform=`translateX(${x-ow/2}px) scale(${1+sp*.2},${1-sp*.12})`}
+function tbStep(now){const dt=Math.min(.032,(now-(TB.last||now))/1000)||.016;TB.last=now;
+ const acc=380*(TB.t-TB.x)-24*TB.v;TB.v+=acc*dt;TB.x+=TB.v*dt;
+ if(Math.abs(TB.t-TB.x)<.4&&Math.abs(TB.v)<6){TB.x=TB.t;TB.v=0;tbDraw(TB.x,0);TB.raf=0;return}
+ tbDraw(TB.x,TB.v);TB.raf=requestAnimationFrame(tbStep)}
+function tbBadge(){const d=$('#tbdue');if(d&&IDX){const k=dueAll();d.hidden=!k;d.textContent=k>99?'99+':k}}
+function tbSync(r,snap){const n=$('#tabbar');if(!n)return;const t=tabOf(r||route()),was=HTM.classList.contains('nav');
+ HTM.classList.toggle('nav',!!t);
+ tbBadge();
+ if(!t)return;
+ const el=$(`.tb[data-tab="${t}"]`,n);
+ $$('.tb',n).forEach(a=>{const on=a===el;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ TB.t=el.offsetLeft+el.offsetWidth/2;
+ if(t!==TB.tab&&TB.tab&&was&&!snap&&!reduce.matches){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+ TB.tab=t;
+ if(TB.x==null||snap||!was||reduce.matches){cancelAnimationFrame(TB.raf);TB.raf=0;TB.x=TB.t;TB.v=0;tbDraw(TB.x,0)}
+ else if(!TB.raf){TB.last=0;TB.raf=requestAnimationFrame(tbStep)}}
+$('#tabbar').addEventListener('click',e=>{const a=e.target.closest('.tb');if(!a)return;e.preventDefault();
+ const r=route(),cur=tabOf(r),to=a.dataset.tab;
+ if(to===cur&&!(to==='shop'&&r.folder)){$('#view').scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'});a.classList.remove('pop','boing');void a.offsetWidth;a.classList.add('boing');return}
+ buzz(8);TB.jump=true;const h=a.getAttribute('href');if(cur==='home'||!cur)location.hash=h;else location.replace(h)});
+$$('#tabbar .tb').forEach(a=>a.addEventListener('animationend',()=>a.classList.remove('pop','boing')));
+addEventListener('resize',()=>{if(IDX)tbSync(route(),true)});
+document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea,[contenteditable]'))HTM.classList.add('typing')});
+document.addEventListener('focusout',()=>HTM.classList.remove('typing'));
 
 /* ---------- start ---------- */
 history.replaceState({home:true},'',location.href);
