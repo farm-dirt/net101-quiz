@@ -1160,15 +1160,34 @@ html.tab .sh-pets .bhead,.sh-pets .bhead{width:40px;height:44px;margin:0;max-wid
 @media (max-width:319px){.dk-ft{justify-content:center}.dk-ft .mk{display:none}}
 @media (prefers-reduced-motion:reduce){.lid,.boot{display:none!important}.mile .rays{display:none}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}.confetti{display:none}}
 
+/* ---------- smooth presses: every button goes down fast and springs back up with a little bounce ---------- */
+:root{--squish:cubic-bezier(.3,1.65,.5,1)}
+.btn{transition:transform .45s var(--squish),box-shadow .45s var(--squish),filter .2s,background .2s}
+.btn:active:not(:disabled){transition:transform .07s ease-out,box-shadow .07s ease-out,filter .2s,background .2s}
+.tile,.glide .tile{transition:transform .42s var(--squish),box-shadow .42s var(--squish),border-color .3s var(--ios),background-color .3s var(--ios),color .3s}
+.tile:active:not(:disabled),html.tab .tile:active:not(:disabled){transition:transform .07s ease-out,box-shadow .07s ease-out,border-color .3s var(--ios),background-color .3s var(--ios),color .3s}
+.chip{transition:color .3s,border-color .3s,background-color .3s,transform .45s var(--squish)}
+.chip:active{transition:color .3s,border-color .3s,background-color .3s,transform .08s ease-out}
+.iconbtn,.revbtn{transition:background-color .2s,transform .45s var(--squish)}
+.iconbtn:active,.revbtn:active{transform:scale(.88);transition:background-color .2s,transform .08s ease-out}
+.hubt,.contc{transition:transform .45s var(--squish),box-shadow .3s var(--ios)}
+.hubt:active,.contc:active{transform:scale(.96);transition:transform .08s ease-out,box-shadow .3s var(--ios)}
+.dk-sm,.dk-un,.ntrow{transition:transform .45s var(--squish),opacity .2s}
+.dk-sm:active,.dk-un:active:not(:disabled){transform:scale(.92);transition:transform .08s ease-out,opacity .2s}
+.ntrow:active{transform:scale(.97);transition:transform .08s ease-out,opacity .2s}
+html.tab .ccard{transition:transform .35s var(--ios),box-shadow .35s var(--ios),translate .3s var(--ios),scale .5s var(--squish)}
+html.tab .ccard:active{scale:.97;transition:transform .35s var(--ios),box-shadow .35s var(--ios),translate .3s var(--ios),scale .1s ease-out}
+@media (prefers-reduced-motion:reduce){.btn,.tile,.chip,.iconbtn,.revbtn,.hubt,.contc,.dk-sm,.dk-un,.ntrow{transition-duration:.01s!important}}
 /* ---------- bottom tab bar: a dark wooden bar with a curved hump that slides to the open tab ---------- */
 .tabbar{--tbh:64px;position:fixed;z-index:50;left:0;right:0;bottom:calc(var(--safe-b) + 10px);margin:0 auto;width:min(calc(100vw - 24px - var(--safe-l) - var(--safe-r)),440px);height:var(--tbh);display:grid;grid-template-columns:repeat(3,1fr);padding:0 12px;
  transform:translateY(calc(100% + var(--safe-b) + 48px));opacity:0;pointer-events:none;transition:transform .55s var(--ios),opacity .25s .1s;-webkit-user-select:none;user-select:none}
 html.nav .tabbar{transform:none;opacity:1;pointer-events:auto;transition:transform .6s var(--spring),opacity .2s}
 html.nav.qz .tabbar,html.nav.typing .tabbar{transform:translateY(calc(100% + var(--safe-b) + 48px));opacity:0;pointer-events:none}
-.tb-shape{position:absolute;left:0;top:-26px;width:100%;height:calc(100% + 26px);overflow:visible;pointer-events:none;filter:drop-shadow(0 12px 14px rgba(40,26,14,.38))}
+.tb-shape{position:absolute;left:0;top:-26px;width:100%;height:calc(100% + 26px);overflow:visible;pointer-events:none}
+.tabbar::before{content:"";position:absolute;inset:6px 4px -2px;border-radius:26px;box-shadow:0 14px 22px -6px rgba(40,26,14,.42);pointer-events:none}
 .tb-shape path{stroke:#251c15;stroke-width:3;stroke-linejoin:round}
 .tb-shape .hl{fill:none;stroke:rgba(255,232,196,.2);stroke-width:2}
-.tb-orb{position:absolute;left:0;bottom:7px;height:62px;border-radius:24px 24px 20px 20px;transform-origin:50% 100%;pointer-events:none;
+.tb-orb{position:absolute;left:0;bottom:7px;height:62px;will-change:transform;border-radius:24px 24px 20px 20px;transform-origin:50% 100%;pointer-events:none;
  background:linear-gradient(#f9bb63,#ec913a 55%,#de7a2b);box-shadow:0 0 0 3px #251c15,inset 0 -7px 0 #b65a1d,inset 0 3px 0 rgba(255,246,222,.55),inset 0 0 0 1px rgba(255,255,255,.18)}
 .tb-orb::after{content:"";position:absolute;left:14%;right:14%;top:7px;height:9px;border-radius:99px;background:rgba(255,250,235,.35)}
 .tb{position:relative;z-index:2;display:grid;place-items:center;height:100%;color:#fff;text-decoration:none;outline:none;touch-action:manipulation;cursor:pointer}
@@ -2118,7 +2137,7 @@ function critterTap(){const e=CR.el;if(!e||CR.anim)return;const now=Date.now();C
  SND.play('squeak');const tk=wearOf(CR.s.folder).trick;if(tk){crSet('joy');CR.free=Date.now()+2000;doTrick(CR.el.querySelector('.cb svg'),tk).then(()=>{if(CR.el&&!CR.drag)crSet()})}else{crSet('joy');crMove(CR.x,CR.y,{hop:true,dur:420}).then(()=>{if(CR.el&&!CR.drag)crSet()})}crBubble(CR.n>=4?pick(CRIT_ANNOY):pick(CRIT_LINES))}
 function critterNap(){if(CR.el&&!CR.drag){if(CR.anim)CR.anim.cancel();crSet('nap')}}
 function critterWake(){if(CR.el&&CR.el.classList.contains('nap')){crSet('joy');setTimeout(()=>{if(CR.el)crSet()},600)}}
-addEventListener('scroll',()=>{if(CR.el&&!CR.busy&&!CR.anim)critterSettle()},{passive:true,capture:true});
+let crTick=false;addEventListener('scroll',()=>{if(crTick||!CR.el||CR.busy||CR.anim)return;crTick=true;requestAnimationFrame(()=>{crTick=false;if(CR.el&&!CR.busy&&!CR.anim)critterSettle()})},{passive:true,capture:true});
 addEventListener('resize',()=>{CR.free=0;if(CR.el)critterSettle()});
 
 /* ---------- iPad: large title, card opening, swipe back, keyboard ---------- */
@@ -2133,9 +2152,9 @@ let ticking=false;
 function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;const bar=$('#bar');
  if(!isTab()){bar.classList.remove('solid','titled');return}
  const big=$('#view .wordmark')||$('#view .banner h2'),y=$('#view').scrollTop,bb=bar.getBoundingClientRect().bottom;
- bar.classList.toggle('solid',y>4);
- bar.classList.toggle('titled',big?big.getBoundingClientRect().bottom<bb:y>40);
- if(big)big.style.scale=y<0?String(1+Math.min(-y,140)/520):''})}
+ if(bar.classList.contains('solid')!==(y>4))bar.classList.toggle('solid',y>4);
+ const tt=big?big.getBoundingClientRect().bottom<bb:y>40;if(bar.classList.contains('titled')!==tt)bar.classList.toggle('titled',tt);
+ if(big){const sc=y<0?String(1+Math.min(-y,140)/520):'';if(big.style.scale!==sc)big.style.scale=sc}})}
 addEventListener('scroll',onScroll,{passive:true,capture:true});addEventListener('resize',onScroll);
 document.documentElement.classList.toggle('tab',isTab());
 
@@ -2465,16 +2484,17 @@ getJSON('data/notify.json').then(c=>{if(!c.appId)return;NT.cfg=c;ntRow();setTime
 /* ---------- bottom tab bar ---------- */
 /* Classes, Smart review and Pet shop. It shows on those three pages and slides away inside a class, a quiz or the swipe cards.
    The orange orb and the hump in the bar follow the open tab with a small spring, so they stretch a little as they move. */
-const TB={x:null,v:0,t:0,raf:0,jump:false,tab:null,last:0};
+const TB={x:null,v:0,t:0,raf:0,jump:false,tab:null,last:0,g:null,p:$('#tbpath'),h:$('#tbhl'),o:$('#tborb'),cx:{}};
 const tabOf=r=>r.name==='home'?'home':r.name==='review'?'review':r.name==='shop'?'shop':null;
-function tbDraw(x,v){const n=$('#tabbar'),W=n.clientWidth,H=n.clientHeight,B=26,R=24,P=2.5,w=76,orb=$('#tborb');
- const tw=$('.tb',n).offsetWidth,ow=Math.min(tw-14,88);
- const L=Math.max(x-w,R),Rt=Math.min(x+w,W-R),a=x-L,b=Rt-x,y=v=>B+v;
- const top=`M${L} ${B}C${L+a*.48} ${B} ${x-a*.5} ${P} ${x} ${P}C${x+b*.5} ${P} ${Rt-b*.48} ${B} ${Rt} ${B}`;
- $('#tbpath').setAttribute('d',`M0 ${y(R)}A${R} ${R} 0 0 1 ${R} ${B}H${L}${top.slice(top.indexOf('C'))}H${W-R}A${R} ${R} 0 0 1 ${W} ${y(R)}V${y(H-R)}A${R} ${R} 0 0 1 ${W-R} ${y(H)}H${R}A${R} ${R} 0 0 1 0 ${y(H-R)}Z`);
- $('#tbhl').setAttribute('d',`M${R} ${B+3}H${L}C${L+a*.48} ${B+3} ${x-a*.5} ${P+3} ${x} ${P+3}C${x+b*.5} ${P+3} ${Rt-b*.48} ${B+3} ${Rt} ${B+3}H${W-R}`);
+function tbGeo(){const n=$('#tabbar'),tw=$('.tb',n).offsetWidth,g={W:n.clientWidth,H:n.clientHeight,ow:Math.min(tw-14,88)};$('#tborb').style.width=g.ow+'px';$('#tbshape').setAttribute('viewBox',`0 0 ${g.W} ${g.H+26}`);return TB.g=g}
+/* drawn every frame of the slide: only the hump's path and the orb's transform change, nothing that makes the page lay out again */
+function tbDraw(x,v){const g=TB.g||tbGeo(),{W,H,ow}=g,B=26,R=24,P=2.5,w=76;
+ const L=Math.max(x-w,R),Rt=Math.min(x+w,W-R),a=x-L,b=Rt-x,y=v=>B+v,r=n=>Math.round(n*10)/10;
+ const hump=`C${r(L+a*.48)} ${B} ${r(x-a*.5)} ${P} ${r(x)} ${P}C${r(x+b*.5)} ${P} ${r(Rt-b*.48)} ${B} ${r(Rt)} ${B}`;
+ TB.p.setAttribute('d',`M0 ${y(R)}A${R} ${R} 0 0 1 ${R} ${B}H${r(L)}${hump}H${W-R}A${R} ${R} 0 0 1 ${W} ${y(R)}V${y(H-R)}A${R} ${R} 0 0 1 ${W-R} ${y(H)}H${R}A${R} ${R} 0 0 1 0 ${y(H-R)}Z`);
+ TB.h.setAttribute('d',`M${R} ${B+3}H${r(L)}C${r(L+a*.48)} ${B+3} ${r(x-a*.5)} ${P+3} ${r(x)} ${P+3}C${r(x+b*.5)} ${P+3} ${r(Rt-b*.48)} ${B+3} ${r(Rt)} ${B+3}H${W-R}`);
  const sp=Math.min(1,Math.abs(v)/2400);
- orb.style.width=ow+'px';orb.style.transform=`translateX(${x-ow/2}px) scale(${1+sp*.2},${1-sp*.12})`}
+ TB.o.style.transform=`translate3d(${r(x-ow/2)}px,0,0) scale(${(1+sp*.2).toFixed(3)},${(1-sp*.12).toFixed(3)})`}
 function tbStep(now){const dt=Math.min(.032,(now-(TB.last||now))/1000)||.016;TB.last=now;
  const acc=380*(TB.t-TB.x)-24*TB.v;TB.v+=acc*dt;TB.x+=TB.v*dt;
  if(Math.abs(TB.t-TB.x)<.4&&Math.abs(TB.v)<6){TB.x=TB.t;TB.v=0;tbDraw(TB.x,0);TB.raf=0;return}
@@ -2486,6 +2506,7 @@ function tbSync(r,snap){const n=$('#tabbar');if(!n)return;const t=tabOf(r||route
  if(!t)return;
  const el=$(`.tb[data-tab="${t}"]`,n);
  $$('.tb',n).forEach(a=>{const on=a===el;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(snap||!TB.g)tbGeo();
  TB.t=el.offsetLeft+el.offsetWidth/2;
  if(t!==TB.tab&&TB.tab&&was&&!snap&&!reduce.matches){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
  TB.tab=t;
