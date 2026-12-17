@@ -1,0 +1,247 @@
+{
+ "subject": "GEC-CWORLD",
+ "week": 2,
+ "title": "Globalization",
+ "source": "CWORLD Week 1 & 2 Reviewer",
+ "terms": [
+  {
+   "id": "globalization",
+   "group": "basics",
+   "term": "Globalization",
+   "def": "Refers to the increasing interconnectedness and interdependence of countries and people. It involves the movement of goods, services, people, information, technology, and culture across national borders.",
+   "gist": "refers to the increasing interconnectedness and interdependence of countries and people"
+  },
+  {
+   "id": "traderoutes",
+   "group": "basics",
+   "term": "Trade routes",
+   "accept": [
+    "Trade route"
+   ],
+   "def": "Connected distant civilizations, one sign that globalization has deep historical roots.",
+   "gist": "connected distant civilizations long ago"
+  },
+  {
+   "id": "ancient",
+   "group": "period",
+   "term": "Ancient Period",
+   "accept": [
+    "Ancient"
+   ],
+   "def": "The time of early forms of global connections, when merchants exchanged silk, spices, textiles, precious metals, and other commodities, and religions, technologies, and cultural traditions spread through trade and migration.",
+   "gist": "is the time of early forms of global connections"
+  },
+  {
+   "id": "exploration",
+   "group": "period",
+   "term": "Age of Exploration",
+   "accept": [
+    "Exploration"
+   ],
+   "def": "15th-17th centuries: European countries explored new maritime routes and reached the Americas, and colonialism and exploitation expanded alongside global trade.",
+   "gist": "is the 15th-17th centuries, when European countries explored new maritime routes"
+  },
+  {
+   "id": "industrial",
+   "group": "period",
+   "term": "Industrial Revolution",
+   "accept": [
+    "The Industrial Revolution"
+   ],
+   "def": "18th-19th centuries: the introduction of machines transformed production, and factories increased the production of goods.",
+   "gist": "is the 18th-19th centuries, when machines transformed production"
+  },
+  {
+   "id": "c20",
+   "group": "period",
+   "term": "20th Century",
+   "accept": [
+    "Twentieth Century"
+   ],
+   "def": "World War I and World War II disrupted international connections, and the post-World War II period encouraged international cooperation and global institutions.",
+   "gist": "is the time of the world wars and new global institutions"
+  },
+  {
+   "id": "late20",
+   "group": "period",
+   "term": "Late 20th Century",
+   "accept": [
+    "Late Twentieth Century"
+   ],
+   "def": "The time of modern globalization: expansion of multinational corporations, growth of international trade and investments, and development and expansion of computers and the internet.",
+   "gist": "is the time of modern globalization"
+  },
+  {
+   "id": "c21",
+   "group": "period",
+   "term": "21st Century",
+   "accept": [
+    "Twenty-first Century"
+   ],
+   "def": "Globalization in the digital age: social media, e-commerce, online education, global supply chains, and more migration and international travel.",
+   "gist": "is globalization in the digital age"
+  },
+  {
+   "id": "silkroad",
+   "group": "ancient",
+   "term": "Silk Road",
+   "def": "Trade networks that connected China, Central Asia, the Middle East, and Europe.",
+   "gist": "is the trade network that connected China, Central Asia, the Middle East, and Europe"
+  },
+  {
+   "id": "indianocean",
+   "group": "ancient",
+   "term": "Indian Ocean trade",
+   "def": "Connected East Africa, Arabia, India, Southeast Asia, and China.",
+   "gist": "connected East Africa, Arabia, India, Southeast Asia, and China"
+  },
+  {
+   "id": "portspain",
+   "group": "explore",
+   "term": "Portugal and Spain",
+   "accept": [
+    "Spain and Portugal"
+   ],
+   "def": "The European countries that expanded overseas trade and territorial influence in the Age of Exploration.",
+   "gist": "are the countries that expanded overseas trade and territorial influence"
+  },
+  {
+   "id": "columbian",
+   "group": "explore",
+   "term": "Columbian Exchange",
+   "def": "Facilitated the transfer of plants, animals, people, diseases, and cultural practices between the Old World and the New World.",
+   "gist": "moved plants, animals, people, diseases, and cultural practices between the Old World and the New World"
+  },
+  {
+   "id": "steam",
+   "group": "industry",
+   "term": "Steam engines",
+   "accept": [
+    "Steam engine"
+   ],
+   "def": "Improved transportation during the Industrial Revolution.",
+   "gist": "improved transportation"
+  },
+  {
+   "id": "railships",
+   "group": "industry",
+   "term": "Railways and steamships",
+   "accept": [
+    "Railways",
+    "Steamships"
+   ],
+   "def": "Made the movement of people and products faster.",
+   "gist": "made moving people and products faster"
+  },
+  {
+   "id": "un",
+   "group": "inst",
+   "term": "United Nations",
+   "key": "UN",
+   "accept": [
+    "UN"
+   ],
+   "def": "Established in 1945, during the post-World War II period of international cooperation.",
+   "gist": "was established in 1945"
+  },
+  {
+   "id": "imfwb",
+   "group": "inst",
+   "term": "International Monetary Fund and World Bank",
+   "accept": [
+    "IMF and World Bank",
+    "IMF",
+    "World Bank"
+   ],
+   "def": "Emerged from the Bretton Woods system.",
+   "gist": "emerged from the Bretton Woods system"
+  },
+  {
+   "id": "bretton",
+   "group": "inst",
+   "term": "Bretton Woods system",
+   "accept": [
+    "Bretton Woods"
+   ],
+   "def": "The system that the International Monetary Fund (IMF) and the World Bank emerged from.",
+   "gist": "is where the IMF and the World Bank came from"
+  },
+  {
+   "id": "multinational",
+   "group": "modern",
+   "term": "Multinational corporations",
+   "accept": [
+    "Multinational corporation",
+    "Multinationals"
+   ],
+   "def": "Their expansion is a mark of modern globalization in the late 20th century.",
+   "gist": "expanded in the late 20th century"
+  },
+  {
+   "id": "socmed",
+   "group": "digital",
+   "term": "Social media and digital communication",
+   "accept": [
+    "Social media"
+   ],
+   "def": "Connect people worldwide.",
+   "gist": "connect people worldwide"
+  },
+  {
+   "id": "ecommerce",
+   "group": "digital",
+   "term": "E-commerce",
+   "accept": [
+    "Ecommerce"
+   ],
+   "def": "Allows consumers to purchase products internationally.",
+   "gist": "lets consumers buy products internationally"
+  },
+  {
+   "id": "onlineedu",
+   "group": "digital",
+   "term": "Online education",
+   "def": "Provides access to international learning resources.",
+   "gist": "gives access to international learning resources"
+  },
+  {
+   "id": "supplychains",
+   "group": "digital",
+   "term": "Global supply chains",
+   "accept": [
+    "Supply chains"
+   ],
+   "def": "Connect businesses across countries.",
+   "gist": "connect businesses across countries"
+  },
+  {
+   "id": "migration",
+   "group": "digital",
+   "term": "Migration and international travel",
+   "accept": [
+    "Migration"
+   ],
+   "def": "Increase cultural interaction.",
+   "gist": "increase cultural interaction"
+  },
+  {
+   "id": "challenges",
+   "group": "digital",
+   "term": "Global challenges",
+   "def": "Climate change, pandemics, and cybercrime, which require international cooperation.",
+   "gist": "such as climate change, pandemics, and cybercrime need international cooperation"
+  }
+ ],
+ "pairs": {
+  "indianocean|silkroad": "The Silk Road connected China, Central Asia, the Middle East, and Europe. Indian Ocean trade connected East Africa, Arabia, India, Southeast Asia, and China.",
+  "bretton|imfwb": "The IMF and the World Bank are the institutions; the Bretton Woods system is what they emerged from.",
+  "c21|late20": "The late 20th century is modern globalization (multinational corporations, computers and the internet). The 21st century is globalization in the digital age (social media, e-commerce, online education).",
+  "exploration|industrial": "The Age of Exploration (15th-17th centuries) is about new maritime routes; the Industrial Revolution (18th-19th centuries) is about machines and factories.",
+  "c20|late20": "The 20th century had the world wars and new global institutions like the UN; the late 20th century is modern globalization with multinational corporations and the internet.",
+  "onlineedu|socmed": "Social media and digital communication connect people worldwide; online education gives access to international learning resources."
+ },
+ "groupNotes": {
+  "period": "Order: Ancient Period, Age of Exploration (15th-17th), Industrial Revolution (18th-19th), 20th Century, Late 20th Century, 21st Century.",
+  "digital": "These are the 21st century signs of globalization in the digital age."
+ }
+}

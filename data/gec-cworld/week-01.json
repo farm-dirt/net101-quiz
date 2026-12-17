@@ -1,0 +1,180 @@
+{
+ "subject": "GEC-CWORLD",
+ "week": 1,
+ "title": "Welcome to GEC-CWORLD",
+ "source": "CWORLD Week 1 & 2 Reviewer",
+ "terms": [
+  {
+   "id": "cworld",
+   "group": "course",
+   "term": "The Contemporary World with Peace Education",
+   "key": "GEC-CWORLD",
+   "accept": [
+    "GEC-CWORLD",
+    "CWORLD",
+    "Contemporary World"
+   ],
+   "def": "This course examines the interconnectedness of individuals, societies, and nations in the context of globalization. It explores how global processes influence our economy, politics, culture, environment, and everyday lives.",
+   "gist": "is the course that examines the interconnectedness of individuals, societies, and nations in the context of globalization"
+  },
+  {
+   "id": "theme",
+   "group": "course",
+   "term": "Understanding Our Connections in a Globalized Society",
+   "def": "The theme on the GEC-CWORLD welcome slide, which invites students to explore the world beyond our borders.",
+   "gist": "is the theme on the welcome slide"
+  },
+  {
+   "id": "socsci",
+   "group": "course",
+   "term": "Social sciences",
+   "accept": [
+    "Social science"
+   ],
+   "def": "The various disciplines the course uses to examine the economic, social, political, technological, and other transformations that have created an increasing awareness of the interconnectedness of peoples and places around the globe.",
+   "gist": "are the disciplines the course uses to examine the transformations of globalization"
+  },
+  {
+   "id": "debates",
+   "group": "course",
+   "term": "Global governance, development, and sustainability",
+   "accept": [
+    "Global governance development and sustainability"
+   ],
+   "def": "The various debates that the course provides an overview of.",
+   "gist": "are the debates the course gives an overview of"
+  },
+  {
+   "id": "globcit",
+   "group": "course",
+   "term": "Global citizenship and global ethical responsibility",
+   "accept": [
+    "Global citizenship"
+   ],
+   "def": "Beyond exposing the student to the world outside the Philippines, the course seeks to inculcate a sense of these.",
+   "gist": "is what the course seeks to inculcate beyond showing the world outside the Philippines"
+  },
+  {
+   "id": "popedu",
+   "group": "course",
+   "term": "Population education",
+   "def": "Mandatory topics included in the course, in the context of population and demography.",
+   "gist": "is a mandatory topic taught in the context of population and demography"
+  },
+  {
+   "id": "units",
+   "group": "course",
+   "term": "3 units",
+   "accept": [
+    "three units",
+    "3 unit"
+   ],
+   "def": "The number of units of GEC-CWORLD, which has no pre-requisite.",
+   "gist": "is the number of units of the course, which has no pre-requisite"
+  },
+  {
+   "id": "blended",
+   "group": "course",
+   "term": "Blended learning",
+   "accept": [
+    "Blended"
+   ],
+   "def": "How GEC-CWORLD's weekly contact hours are set up: 1.5 hours lecture and 1.5 hours assessment.",
+   "gist": "is the setup of 1.5 hours lecture and 1.5 hours assessment per week"
+  },
+  {
+   "id": "pretest",
+   "group": "grade",
+   "term": "Pretest",
+   "accept": [
+    "Pre-test"
+   ],
+   "def": "Worth 5% of the term grade, and listed first in the term grade.",
+   "gist": "is worth 5% of the term grade and is listed first"
+  },
+  {
+   "id": "seatwork",
+   "group": "grade",
+   "term": "Seatwork",
+   "def": "Worth 10% of the term grade.",
+   "gist": "is worth 10% of the term grade"
+  },
+  {
+   "id": "weekly",
+   "group": "grade",
+   "term": "Weekly Output/Assessment",
+   "accept": [
+    "Weekly Output",
+    "Weekly Assessment",
+    "Weekly Output and Assessment"
+   ],
+   "def": "Worth 30% of the term grade, the same weight as the Major Exam.",
+   "gist": "is worth 30% of the term grade, done as weekly outputs"
+  },
+  {
+   "id": "longquiz",
+   "group": "grade",
+   "term": "Long Quiz",
+   "def": "Worth 20% of the term grade.",
+   "gist": "is worth 20% of the term grade"
+  },
+  {
+   "id": "majorexam",
+   "group": "grade",
+   "term": "Major Exam",
+   "accept": [
+    "Major Examination"
+   ],
+   "def": "Worth 30% of the term grade, the same weight as the Weekly Output/Assessment.",
+   "gist": "is worth 30% of the term grade, as the exam"
+  },
+  {
+   "id": "attitude",
+   "group": "grade",
+   "term": "Class Attitude",
+   "accept": [
+    "Class Attitude Rubrics"
+   ],
+   "def": "Worth 5% of the term grade, scored with 5 rubrics of 4 points each: attendance and punctuality, class participation, respect and courtesy, preparedness, and responsibility and self-discipline.",
+   "gist": "is worth 5% of the term grade and is scored with 5 rubrics"
+  },
+  {
+   "id": "termavg",
+   "group": "sem",
+   "term": "Average of the Prelim, Midterm and Final",
+   "accept": [
+    "(Prelim + Midterm + Final) / 3",
+    "Prelim Midterm Final average"
+   ],
+   "def": "Worth 80% of the semestral grade.",
+   "gist": "is worth 80% of the semestral grade"
+  },
+  {
+   "id": "semoutput",
+   "group": "sem",
+   "term": "Semestral Output",
+   "def": "Worth 20% of the semestral grade.",
+   "gist": "is worth 20% of the semestral grade"
+  },
+  {
+   "id": "bishop",
+   "group": "quote",
+   "term": "Elizabeth Bishop",
+   "accept": [
+    "Bishop"
+   ],
+   "def": "Said that democracy in the contemporary world demands, among other things, an educated and informed people.",
+   "gist": "is the one quoted saying democracy demands an educated and informed people"
+  }
+ ],
+ "pairs": {
+  "attitude|pretest": "Both are worth 5% of the term grade, but Class Attitude is scored with 5 rubrics of 4 points each, while the Pretest is a test.",
+  "majorexam|weekly": "Both are worth 30% of the term grade. The Major Exam is the exam; the Weekly Output/Assessment is the work done each week.",
+  "semoutput|termavg": "The average of the Prelim, Midterm and Final is 80% of the semestral grade; the Semestral Output is the other 20%.",
+  "longquiz|seatwork": "The Long Quiz is worth 20% of the term grade; Seatwork is worth 10%."
+ },
+ "groupNotes": {
+  "grade": "Term grade: Pretest 5%, Seatwork 10%, Weekly Output/Assessment 30%, Long Quiz 20%, Major Exam 30%, Class Attitude 5%.",
+  "sem": "Semestral grade: (Prelim + Midterm + Final) / 3 is 80%, Semestral Output is 20%."
+ }
+}
