@@ -1202,6 +1202,10 @@ html.nav.qz .tabbar,html.nav.typing .tabbar{transform:translateY(calc(100% + 40p
 .tabbar::before{content:"";position:absolute;inset:0;box-shadow:0 -10px 18px -12px rgba(40,26,14,.45);pointer-events:none}
 .tb-shape path{stroke:#251c15;stroke-width:3;stroke-linejoin:round}
 .tb-shape .hl{fill:none;stroke:rgba(255,232,196,.2);stroke-width:2}
+/* the raised bump over the open tab is its own small piece that slides sideways, so the phone can move it without redrawing the bar */
+.tb-hump{position:absolute;left:0;top:-26px;width:152px;height:calc(100% + 26px);overflow:visible;pointer-events:none;will-change:transform}
+.tb-hump .ln{fill:none;stroke:#251c15;stroke-width:3;stroke-linejoin:round}
+.tb-hump .hl{fill:none;stroke:rgba(255,232,196,.2);stroke-width:2}
 .tb-orb{position:absolute;left:0;bottom:calc(var(--safe-b) + 7px);height:calc(var(--navh) - 4px);will-change:transform;border-radius:24px 24px 20px 20px;transform-origin:50% 100%;pointer-events:none;
  background:linear-gradient(#f9bb63,#ec913a 55%,#de7a2b);box-shadow:0 0 0 3px #251c15,inset 0 -7px 0 #b65a1d,inset 0 3px 0 rgba(255,246,222,.55),inset 0 0 0 1px rgba(255,255,255,.18)}
 .tb-orb::after{content:"";position:absolute;left:14%;right:14%;top:7px;height:9px;border-radius:99px;background:rgba(255,250,235,.35)}
@@ -1360,7 +1364,8 @@ html.tab .screen:has(.hhead){padding-top:calc(var(--safe-t) + 18px)}
 </header>
 <main id="view"></main>
 <nav class="tabbar" id="tabbar" aria-label="Main">
- <svg class="tb-shape" id="tbshape" aria-hidden="true"><defs><linearGradient id="tbwood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55473b"/><stop offset=".55" stop-color="#3f342b"/><stop offset="1" stop-color="#30271f"/></linearGradient></defs><path id="tbpath" fill="url(#tbwood)"/><path id="tbhl" class="hl"/></svg>
+ <svg class="tb-shape" id="tbshape" aria-hidden="true"><defs><linearGradient id="tbwood" gradientUnits="userSpaceOnUse" x1="0" y1="2.5" x2="0" y2="98"><stop offset="0" stop-color="#55473b"/><stop offset=".55" stop-color="#3f342b"/><stop offset="1" stop-color="#30271f"/></linearGradient></defs><path id="tbpath" fill="url(#tbwood)"/><path id="tbhl" class="hl"/></svg>
+ <svg class="tb-hump" id="tbhump" aria-hidden="true"><path id="tbhf" fill="url(#tbwood)"/><path id="tbhs" class="ln"/><path id="tbhh" class="hl"/></svg>
  <div class="tb-orb" id="tborb" aria-hidden="true"></div>
  <a class="tb" data-tab="home" href="#/"><span class="tb-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="32" width="38" height="10" rx="2.5" fill="#3f6684" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 35.5h26M10 38.5h20" stroke="#dbe6ee" stroke-width="1.6" stroke-linecap="round"/><g transform="rotate(-5 24 26)"><rect x="8" y="22" width="32" height="10" rx="2.5" fill="#b2412e" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 27h22" stroke="#f3d3c4" stroke-width="1.8" stroke-linecap="round"/></g><g transform="rotate(4 22 15)"><rect x="9" y="12" width="27" height="10" rx="2.5" fill="#5f8a3e" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><rect x="15" y="12" width="5" height="10" fill="#f1c75b" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/></g><path d="M36 13c-.3-3.4 1.3-6 4.4-6.6 2.6-.5 4.6 1.4 4.3 4.3-.4 3.4-3.2 5.3-5.6 5.2-1.6-.1-2.9-1.1-3.1-2.9z" fill="#d6473a" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><path d="M40 6.8c.2-1.8 1-3.2 2.4-4" stroke="#251c15" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M41.6 4.6c1.6-.8 3.2-.4 4 .6-1.4 1-2.8 1-4 -.6z" fill="#7fb04c" stroke="#251c15" stroke-width="1.4" stroke-linejoin="round"/><circle cx="39" cy="10" r="1.1" fill="#fff" opacity=".8"/></svg></span><span class="tb-lb">Classes</span></a>
  <a class="tb" data-tab="review" href="#/review"><span class="tb-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="12" width="26" height="31" rx="4" fill="#d9c9a3" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round" transform="rotate(-11 17 27)"/><rect x="11" y="7" width="27" height="33" rx="4" fill="#fbf6ea" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 15h17M16 21h17M16 27h10" stroke="#bfae88" stroke-width="2.4" stroke-linecap="round"/><circle cx="35" cy="35" r="10" fill="#4a7fb3" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><circle cx="35" cy="35" r="6.6" fill="#eaf2f8"/><path d="M35 30.5V35l3.2 2.2" stroke="#251c15" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M27.6 26.4l-2.4-2.4M42.4 26.4l2.4-2.4" stroke="#251c15" stroke-width="2.2" stroke-linecap="round"/></svg><b class="tb-dot" id="tbdue" hidden></b></span><span class="tb-lb">Review</span></a>
@@ -2445,7 +2450,14 @@ function shopGrid(fresh){const f=SHOP.pet,w=wearOf(f),L=SHOP.cat==='extra'?XT:IT
  const state=i=>{if(i.id==='x:saver')return `<small>${store.get('savers',0)} of 2 kept</small>`;if(i.id==='x:card')return '<small class="own">Free</small>';
   if(i.slot==='extra')return `<small class="pr">${i.price} XP</small>`;if(w[i.slot]===i.id)return '<small class="on">Wearing</small>';if(ownsIt(i))return '<small class="own">Yours</small>';return i.rank?`<small>Rank gift</small>`:`<small class="pr">${i.price} XP</small>`};
  g.innerHTML=L.map((i,n)=>`<button class="sh-it paper${w[i.slot]===i.id?' worn':''}" data-item="${i.id}" aria-pressed="${SHOP.pick===i.id}"${fresh?` style="animation:rise .35s var(--ease) ${Math.min(n,12)*22}ms both"`:''}><span class="ar">${tileArt(i,f)}</span><b>${i.name}</b>${state(i).replace('Wearing',i.slot==='trick'?'Ready':i.slot==='room'?'Here now':i.slot==='coat'?'On':'Wearing')}</button>`).join('');
- $$('svg.fit',g).forEach(v=>{try{const b=v.firstChild.getBBox(),m=Math.max(b.width,b.height)+6;v.setAttribute('viewBox',`${b.x+b.width/2-m/2} ${b.y+b.height/2-m/2} ${m} ${m}`)}catch(e){}})}
+ fitSVGs($$('svg.fit',g))}
+/* each tile picture is framed to fit its drawing. The frame only depends on the item, so it is worked out once and kept;
+   and all the measuring is done before any frame is set, so the phone lays the page out once instead of once per tile. */
+const FITVB=new Map();
+function fitSVGs(list){const todo=[];
+ for(const v of list){const k=v.closest('[data-item]')?.dataset.item,c=k&&FITVB.get(k);if(c)v.setAttribute('viewBox',c);else todo.push([v,k])}
+ const bb=todo.map(([v])=>{try{return v.firstChild.getBBox()}catch(e){return null}});
+ todo.forEach(([v,k],n)=>{const b=bb[n];if(!b)return;const m=Math.max(b.width,b.height)+6,vb=`${b.x+b.width/2-m/2} ${b.y+b.height/2-m/2} ${m} ${m}`;v.setAttribute('viewBox',vb);if(k&&b.width)FITVB.set(k,vb)})}
 const unowned=()=>ITEMS.filter(i=>!i.rank&&i.price<=500&&!ownsIt(i));
 function shopBar(){const b=$('#shbar'),i=SHOP.pick&&itemOf(SHOP.pick),x=wallet(),have=store.get('savers',0);
  if(!i){const r=rankNo(),nx=RANKS[r+1],t=xpTotal();b.innerHTML=`<span class="tx"><b>${RANKS[r][1]}</b><small>${nx?esc(`${nx[0]-t} XP to ${nx[1]}`):'The highest rank. Wow.'}</small><i class="rb"><i style="width:${nx?Math.max(3,(t-RANKS[r][0])/(nx[0]-RANKS[r][0])*100):100}%"></i></i></span><span class="purse"><b>${fig(String(x))}</b><small>XP to spend</small></span>`;return}
@@ -2637,38 +2649,66 @@ getJSON('data/notify.json').then(c=>{if(!c.appId)return;NT.cfg=c;ntRow();setTime
 /* ---------- bottom tab bar ---------- */
 /* Classes, Smart review and Pet shop. It shows on those three pages and slides away inside a class, a quiz or the swipe cards.
    The orange orb and the hump in the bar follow the open tab with a small spring, so they stretch a little as they move. */
-const TB={x:null,v:0,t:0,raf:0,jump:false,tab:null,last:0,g:null,p:$('#tbpath'),h:$('#tbhl'),o:$('#tborb'),cx:{}};
+const TB={x:null,tab:null,jump:false,g:null,a:null,m:null,nav:0,pendGo:0,down:null,p:$('#tbpath'),h:$('#tbhl'),o:$('#tborb'),hm:$('#tbhump')};
 const tabOf=r=>r.name==='home'?'home':r.name==='review'?'review':r.name==='goals'?'goals':r.name==='shop'?'shop':null;
-function tbGeo(){const n=$('#tabbar'),tw=$('.tb',n).offsetWidth,g={W:n.clientWidth,H:n.clientHeight,ow:Math.min(tw-14,88)};$('#tborb').style.width=g.ow+'px';$('#tbshape').setAttribute('viewBox',`0 0 ${g.W} ${g.H+26}`);return TB.g=g}
-/* drawn every frame of the slide: only the hump's path and the orb's transform change, nothing that makes the page lay out again */
-function tbDraw(x,v){const g=TB.g||tbGeo(),{W,H,ow}=g,B=26,R=24,P=2.5,w=76;
- const L=Math.max(x-w,0),Rt=Math.min(x+w,W),a=x-L,b=Rt-x,y=v=>B+v,r=n=>Math.round(n*10)/10;
- const hump=`C${r(L+a*.48)} ${B} ${r(x-a*.5)} ${P} ${r(x)} ${P}C${r(x+b*.5)} ${P} ${r(Rt-b*.48)} ${B} ${r(Rt)} ${B}`;
- TB.p.setAttribute('d',`M-4 ${B}H${r(L)}${hump}H${W+4}V${y(H+6)}H-4Z`);
- TB.h.setAttribute('d',`M0 ${B+3}H${r(L)}C${r(L+a*.48)} ${B+3} ${r(x-a*.5)} ${P+3} ${r(x)} ${P+3}C${r(x+b*.5)} ${P+3} ${r(Rt-b*.48)} ${B+3} ${r(Rt)} ${B+3}H${W}`);
- const sp=Math.min(1,Math.abs(v)/2400);
- TB.o.style.transform=`translate3d(${r(x-ow/2)}px,0,0) scale(${(1+sp*.2).toFixed(3)},${(1-sp*.12).toFixed(3)})`}
-function tbStep(now){const dt=Math.min(.032,(now-(TB.last||now))/1000)||.016;TB.last=now;
- const acc=380*(TB.t-TB.x)-24*TB.v;TB.v+=acc*dt;TB.x+=TB.v*dt;
- if(Math.abs(TB.t-TB.x)<.4&&Math.abs(TB.v)<6){TB.x=TB.t;TB.v=0;tbDraw(TB.x,0);TB.raf=0;return}
- tbDraw(TB.x,TB.v);TB.raf=requestAnimationFrame(tbStep)}
+const TBW=76,TBB=26,TBP=2.5;
+/* the same spring as before (stiffness 380, damping 24), worked out once and handed to the browser as an easing curve.
+   That way the orb and the bump slide on the graphics side of the phone and stay smooth even while the new page is being built. */
+const TBS=(()=>{let x=0,v=0,t=0,pk=0;const dt=1/240,X=[0],V=[0];while(t<2){const a=380*(1-x)-24*v;v+=a*dt;x+=v*dt;t+=dt;X.push(x);V.push(v);pk=Math.max(pk,Math.abs(v));if(Math.abs(1-x)<.002&&Math.abs(v)<.03)break}
+ const at=(A,k)=>A[Math.max(0,Math.min(A.length-1,Math.round(k*(A.length-1))))],n=48,pts=[];for(let i=0;i<=n;i++)pts.push(+at(X,i/n).toFixed(4));pts[n]=1;
+ let ease='cubic-bezier(.34,1.3,.64,1)';try{if(CSS.supports('animation-timing-function','linear(0, 1)'))ease='linear('+pts.join(',')+')'}catch(e){}
+ return{T:Math.round(t*1000),ease,X,V,pk,at}})();
+function tbGeo(){const n=$('#tabbar'),tbs=$$('.tb',n),g={W:n.clientWidth,H:n.clientHeight,ow:Math.min(tbs[0].offsetWidth-14,88),cx:{}};
+ tbs.forEach(a=>g.cx[a.dataset.tab]=a.offsetLeft+a.offsetWidth/2);
+ TB.o.style.width=g.ow+'px';$('#tbshape').setAttribute('viewBox',`0 0 ${g.W} ${g.H+26}`);TB.hm.setAttribute('viewBox',`0 0 ${TBW*2} ${g.H+26}`);
+ $('#tbwood').setAttribute('y2',TBB+g.H+6);
+ const B=TBB,P=TBP,w=TBW,c=o=>`M0 ${B+o}C${w*.48} ${B+o} ${w*.5} ${P+o} ${w} ${P+o}C${w*1.5} ${P+o} ${w*1.52} ${B+o} ${w*2} ${B+o}`;
+ TB.p.setAttribute('d',`M-4 ${B}H${g.W+4}V${B+g.H+6}H-4Z`);TB.h.setAttribute('d',`M0 ${B+3}H${g.W}`);
+ $('#tbhf').setAttribute('d',c(0)+`V${B+8}H0Z`);$('#tbhs').setAttribute('d',c(0));$('#tbhh').setAttribute('d',c(3));
+ return TB.g=g}
+const tbT=x=>`translate3d(${Math.round(x*10)/10}px,0,0)`;
+function tbStop(){if(TB.a)TB.a.forEach(a=>a.cancel());TB.a=TB.m=null}
+function tbPlace(x){tbStop();TB.x=x;TB.hm.style.transform=tbT(x-TBW);TB.o.style.transform=tbT(x-TB.g.ow/2)}
+function tbNow(){if(!TB.m)return TB.x;const{from,to,t0}=TB.m,k=(performance.now()-t0)/TBS.T;return k>=1?to:from+(to-from)*TBS.at(TBS.X,k)}
+function tbMove(to){const from=tbNow();if(from==null||reduce.matches||Math.abs(to-from)<.5){tbPlace(to);return}
+ tbStop();const g=TB.g,o={duration:TBS.T,easing:TBS.ease};
+ TB.hm.style.transform=tbT(to-TBW);TB.o.style.transform=tbT(to-g.ow/2);
+ const A=[TB.hm.animate([{transform:tbT(from-TBW)},{transform:tbT(to-TBW)}],o),TB.o.animate([{transform:tbT(from-g.ow/2)},{transform:tbT(to-g.ow/2)}],o)];
+ /* the orb stretches a little while it moves fast, like before */
+ const d=Math.abs(to-from);
+ if(d*TBS.pk>48){const sq=[];for(let i=0;i<=12;i++){const sp=Math.min(1,Math.abs(TBS.at(TBS.V,i/12))*d/2400);sq.push({scale:`${(1+sp*.2).toFixed(3)} ${(1-sp*.12).toFixed(3)}`})}A.push(TB.o.animate(sq,{duration:TBS.T}))}
+ TB.a=A;TB.m={from,to,t0:performance.now()};TB.x=to;
+ A[1].finished.then(()=>{if(TB.a===A)TB.a=TB.m=null},()=>{})}
+function tbMark(t,pop){if(TB.tab===t)return;const was=TB.tab;TB.tab=t;
+ $$('#tabbar .tb').forEach(a=>{const on=a.dataset.tab===t;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(pop&&was&&!reduce.matches){const el=$(`#tabbar .tb[data-tab="${t}"]`);el.classList.remove('pop','boing');requestAnimationFrame(()=>el.classList.add('pop'))}}
 function tbBadge(){const d=$('#tbdue');if(d&&IDX){const k=dueAll();d.hidden=!k;d.textContent=k>99?'99+':k}gBadge()}
 function tbSync(r,snap){const n=$('#tabbar');if(!n)return;const t=tabOf(r||route()),was=HTM.classList.contains('nav');
  HTM.classList.toggle('nav',!!t);
  tbBadge();
  if(!t)return;
- const el=$(`.tb[data-tab="${t}"]`,n);
- $$('.tb',n).forEach(a=>{const on=a===el;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(snap||!TB.g)tbGeo();
- TB.t=el.offsetLeft+el.offsetWidth/2;
- if(t!==TB.tab&&TB.tab&&was&&!snap&&!reduce.matches){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
- TB.tab=t;
- if(TB.x==null||snap||!was||reduce.matches){cancelAnimationFrame(TB.raf);TB.raf=0;TB.x=TB.t;TB.v=0;tbDraw(TB.x,0)}
- else if(!TB.raf){TB.last=0;TB.raf=requestAnimationFrame(tbStep)}}
-$('#tabbar').addEventListener('click',e=>{const a=e.target.closest('.tb');if(!a)return;e.preventDefault();
+ tbMark(t,was&&!snap);
+ const to=TB.g.cx[t];
+ if(TB.x==null||snap||!was)tbPlace(to);else if(TB.x!==to)tbMove(to)}
+/* the bar answers the moment a finger touches a tab: the orb starts sliding and the icon pops right away.
+   The new page is built a frame later, once the slide is already running. */
+function tbGo(a){const to=a.dataset.tab;if(!HTM.classList.contains('nav')||TB.tab===to)return false;if(!TB.g)tbGeo();tbMark(to,true);tbMove(TB.g.cx[to]);return true}
+function tbBack(){TB.down=null;if(!TB.pendGo)tbSync(route())}
+const tbn=$('#tabbar');
+tbn.addEventListener('pointerdown',e=>{if(e.button>0||!e.isPrimary)return;const a=e.target.closest('.tb');if(a&&tbGo(a))TB.down=a.dataset.tab});
+tbn.addEventListener('pointercancel',()=>{if(TB.down)tbBack()});
+tbn.addEventListener('pointerup',()=>{if(TB.down)setTimeout(()=>{if(TB.down)tbBack()},450)});
+tbn.addEventListener('click',e=>{const a=e.target.closest('.tb');if(!a)return;e.preventDefault();TB.down=null;
  const r=route(),cur=tabOf(r),to=a.dataset.tab;
- if(to===cur&&!(to==='shop'&&r.folder)){$('#view').scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'});a.classList.remove('pop','boing');void a.offsetWidth;a.classList.add('boing');return}
- buzz(8);TB.jump=true;const h=a.getAttribute('href');if(cur==='home'||!cur)location.hash=h;else location.replace(h)});
+ if(to===cur&&!(to==='shop'&&r.folder)){
+  if(TB.pendGo){TB.nav++;TB.pendGo=0;tbGo(a);return}
+  $('#view').scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'});a.classList.remove('pop','boing');void a.offsetWidth;a.classList.add('boing');return}
+ buzz(8);tbGo(a);
+ const h=a.getAttribute('href'),tok=++TB.nav;TB.pendGo=1;
+ const go=()=>{if(tok!==TB.nav)return;TB.pendGo=0;TB.jump=true;const c=tabOf(route());if(c==='home'||!c)location.hash=h;else location.replace(h)};
+ /* when the slide started only a moment ago, wait one frame so it is already on screen before the heavy work */
+ if(TB.m&&performance.now()-TB.m.t0>50)go();else requestAnimationFrame(()=>setTimeout(go,0))});
 $$('#tabbar .tb').forEach(a=>a.addEventListener('animationend',()=>a.classList.remove('pop','boing')));
 addEventListener('resize',()=>{if(IDX)tbSync(route(),true)});
 document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea,[contenteditable]'))HTM.classList.add('typing')});
