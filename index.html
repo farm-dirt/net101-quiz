@@ -1186,6 +1186,9 @@ html.tab .sh-pets .bhead,.sh-pets .bhead{width:40px;height:44px;margin:0;max-wid
 html.tab .ccard{transition:transform .35s var(--ios),box-shadow .35s var(--ios),translate .3s var(--ios),scale .5s var(--squish)}
 html.tab .ccard:active{scale:.97;transition:transform .35s var(--ios),box-shadow .35s var(--ios),translate .3s var(--ios),scale .1s ease-out}
 @media (prefers-reduced-motion:reduce){.btn,.tile,.chip,.iconbtn,.revbtn,.hubt,.contc,.dk-sm,.dk-un,.ntrow{transition-duration:.01s!important}}
+/* phones and tablets: the paper grain sits behind the page instead of on top of everything, so the phone does not have to
+   blend a full-screen picture over every frame. Cards keep their own grain, so the look stays the same. */
+@media (pointer:coarse){html.tab body::before{z-index:-1}html.tab body::after{z-index:-2}}
 /* ---------- bottom tab bar: a dark wooden bar with a curved hump that slides to the open tab ---------- */
 /* the bar is its own strip at the bottom of the screen: the page ends above it, so nothing hides behind it */
 :root{--navh:66px}
@@ -2884,6 +2887,24 @@ async function hardUpdate(b){if(!navigator.onLine)return toast('Connect to the i
   const ks=await caches.keys();await Promise.all(ks.filter(k=>k.startsWith('study-guide-')||k.startsWith('net101-quiz-')).map(k=>caches.delete(k)))}catch(e){}
  location.replace(location.pathname+'?v='+Date.now()+'#/')}
 
+/* ---------- calm idle motion ----------
+   The owl and the class pets blink, peek and breathe. Left running, those little loops made the phone redraw the
+   whole screen 60 times a second even when nothing happened, which is what made Android feel laggy.
+   Now each loop is paused as soon as it starts, and every few seconds one pet on screen plays a single blink or bob. */
+const IDLE=new Set(['blink','peer','breathe','bob','gbob']);
+document.addEventListener('animationstart',e=>{if(!IDLE.has(e.animationName))return;
+ for(const a of e.target.getAnimations())if(a.animationName===e.animationName&&a.playState==='running'){a.pause();a._idle=1}},true);
+let idleScroll=0;addEventListener('scroll',()=>{idleScroll=Date.now()},{passive:true,capture:true});
+function idleOne(){if(document.hidden||reduce.matches||Date.now()-idleScroll<900)return;
+ const vh=innerHeight,list=[];
+ for(const a of document.getAnimations())if(a._idle&&a.playState==='paused'&&!a._busy){const t=a.effect&&a.effect.target;if(!t||!t.isConnected)continue;
+  const r=(t.ownerSVGElement||t).getBoundingClientRect();if(r.bottom>0&&r.top<vh&&r.width)list.push(a)}
+ if(!list.length)return;
+ const pick=new Set();for(let i=0;i<Math.min(list.length>3?2:1,list.length);i++)pick.add(list[Math.random()*list.length|0]);
+ for(const a of pick){const d=a.effect.getComputedTiming().duration||1000,blink=a.animationName==='blink';
+  a._busy=1;a.currentTime=blink?d*.43:0;a.play();
+  setTimeout(()=>{a._busy=0;if(a.effect&&a.playState==='running'){a.pause();a.currentTime=blink?d*.52:0}},blink?d*.09:d)}}
+(function tick(){idleOne();setTimeout(tick,2200+Math.random()*1800)})();
 /* ---------- start ---------- */
 history.replaceState({home:true},'',location.href);
 getJSON('data/index.json').then(d=>{IDX=d;srsSeed();useSavers();render();onScroll();poke();setTimeout(liftBoot,550)}).catch(()=>{screen(`<div class="empty paper">${OWL}<h3>Could not open the study guide</h3><p>Connect to the internet once so your lessons can be saved on this device.</p></div>`)});
