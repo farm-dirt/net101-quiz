@@ -883,6 +883,10 @@ html.tab #back{margin-right:auto}
 html.tab #back{width:auto;height:44px;padding:0 14px 0 6px;border-radius:99px;gap:2px;display:flex;color:var(--blue-ink);font-weight:800;font-size:17px}
 html.tab #back .bk{display:inline}
 html.tab #back svg{width:26px;height:26px}
+html.tab #back{background:var(--green);color:#fff;border-radius:99px;box-shadow:0 3px 0 var(--green-d);height:42px;position:relative;overflow:hidden;align-self:center;transition:transform .08s,box-shadow .08s,filter .2s}
+html.tab #back::before{content:"";position:absolute;left:10px;right:10px;top:4px;height:4px;border-radius:9px;background:rgba(255,255,255,.25);pointer-events:none}
+html.tab #back svg{stroke-width:3.4;position:relative}html.tab #back .bk{position:relative}
+html.tab #back:active{transform:translateY(3px);box-shadow:0 0 0 var(--green-d)}
 html.tab .screen{will-change:auto;padding-top:calc(var(--safe-t) + 72px);animation:tin .5s var(--ios) both}
 html.tab .screen.back{animation-name:tback}
 @keyframes tin{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}
@@ -926,7 +930,8 @@ html.tab.kb .tfb .kbd{margin-left:8px}
  html.tab .tile:hover:not(:disabled):not([aria-checked=true]){border-color:var(--line2);background:color-mix(in srgb,var(--paper) 86%,var(--blue-bg));transform:translateY(-2px);box-shadow:0 6px 0 var(--sh)}
  html.tab .row:hover{background:color-mix(in srgb,var(--paper2) 60%,transparent)}
  html.tab .btn:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 6px 0 var(--cd,var(--green-d))}
- html.tab .iconbtn:hover,html.tab #back:hover{background:color-mix(in srgb,var(--paper2) 80%,transparent)}
+ html.tab .iconbtn:hover{background:color-mix(in srgb,var(--paper2) 80%,transparent)}
+ html.tab #back:hover{filter:brightness(1.08)}
  html.tab .hello .owl:hover{scale:1.05;transition:scale .3s var(--spring)}
 }
 
