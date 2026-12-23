@@ -1070,6 +1070,17 @@ html.tab .sh-pets .bhead,.sh-pets .bhead{width:40px;height:44px;margin:0;max-wid
 .rb{display:block;height:7px;border-radius:9px;background:var(--tile);margin-top:5px;overflow:hidden}.rb i{display:block;height:100%;border-radius:9px;background:var(--gold)}
 .purse{text-align:right;flex:none}.purse b{font-size:24px;line-height:1;display:block;font-weight:900}
 .sh-side{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
+.sh-barwrap{flex:none;display:flex;flex-direction:column}.sh-barwrap>.sh-bar{flex:none}
+.sh-mini{display:none;flex:none;width:56px;height:76px;margin:-26px -2px -2px -8px;align-self:flex-end;padding:0;border:0;background:none;cursor:pointer}
+.sh-mini .pt{display:block;width:100%;height:100%}
+/* phones and tall iPads: the whole shop scrolls as one page */
+.screen.shopflow .sh-grid{flex:none;min-height:auto;overflow:visible;overscroll-behavior:auto;touch-action:auto;padding-bottom:6px}
+html.tab.nav:not(.qz):not(.typing) .screen.shopflow .sh-grid{padding-bottom:6px}
+html.tab.nav:not(.qz):not(.typing) .screen.shopflow.picked{padding-bottom:120px}
+.sh-bar.float{position:fixed;z-index:6;left:max(12px,var(--safe-l));right:max(12px,var(--safe-r));bottom:calc(var(--navh) + var(--safe-b) + 34px);max-width:560px;margin:0 auto;height:72px;box-shadow:0 0 0 1px var(--line2),0 12px 28px -10px rgba(50,35,20,.55);animation:barup .3s var(--ease) both}
+.sh-bar.float .sh-mini{display:block}
+html:not(.nav) .sh-bar.float{bottom:calc(var(--safe-b) + 12px)}
+@keyframes barup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .sh-cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 6px;touch-action:pan-x;flex:none}
 .sh-cats::-webkit-scrollbar{display:none}.sh-cats .chip{flex:none;padding:8px 15px}
 .sh-grid{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));grid-auto-rows:min-content;gap:10px;padding:3px 3px 14px;margin:0 -3px;-webkit-overflow-scrolling:touch}
@@ -2460,16 +2471,19 @@ function rShop(dir){
  $('#bar').classList.remove('hm');$('#bar').classList.add('cls','shp');setTitle('Pet shop');$('#title').innerHTML='<span class="bid"><span class="bt"><b>Pet shop</b><small>Spend the XP you earn</small></span></span>';$('#title').style.visibility='';$('#rev').hidden=true;critterStop();xpChip();
  const fl=route().folder;SHOP.pet=fl||(SHOP.pet&&subjectBy(SHOP.pet)?SHOP.pet:store.get('shoppet',shopPets()[0].folder));SHOP.pick=null;
  const el=screen(`<div class="shop"><div class="sh-top"><div class="sh-stage" id="stage"></div>
-  <div class="sh-pets" role="radiogroup" aria-label="Choose a pet">${shopPets().map(s=>`<button role="radio" data-pet="${esc(s.folder)}" aria-label="${esc(petName(s.folder)+', '+s.code)}"></button>`).join('')}</div><div class="sh-bar paper" id="shbar" aria-live="polite"></div></div>
+  <div class="sh-pets" role="radiogroup" aria-label="Choose a pet">${shopPets().map(s=>`<button role="radio" data-pet="${esc(s.folder)}" aria-label="${esc(petName(s.folder)+', '+s.code)}"></button>`).join('')}</div><div class="sh-barwrap" id="shbarw"><div class="sh-bar paper" id="shbar" aria-live="polite"></div></div></div>
   <div class="sh-side"><div class="chips glide sh-cats" role="radiogroup" aria-label="Shop shelves">${SLOTS.map(([k,n])=>`<button class="chip" role="radio" data-cat="${k}" aria-checked="${k===SHOP.cat}">${n}</button>`).join('')}</div><div class="sh-grid" id="shgrid"></div></div></div>`,dir);
- el.classList.add('full');shopPetsDraw();shopStage();shopGrid();shopBar();glideAll(el);if(document.fonts)document.fonts.ready.then(()=>glideAll(el));
+ SHOP.flow=!SHOPWIDE.matches;SHOP.off=false;el.classList.add(SHOP.flow?'shopflow':'full');shopPetsDraw();shopStage();shopGrid();shopBar();glideAll(el);
+ if(SHOP.io)SHOP.io.disconnect();SHOP.io=null;
+ if(SHOP.flow&&window.IntersectionObserver){SHOP.io=new IntersectionObserver(es=>{for(const e of es){SHOP.off=!e.isIntersecting;shopFloat()}},{root:$('#view'),rootMargin:'-64px 0px -96px 0px'});SHOP.io.observe($('#shbarw'))}if(document.fonts)document.fonts.ready.then(()=>glideAll(el));
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const f=SHOP.pet;
   if(b.dataset.pet){if(b.dataset.pet===f)return;SHOP.pet=b.dataset.pet;store.set('shoppet',SHOP.pet);SHOP.pick=null;shopPetsDraw();shopStage(true);shopGrid();shopBar()}
-  else if(b.dataset.cat){if(SHOP.cat===b.dataset.cat)return;SHOP.cat=b.dataset.cat;SHOP.pick=null;$$('[data-cat]',el).forEach(x=>x.setAttribute('aria-checked',x===b));glideAll(el);const h=b.parentNode;h.scrollTo({left:b.offsetLeft-(h.clientWidth-b.offsetWidth)/2,behavior:reduce.matches?'auto':'smooth'});$('#shgrid').scrollTop=0;shopStage();shopGrid(true);shopBar()}
+  else if(b.dataset.cat){if(SHOP.cat===b.dataset.cat)return;SHOP.cat=b.dataset.cat;SHOP.pick=null;$$('[data-cat]',el).forEach(x=>x.setAttribute('aria-checked',x===b));glideAll(el);const h=b.parentNode;h.scrollTo({left:b.offsetLeft-(h.clientWidth-b.offsetWidth)/2,behavior:reduce.matches?'auto':'smooth'});$('#shgrid').scrollTop=0;if(SHOP.flow){const v=$('#view'),t=h.getBoundingClientRect().top-v.getBoundingClientRect().top;if(t<70)v.scrollTo({top:v.scrollTop+t-78,behavior:reduce.matches?'auto':'smooth'})}shopStage();shopGrid(true);shopBar()}
   else if(b.dataset.item)shopTap(b.dataset.item);
   else if(b.id==='petname')nameAsk(f);
   else if(b.id==='petshow'){const w=wearOf(f);if(SHOP.cat!=='trick'||!SHOP.pick)doTrick($('#stage .pt'),w.trick)}
-  else if(b.id==='buy')shopBuy()})}
+  else if(b.id==='buy')shopBuy();
+  else if(b.id==='shmini')$('#view').scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'})})}
 const itemOf=id=>ITEM[id]||XT.find(x=>x.id===id);
 function shopPetsDraw(){$$('[data-pet]').forEach(b=>{const f=b.dataset.pet;b.setAttribute('aria-checked',f===SHOP.pet);b.innerHTML=palHead({folder:f})})}
 function shopStage(pop){const f=SHOP.pet,w=Object.assign({},wearOf(f)),p=SHOP.pick&&ITEM[SHOP.pick];if(p&&p.slot!=='trick')w[p.slot]=p.id;const s=subjectBy(f);
@@ -2489,7 +2503,7 @@ function fitSVGs(list){const todo=[];
  todo.forEach(([v,k],n)=>{const b=bb[n];if(!b)return;const m=Math.max(b.width,b.height)+6,vb=`${b.x+b.width/2-m/2} ${b.y+b.height/2-m/2} ${m} ${m}`;v.setAttribute('viewBox',vb);if(k&&b.width)FITVB.set(k,vb)})}
 const unowned=()=>ITEMS.filter(i=>!i.rank&&i.price<=500&&!ownsIt(i));
 function shopBar(){const b=$('#shbar'),i=SHOP.pick&&itemOf(SHOP.pick),x=wallet(),have=store.get('savers',0);
- if(!i){const r=rankNo(),nx=RANKS[r+1],t=xpTotal();b.innerHTML=`<span class="tx"><b>${RANKS[r][1]}</b><small>${nx?esc(`${nx[0]-t} XP to ${nx[1]}`):'The highest rank. Wow.'}</small><i class="rb"><i style="width:${nx?Math.max(3,(t-RANKS[r][0])/(nx[0]-RANKS[r][0])*100):100}%"></i></i></span><span class="purse"><b>${fig(String(x))}</b><small>XP to spend</small></span>`;return}
+ if(!i){const r=rankNo(),nx=RANKS[r+1],t=xpTotal();b.innerHTML=`<span class="tx"><b>${RANKS[r][1]}</b><small>${nx?esc(`${nx[0]-t} XP to ${nx[1]}`):'The highest rank. Wow.'}</small><i class="rb"><i style="width:${nx?Math.max(3,(t-RANKS[r][0])/(nx[0]-RANKS[r][0])*100):100}%"></i></i></span><span class="purse"><b>${fig(String(x))}</b><small>XP to spend</small></span>`;shopFloat();return}
  const owned=i.slot!=='extra'&&ownsIt(i),on=wearOf(SHOP.pet)[i.slot]===i.id,short=i.price-x;let sub,btn,dis=false;
  if(i.id==='x:parcel'){const n=unowned().length;sub=n?'A surprise you do not have yet':'You have everything already';btn=`Buy for ${i.price} XP`;dis=!n}
  else if(i.id==='x:saver'){sub='Saves your streak if you miss a day';btn=have>=2?'Full':`Buy for ${i.price} XP`;dis=have>=2}
@@ -2498,7 +2512,15 @@ function shopBar(){const b=$('#shbar'),i=SHOP.pick&&itemOf(SHOP.pick),x=wallet()
  else if(i.rank){sub=`A gift when you become ${RANKS[i.rank][1]}`;btn=`${RANKS[i.rank][0]-xpTotal()} XP to go`;dis=true}
  else{sub=i.slot==='trick'?i.art:'Buy once, all pets can use it';btn=`Buy for ${i.price} XP`}
  if(!owned&&!i.rank&&i.price&&short>0&&!dis){dis=true;btn=`${short} XP more`}
- b.innerHTML=`<span class="tx"><b>${i.name}</b><small>${esc(sub)}</small></span><button class="btn${on?' ghost':''}" id="buy"${dis?' disabled':''}>${esc(btn)}</button>`}
+ let mini='';if(i.slot!=='extra'){const f=SHOP.pet,w=Object.assign({},wearOf(f));if(i.slot!=='trick')w[i.slot]=i.id;mini=`<button class="sh-mini" id="shmini" aria-label="See ${esc(petName(f))} wearing it"><span class="pt">${walkerSVG(subjectBy(f),dress(f,w))}</span></button>`}
+ b.innerHTML=`${mini}<span class="tx"><b>${i.name}</b><small>${esc(sub)}</small></span><button class="btn${on?' ghost':''}" id="buy"${dis?' disabled':''}>${esc(btn)}</button>`;shopFloat()}
+/* one-page shop on phones: the pet scrolls away with the list. When an item is picked and the bar's own spot is off screen,
+   the bar floats above the bottom bar with a small picture of the pet wearing it, so the try-on and the buy button stay in sight. */
+const SHOPWIDE=matchMedia('(min-width:980px) and (min-height:501px), (max-height:500px) and (orientation:landscape)');
+SHOPWIDE.addEventListener?.('change',()=>{if(IDX&&route().name==='shop')render()});
+function shopFloat(){const b=$('#shbar'),w=$('#shbarw');if(!b||!w)return;const on=!!(SHOP.flow&&SHOP.pick&&SHOP.off),was=b.classList.contains('float');
+ b.closest('.screen')?.classList.toggle('picked',!!(SHOP.flow&&SHOP.pick));
+ if(on===was)return;if(on)w.style.height=w.offsetHeight+'px';b.classList.toggle('float',on);if(!on)w.style.height=''}
 function shopTap(id){const i=itemOf(id);if(SHOP.pick===id){if(i.slot==='trick')doTrick($('#stage .pt'),id);else{SHOP.pick=null;shopStage();shopMark();shopBar()}return}
  SHOP.pick=id;shopMark();if(i.slot==='trick'){shopStage();doTrick($('#stage .pt'),id)}else if(i.slot!=='extra'){shopStage();doTrick($('#stage .pt'))}else shopStage();shopBar()}
 function shopMark(){$$('[data-item]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.item===SHOP.pick))}
