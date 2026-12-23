@@ -883,10 +883,10 @@ html.tab #back{margin-right:auto}
 html.tab #back{width:auto;height:44px;padding:0 14px 0 6px;border-radius:99px;gap:2px;display:flex;color:var(--blue-ink);font-weight:800;font-size:17px}
 html.tab #back .bk{display:inline}
 html.tab #back svg{width:26px;height:26px}
-html.tab #back{background:var(--green);color:#fff;border-radius:99px;box-shadow:0 3px 0 var(--green-d);height:42px;position:relative;overflow:hidden;align-self:center;transition:transform .08s,box-shadow .08s,filter .2s}
-html.tab #back::before{content:"";position:absolute;left:10px;right:10px;top:4px;height:4px;border-radius:9px;background:rgba(255,255,255,.25);pointer-events:none}
-html.tab #back svg{stroke-width:3.4;position:relative}html.tab #back .bk{position:relative}
-html.tab #back:active{transform:translateY(3px);box-shadow:0 0 0 var(--green-d)}
+/* back button: a cream paper button, like Reviewer, always at the far left of the top bar */
+html.tab #back{background:var(--paper2) url(img/ui/grain.png);color:var(--ink);border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--line2),0 3px 0 var(--line2);height:42px;position:relative;align-self:center;order:-1;transition:transform .08s,box-shadow .08s,filter .2s}
+html.tab #back svg{stroke-width:3.2}
+html.tab #back:active{transform:translateY(3px);box-shadow:inset 0 0 0 1.5px var(--line2),0 0 0 var(--line2)}
 html.tab .screen{will-change:auto;padding-top:calc(var(--safe-t) + 72px);animation:tin .5s var(--ios) both}
 html.tab .screen.back{animation-name:tback}
 @keyframes tin{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}
@@ -931,7 +931,7 @@ html.tab.kb .tfb .kbd{margin-left:8px}
  html.tab .row:hover{background:color-mix(in srgb,var(--paper2) 60%,transparent)}
  html.tab .btn:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 6px 0 var(--cd,var(--green-d))}
  html.tab .iconbtn:hover{background:color-mix(in srgb,var(--paper2) 80%,transparent)}
- html.tab #back:hover{filter:brightness(1.08)}
+ html.tab #back:hover{filter:brightness(1.04)}
  html.tab .hello .owl:hover{scale:1.05;transition:scale .3s var(--spring)}
 }
 
@@ -1205,6 +1205,10 @@ html.tab.nav:not(.qz):not(.typing) #view{bottom:calc(var(--navh) + var(--safe-b)
 html.nav.qz .tabbar,html.nav.typing .tabbar{transform:translateY(calc(100% + 40px));opacity:0;pointer-events:none}
 .tb-shape{position:absolute;left:0;top:-26px;width:100%;height:calc(100% + 26px);overflow:visible;pointer-events:none}
 .tabbar::before{content:"";position:absolute;inset:0;box-shadow:0 -8px 18px -12px rgba(70,50,25,.35);pointer-events:none}
+/* the bar's own paper, so its strip is always filled to the bottom even before the drawing catches up */
+html.tab .tabbar{background:url(img/ui/grain.png) 0 0/256px 256px,var(--paper)}
+/* the page melts softly into the bar instead of ending on a hard cut */
+.tabbar::after{content:"";position:absolute;left:0;right:0;top:-30px;height:30px;z-index:-1;pointer-events:none;background:linear-gradient(color-mix(in srgb,var(--paper) 0%,transparent),color-mix(in srgb,var(--paper) 92%,transparent))}
 .tb-shape path{stroke:var(--line2);stroke-width:1.6;stroke-linejoin:round}
 .tb-shape .hl{fill:none;stroke:var(--line2);stroke-width:1;opacity:.7}
 /* the raised bump over the open tab is its own small piece that slides sideways, so the phone can move it without redrawing the bar */
@@ -1231,10 +1235,14 @@ html.nav.qz .tabbar,html.nav.typing .tabbar{transform:translateY(calc(100% + 40p
 .tb-dot{position:absolute;top:-6px;right:-9px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;display:grid;place-items:center;background:#c9443a;color:#fff;font:900 11.5px/1 Nunito,system-ui,sans-serif;box-shadow:0 0 0 2.5px var(--paper);transition:transform .3s var(--spring)}
 .tb-dot[hidden]{display:none}
 .tb.on .tb-dot{transform:scale(.72)}
-html.tab.nav:not(.qz):not(.typing) .screen:not(.full){padding-bottom:40px}
+html.tab.nav:not(.qz):not(.typing) .screen:not(.full){padding-bottom:52px}
 html.tab.nav:not(.qz):not(.typing) .screen.full{height:100%;padding-bottom:32px}
+/* the shop's list scrolls on its own, so let it run right down to the bar and fade there, not stop short above it */
+html.tab.nav:not(.qz):not(.typing) .screen.full:has(>.sh,.sh-grid){padding-bottom:0}
+html.tab.nav:not(.qz):not(.typing) .sh-grid{padding-bottom:44px}
 html.nav .toast{bottom:calc(var(--navh) + var(--safe-b) + 44px)}
 html.tab .screen.tabin{animation:tabin .42s var(--ios) both}
+.tabghost{position:fixed;z-index:5;overflow:hidden;pointer-events:none;will-change:opacity,transform;contain:strict}
 @keyframes tabin{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 /* short screens, like a phone turned sideways: a smaller bar */
 @media (max-height:520px){
@@ -1371,7 +1379,7 @@ html.tab .screen:has(.hhead){padding-top:calc(var(--safe-t) + 18px)}
 </header>
 <main id="view"></main>
 <nav class="tabbar" id="tabbar" aria-label="Main">
- <svg class="tb-shape" id="tbshape" aria-hidden="true"><defs><pattern id="tbpaper" patternUnits="userSpaceOnUse" width="256" height="256"><rect width="256" height="256" style="fill:var(--paper)"/><image href="img/ui/grain.png" width="256" height="256"/></pattern></defs><path id="tbpath" fill="url(#tbpaper)"/><path id="tbhl" class="hl"/></svg>
+ <svg class="tb-shape" id="tbshape" aria-hidden="true" preserveAspectRatio="none"><defs><pattern id="tbpaper" patternUnits="userSpaceOnUse" width="256" height="256"><rect width="256" height="256" style="fill:var(--paper)"/><image href="img/ui/grain.png" width="256" height="256"/></pattern></defs><path id="tbpath" fill="url(#tbpaper)"/><path id="tbhl" class="hl"/></svg>
  <svg class="tb-hump" id="tbhump" aria-hidden="true"><path id="tbhf" fill="url(#tbpaper)"/><path id="tbhs" class="ln"/><path id="tbhh" class="hl"/></svg>
  <div class="tb-orb" id="tborb" aria-hidden="true"></div>
  <a class="tb" data-tab="home" href="#/"><span class="tb-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="32" width="38" height="10" rx="2.5" fill="#3f6684" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 35.5h26M10 38.5h20" stroke="#dbe6ee" stroke-width="1.6" stroke-linecap="round"/><g transform="rotate(-5 24 26)"><rect x="8" y="22" width="32" height="10" rx="2.5" fill="#b2412e" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 27h22" stroke="#f3d3c4" stroke-width="1.8" stroke-linecap="round"/></g><g transform="rotate(4 22 15)"><rect x="9" y="12" width="27" height="10" rx="2.5" fill="#5f8a3e" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><rect x="15" y="12" width="5" height="10" fill="#f1c75b" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/></g><path d="M36 13c-.3-3.4 1.3-6 4.4-6.6 2.6-.5 4.6 1.4 4.3 4.3-.4 3.4-3.2 5.3-5.6 5.2-1.6-.1-2.9-1.1-3.1-2.9z" fill="#d6473a" stroke="#251c15" stroke-width="2.2" stroke-linejoin="round"/><path d="M40 6.8c.2-1.8 1-3.2 2.4-4" stroke="#251c15" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M41.6 4.6c1.6-.8 3.2-.4 4 .6-1.4 1-2.8 1-4 -.6z" fill="#7fb04c" stroke="#251c15" stroke-width="1.4" stroke-linejoin="round"/><circle cx="39" cy="10" r="1.1" fill="#fff" opacity=".8"/></svg></span><span class="tb-lb">Classes</span></a>
@@ -1701,7 +1709,20 @@ function render(){
 addEventListener('hashchange',()=>{render();onScroll()});
 $('#back').addEventListener('click',()=>{if(history.state&&history.state.home)location.hash='#/';else history.back()});
 
-function screen(html,dir){const el=document.createElement('div');el.className='screen'+(dir?' '+dir:'');el.innerHTML=html;if(isTab())el.addEventListener('animationend',e=>{if(e.target===el)el.style.animation='none'});$('#view').replaceChildren(el);$('#view').scrollTop=0;return el}
+function screen(html,dir){const el=document.createElement('div');el.className='screen'+(dir?' '+dir:'');el.innerHTML=html;if(isTab())el.addEventListener('animationend',e=>{if(e.target===el)el.style.animation='none'});
+ const v=$('#view');if(dir==='tabin')tabSwap(v,el);else{ghostsOut();v.replaceChildren(el)}v.scrollTop=0;return el}
+function ghostsOut(){$$('.tabghost').forEach(g=>g.remove())}
+/* switching tabs: the old page slides a little and fades out while the new one slides in from the side of the tapped tab.
+   Only opacity and transform move, so the phone's graphics chip does the work and Android stays smooth. */
+function tabSwap(v,el){ghostsOut();const old=v.querySelector('.screen');
+ if(!old||reduce.matches){v.replaceChildren(el);return}
+ const dx=TB.dx||1,r=v.getBoundingClientRect(),st=v.scrollTop,gh=document.createElement('div');
+ gh.className='tabghost';gh.setAttribute('aria-hidden','true');gh.style.cssText=`top:${r.top}px;left:${r.left}px;width:${r.width}px;height:${r.height}px`;
+ old.getAnimations().forEach(a=>a.cancel());old.style.animation='none';old.style.transform=`translateY(${-st}px)`;old.inert=true;gh.append(old);v.after(gh);
+ el.style.animation='none';v.replaceChildren(el);
+ const done=()=>gh.remove();
+ gh.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${-dx*30}px)`}],{duration:170,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).finished.then(done,done);
+ el.animate([{opacity:0,transform:`translateX(${dx*42}px)`},{opacity:1,transform:'none'}],{duration:380,delay:90,easing:'cubic-bezier(.16,.84,.26,1)',fill:'backwards'})}
 function setTitle(t){$('#title').innerHTML=fig(t);document.title=t==='Study Guide'?t:t+' - Study Guide'}
 const fig=s=>esc(s).replace(/&#\d+;|\d+%?/g,m=>m[0]==='&'?m:`<span class="fig">${m}</span>`);
 const tilt=i=>[-.4,.3,-.2,.4,-.3,.2,-.4][i%7]+'deg';
@@ -2700,7 +2721,7 @@ function tbSync(r,snap){const n=$('#tabbar');if(!n)return;const t=tabOf(r||route
  if(TB.x==null||snap||!was)tbPlace(to);else if(TB.x!==to)tbMove(to)}
 /* the bar answers the moment a finger touches a tab: the orb starts sliding and the icon pops right away.
    The new page is built a frame later, once the slide is already running. */
-function tbGo(a){const to=a.dataset.tab;if(!HTM.classList.contains('nav')||TB.tab===to)return false;if(!TB.g)tbGeo();tbMark(to,true);tbMove(TB.g.cx[to]);return true}
+function tbGo(a){const to=a.dataset.tab;if(!HTM.classList.contains('nav')||TB.tab===to)return false;{const o=['home','review','goals','shop'];TB.dx=Math.sign(o.indexOf(to)-o.indexOf(TB.tab))||1}if(!TB.g)tbGeo();tbMark(to,true);tbMove(TB.g.cx[to]);return true}
 function tbBack(){TB.down=null;if(!TB.pendGo)tbSync(route())}
 const tbn=$('#tabbar');
 tbn.addEventListener('pointerdown',e=>{if(e.button>0||!e.isPrimary)return;const a=e.target.closest('.tb');if(a&&tbGo(a))TB.down=a.dataset.tab});
@@ -2718,6 +2739,8 @@ tbn.addEventListener('click',e=>{const a=e.target.closest('.tb');if(!a)return;e.
  if(TB.m&&performance.now()-TB.m.t0>50)go();else requestAnimationFrame(()=>setTimeout(go,0))});
 $$('#tabbar .tb').forEach(a=>a.addEventListener('animationend',()=>a.classList.remove('pop','boing')));
 addEventListener('resize',()=>{if(IDX)tbSync(route(),true)});
+/* phones can change the bar's height without a resize (the gesture strip at the bottom of Android), so redraw it whenever its size changes */
+if(window.ResizeObserver){new ResizeObserver(()=>{const h=tbn.clientHeight,w=tbn.clientWidth;if(!h||(TB.g&&TB.g.H===h&&TB.g.W===w))return;if(IDX&&HTM.classList.contains('nav'))tbSync(route(),true)}).observe(tbn,{box:'border-box'})}
 document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea,[contenteditable]'))HTM.classList.add('typing')});
 document.addEventListener('focusout',()=>HTM.classList.remove('typing'));
 
