@@ -2150,7 +2150,9 @@ if('serviceWorker' in navigator){
   const chk=()=>reg.update().catch(()=>{});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(fresh&&!busy())swap();else chk()});
   setInterval(chk,20*60*1000);
-  return navigator.serviceWorker.ready}).then(()=>setTimeout(showSaved,300)).catch(()=>{});
+  return navigator.serviceWorker.ready}).then(reg=>{setTimeout(showSaved,300);
+  /* ask the saved app to finish saving pictures and sounds in the background */
+  setTimeout(()=>{try{(navigator.serviceWorker.controller||reg.active)?.postMessage('fill')}catch(e){}},4000)}).catch(()=>{});
  navigator.serviceWorker.addEventListener('controllerchange',()=>{showSaved();if(had){fresh=true;swap()}});
 }
 

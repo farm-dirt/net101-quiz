@@ -154,19 +154,29 @@ with open("data/index.json", "w", encoding="utf-8") as f:
     json.dump(index, f, ensure_ascii=False, indent=1)
     f.write("\n")
 
-assets = ["./", "index.html", "manifest.webmanifest"]
-for pat in ("data/*.json", "data/*/*.json", "img/**/*.*", "icons/*.png", "fonts/*.woff2", "reviewers/*/*/p-*.jpg", "sfx/*.mp3"):
-    assets += sorted(p for p in glob.glob(pat, recursive=True) if os.path.isfile(p))
-assets = list(dict.fromkeys(assets))
-h = hashlib.sha256()
-for a in assets[1:]:
-    h.update(a.encode())
-    with open(a, "rb") as f:
-        h.update(f.read())
+def files(pats):
+    out = []
+    for pat in pats:
+        out += sorted(p for p in glob.glob(pat, recursive=True) if os.path.isfile(p))
+    return list(dict.fromkeys(out))
+
+
+def fhash(path):
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()[:10]
+
+
+# the core is small and needed to open the app; media (pictures, reviewer pages, sounds) is saved in the background
+core_files = ["index.html", "manifest.webmanifest"] + files(("data/*.json", "data/*/*.json", "img/ui/*.*", "icons/*.png", "fonts/*.woff2"))
+media_files = [p for p in files(("img/**/*.*", "reviewers/*/*/p-*.jpg", "sfx/*.mp3")) if p not in core_files]
+core = {p: fhash(p) for p in core_files}
+media = {p: fhash(p) for p in media_files}
+assets = core_files + media_files
+h = hashlib.sha256(json.dumps([core, media], sort_keys=True).encode())
 cache = "study-guide-" + h.hexdigest()[:10]
 with open("tools/sw.template.js", encoding="utf-8") as f:
     sw = f.read()
-sw = sw.replace("__CACHE__", cache).replace("__ASSETS__", json.dumps(assets))
+sw = sw.replace("__CACHE__", cache).replace("__CORE__", json.dumps(core)).replace("__MEDIA__", json.dumps(media))
 with open("sw.js", "w", encoding="utf-8") as f:
     f.write(sw)
 
