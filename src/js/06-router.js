@@ -10,7 +10,10 @@ function route(){if(!IDX)return{name:'home'};const h=location.hash.replace(/^#\/
  if(h[0]==='progress')return{name:'goals'};
  if(h[0]==='settings')return{name:'settings'};
  return{name:'home'}}
-function closeQuiz(){if(!Q)return;Q=null;HTM.classList.remove('qz','kbup');pageInert(false);if(GQ.length&&!gBusy)setTimeout(gNext,500);
+function closeQuiz(){if(!Q)return;Q=null;
+ /* the second half of a double tap on Done would land on the Classes tab underneath, so taps rest for a moment */
+ document.body.style.pointerEvents='none';setTimeout(()=>{document.body.style.pointerEvents=''},350);
+ HTM.classList.remove('qz','kbup');pageInert(false);if(GQ.length&&!gBusy)setTimeout(gNext,500);
  const q=$('.quiz:not(.closing)');if(q){q.classList.add('closing');q.inert=true;
   if(reduce.matches)q.remove();else q.animate([{transform:'none',opacity:1},ios()?{transform:'translateY(100%)',opacity:1}:{transform:'translateY(40px)',opacity:0}],{duration:ios()?300:180,easing:ios()?IOS:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).finished.then(()=>q.remove(),()=>q.remove())}
  $('.confetti')?.remove();$('.mile')?.remove()}

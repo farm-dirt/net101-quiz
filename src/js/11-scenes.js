@@ -57,8 +57,9 @@ function onQuizClick(e){
   case 'chk':return check();
   case 'skip':return check(true);
   case 'cont':return next();
-  case 'qx':return Q.over||!Q.log.length?history.back():askLeave();
-  case 'rclass':return history.back();
+  /* once only: a double tap must not go back twice */
+  case 'qx':if(Q.over||!Q.log.length){if(!Q.gone){Q.gone=true;history.back()}return}return askLeave();
+  case 'rclass':if(!Q.gone){Q.gone=true;history.back()}return;
   case 'rrev':{const h=classHash(C.s)+'/cards';Q.leave=true;history.back();return void setTimeout(()=>{location.hash=h},60)}
   case 'rweek':return restart(null,{wk:b.dataset.w,n:10,mode:kindsOf(Q.pr.mode).length?Q.pr.mode:'mc'});
   case 'rretry':return restart(Q.log.filter(x=>!x.ok).map(x=>Q.items.find(y=>y.id===x.id&&y.k===x.k)).filter(Boolean));
