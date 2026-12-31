@@ -2,6 +2,7 @@
 // How updates reach a phone quickly:
 // - Installing a new version downloads only the small core (the app page, lesson data, fonts, icons), so it is ready in seconds.
 // - Pictures, reviewer pages and sounds are saved in the background once the new version is already running.
+//   They check the core files too, in case one went missing.
 //   A file that did not change is copied from the last version instead of being downloaded again.
 // - Every file is saved under its own content hash, so a changed file is always fetched fresh.
 // - Opening the app asks the network for the newest app page first, for a short moment, then uses the saved one.
@@ -20,11 +21,11 @@ async function save(c,p){const k=key(p);if(await c.match(k))return;const old=awa
  if(old){await c.put(k,old);return}
  const r=await fetch(new Request(k,{cache:'reload'}));if(!r.ok)throw new Error(p+' '+r.status);await c.put(k,r)}
 let FILL=null;
-function fillMedia(){if(FILL)return FILL;FILL=(async()=>{const c=await caches.open(CACHE),todo=Object.keys(MEDIA);let i=0,bad=0;
+function fillMedia(){if(FILL)return FILL;FILL=(async()=>{const c=await caches.open(CACHE),todo=Object.keys(ALL);let i=0,bad=0;
  const worker=async()=>{while(i<todo.length){const p=todo[i++];try{await save(c,p)}catch(e){bad++}}};
  await Promise.all([worker(),worker(),worker()]);
- // every picture and sound is saved, so the older versions can go
- if(!bad)for(const n of await olds())await caches.delete(n);
+ // every file is saved, so the older versions can go. Not while a newer version is getting ready: its files must stay.
+ const g=self.registration;if(!bad&&!g.installing&&!g.waiting)for(const n of await olds())await caches.delete(n);
 })().finally(()=>{FILL=null});return FILL}
 
 self.addEventListener('install',e=>{

@@ -132,7 +132,7 @@ git push origin main
 ```
 
 GitHub Pages updates in about a minute. Installed apps pick up the new lessons the next time they
-are opened with internet; they show "New lessons are ready" with a Refresh button.
+are opened with internet; if a practice is open, they show "A new version is ready." with a Refresh button.
 
 ## 6. Check it
 

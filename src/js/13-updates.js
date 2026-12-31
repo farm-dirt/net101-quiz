@@ -12,7 +12,8 @@ if('serviceWorker' in navigator){
   document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(fresh&&!busy())swap();else chk()});
   setInterval(chk,20*60*1000);
   return navigator.serviceWorker.ready}).then(reg=>{
-  /* ask the saved app to finish saving pictures and sounds in the background */
-  setTimeout(()=>{try{(navigator.serviceWorker.controller||reg.active)?.postMessage('fill')}catch(e){}},4000)}).catch(()=>{});
+  /* ask the saved app to finish saving pictures and sounds in the background. Wait while a newer version is on its way:
+     versions from before January 2027 would throw the new version's files away when they finish. */
+  const fill=()=>{if(reg.installing||reg.waiting)return void setTimeout(fill,4000);try{(navigator.serviceWorker.controller||reg.active)?.postMessage('fill')}catch(e){}};setTimeout(fill,4000)}).catch(()=>{});
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had){fresh=true;swap()}});
 }

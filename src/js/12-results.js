@@ -4,13 +4,13 @@ function confetti(count=44,delay=.3){if(reduce.matches)return;$('.confetti')?.re
  c.innerHTML=Array.from({length:count},()=>`<i style="--x:${Math.random()*100}vw;--w:${6+Math.random()*8}px;--c:${pick(cols)};--d:${2.2+Math.random()*1.6}s;--dl:${delay+Math.random()*.6}s;--dx:${(Math.random()-.5)*160}px;--rot:${(Math.random()-.5)*900}deg"></i>`).join('');
  (openSheet()||document.body).appendChild(c);setTimeout(()=>c.remove(),5200)}
 function results(){
- Q.over=true;$('.mile')?.remove();gResultsPre();const L=Q.log,n=L.reduce((a,x)=>a+x.max,0),k=L.reduce((a,x)=>a+x.pts,0),pct=Math.round(k/n*100),miss=L.filter(x=>!x.ok),good=L.filter(x=>x.ok);
+ Q.over=true;gHold=true;$('.mile')?.remove();gResultsPre();const L=Q.log,n=L.reduce((a,x)=>a+x.max,0),k=L.reduce((a,x)=>a+x.pts,0),pct=Math.round(k/n*100),miss=L.filter(x=>!x.ok),good=L.filter(x=>x.ok);
  const key=`best:${C.s.folder}:${Q.pr.wk}:${Q.mode}`,prev=store.get(key,null);if(!Q.pr.retry&&(prev==null||pct>prev))store.set(key,pct);
  const kinds=[...new Set(L.map(x=>x.k))],sum=(kd,f)=>L.filter(x=>x.k===kd).reduce((s,x)=>s+x[f],0);markStudied();
  /* a type inside a mix or the long quiz also counts toward that type's best score, if it had at least 5 points */
  if(!Q.pr.retry&&Q.mode!=='miss')kinds.forEach(kd=>{const b=sum(kd,'max'),key2=`tbest:${C.s.folder}:${Q.pr.wk}:${kd}`,v=Math.round(sum(kd,'pts')/b*100);if(b>=5&&v>(store.get(key2,null)??-1))store.set(key2,v)});
  /* stamps and deliveries earned along the way are shown here, all together, instead of popping up over the questions */
- gHold=true;gResultsPost(pct,L.length);gHold=false;const got=GQ.splice(0),B=Q.boss;
+ gResultsPost(pct,L.length);gHold=false;const got=GQ.splice(0),B=Q.boss;
  const item=x=>{let t,d,yo='';
   if(x.k==='enum'){const e=C.enumBy[x.id];t=e.prompt;d=e.items.join(', ');if(!x.ok)yo=x.skipped?'You skipped this.':`You got ${x.pts} of ${x.max}. Missed: ${x.missed.join(', ')}`}
   else{const T=C.by[x.id],o=x.f&&C.by[x.f];t=x.k==='tf'?`${T.term}: ${o?'false':'true'}`:T.term;d=o?`The meaning shown was for ${o.term}. ${T.term} means: ${T.def}`:T.def;if(!x.ok)yo=x.skipped?'You skipped this.':x.given?`You answered: ${x.given}`:'No answer'}

@@ -7,8 +7,8 @@
  "id": "./",
  "display": "standalone",
  "orientation": "any",
- "background_color": "#f6eedb",
- "theme_color": "#d8e0dc",
+ "background_color": "#dde6df",
+ "theme_color": "#dde6df",
  "icons": [
   {
    "src": "icons/icon-48.png",
@@ -141,7 +141,7 @@
    "sizes": "780x1688",
    "type": "image/png",
    "form_factor": "narrow",
-   "label": "Your classes and daily streak"
+   "label": "Your classes, and how well you know each one"
   },
   {
    "src": "icons/screens/phone-class.png",

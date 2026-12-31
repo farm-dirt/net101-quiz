@@ -77,4 +77,6 @@ html.nav.typing #view{bottom:0}
  .tb-pill{top:3px;height:40px;border-radius:12px}.tb-n{position:static}
  .bar-t{max-width:calc(50vw - min(250px,29vw) - 90px)}.bar-a{margin-left:auto}
 }
+/* here the open tab already says where you are, and there is no room for the title beside the tabs */
+@media (min-width:740px) and (max-width:900px) and (min-height:481px){.bar.main .bar-t{visibility:hidden}}
 @media (min-width:740px) and (max-width:860px) and (min-height:481px){.tb{gap:5px;font-size:.82rem}}

@@ -3,5 +3,5 @@
 .boot img{width:112px;height:112px;border-radius:25px}
 .tabghost{position:fixed;overflow:hidden;pointer-events:none;z-index:1;will-change:transform,opacity}
 @media (prefers-reduced-motion:reduce){
- *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
  .confetti,.mile .rays{display:none}}

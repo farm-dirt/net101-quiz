@@ -27,7 +27,7 @@ addEventListener('hashchange',()=>{if(IDX)render()});
 $('#back').addEventListener('click',()=>{const r=route(),up=PARENT[r.name];if(history.state&&history.state.home&&up)location.hash=up(r);else history.back()});
 
 /* the top bar. "big" pages have a large title of their own; the small one appears once that has scrolled away */
-function setBar({title,sub='',back=false,big=false,act=''}){const b=$('#bar');$('#back').hidden=!back;b.className='bar'+(big?' big':'')+(big&&!back?' root':'');
+function setBar({title,sub='',back=false,big=false,act=''}){const b=$('#bar');$('#back').hidden=!back;b.className='bar'+(big?' big':'')+(back?'':' main')+(big&&!back?' root':'');
  $('#title').innerHTML=`<b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}`;$('#acts').innerHTML=act;document.title=title+' - Study Guide';barSync()}
 function barSync(){const b=$('#bar'),v=$('#view'),t=$('.lt',v);b.classList.toggle('solid',v.scrollTop>2);b.classList.toggle('titled',!!t&&t.getBoundingClientRect().bottom<b.getBoundingClientRect().bottom)}
 {let wait=false;$('#view').addEventListener('scroll',()=>{if(wait)return;wait=true;requestAnimationFrame(()=>{wait=false;barSync()})},{passive:true})}

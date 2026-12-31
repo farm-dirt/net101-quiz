@@ -183,7 +183,7 @@ def fhash(path):
 
 
 # the core is small and needed to open the app; media (pictures, reviewer pages, sounds) is saved in the background
-core_files = ["index.html", "manifest.webmanifest"] + files(("data/*.json", "data/*/*.json", "img/ui/*.*", "icons/*.png", "fonts/*.woff2"))
+core_files = ["index.html", "manifest.webmanifest"] + files(("data/*.json", "data/*/*.json", "icons/*.png", "fonts/*.woff2"))
 media_files = [p for p in files(("img/**/*.*", "reviewers/*/*/p-*.jpg", "sfx/*.mp3")) if p not in core_files]
 core = {p: fhash(p) for p in core_files}
 media = {p: fhash(p) for p in media_files}

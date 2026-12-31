@@ -85,7 +85,7 @@ async function ask(first){
  $('#chk').hidden=tapped;$('#qctl').classList.toggle('solo',tapped);
  $('#qctl').inert=false;$('#qctl').style.visibility='';$('#chk').disabled=true;
  if(!first&&Q.mode==='long'&&Q.items[Q.i-1].part!==it.part)SND.play('chirp');
- if(!tapped)setTimeout(()=>{const a=$('#ans')||$('.en');if(a)a.focus({preventScroll:true})},first?400:80);
+ if(!tapped)setTimeout(()=>{const a=$('#ans')||$('.en');if(a&&!$('.quiz .ans:focus'))a.focus({preventScroll:true})},first?400:80);
  else{const h=$('.qin h2');h.tabIndex=-1;h.focus({preventScroll:true})}
 }
 /* answer boxes: the phone's own jump to a tapped box is switched off, and we glide there instead.
@@ -165,7 +165,7 @@ function check(skipped){
  if(gain)addXP(gain);
  if(ok){buzz(12);SND.play('ok',Q.streak);celebrate(target,Q.streak)}else{buzz(pts?12:28);if(!skipped)SND.play('bad')}
  /* three in a row is said in the answer panel. The full-screen scenes start at five, so they stay special. */
- if(mile&&Q.streak>=5)setTimeout(()=>milestone(Q.streak),420);
+ if(mile&&Q.streak>=5)setTimeout(milestone,420,Q.streak);
  progress(Q.i+1);
  const sh=$('#sheet'),gx=Q.xp-xp0,title=ok?pick(PRAISE):skipped?'Skipped':pts?`${pts} of ${max} right`:'Not quite';
  sh.className='sheet '+(ok?'ok':'bad');

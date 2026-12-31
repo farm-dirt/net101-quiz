@@ -24,7 +24,7 @@ const SCENES={
    const d=`M${a} ${y} C${W*(L?.8:.2)} ${y+c} ${W*(L?.62:.38)} ${y-c} ${W/2} ${y} c${L?-R:R} ${-R*.2} ${L?-R:R} ${-R*1.7} 0 ${-R*1.7} c${L?R:-R} 0 ${L?R:-R} ${R*1.5} 0 ${R*1.7} C${W*(L?.35:.65)} ${y+c*.4} ${W*(L?.2:.8)} ${y-c} ${b} ${y-c*1.4}`;
    return `<svg class="m-trail" width="${W}" height="${H}"><path d="${d}" pathLength="100" style="--dl:${i*170}ms"/></svg><i class="m-plane" style="offset-path:path('${d}');--dl:${i*170}ms"><svg viewBox="0 0 48 34"><g stroke="#3b2f26" stroke-width="2" stroke-linejoin="round"><path d="M2 4l44 13L2 30l8-13z" fill="#fdf8ea"/><path d="M10 17h36L2 30z" fill="${['#e9d3a2','#bcd0de','#cfe0bb','#efc4b2','#e0c3d0','#e9d3a2','#bcd0de'][i]}"/></g></svg></i>`})}${mText(n,t)}`,fx:()=>SND.play('flap')}}
 };
-function milestone(n){if(!Q)return;$('.mile')?.remove();if(!Q.cur.done||Q.over)return;const l=n>=10?2:n>=5?1:0,line=bag('line'+l,MLINES[l]),name=reduce.matches?'star':bag('scene',Object.keys(SCENES)),sc=SCENES[name](n,l,line);
+function milestone(n){if(!Q)return;$('.mile')?.remove();if(!Q.cur||!Q.cur.done||Q.over)return;const l=n>=10?2:n>=5?1:0,line=bag('line'+l,MLINES[l]),name=reduce.matches?'star':bag('scene',Object.keys(SCENES)),sc=SCENES[name](n,l,line);
  const m=document.createElement('div');m.className='mile s-'+name+' l'+l;m.setAttribute('role','status');m.setAttribute('aria-label',`${n} in a row! ${line}`);m.innerHTML=sc.html;document.body.appendChild(m);
  SND.play('mile',n);buzz([14,70,14]);if(sc.fx&&!reduce.matches)sc.fx(m);if(l===2)confetti(40,.25);
  let gone=false;const close=()=>{if(gone)return;gone=true;m.classList.add('out');setTimeout(()=>m.remove(),320)};m.addEventListener('click',close);setTimeout(close,1700+l*200)}
