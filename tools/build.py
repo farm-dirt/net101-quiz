@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the lesson files and rebuild data/index.json and sw.js.
+"""Check the lesson files and rebuild index.html (from src/), data/index.json and sw.js.
 
 Run from the repo folder:  python3 tools/build.py
 It stops with a list of problems if a lesson file is broken.
@@ -153,6 +153,22 @@ for sub in index["subjects"]:
 with open("data/index.json", "w", encoding="utf-8") as f:
     json.dump(index, f, ensure_ascii=False, indent=1)
     f.write("\n")
+
+def join_app():
+    """The app is written in src/ and served as one page: styles and scripts are joined into index.html in file-name order."""
+    if not os.path.isfile("src/index.html"):
+        return
+    read = lambda p: open(p, encoding="utf-8").read().rstrip("\n")
+    page = read("src/index.html")
+    for mark, pat in (("/*{css}*/", "src/css/*.css"), ("/*{js}*/", "src/js/*.js")):
+        page = page.replace(mark, "\n".join(read(p) for p in sorted(glob.glob(pat))))
+    page = page.replace("<!DOCTYPE html>", "<!DOCTYPE html>\n<!-- Made by tools/build.py from src/. Change the files in src/, not this one. -->", 1)
+    with open("index.html", "w", encoding="utf-8") as f:
+        f.write(page + "\n")
+
+
+join_app()
+
 
 def files(pats):
     out = []

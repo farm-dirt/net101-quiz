@@ -1,0 +1,80 @@
+/* ================= 2. Base ================= */
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+/* 1rem is 17px. On iPhone and iPad it follows the Text Size in Settings. The app's own Text size setting is data-ts. */
+html{font-size:106.25%;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg);-webkit-font-smoothing:antialiased}
+@supports (font:-apple-system-body){@media (pointer:coarse){html{font:-apple-system-body}}}
+html[data-ts="2"]{font-size:122%}html[data-ts="3"]{font-size:144%}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{color:var(--ink);font:500 1rem/1.45 var(--sans);background:var(--bg)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.2;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+b,strong{font-weight:750}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}
+a{color:inherit;text-decoration:none;touch-action:manipulation}
+button,a,summary{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img{-webkit-user-drag:none}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* the focus ring shows for people who use a keyboard, not after every tap */
+:focus{outline:none}
+html.kb :focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:var(--r1)}
+
+/* the page scrolls inside #view, so the top bar and the tab bar never move */
+#view{position:fixed;inset:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scroll-padding:90px 0}
+html.nav #view{bottom:calc(var(--navh) + var(--safe-b))}
+.screen{max-width:1080px;margin:0 auto;padding:calc(var(--safe-t) + var(--barh) + 4px) calc(var(--safe-r) + var(--side)) calc(var(--safe-b) + 32px) calc(var(--safe-l) + var(--side));animation:push .34s var(--ios) both}
+.screen.back{animation-name:pop}
+@keyframes push{from{opacity:0;transform:translateX(36px)}}
+@keyframes pop{from{opacity:0;transform:translateX(-28px)}}
+html.nav .screen{padding-bottom:28px}
+/* pages that fill the screen and do not scroll (the swipe cards) */
+.screen.full{height:100%;display:flex;flex-direction:column;overflow:hidden;padding-bottom:calc(var(--safe-b) + 14px)}
+html.nav .screen.full{padding-bottom:14px}
+.screen.full>*{flex:1;min-height:0}
+
+/* ---------- top bar: the same on every page ---------- */
+.bar{position:fixed;z-index:20;left:0;right:0;top:0;height:calc(var(--safe-t) + var(--barh));padding:var(--safe-t) calc(var(--safe-r) + 10px) 0 calc(var(--safe-l) + 10px);
+ display:flex;align-items:center;gap:8px;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .2s}
+.bar.solid{border-color:var(--line2)}
+.bar-t{flex:1;line-height:1.15;padding-left:6px;opacity:1;transition:opacity .18s}
+.bar-t b{display:block;font:600 var(--t-head)/1.2 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-t small{display:block;color:var(--mut);font-size:var(--t-cap);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* while the big title is on screen, the small one stays hidden */
+.bar.big:not(.titled) .bar-t{opacity:0}
+.bar-a{display:flex;align-items:center;gap:8px}
+/* the big title at the top of a page */
+.lt{font-size:var(--t-large);line-height:1.15;letter-spacing:-.01em;margin:6px 0 16px}
+.lt-row{display:flex;align-items:center;gap:12px;margin:6px 0 16px}.lt-row .lt{flex:1;margin:0}
+.sub{color:var(--mut);margin:-10px 0 18px}
+
+/* ---------- paper buttons in the bar: back, Reviewer, settings ---------- */
+.ibtn{min-width:44px;height:44px;border-radius:var(--r2);display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line2),0 2px 0 var(--line2);font-weight:700;font-size:.94rem;transition:transform .28s var(--spring),box-shadow .2s}
+.ibtn svg{width:22px;height:22px;flex:none}
+.ibtn.wide{padding:0 14px 0 11px}
+.ibtn:active{transform:translateY(2px);box-shadow:inset 0 0 0 1px var(--line2),0 0 0 var(--line2);transition-duration:.06s}
+
+/* ---------- tab bar: a cream paper strip, the open tab is a green button ---------- */
+.tabbar{position:fixed;z-index:30;left:0;right:0;bottom:0;height:calc(var(--navh) + var(--safe-b));padding:0 calc(var(--safe-r) + 8px) var(--safe-b) calc(var(--safe-l) + 8px);display:grid;grid-template-columns:repeat(4,1fr);
+ background:var(--paper);border-top:1px solid var(--line2);transform:translateY(105%);visibility:hidden;transition:transform .34s var(--ios),visibility 0s .34s}
+html.nav:not(.typing) .tabbar{transform:none;visibility:visible;transition:transform .34s var(--ios)}
+html.nav.typing #view{bottom:0}
+.tb{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut);font-weight:700;font-size:var(--t-cap);line-height:1.1;transition:color .16s}
+.tb svg{width:26px;height:26px;transition:transform .3s var(--spring)}
+.tb.on{color:var(--on-green)}
+.tb:active svg{transform:scale(.88);transition-duration:.06s}
+.tb span{white-space:nowrap}
+.tb-pill{position:absolute;left:0;top:6px;height:calc(var(--navh) - 12px);border-radius:16px;background:var(--green);box-shadow:inset 0 -3px 0 var(--green-d);will-change:transform}
+/* a count is news, not an alarm, so it is gold and not red */
+.tb-n{position:absolute;top:5px;left:calc(50% + 8px);min-width:20px;height:18px;padding:0 5px;border-radius:9px;display:grid;place-items:center;background:var(--gold-bg);color:var(--gold-ink);font-weight:800;font-size:12px;line-height:1;font-style:normal;box-shadow:0 0 0 1.5px var(--gold)}
+@media (max-height:480px){.tb{flex-direction:row;gap:7px}.tb svg{width:22px;height:22px}.tb-pill{top:4px;height:calc(var(--navh) - 8px);border-radius:13px}.tb-n{position:static}}
+/* iPad: the tabs sit in the top bar, like other iPad apps */
+@media (min-width:740px) and (min-height:481px){
+ html.nav #view{bottom:0}html.nav .screen{padding-bottom:calc(var(--safe-b) + 32px)}
+ .bar{padding-left:calc(var(--safe-l) + 18px);padding-right:calc(var(--safe-r) + 18px)}
+ .tabbar{left:50%;right:auto;bottom:auto;top:calc(var(--safe-t) + 8px);width:min(500px,58vw);height:48px;margin-left:calc(min(500px,58vw)/-2);padding:0;border:1px solid var(--line2);border-radius:16px;transform:translateY(-90px)}
+ .tb{flex-direction:row;gap:7px;font-size:.9rem}.tb svg{width:22px;height:22px}
+ .tb-pill{top:3px;height:40px;border-radius:12px}.tb-n{position:static}
+ .bar-t{max-width:calc(50vw - min(250px,29vw) - 90px)}.bar-a{margin-left:auto}
+}
+@media (min-width:740px) and (max-width:860px) and (min-height:481px){.tb{gap:5px;font-size:.82rem}}

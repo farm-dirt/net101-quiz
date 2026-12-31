@@ -1,0 +1,48 @@
+/* ================= 8. Pet shop ================= */
+.shop{display:grid;gap:14px}
+.sh-top{display:grid;gap:10px}
+.sh-stage{position:relative;height:clamp(180px,30vh,330px);border-radius:var(--r3);overflow:hidden;box-shadow:var(--e1)}
+.roomart{position:absolute;inset:0;width:100%;height:100%;display:block}
+#petshow{position:absolute;left:50%;bottom:5%;height:72%;aspect-ratio:110/150;transform:translateX(-50%)}
+.pt{display:block;position:relative;width:100%;height:100%;perspective:600px}
+.pt>svg{width:100%;height:100%;overflow:visible;display:block}
+.shd{position:absolute;left:18%;right:18%;bottom:-2%;height:9%;border-radius:50%;background:rgba(40,28,16,.25)}
+.puff{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#f0c765}.puff svg{grid-area:1/1;width:26px;height:26px;animation:puff .8s ease-out both}
+.puff svg:nth-child(1){--x:-50px;--y:-30px}.puff svg:nth-child(2){--x:50px;--y:-34px}.puff svg:nth-child(3){--x:-40px;--y:34px}.puff svg:nth-child(4){--x:44px;--y:30px}.puff svg:nth-child(5){--x:0;--y:-58px}
+@keyframes puff{from{transform:scale(.3);opacity:1}to{transform:translate(var(--x),var(--y)) scale(1.1) rotate(90deg);opacity:0}}
+.sh-name{position:absolute;left:10px;top:10px;max-width:calc(100% - 20px);display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px;border-radius:var(--r2);background:#fcf7ea;color:#2a2520;box-shadow:0 2px 8px rgba(40,28,16,.28)}
+.sh-name b{font:600 var(--t-head)/1.4 var(--serif);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sh-name small{font-size:var(--t-cap);font-weight:650;color:#5a5043;white-space:nowrap}.sh-name svg{width:16px;height:16px;flex:none}
+.sh-pets{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(44px,1fr);gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--side)*-1);padding:2px var(--side)}
+.sh-pets button{height:56px;border-radius:var(--r2);display:grid;place-items:center;transition:background-color .18s,box-shadow .18s}
+.sh-pets .bhead{width:44px;height:47px}
+.sh-pets [aria-checked=true]{background:var(--paper);box-shadow:inset 0 0 0 2.5px var(--green)}
+.sh-cats{position:sticky;top:calc(var(--safe-t) + var(--barh));z-index:5;margin:0 calc(var(--side)*-1) 12px;background:var(--bg)}
+.sh-cats .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:6px var(--side) 8px;overscroll-behavior-x:contain}
+.sh-pets::-webkit-scrollbar,.sh-cats .chips::-webkit-scrollbar{display:none}
+.sh-cats .chip{flex:none;padding:8px 15px;background:var(--paper)}.sh-cats .chip[aria-checked=true]{background:var(--green)}
+.sh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.sh-it{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px 11px;border-radius:var(--r2);background:var(--paper);text-align:center;transition:transform .28s var(--spring),box-shadow .16s}
+.sh-it:active{transform:scale(.96);transition-duration:.06s}
+.sh-it .ar{width:100%;height:64px;display:grid;place-items:center}
+.sh-it .ar>svg{width:58px;height:58px;overflow:visible}.ar .tk{width:42px!important;height:42px!important;color:var(--green-ink)}
+.rm{position:relative;display:block;width:88%;height:58px;border-radius:9px;overflow:hidden}
+.sh-it b{font-size:.88rem;font-weight:700;line-height:1.18;min-height:2.36em;display:grid;place-items:center}
+.sh-it small{display:inline-flex;align-items:center;gap:3px;font-size:var(--t-cap);font-weight:700;color:var(--mut);line-height:1.4}
+.sh-it small svg{width:12px;height:12px}
+.sh-it .pr{color:var(--gold-ink)}.sh-it .pr.far{color:var(--mut)}.sh-it .own{color:var(--green-ink)}.sh-it .on{background:var(--green);color:var(--on-green);border-radius:99px;padding:0 9px}
+.sh-it[aria-pressed=true]{box-shadow:0 0 0 3px var(--green)}
+/* the buy bar: always just above the tabs, so it is under your thumb and never moves */
+.sh-bar{position:fixed;z-index:12;left:max(10px,var(--safe-l));right:max(10px,var(--safe-r));bottom:calc(var(--navh) + var(--safe-b) + 10px);max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;min-height:72px;padding:8px 14px 8px 8px;border-radius:var(--r3);background:var(--paper);box-shadow:var(--e2);opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .16s,transform .2s ease-in,visibility 0s .2s}
+.picked .sh-bar{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .34s var(--ios)}
+html.nav .screen.picked{padding-bottom:120px}
+.sh-mini{width:54px;height:62px;flex:none;display:grid;place-items:center}.sh-mini svg{width:100%;height:100%;overflow:visible}
+.tx{flex:1}.tx b{display:block;font:600 1rem/1.2 var(--serif)}.tx small{display:block;color:var(--mut);font-size:var(--t-cap);line-height:1.3;margin-top:2px}
+/* the page's own animation must not carry the fixed bar with it */
+.screen:has(.sh-bar){animation-name:fade}
+@media (min-width:740px) and (min-height:481px){.sh-bar{bottom:calc(var(--safe-b) + 24px)}.sh-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px}.sh-it .ar{height:90px}.sh-it .ar>svg{width:80px;height:80px}.rm{height:80px}.sh-it b{font-size:.95rem}.sh-pets button{height:64px}}
+@media (min-width:980px) and (min-height:481px),(max-height:480.98px) and (min-width:640px){
+ .shop{grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:24px;align-items:start}.sh-top{position:sticky;top:calc(var(--safe-t) + var(--barh) + 8px)}
+ .sh-cats{margin:0 0 12px}.sh-cats .chips{flex-wrap:wrap;padding:6px 0 8px}.sh-pets{margin:0;padding:2px 0}}
+@media (min-width:980px) and (min-height:481px){.sh-stage{height:min(56vh,480px)}.sh-side{margin-top:-6px}}
+@media (min-width:740px) and (min-height:481px){.lt-row .xpc{display:none}}
+@media (max-height:480.98px) and (min-width:640px){.sh-stage{height:calc(100dvh - var(--navh) - 150px)}.sh-pets button{height:46px}.sh-pets .bhead{width:30px;height:33px}.sh-cats .chips{flex-wrap:nowrap}.sh-bar{left:auto;right:max(16px,var(--safe-r));width:min(54vw,480px)}}
