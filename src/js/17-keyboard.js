@@ -14,5 +14,5 @@ document.addEventListener('keydown',e=>{
  if(r.name==='home'){const k=parseInt(e.key,10),c=k>=1&&$$('#view [data-c]')[k-1];if(c){e.preventDefault();c.click()}return}
  if(r.name==='class'&&e.key==='Enter'&&!(e.target.closest&&e.target.closest('button,a'))){const b=$('#start');if(b){e.preventDefault();b.click()}}
 });
-document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea'))HTM.classList.add('typing')});
+document.addEventListener('focusin',e=>{if(e.target.matches('input:not([type=range]),textarea'))HTM.classList.add('typing')});
 document.addEventListener('focusout',()=>HTM.classList.remove('typing'));
