@@ -40,7 +40,7 @@ $('#back').addEventListener('click',()=>{const r=route(),up=PARENT[r.name];if(HD
 
 /* the top bar. "big" pages have a large title of their own; the small one takes over once that has scrolled away. k = a class color */
 let TOPC='--bg';
-function setBar({title,sub='',back=false,big=false,act='',k='',sky=false}){const b=$('#bar'),bk=$('#back');bk.hidden=!back;bk.setAttribute('aria-label',back===true||!back?'Back':'Back to '+back);b.className='bar'+(big?' big':'')+(back?'':' main');
+function setBar({title,sub='',back=false,big=false,act='',k='',sky=false}){const b=$('#bar'),bk=$('#back');bk.hidden=!back;bk.setAttribute('aria-label',back===true||!back||HD>1||TB.root!=='#/'&&HD?'Back':'Back to '+back);b.className='bar'+(big?' big':'')+(back?'':' main');
  if(k)b.dataset.k=k;else delete b.dataset.k;const s=k&&subjectBy(k);b.style.setProperty('--sc',s?s.color:'');b.style.setProperty('--k',0);TOPC=k?'--c':sky?'--sky':'--bg';
  $('#title').innerHTML=`<b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}`;$('#title').setAttribute('aria-hidden',big);$('#acts').innerHTML=act;document.title=title+' - Study Guide';topColor()}
 /* the strip behind the phone's clock takes the color of the top of the page */
@@ -51,7 +51,7 @@ function barSync(){const b=$('#bar'),v=$('#view'),t=$('.screen>.top',v),y=v.scro
  if(!t){b.classList.toggle('titled',!!$('.lt',v)&&y>40);return}
  const bh=b.offsetHeight,lt=$('.lt',t),end=t.classList.contains('hills')?t.offsetHeight-bh-14:t.offsetHeight-bh,k=Math.min(1,Math.max(0,y/Math.max(1,end)));
  if(!ios())t.style.setProperty('--k',k.toFixed(3));
- b.classList.toggle('titled',ios()?lt.getBoundingClientRect().bottom<b.getBoundingClientRect().bottom-8:k>.72);
+ b.classList.toggle('titled',ios()?lt.getBoundingClientRect().bottom<b.getBoundingClientRect().bottom-8:k>.5);
  if(TOPC==='--sky'){const c=b.classList.contains('titled')?'--bg':'--sky';if(c!==TOPNOW){TOPNOW=c;const o=TOPC;TOPC=c;topColor();TOPC=o}}}
 let TOPNOW='';
 {let w=false,touch=false;const v=$('#view');
@@ -82,7 +82,7 @@ function pageMove(v,old,el,dir,st){const r=v.getBoundingClientRect(),gh=document
  if(dir==='tabin'){v.after(gh);const dx=TB.dx||1;
   if(I){go(gh,[{opacity:1},{opacity:0}],{duration:120,fill:'forwards'});end=go(el,[{opacity:0},{opacity:1}],{duration:160,delay:40})}
   else{go(gh,[{opacity:1},{opacity:0}],{duration:90,fill:'forwards'});end=go(el,[{opacity:0,transform:`translateX(${dx*16}px)`},{opacity:1,transform:'none'}],{duration:230,delay:50,easing:ONE})}}
- else if(I){const fwd=dir==='';(fwd?v.before(gh):v.after(gh));el.classList.add('moving');gh.classList.add('moving');const W=r.width;
+ else if(I){const fwd=dir==='';['#back','#title','#acts'].forEach(q=>go($(q),[{opacity:0},{opacity:1}],{duration:200,delay:120}));(fwd?v.before(gh):v.after(gh));el.classList.add('moving');gh.classList.add('moving');const W=r.width;
   if(fwd){go(gh,[{transform:'none',filter:'none'},{transform:`translateX(${-W*.28}px)`}],{duration:380,easing:IOS,fill:'forwards'});end=go(el,[{transform:`translateX(${W}px)`},{transform:'none'}],{duration:380,easing:IOS})}
   else{go(gh,[{transform:'none'},{transform:`translateX(${W}px)`}],{duration:340,easing:IOS,fill:'forwards'});end=go(el,[{transform:`translateX(${-W*.28}px)`},{transform:'none'}],{duration:340,easing:IOS})}}
  else{v.after(gh);const fwd=dir==='';

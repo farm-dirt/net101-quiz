@@ -26,6 +26,6 @@ function tabTo(h){const keep=!ios()&&h!=='#/'&&TB.root==='#/'?1:0,n=HD-keep,put=
 TB.bar.addEventListener('click',e=>{const a=e.target.closest('.tb');if(!a||!IDX)return;e.preventDefault();const h=a.getAttribute('href'),to=a.dataset.tab,r=route();
  /* tapping the open tab goes to the top of it, or back out of a class */
  if(r.name===to&&!(to==='shop'&&r.folder)){if(TB.pend){TB.nav++;TB.pend=false;tbGo(a)}else $('#view').scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'});return}
- buzz(8);const same=tabOf(r)===to;tbGo(a);if(same){if(!$('#back').hidden)return $('#back').click()}const tok=++TB.nav;TB.pend=true;
+ buzz(8);const same=tabOf(r)===to;tbGo(a);if(same&&!$('#back').hidden&&HD<=1&&TB.root==='#/')return $('#back').click();const tok=++TB.nav;TB.pend=true;
  requestAnimationFrame(()=>setTimeout(()=>{if(tok!==TB.nav)return;TB.pend=false;tabTo(h)},0))});
 new ResizeObserver(()=>tbPill(false)).observe($('#tbin'));

@@ -25,7 +25,7 @@ function results(){
  const doneB=cls=>`<button type="button" class="${cls}" id="rclass">Done</button>`;
  $('.quiz:not(.closing)').innerHTML=`<div class="qbody"><div class="res">${I&&main?`<div class="rtop">${doneB('ibtn txt')}</div>`:''}
  <section class="rhero env"><div class="rh-l"><h1 tabindex="-1">${esc(head)}</h1><p class="rs"><b>${k} of ${n}</b> right in ${esc(C.s.code)}, ${esc(Q.label.toLowerCase())}, ${esc(modeName(C.s,Q.mode).toLowerCase())}.${bestLine?' '+bestLine:''}</p>${line?`<p class="rs">${line}</p>`:''}${Q.xp?`<p class="xpc">+${Q.xp} XP</p>`:''}</div>
- <div class="rh-r">${B?bossSVG(C.s.color):OWL}<span class="pm score${pct>=80?' done':''}" id="rpm"><b id="rpct" aria-label="${pct}%">0%</b><i>${shortDate()}</i></span></div></section>
+ <div class="rh-r">${B?bossSVG(C.s.color):OWL}<span class="pm score pre${pct>=80?' done':''}" id="rpm"><b id="rpct" aria-label="${pct}%">0%</b><i>${shortDate()}</i></span></div></section>
  ${got.length?`<section class="list rearn" aria-label="You earned">${got.map(earnHTML).join('')}</section>`:''}
  ${miss.length?`<section class="card rlist"><h2>Study these</h2><ul>${miss.map(item).join('')}</ul></section>`:''}
  ${kinds.length>1?`<section class="card rparts"><h2>By question type</h2><dl class="scl">${kinds.map(kd=>{const a=sum(kd,'pts'),b=sum(kd,'max');return `<div><dt>${KIND[kd]}</dt><dd>${a} of ${b}</dd><span class="meter"><i style="--w:${a/b*100}%"></i></span></div>`}).join('')}</dl></section>`:''}
@@ -35,8 +35,8 @@ function results(){
  $('#ragain').hidden=Q.mode==='miss';hold();$('.res h1').focus({preventScroll:true});xpChip();updCheck();
  const ow=$('.rhero .owl');mood(ow,pct>=70?'cheer':'happy');setTimeout(()=>mood(ow,'happy'),2600);
  /* the score counts up, then the postmark lands with its sound. Buttons work from the first moment */
- const el=$('#rpct'),pm=$('#rpm'),land=()=>{el.textContent=pct+'%';if(!reduce.matches)pm.classList.add('land');SND.play(pct>=50?'done':'low',pct);buzz(20);if(pct>=70)confetti(pct===100?60:36,.05)};
- if(reduce.matches||pct<40){el.textContent=pct+'%';if(reduce.matches)land();else{pm.style.opacity=0;setTimeout(()=>{pm.style.opacity='';land()},420)}}
+ const el=$('#rpct'),pm=$('#rpm'),land=()=>{el.textContent=pct+'%';pm.classList.remove('pre');if(!reduce.matches)pm.classList.add('land');SND.play(pct>=50?'done':'low',pct);buzz(20);if(pct>=70)confetti(pct===100?60:36,.05)};
+ if(reduce.matches||pct<40){el.textContent=pct+'%';if(reduce.matches)land();else setTimeout(land,420)}
  else{const t0=performance.now();let lastT=-1;
   (function tick(now){if(!el.isConnected)return;const p=Math.min(1,Math.max(0,(now-t0)/700)),v=Math.round(p*(2-p)*pct);el.textContent=v+'%';const st=Math.floor(v/10);if(st>lastT&&v>0){lastT=st;SND.play('tick',st)}if(p<1)requestAnimationFrame(tick);else land()})(t0)}
 }

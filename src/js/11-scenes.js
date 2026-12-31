@@ -10,7 +10,7 @@ const mText=(n,line)=>`<div class="mc"><h2>${n} in a row!</h2><p>${line} Bonus X
 /* eight scenes. Each gets the streak n, its level (0, 1 or 2) and the line to say. No animals, so you can stay focused. */
 const SCENES={
  star:(n,l,t)=>({html:`<div class="rays"></div><i class="m-hero">${STAR}</i>${mText(n,t)}${times(10+l*6,k=>{const a=Math.PI*2*k/(10+l*6),d=between(130,260);return `<i class="big" style="--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;--rot:${between(-150,150)}deg;--dl:${between(250,450)}ms">${STAR}</i>`})}`}),
- stamps:(n,l,t)=>({html:`${[[18,20,-18],[80,17,14],[14,74,10],[84,76,-12],[50,12,4],[50,88,-6]].slice(0,4+l).map(([x,y,a],i)=>`<i class="m-pm" style="left:${x}%;top:${y}%;--a:${a}deg;--dl:${150+i*150}ms"><svg viewBox="0 0 120 80"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="40" cy="40" r="33"/><circle cx="40" cy="40" r="25" stroke-width="1.6"/><path d="M74 24q8-7 16 0t16 0t12-2M77 36q8-7 16 0t16 0t9-2M77 48q8-7 16 0t16 0t9-2M74 60q8-7 16 0t16 0t12-2"/></g><text x="40" y="52" text-anchor="middle" font-family="Besley,Georgia,serif" font-size="32" fill="currentColor">${n}</text></svg></i>`).join('')}${mText(n,t)}`,
+ stamps:(n,l,t)=>({html:`${[[28,20,-18],[70,17,14],[26,72,10],[72,74,-12],[50,12,4],[50,88,-6]].slice(0,4+l).map(([x,y,a],i)=>`<i class="m-pm" style="left:${x}%;top:${y}%;--a:${a}deg;--dl:${150+i*150}ms">${pmark(n,'in a row','')}</i>`).join('')}${mText(n,t)}`,
   fx:()=>[150,300,450,600].forEach(d=>setTimeout(()=>Q&&SND.play('thud'),d))}),
  fireworks:(n,l,t)=>({html:`${times(26,()=>`<b class="m-tw" style="left:${between(2,98)}%;top:${between(2,60)}%;--dl:${between(0,900)}ms"></b>`)}${[[24,24],[76,20],[50,14],[12,72],[88,70],[34,87],[68,89]].slice(0,3+l*2).map(([x,y],i)=>`<i class="m-fw" style="left:${x}%;top:${y}%;--c:${['#f0c765','#e98a6f','#9fd0c4','#f6eedb','#b9d08a','#f0a9b4','#8fb9dc'][i]};--dl:${i*(l?170:260)}ms">${times(14,k=>`<u style="--a:${k*360/14}deg;--d:${between(60,96)}px"></u>`)}</i>`).join('')}${mText(n,t)}`,
   fx:()=>setTimeout(()=>Q&&SND.play('fwork'),120)}),
@@ -27,7 +27,7 @@ const SCENES={
 function milestone(n){if(!Q)return;$('.mile')?.remove();if(!Q.cur||!Q.cur.done||Q.over)return;const l=n>=10?2:n>=5?1:0,line=bag('line'+l,MLINES[l]),name=reduce.matches?'star':bag('scene',Object.keys(SCENES)),sc=SCENES[name](n,l,line);
  const m=document.createElement('div');m.className='mile s-'+name+' l'+l;m.setAttribute('role','status');m.setAttribute('aria-label',`${n} in a row! ${line}`);m.innerHTML=sc.html;document.body.appendChild(m);
  SND.play('mile',n);buzz([14,70,14]);if(sc.fx&&!reduce.matches)sc.fx(m);if(l===2)confetti(40,.25);
- let gone=false;const close=()=>{if(gone)return;gone=true;m.classList.add('out');setTimeout(()=>m.remove(),320)};/* it never blocks: the first tap anywhere ends it, and still presses what is under it */
+ let gone=false;const close=()=>{if(gone)return;gone=true;m.classList.add('out');$('.confetti')?.remove();setTimeout(()=>m.remove(),320)};/* it never blocks: the first tap anywhere ends it, and still presses what is under it */
  addEventListener('pointerdown',close,{once:true,passive:true});setTimeout(close,l>1?1800:1500)}
 /* a short meaning, written as a sentence of its own: "is a small unit" becomes "A small unit" */
 const cap=x=>{x=String(x||'').trim().replace(/^(is|are)\s+/i,'');return esc(x.charAt(0).toUpperCase()+x.slice(1)+(/[.!?]$/.test(x)?'':'.'))};

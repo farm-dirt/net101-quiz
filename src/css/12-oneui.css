@@ -14,7 +14,7 @@
 /* the tall title: 18.8% of the height, as One UI does. The words fade as it folds; --k goes from 0 to 1 */
 [data-os=oneui]{--toph:clamp(132px,18.8dvh,172px)}
 [data-os=oneui] .top{height:calc(var(--safe-t) + var(--toph));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-[data-os=oneui] .top>.lt,[data-os=oneui] .top>.ti{opacity:calc(1 - var(--k,0)*1.7);transform:translateY(calc(var(--k,0)*18px))}
+[data-os=oneui] .top>.lt,[data-os=oneui] .top>.ti{opacity:calc(1 - var(--k,0)*1.7);transform:translateY(calc(var(--k,0)*18px))}[data-os=oneui] .top>.ledge{opacity:calc(1 - var(--k,0)*2)}
 [data-os=oneui] .lt{font-size:2rem}
 [data-os=oneui] .top.hills{padding-bottom:62px;background-size:480px 77px}
 [data-os=oneui] .top.flat{padding-top:calc(var(--safe-t) + 30px)}

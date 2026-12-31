@@ -75,7 +75,7 @@ const MEDAL=x=>`<svg class="gpi" viewBox="0 0 48 48" aria-hidden="true"><circle 
 const earnHTML=p=>{const ic=p.kind==='stamp'?stampArt(p.b,true):p.kind==='rank'?MEDAL():p.sack?SACK(true):LETTER(true),head=p.kind==='stamp'?'New stamp':p.kind==='rank'?'New rank':p.sack?'Mail sack ready':'Delivery done',sub=p.kind==='stamp'?p.b[2]:p.sub||'';
  return `<div class="earn">${ic}<div><small>${head}</small><b>${esc(p.kind==='stamp'?p.b[1]:p.title)}</b>${sub?`<span>${esc(sub)}</span>`:''}</div>${p.xp?`<em class="tag">+${p.xp} XP</em>`:''}</div>`};
 function gPop(p){GQ.push(p);if(gHold||Q&&!Q.over||DK)return;if(!gBusy)gNext()}
-function gNext(){const p=GQ.shift();if(!p){gBusy=false;return}gBusy=true;const el=document.createElement('button');el.type='button';el.className='gpop';el.innerHTML=`<span role="status">${earnHTML(p)}</span>`;
+function gNext(){if(Q&&!Q.over){gBusy=false;return}const p=GQ.shift();if(!p){gBusy=false;return}gBusy=true;const el=document.createElement('button');el.type='button';el.className='gpop';el.innerHTML=`<span role="status">${earnHTML(p)}</span>`;
  (openSheet()||document.body).appendChild(el);SND.play(p.kind==='stamp'?'earn':p.kind==='rank'?'rank':'deliver');buzz(p.kind==='stamp'?[20,60,20]:14);
  let gone=false;const close=()=>{if(gone)return;gone=true;el.classList.add('out');setTimeout(()=>{el.remove();setTimeout(gNext,120)},240)};
  el.addEventListener('click',close);setTimeout(close,3400)}

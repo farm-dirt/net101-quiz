@@ -27,7 +27,7 @@ function buildItems(pr){
  if(pr.mode==='enum')return{pool,items:lim(shuf(epool)).map(e=>({k:'enum',id:e.id}))};
  if(pr.mode==='miss'){const m=store.get('miss:'+C.s.folder,{});return{pool:C.terms,items:lim(shuf(Object.keys(m)).map(key=>{const[k,id]=key.split(':');if(k==='enum')return C.enumBy[id]?{k:'enum',id}:null;if(!C.by[id])return null;return k==='tf'?makeTF(C.by[id],C.terms):{k,id}}).filter(Boolean))}}
  return{pool,items:lim(shuf(pool)).map(t=>pr.mode==='tf'?makeTF(t,pool):{k:pr.mode,id:t.id})}}
-function startQuiz(pr,only,inPlace){
+function startQuiz(pr,only,inPlace){$$('body>.gpop').forEach(x=>x.click());
  const b=buildItems(pr),items=only?only.map(x=>Object.assign({},x)):b.items;
  if(!items.length)return toast('No questions for this choice yet.');
  Q={pr,pool:b.pool,items,i:0,log:[],cur:null,mode:pr.mode,streak:0,xp:0,label:pr.wk==='all'?(C.s.weeks.length>1?'All weeks':'Whole reviewer'):'Week '+pr.wk.slice(1)};
@@ -173,9 +173,8 @@ function check(skipped){
  const sh=$('#sheet'),gx=Q.xp-xp0,title=ok?pick(PRAISE):skipped?'Skipped':pts?`${pts} of ${max} right`:'Not quite';
  sh.className='sheet '+(ok?'ok':'bad');
  sh.innerHTML=`${ios()?'<button class="grab" id="peek" aria-label="See the question"></button>':''}<div class="shs"><div class="head"><span class="badge">${ok?IC.check:IC.back}</span><h3 tabindex="-1" aria-describedby="why">${title}</h3>${mile?`<span class="tag">${STAR}${Q.streak} in a row</span>`:''}${gx>0?`<span class="xpg">+${gx} XP</span>`:''}</div><div class="body" id="why">${why}</div></div><div class="acts"><button type="button" class="btn" id="cont"><span>${last?'See results':'Continue'}</span><kbd class="kbd">Enter</kbd></button></div>`;
- hold(300);requestAnimationFrame(()=>requestAnimationFrame(()=>sh.classList.add('show')));
+ hold(300);requestAnimationFrame(()=>requestAnimationFrame(()=>{sh.classList.add('show');$('h3',sh)?.focus({preventScroll:true})}));
  $('#qf').inert=true;$('#skip').style.visibility='hidden';if(Q.boss)bossHit(ok,it.k);
- const h=$('h3',sh);h.focus({preventScroll:true});
 }
 /* the explanation can be put down to read the question again: tap the question, or the grabber on iPhone */
 function peek(){const s=$('#sheet.show');if(!s)return;const h=s.offsetHeight;s.classList.toggle('peek');const d=h-s.offsetHeight;if(!reduce.matches)s.animate([{transform:`translateY(${-d}px)`},{transform:'none'}],{duration:260,easing:curve()})}

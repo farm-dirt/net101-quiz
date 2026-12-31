@@ -44,7 +44,7 @@ html.nav .bar{left:var(--rail)}
 .bar.big:not(.titled){pointer-events:none}.bar.big>*{pointer-events:auto}
 .bar.big:not(.titled)::before,.bar.big:not(.titled)::after{opacity:0}
 .bar-t{flex:1;line-height:1.15;transition:opacity .16s linear,transform .2s var(--move)}
-.bar-t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-t b{padding-bottom:.2em;margin-bottom:-.2em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar-t small{display:block;font-size:var(--t-cap);opacity:.86;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar.big:not(.titled) .bar-t{opacity:0;visibility:hidden}
 .bar-a{display:flex;align-items:center;gap:6px}
@@ -59,7 +59,7 @@ html.nav .bar{left:var(--rail)}
 /* ---------- buttons in the bar ---------- */
 .ibtn{position:relative;min-width:var(--hit);height:var(--hit);border-radius:99px;display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;font-weight:650;font-size:.95rem;white-space:nowrap;transition:background-color .2s,transform .22s var(--move)}
 .ibtn svg{width:24px;height:24px;flex:none}
-.ibtn.wide{padding:0 14px 0 12px}.ibtn.wide svg{width:20px;height:20px}html[data-ts="3"] .bar.titled .ibtn.wide{font-size:0;padding:0}html[data-ts="3"] .bar.titled .ibtn.wide svg{width:24px;height:24px}
+.ibtn.wide{padding:0 14px 0 12px}.ibtn.wide svg{width:20px;height:20px}html:is([data-ts="2"],[data-ts="3"]) .bar.titled .ibtn.wide{font-size:0;padding:0}html:is([data-ts="2"],[data-ts="3"]) .bar.titled .ibtn.wide svg{width:24px;height:24px}
 .ibtn:active{transition-duration:0s}
 .ibtn:disabled{opacity:.42;cursor:default}
 

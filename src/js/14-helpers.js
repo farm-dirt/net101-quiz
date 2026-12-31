@@ -13,7 +13,7 @@ function askBox({h,p='',yes,no='',stop=false,go,label}){let ok=false;
 function askLeave(){if(openSheet()||!Q)return;let go=false;const h='Stop this practice?',p=`You answered ${Q.log.length} of ${Q.items.length}. What you learned is kept, but this one won't count for your best score or your streak.`,out=()=>{if(go&&Q){Q.leave=true;history.back()}},sheetWay=ios()&&innerWidth<640;
  const s=sheet({label:h,cls:sheetWay?'choice':'alert',first:'[data-a="stay"]',onclose:out,
   html:sheetWay?`<div class="chx"><div><h2>${h}</h2><p>${p}</p></div><button data-a="go">Stop practice</button></div><div class="chx"><button class="stay" data-a="stay" data-x>Keep practicing</button></div>`
-   :`<h2>${h}</h2><p>${p}</p><div class="dlg-b two"><button class="btn" data-a="stay" data-x>Keep practicing</button><button class="btn quiet stop" data-a="go">Stop practice</button></div>`});
+   :`<h2>${h}</h2><p>${p}</p><div class="dlg-b two"><button class="btn" data-a="stay" data-x data-main>Keep practicing</button><button class="btn quiet stop" data-a="go">Stop practice</button></div>`});
  s.el.querySelector('[data-a="go"]').onclick=()=>{go=true;s.close()}}
 /* the reviewer pages, full screen */
 function openReviewer(s){const R=s.reviewers||[];if(!R.length||openSheet())return;let ri=R.length-1;

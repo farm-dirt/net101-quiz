@@ -109,4 +109,4 @@ html.sleepy .owl .o-zz text:nth-child(3),html.sleepy .a-zz text:nth-child(3){ani
 .critter.held .bodyg{animation:dangle .5s ease-in-out infinite alternate;transform-origin:55px 10px}
 .critter.held .lg1{animation:step .22s ease-in-out infinite alternate}.critter.held .lg2{animation:step .22s ease-in-out infinite alternate-reverse}
 @keyframes dangle{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
-.cbub{position:absolute;bottom:92px;width:max-content;max-width:100%;text-align:center;background:var(--paper);border-radius:14px;padding:7px 12px;font-size:var(--t-cap);font-weight:700;line-height:1.3;box-shadow:var(--lift);animation:pop-in .3s var(--spring) both;pointer-events:none;z-index:2}
+.cbub{position:absolute;bottom:104px;width:max-content;max-width:100%;text-align:center;background:var(--paper);border-radius:14px;padding:7px 12px;font-size:var(--t-cap);font-weight:700;line-height:1.3;box-shadow:var(--lift);animation:pop-in .3s var(--spring) both;pointer-events:none;z-index:2}
