@@ -4,10 +4,10 @@
 .boot-in{position:relative;width:150px;height:150px}
 .boot-st{position:absolute;left:17px;top:10px;width:116px;height:128px;padding:10px;background:#fbf5e6;display:grid;place-items:center;animation:stin .3s var(--ease) both}
 .boot-st img{width:96px;height:96px;border-radius:2px}
-.boot .pm{position:absolute;right:4px;bottom:-14px;width:78px;height:78px;color:#22303b;animation:thump .28s cubic-bezier(.3,.9,.4,1) .24s both}
+.boot .pm{position:absolute;right:-26px;bottom:-38px;width:78px;height:78px;color:#22303b;animation:thump .28s cubic-bezier(.3,.9,.4,1) .24s both}
 [data-mode=dark] .boot .pm{color:#f4ead4}
 .boot .pm b{font-size:1.5rem}.boot .pm i{font-size:.9rem}
-@keyframes stin{from{opacity:0;transform:scale(1.12) rotate(-3deg)}}
+@keyframes stin{from{transform:scale(1.05) rotate(-2deg)}}
 /* the page that leaves lies in this box while the new one comes in */
 .tabghost{position:fixed;overflow:hidden;pointer-events:none;z-index:1;background:var(--bg);will-change:transform,opacity}
 .tabghost .screen{pointer-events:none}
