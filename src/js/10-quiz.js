@@ -125,13 +125,24 @@ function checkTyped(t,ans){const a=norm(ans);if(!a)return{ok:false};
  for(const o of C.terms)if(o.id!==t.id)for(const x of C.forms.get(o.id))if(lev(a,x)<=tol(x))return{ok:false,other:o};
  return{ok:false}}
 /* enumeration: each typed answer can match one list item; order matters only for ordered lists */
-const iforms=(e,k)=>{const it=e.items[k],f=new Set([norm(it)]);for(const a of(e.accept||{})[it]||[])f.add(norm(a));for(const x of[...f])if(x.length>4)f.add(x.endsWith('s')?x.slice(0,-1):x+'s');f.delete('');return f};
-function gradeEnum(e,entries){const used=new Set(),hit=entries.map(()=>-1),F=e.items.map((_,k)=>iforms(e,k));
- const tryMatch=(i,test)=>{const a=norm(entries[i]);if(!a||hit[i]>=0)return;const ks=e.ordered?[i]:e.items.map((_,k)=>k);for(const k of ks){if(used.has(k)||k>=e.items.length)continue;if(test(a,F[k],k)){hit[i]=k;used.add(k);return}}};
- const passes=[(a,f)=>f.has(a),(a,f)=>[...f].some(x=>lev(a,x)<=tol(x)),(a,f)=>[...f].some(x=>x.length>=3&&(a.startsWith(x)||a.endsWith(x)))];
+const bases=(e,k)=>new Set([e.items[k],...((e.accept||{})[e.items[k]]||[])].map(norm).filter(Boolean));
+const iforms=(e,k)=>{const f=bases(e,k),other=new Set();e.items.forEach((_,i)=>{if(i!==k)bases(e,i).forEach(x=>other.add(x))});
+ /* with or without an s, unless that makes it a different answer of this list (HTTP and HTTPS) */
+ for(const x of[...f])if(x.length>4){const y=x.endsWith('s')?x.slice(0,-1):x+'s';if(!other.has(y))f.add(y)}return f};
+const words=s=>String(s).toLowerCase().replace(/\(.*?\)/g,' ').split(/[^a-z0-9]+/).filter(Boolean);
+/* "Star topology" is fine for Star, but WLAN is not LAN: the answer has to be there as whole words */
+const hasWords=(v,x)=>{const w=words(v);for(let i=0;i<w.length;i++)for(let j=i,t='';j<w.length;j++){t+=w[j];if(t===x)return true;if(t.length>=x.length)break}return false};
+function gradeEnum(e,entries){const used=new Set(),hit=entries.map(()=>-1),F=e.items.map((_,k)=>iforms(e,k)),seen=new Set();
+ const foreign=a=>C.terms.some(o=>C.forms.get(o.id).has(a))||C.enums.some(o=>o.id!==e.id&&o.items.some(x=>norm(x)===a));
+ const twice=entries.map(v=>{const a=norm(v),t=!!a&&seen.has(a);seen.add(a);return t}); // the same answer typed twice counts once
+ const tryMatch=(i,test)=>{const a=norm(entries[i]);if(!a||hit[i]>=0||twice[i])return;const ks=e.ordered?[i]:e.items.map((_,k)=>k);for(const k of ks){if(used.has(k)||k>=e.items.length)continue;if(test(a,F[k],k,entries[i])){hit[i]=k;used.add(k);return}}};
+ const passes=[(a,f)=>f.has(a),(a,f)=>[...f].some(x=>lev(a,x)<=tol(x)),
+  /* longer than needed. If it is the name of something else in this class, only the item's own full name inside it counts. */
+  (a,f,k,v)=>{const own=norm(e.items[k]);return(foreign(a)?[own]:[...f]).some(x=>x.length>=3&&(hasWords(v,x)||x.length>=5&&!foreign(a)&&(a.startsWith(x)||a.endsWith(x))))}];
  for(const p of passes)entries.forEach((_,i)=>tryMatch(i,p));
  return{hit,pts:used.size,missed:e.items.filter((_,k)=>!used.has(k))}}
 function whyEntry(v,e){const a=norm(v);
+ if(!e.ordered&&e.items.some((_,k)=>iforms(e,k).has(a)))return `<p>You typed <b>${esc(v)}</b> twice. It counts once.</p>`;
  for(const o of C.terms)if(C.forms.get(o.id).has(a))return `<p><b>${esc(v)}</b> ${esc(o.gist)}. It is not part of this list.</p>`;
  for(const o of C.enums)if(o.id!==e.id&&o.items.some((_,k)=>iforms(o,k).has(a)))return `<p><b>${esc(v)}</b> belongs to a different list: "${esc(o.prompt)}"</p>`;
  if(e.ordered&&e.items.some((_,k)=>iforms(e,k).has(a)))return `<p><b>${esc(v)}</b> is on this list, but in a different place. The order matters here.</p>`;
@@ -168,7 +179,8 @@ function check(skipped){
  if(gain)addXP(gain);
  if(ok){buzz(12);SND.play('ok',Q.streak);celebrate(target,Q.streak)}else{buzz(pts?12:28);if(!skipped)SND.play('bad')}
  /* three in a row is said in the answer panel. The full-screen scenes start at five, so they stay special. */
- if(mile&&Q.streak>=5)setTimeout(milestone,460,Q.streak);
+ /* the full-screen scene waits for Continue, so it never covers the explanation */
+ Q.mile=mile&&Q.streak>=5?Q.streak:0;
  progress(Q.i+1);
  const sh=$('#sheet'),gx=Q.xp-xp0,title=ok?pick(PRAISE):skipped?'Skipped':pts?`${pts} of ${max} right`:'Not quite';
  sh.className='sheet '+(ok?'ok':'bad');

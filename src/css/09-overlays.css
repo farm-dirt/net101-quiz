@@ -107,3 +107,8 @@ html .dlg.viewer{padding:0!important}html .dlg.viewer .dlg-c{border-radius:0;dis
 .mile.l1 h2{font-size:62px}.mile.l2 h2{font-size:68px}
 @media (max-width:420px){.mile h2,.mile.l1 h2,.mile.l2 h2{font-size:clamp(40px,13.5vw,56px)}}
 @media (max-height:500px){.s-star .mc,.s-fire .mc,.s-balloon .mc{margin-top:52vh}.mile h2,.mile.l1 h2,.mile.l2 h2{font-size:38px}.mile .mc{padding:0 16px}.mile p{margin-top:2px;font-size:16px}.s-train .mc{margin-bottom:40vh}.m-board{top:38%;padding:10px 14px}.m-w.num{flex-basis:auto}.m-w.num i{font-size:54px}.s-board .mc{margin-top:66vh}}
+/* the mail sack: closed first, then open, then the prize. Its room is kept, so nothing moves */
+.skx{opacity:0;transform:translateY(16px);transition:opacity .2s,transform .26s cubic-bezier(.16,.84,.26,1) .12s}.open .skx{opacity:1;transform:none}
+button.earn{width:100%;text-align:left}button.earn:active{background:var(--press)}
+.anyway{width:100%;max-width:560px;margin:18px auto 0;text-align:left}
+.dk-end .rearn{margin-top:var(--gap);text-align:left}

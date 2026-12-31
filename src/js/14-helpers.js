@@ -10,7 +10,7 @@ function markStudied(){useSavers();const a=store.get('days',[]),t=dayKey();if(!a
 function askBox({h,p='',yes,no='',stop=false,go,label}){let ok=false;
  const s=sheet({label:label||h,cls:'alert',onclose:()=>{if(ok&&go)go()},html:`<h2>${esc(h)}</h2>${p?`<p>${esc(p)}</p>`:''}<div class="dlg-b${no?' two':''}">${no?`<button class="btn quiet" data-x data-a="stay">${esc(no)}</button>`:''}<button class="btn${stop?' quiet stop':''}" data-a="go" data-main>${esc(yes)}</button></div>`});
  s.el.querySelector('[data-a="go"]').onclick=()=>{ok=true;s.close()};return s}
-function askLeave(){if(openSheet()||!Q)return;let go=false;const h='Stop this practice?',p=`You answered ${Q.log.length} of ${Q.items.length}. What you learned is kept, but this one won't count for your best score or your streak.`,out=()=>{if(go&&Q){Q.leave=true;history.back()}},sheetWay=ios()&&innerWidth<640;
+function askLeave(){if(openSheet()||!Q)return;let go=false;const h='Stop this practice?',p=`You answered ${Q.log.length} of ${Q.items.length}. What you learned is kept. Finish it to save a score and mark today as studied.`,out=()=>{if(go&&Q){Q.leave=true;history.back()}},sheetWay=ios()&&innerWidth<640;
  const s=sheet({label:h,cls:sheetWay?'choice':'alert',first:'[data-a="stay"]',onclose:out,
   html:sheetWay?`<div class="chx"><div><h2>${h}</h2><p>${p}</p></div><button data-a="go">Stop practice</button></div><div class="chx"><button class="stay" data-a="stay" data-x>Keep practicing</button></div>`
    :`<h2>${h}</h2><p>${p}</p><div class="dlg-b two"><button class="btn" data-a="stay" data-x data-main>Keep practicing</button><button class="btn quiet stop" data-a="go">Stop practice</button></div>`});
@@ -29,7 +29,7 @@ function openReviewer(s){const R=s.reviewers||[];if(!R.length||openSheet())retur
   const f=e.target.closest('.rv-page');if(f){const r=f.getBoundingClientRect(),kx=(e.clientX-r.left)/r.width,ky=(e.clientY-r.top)/r.height,p=$('.rv-pages',c),sc=$('#rvs',c);p.classList.toggle('zoomed');
    requestAnimationFrame(()=>{sc.scrollTop=f.offsetTop+f.offsetHeight*ky-sc.clientHeight/2;sc.scrollLeft=f.offsetLeft+f.offsetWidth*kx-sc.clientWidth/2})}})}
 /* idle: bored after 15 seconds, asleep after 45. Any touch wakes them up. */
-const BORED=['Psst. The quiz won\'t take itself.','Still here. Still waiting. Still an owl.','I\'m bored, and I sit on branches for a living.','Your streak is looking at you. Judging.','Five questions. That\'s it. I\'ll stop staring.'];
+const BORED=['Psst. The quiz won\'t take itself.','Still here. Still waiting. Still an owl.','I\'m bored, and I sit on branches for a living.','Your streak is fine. I checked. Twice.','Five questions. That\'s it. I\'ll stop staring.'];
 let idleA,idleB,lastPoke=0;
 function poke(){const now=Date.now(),idle=HTM.classList.contains('bored')||HTM.classList.contains('sleepy');if(!idle&&now-lastPoke<600)return;lastPoke=now;
  const was=HTM.classList.contains('sleepy');HTM.classList.remove('bored','sleepy');clearTimeout(idleA);clearTimeout(idleB);

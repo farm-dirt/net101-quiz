@@ -666,6 +666,8 @@ dt{font-weight:550}dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums
 .rd{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ctl);display:grid;place-items:center}
 [aria-checked=true]>.rd{box-shadow:inset 0 0 0 2px var(--green)}[aria-checked=true]>.rd::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--green)}
 #thauto::before{content:"";position:absolute;left:20px;right:20px;top:0;border-top:1px solid var(--line)}
+
+#wkinfo.keep{display:block!important;min-height:1.45em}
 /* ================= 6. A practice, and its results =================
    The quietest screen: one letter with the question, the choices under it. No animals, no class color, no airmail, no red, no pink. */
 .quiz{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;background:var(--bg);--qs:16px}
@@ -1053,6 +1055,11 @@ html .dlg.viewer{padding:0!important}html .dlg.viewer .dlg-c{border-radius:0;dis
 .mile.l1 h2{font-size:62px}.mile.l2 h2{font-size:68px}
 @media (max-width:420px){.mile h2,.mile.l1 h2,.mile.l2 h2{font-size:clamp(40px,13.5vw,56px)}}
 @media (max-height:500px){.s-star .mc,.s-fire .mc,.s-balloon .mc{margin-top:52vh}.mile h2,.mile.l1 h2,.mile.l2 h2{font-size:38px}.mile .mc{padding:0 16px}.mile p{margin-top:2px;font-size:16px}.s-train .mc{margin-bottom:40vh}.m-board{top:38%;padding:10px 14px}.m-w.num{flex-basis:auto}.m-w.num i{font-size:54px}.s-board .mc{margin-top:66vh}}
+/* the mail sack: closed first, then open, then the prize. Its room is kept, so nothing moves */
+.skx{opacity:0;transform:translateY(16px);transition:opacity .2s,transform .26s cubic-bezier(.16,.84,.26,1) .12s}.open .skx{opacity:1;transform:none}
+button.earn{width:100%;text-align:left}button.earn:active{background:var(--press)}
+.anyway{width:100%;max-width:560px;margin:18px auto 0;text-align:left}
+.dk-end .rearn{margin-top:var(--gap);text-align:left}
 /* ================= 11. iPhone and iPad =================
    Large title at the left that shrinks to a small centred one, a round paper back button, tabs on a floating slip, segmented controls
    with a sliding thumb, sheets with a grabber, choice sheets, centred alerts. Nothing is see-through or blurred: this is paper. */
@@ -1109,10 +1116,10 @@ html.nav[data-os=ios] #view{-webkit-mask:linear-gradient(#000 calc(100% - 16px),
 
 /* ---------- choices ---------- */
 [data-os=ios] .chip:active{transform:scale(.96);transition-duration:.06s}
-[data-os=ios] .chip::after{content:"";position:absolute;inset:-2px 0}[data-os=ios] .chip{min-height:40px;padding:6px 16px;margin:2px 0;font-weight:600}
+[data-os=ios] .chip::after{content:"";position:absolute;inset:-2px 0}[data-os=ios] .chip{min-height:44px;padding:6px 16px;margin:2px 0;font-weight:600}
 /* one thumb slides under the words, and can be dragged */
 [data-os=ios] .seg{padding:2px;border-radius:12px;background:var(--paper2);touch-action:pan-y}
-[data-os=ios] .seg button{min-height:40px;border-radius:10px;font-weight:500}
+[data-os=ios] .seg button{min-height:44px;border-radius:10px;font-weight:500}
 [data-os=ios] .seg button::after{content:"";position:absolute;inset:-4px 0}
 [data-os=ios] .seg button[aria-checked=true]{font-weight:650}
 [data-os=ios] .seg-th{display:block;position:absolute;left:2px;top:2px;bottom:2px;border-radius:10px;background:var(--paper);box-shadow:0 0 0 1px var(--line2),0 1px 3px rgba(60,50,20,.2);will-change:transform;transition:transform .26s var(--ios)}
@@ -1817,13 +1824,16 @@ document.addEventListener('pointerdown',e=>{if(ios()||reduce.matches||e.button>0
  const off=()=>{i.classList.add('off');setTimeout(()=>i.remove(),220);removeEventListener('pointerup',off);removeEventListener('pointercancel',off)};addEventListener('pointerup',off);addEventListener('pointercancel',off);setTimeout(off,900)},{passive:true});
 /* ---------- home: only the classes. Each one is a letter; the postmark on its stamp is how many terms are due ---------- */
 const weeksLabel=s=>{const w=s.weeks.map(x=>x.week);return w.length===1?'Week '+w[0]:w.length===2?`Weeks ${w[0]} and ${w[1]}`:`Weeks ${w[0]} to ${w[w.length-1]}`};
+/* one line under the title: the most useful thing to know right now */
+function homeLine(due){const g=gG(),dq=gDay(g),left=dq.q.filter(q=>!q.done).length;gS(g);
+ return !xpTotal()&&!streakInfo().days.size?'Pick a class, then tap Start practice':!left&&!dq.sack?'Your mail sack is ready in Progress':due?`${many(due,'term')} to review today`:left?`${many(left,'delivery','deliveries')} left today`:'All done today. Go touch grass.'}
 function rHome(dir){
  setBar({title:'Classes',big:true,sky:true,act:`<button class="ibtn" id="gear" aria-label="Settings">${IC.gear}</button>`});
  const have=IDX.subjects.filter(s=>s.weeks.length),none=IDX.subjects.filter(s=>!s.weeks.length),due=Object.fromEntries(have.map(s=>[s.folder,dueIds(s.folder).length])),
   all=have.reduce((a,s)=>a+due[s.folder],0),top=have.reduce((a,s)=>due[s.folder]>(a?due[a.folder]:0)?s:a,null);
  const card=(s,i)=>{const n=s.weeks.reduce((a,w)=>a+w.count,0),p=gClassPct(s),d=due[s.folder],nm=s.name||s.teacher;
   return `<a class="ccard env${s===top?' airmail':''}" href="${classHash(s)}" data-c="${esc(s.folder)}" ${kc(s)} aria-label="${esc(`${s.code}, ${nm}. ${d?`${many(d,'term')} to review. `:''}${p}% known. ${weeksLabel(s)}, ${n} terms.`)}"><kbd class="kbd">${i+1}</kbd><span class="cc-t"><b class="cc-n">${esc(s.code)}</b><span class="cc-s">${esc(nm)}</span><span class="cc-w">${weeksLabel(s)}, ${n}&nbsp;terms</span><span class="cc-p"><span class="meter"><i style="--w:${p}%"></i></span><span>${p}% known</span></span></span>${d?pmark(d>999?'999':d,'due','wave'):''}${pal(s,true,i)}</a>`};
- const el=screen(`<header class="top hills"><h1 class="lt">Classes</h1><p class="ti">${all?`${many(all,'term')} to review today`:'Nothing due today'}</p></header><div class="grid">${have.map(card).join('')}</div>
+ const el=screen(`<header class="top hills"><h1 class="lt">Classes</h1><p class="ti">${homeLine(all)}</p></header><div class="grid">${have.map(card).join('')}</div>
  ${store.off?'<p class="note warn">This browser does not let the app save. Your progress will be lost when you close it.</p>':''}
  ${none.length?`<section class="sec"><h2 class="sec-h">No reviewer yet</h2><div class="list">${none.map(s=>`<a class="lrow" href="${classHash(s)}" data-c="${esc(s.folder)}"><span class="li">${palHead(s)}</span><span class="lt-t"><b>${esc(s.code)}</b><small>${esc(s.name||s.teacher)}</small></span>${IC.chev}</a>`).join('')}</div></section>`:''}`,dir);
  $('#gear').onclick=()=>{buzz(8);location.hash='#/settings'};
@@ -1891,12 +1901,16 @@ async function rClass(s,dir){if(dir===''&&OPEN.f===s.folder&&performance.now()-O
   $('[data-n="all"]',el).textContent='All '+buildItems(Object.assign({},pr,{n:'all'})).items.length;
   $('#startd',el).textContent=`${many(n,'question')}, ${wkName}, ${typesWord(ks)}`;
   if(s.quiz){const pts=s.quiz.parts.reduce((a,[,k])=>a+k,0),short=s.quiz.parts.map(([k,q])=>{const h=k==='enum'?en:tm;return h<q?`${h} of ${q} ${KIND[k].toLowerCase()}`:''}).filter(Boolean);
-   $('#lqsub',el).textContent=short.length?`This week only has ${short.join(' and ')}. Pick all weeks for the full quiz.`:`${pts} points, like your teacher's: ${s.quiz.parts.map(([k,q])=>`${q} ${KIND[k].toLowerCase()}`).join(', ')}.`}
+   $('#lqsub',el).textContent=short.length?`Shorter for one week. Pick all weeks for the full ${pts} points.`:`${pts} points, like your teacher's: ${s.quiz.parts.map(([k,q])=>`${q} ${KIND[k].toLowerCase()}`).join(', ')}.`}
   const du=dueIds(s.folder).length;$('#cardsub',el).textContent=du?`${many(du,'term')} to review today.`:`Flip through ${wkName}, ${many(tm,'term')}.`;
   const sc=[...(s.quiz?['long']:[]),...KINDS].map(k=>[modeName(s,k),best(pr.wk,k)]).filter(x=>x[1]!=null);
   $('#scwk',el).textContent=sc.length?`Best scores, ${wkName}`:'Your best scores show here after a practice.';
   $('#sclist',el).innerHTML=sc.map(([t,v])=>`<div><dt>${esc(t)}</dt><dd>${v}%</dd></div>`).join('');
   store.set(pk,pr)};
+ /* some lines change with the picked week. Keep the room of the longest one, so nothing under them moves */
+ {const k0=pr.wk,m0=pr.mode,ids=['#lqsub','#cardsub'].map(q=>$(q,el)).filter(Boolean),h=ids.map(()=>0);let note=false;
+  wks.forEach(([k])=>{pr.wk=k;pr.mode=m0;sync();ids.forEach((x,i)=>{x.style.display='block';h[i]=Math.max(h[i],x.offsetHeight)});note=note||!$('#wkinfo',el).hidden});
+  ids.forEach((x,i)=>x.style.minHeight=h[i]+'px');if(note)$('#wkinfo',el).classList.add('keep');pr.wk=k0;pr.mode=m0}
  sync();critterStart(s);
  const on=$('.chips [aria-checked=true]',el);if(on&&on.offsetLeft>on.parentNode.clientWidth*.6)on.parentNode.scrollLeft=on.offsetLeft-60;
  const go=x=>startQuiz(Object.assign({},pr,x));
@@ -2065,13 +2079,24 @@ function checkTyped(t,ans){const a=norm(ans);if(!a)return{ok:false};
  for(const o of C.terms)if(o.id!==t.id)for(const x of C.forms.get(o.id))if(lev(a,x)<=tol(x))return{ok:false,other:o};
  return{ok:false}}
 /* enumeration: each typed answer can match one list item; order matters only for ordered lists */
-const iforms=(e,k)=>{const it=e.items[k],f=new Set([norm(it)]);for(const a of(e.accept||{})[it]||[])f.add(norm(a));for(const x of[...f])if(x.length>4)f.add(x.endsWith('s')?x.slice(0,-1):x+'s');f.delete('');return f};
-function gradeEnum(e,entries){const used=new Set(),hit=entries.map(()=>-1),F=e.items.map((_,k)=>iforms(e,k));
- const tryMatch=(i,test)=>{const a=norm(entries[i]);if(!a||hit[i]>=0)return;const ks=e.ordered?[i]:e.items.map((_,k)=>k);for(const k of ks){if(used.has(k)||k>=e.items.length)continue;if(test(a,F[k],k)){hit[i]=k;used.add(k);return}}};
- const passes=[(a,f)=>f.has(a),(a,f)=>[...f].some(x=>lev(a,x)<=tol(x)),(a,f)=>[...f].some(x=>x.length>=3&&(a.startsWith(x)||a.endsWith(x)))];
+const bases=(e,k)=>new Set([e.items[k],...((e.accept||{})[e.items[k]]||[])].map(norm).filter(Boolean));
+const iforms=(e,k)=>{const f=bases(e,k),other=new Set();e.items.forEach((_,i)=>{if(i!==k)bases(e,i).forEach(x=>other.add(x))});
+ /* with or without an s, unless that makes it a different answer of this list (HTTP and HTTPS) */
+ for(const x of[...f])if(x.length>4){const y=x.endsWith('s')?x.slice(0,-1):x+'s';if(!other.has(y))f.add(y)}return f};
+const words=s=>String(s).toLowerCase().replace(/\(.*?\)/g,' ').split(/[^a-z0-9]+/).filter(Boolean);
+/* "Star topology" is fine for Star, but WLAN is not LAN: the answer has to be there as whole words */
+const hasWords=(v,x)=>{const w=words(v);for(let i=0;i<w.length;i++)for(let j=i,t='';j<w.length;j++){t+=w[j];if(t===x)return true;if(t.length>=x.length)break}return false};
+function gradeEnum(e,entries){const used=new Set(),hit=entries.map(()=>-1),F=e.items.map((_,k)=>iforms(e,k)),seen=new Set();
+ const foreign=a=>C.terms.some(o=>C.forms.get(o.id).has(a))||C.enums.some(o=>o.id!==e.id&&o.items.some(x=>norm(x)===a));
+ const twice=entries.map(v=>{const a=norm(v),t=!!a&&seen.has(a);seen.add(a);return t}); // the same answer typed twice counts once
+ const tryMatch=(i,test)=>{const a=norm(entries[i]);if(!a||hit[i]>=0||twice[i])return;const ks=e.ordered?[i]:e.items.map((_,k)=>k);for(const k of ks){if(used.has(k)||k>=e.items.length)continue;if(test(a,F[k],k,entries[i])){hit[i]=k;used.add(k);return}}};
+ const passes=[(a,f)=>f.has(a),(a,f)=>[...f].some(x=>lev(a,x)<=tol(x)),
+  /* longer than needed. If it is the name of something else in this class, only the item's own full name inside it counts. */
+  (a,f,k,v)=>{const own=norm(e.items[k]);return(foreign(a)?[own]:[...f]).some(x=>x.length>=3&&(hasWords(v,x)||x.length>=5&&!foreign(a)&&(a.startsWith(x)||a.endsWith(x))))}];
  for(const p of passes)entries.forEach((_,i)=>tryMatch(i,p));
  return{hit,pts:used.size,missed:e.items.filter((_,k)=>!used.has(k))}}
 function whyEntry(v,e){const a=norm(v);
+ if(!e.ordered&&e.items.some((_,k)=>iforms(e,k).has(a)))return `<p>You typed <b>${esc(v)}</b> twice. It counts once.</p>`;
  for(const o of C.terms)if(C.forms.get(o.id).has(a))return `<p><b>${esc(v)}</b> ${esc(o.gist)}. It is not part of this list.</p>`;
  for(const o of C.enums)if(o.id!==e.id&&o.items.some((_,k)=>iforms(o,k).has(a)))return `<p><b>${esc(v)}</b> belongs to a different list: "${esc(o.prompt)}"</p>`;
  if(e.ordered&&e.items.some((_,k)=>iforms(e,k).has(a)))return `<p><b>${esc(v)}</b> is on this list, but in a different place. The order matters here.</p>`;
@@ -2108,7 +2133,8 @@ function check(skipped){
  if(gain)addXP(gain);
  if(ok){buzz(12);SND.play('ok',Q.streak);celebrate(target,Q.streak)}else{buzz(pts?12:28);if(!skipped)SND.play('bad')}
  /* three in a row is said in the answer panel. The full-screen scenes start at five, so they stay special. */
- if(mile&&Q.streak>=5)setTimeout(milestone,460,Q.streak);
+ /* the full-screen scene waits for Continue, so it never covers the explanation */
+ Q.mile=mile&&Q.streak>=5?Q.streak:0;
  progress(Q.i+1);
  const sh=$('#sheet'),gx=Q.xp-xp0,title=ok?pick(PRAISE):skipped?'Skipped':pts?`${pts} of ${max} right`:'Not quite';
  sh.className='sheet '+(ok?'ok':'bad');
@@ -2145,10 +2171,10 @@ const SCENES={
    const d=`M${a} ${y} C${W*(L?.8:.2)} ${y+c} ${W*(L?.62:.38)} ${y-c} ${W/2} ${y} c${L?-R:R} ${-R*.2} ${L?-R:R} ${-R*1.7} 0 ${-R*1.7} c${L?R:-R} 0 ${L?R:-R} ${R*1.5} 0 ${R*1.7} C${W*(L?.35:.65)} ${y+c*.4} ${W*(L?.2:.8)} ${y-c} ${b} ${y-c*1.4}`;
    return `<svg class="m-trail" width="${W}" height="${H}"><path d="${d}" pathLength="100" style="--dl:${i*170}ms"/></svg><i class="m-plane" style="offset-path:path('${d}');--dl:${i*170}ms"><svg viewBox="0 0 48 34"><g stroke="#3b2f26" stroke-width="2" stroke-linejoin="round"><path d="M2 4l44 13L2 30l8-13z" fill="#fdf8ea"/><path d="M10 17h36L2 30z" fill="${['#e9d3a2','#bcd0de','#cfe0bb','#efc4b2','#e0c3d0','#e9d3a2','#bcd0de'][i]}"/></g></svg></i>`})}${mText(n,t)}`,fx:()=>SND.play('flap')}}
 };
-function milestone(n){if(!Q)return;$('.mile')?.remove();if(!Q.cur||!Q.cur.done||Q.over)return;const l=n>=10?2:n>=5?1:0,line=bag('line'+l,MLINES[l]),name=reduce.matches?'star':bag('scene',Object.keys(SCENES)),sc=SCENES[name](n,l,line);
+function milestone(n,then){$('.mile')?.remove();const l=n>=10?2:n>=5?1:0,line=bag('line'+l,MLINES[l]),name=reduce.matches?'star':bag('scene',Object.keys(SCENES)),sc=SCENES[name](n,l,line);
  const m=document.createElement('div');m.className='mile s-'+name+' l'+l;m.setAttribute('role','status');m.setAttribute('aria-label',`${n} in a row! ${line}`);m.innerHTML=sc.html;document.body.appendChild(m);
  SND.play('mile',n);buzz([14,70,14]);if(sc.fx&&!reduce.matches)sc.fx(m);if(l===2)confetti(40,.25);
- let gone=false;const close=()=>{if(gone)return;gone=true;m.classList.add('out');$('.confetti')?.remove();setTimeout(()=>m.remove(),320)};/* it never blocks: the first tap anywhere ends it, and still presses what is under it */
+ let gone=false;const close=()=>{if(gone)return;gone=true;m.classList.add('out');$('.confetti')?.remove();setTimeout(()=>m.remove(),320);then()};/* it never blocks: the first tap anywhere ends it, and still presses what is under it */
  addEventListener('pointerdown',close,{once:true,passive:true});setTimeout(close,l>1?1800:1500)}
 /* a short meaning, written as a sentence of its own: "is a small unit" becomes "A small unit" */
 const cap=x=>{x=String(x||'').trim().replace(/^(is|are)\s+/i,'');return esc(x.charAt(0).toUpperCase()+x.slice(1)+(/[.!?]$/.test(x)?'':'.'))};
@@ -2163,13 +2189,16 @@ function wrongTerm(t,o,c,k){
  if(!o)return duel(du(0,'You answered',esc(c.given),`<p>${inLesson(c.given)?'This word is in the lesson, but it is not a term to learn.':'This is not a term in this class.'}</p>`),right);
  const pair=C.pairs[[t.id,o.id].sort().join('|')],g=o.group===t.group&&o.week===t.week&&C.notes[t.week+':'+t.group],d=[pair,g].filter(Boolean).map(esc).join(' ');
  return duel(du(0,k==='mc'?'You picked':'You answered',esc(o.term),`<p>${cap(o.gist)}</p>`),right,d?`<div class="diff"><b>The difference</b><p>${d}</p></div>`:'')}
-function next(){if(!Q)return;Q.i++;if(Q.i>=Q.items.length||(Q.boss&&Q.boss.over))return results();ask()}
+function next(){if(!Q||!Q.cur.done||Q.cur.left)return;Q.cur.left=true; // a double tap must not skip a question
+ Q.i++;if(Q.i>=Q.items.length||(Q.boss&&Q.boss.over))return results();
+ if(Q.mile){const q=Q;milestone(Q.mile,()=>{if(Q===q)ask()})}else ask()}
 function onQuizClick(e){
  if(!Q)return;
  const z=e.target.closest('[data-zoom]');if(z)return zoom(z.dataset.zoom,z.querySelector('img').alt);
  const o=e.target.closest('[data-o],[data-tf]');
  if(o){if(!Q.cur.done&&!o.disabled&&!e.target.closest('.sheet')){if(o.dataset.o)Q.cur.sel=o.dataset.o;else Q.cur.sel=o.dataset.tf==='1';check()}return}
  const b=e.target.closest('button');if(!b){if(Q.cur&&Q.cur.done&&!Q.over&&e.target.closest('.qcard'))peek();return}
+ if('sack'in b.dataset)return gSackRow(b);
  switch(b.id){
   case 'peek':return peek();
   case 'chk':return check();
@@ -2190,7 +2219,7 @@ document.addEventListener('keydown',e=>{
  if(!Q||!Q.cur||Q.over)return;
  const inInput=e.target.matches&&e.target.matches('input');
  if(e.key==='Enter'){
-  if(Q.cur.done){const b=$('#cont');if(b){e.preventDefault();b.click()}}
+  if(Q.cur.done){const m=$('.mile:not(.out)');if(m){e.preventDefault();m.click();return}const b=$('#cont');if(b){e.preventDefault();b.click()}}
   else if(!inInput&&!$('#chk').disabled&&!$('#qf').hidden){e.preventDefault();check()}
   return}
  if(Q.cur.done||inInput)return;const it=Q.items[Q.i];
@@ -2203,10 +2232,14 @@ function confetti(count=44,delay=.3){if(reduce.matches)return;$('.confetti')?.re
  const cols=['#b2412e','#c49a43','#5f8a3e','#3f6684','#e3d3b0','#8a7259'];
  c.innerHTML=Array.from({length:count},()=>`<i style="--x:${Math.random()*100}vw;--w:${6+Math.random()*8}px;--c:${pick(cols)};--d:${2.2+Math.random()*1.6}s;--dl:${delay+Math.random()*.6}s;--dx:${(Math.random()-.5)*160}px;--rot:${(Math.random()-.5)*900}deg"></i>`).join('');
  (openSheet()||document.body).appendChild(c);setTimeout(()=>c.remove(),5200)}
+/* the first practice of the day: what it did for the streak, and what comes back tomorrow */
+const DAYL=['The owl is pretending not to be proud.','The owl nodded. That is a lot, for an owl.','Somewhere, an exam just got nervous.','Your future self says thanks.'];
+function dayLine(first){const n=streakInfo().n,d=nextDue(),t=d&&d.days===1?`${many(d.n,'term comes','terms come')} back tomorrow.`:'';if(!first&&!t)return'';
+ return `<p class="rs rday">${first?`<b>Day ${n} of your streak.</b> ${bag('day',DAYL)} `:''}${t}</p>`}
 function results(){
  Q.over=true;gHold=true;$('.mile')?.remove();gResultsPre();const L=Q.log,n=L.reduce((a,x)=>a+x.max,0),k=L.reduce((a,x)=>a+x.pts,0),pct=Math.round(k/n*100),miss=L.filter(x=>!x.ok),good=L.filter(x=>x.ok);
  const key=`best:${C.s.folder}:${Q.pr.wk}:${Q.mode}`,prev=store.get(key,null);if(!Q.pr.retry&&(prev==null||pct>prev))store.set(key,pct);
- const kinds=[...new Set(L.map(x=>x.k))],sum=(kd,f)=>L.filter(x=>x.k===kd).reduce((s,x)=>s+x[f],0);markStudied();
+ const kinds=[...new Set(L.map(x=>x.k))],sum=(kd,f)=>L.filter(x=>x.k===kd).reduce((s,x)=>s+x[f],0),first=!streakInfo().today;markStudied();
  /* a type inside a mix or the long quiz also counts toward that type's best score, if it had at least 5 points */
  if(!Q.pr.retry&&Q.mode!=='miss')kinds.forEach(kd=>{const b=sum(kd,'max'),key2=`tbest:${C.s.folder}:${Q.pr.wk}:${kd}`,v=Math.round(sum(kd,'pts')/b*100);if(b>=5&&v>(store.get(key2,null)??-1))store.set(key2,v)});
  /* stamps and deliveries earned along the way are shown here, all together, instead of popping up over the questions */
@@ -2221,12 +2254,12 @@ function results(){
   :pct>=70?'':'The missed ones are below. Trying them again is how they stick.';
  /* one clear next step: the missed ones, then what is due, then a week that needs work, else done */
  const due=dueIds(C.s.folder).filter(id=>C.by[id]).length,weak=C.s.weeks.map(w=>[gMastery(C.s.folder,C.terms.filter(t=>t.week===w.week).map(t=>t.id)).pct,w.week]).filter(x=>x[0]<50&&'w'+x[1]!==Q.pr.wk).sort((a,b)=>a[0]-b[0])[0],I=ios();
- const main=miss.length?`<button type="button" class="btn" id="rretry">Practice the ${miss.length} missed</button>`:due?`<button type="button" class="btn" id="rrev">Review ${many(due,'term')}</button>`:weak?`<button type="button" class="btn" id="rweek" data-w="w${weak[1]}">Practice week ${weak[1]}</button>`:'';
+ const main=miss.length?`<button type="button" class="btn" id="rretry">${miss.length===1?'Practice the one you missed':`Practice the ${miss.length} you missed`}</button>`:due?`<button type="button" class="btn" id="rrev">Review ${many(due,'term')}</button>`:weak?`<button type="button" class="btn" id="rweek" data-w="w${weak[1]}">Practice week ${weak[1]}</button>`:'';
  const doneB=cls=>`<button type="button" class="${cls}" id="rclass">Done</button>`;
  $('.quiz:not(.closing)').innerHTML=`<div class="qbody"><div class="res">${I&&main?`<div class="rtop">${doneB('ibtn txt')}</div>`:''}
- <section class="rhero env"><div class="rh-l"><h1 tabindex="-1">${esc(head)}</h1><p class="rs"><b>${k} of ${n}</b> right in ${esc(C.s.code)}, ${esc(Q.label.toLowerCase())}, ${esc(modeName(C.s,Q.mode).toLowerCase())}.${bestLine?' '+bestLine:''}</p>${line?`<p class="rs">${line}</p>`:''}${Q.xp?`<p class="xpc">+${Q.xp} XP</p>`:''}</div>
+ <section class="rhero env"><div class="rh-l"><h1 tabindex="-1">${esc(head)}</h1><p class="rs"><b>${k} of ${n}</b> right in ${esc(C.s.code)}, ${esc(Q.label.toLowerCase())}, ${esc(modeName(C.s,Q.mode).toLowerCase())}.${bestLine?' '+bestLine:''}</p>${line?`<p class="rs">${line}</p>`:''}${Q.xp?`<p class="xpc">+${Q.xp} XP</p>`:''}${dayLine(first)}</div>
  <div class="rh-r">${B?bossSVG(C.s.color):OWL}<span class="pm score pre${pct>=80?' done':''}" id="rpm"><b id="rpct" aria-label="${pct}%">0%</b><i>${shortDate()}</i></span></div></section>
- ${got.length?`<section class="list rearn" aria-label="You earned">${got.map(earnHTML).join('')}</section>`:''}
+ ${got.length?`<section class="list rearn" aria-label="You earned">${got.map(p=>earnHTML(p,true)).join('')}</section>`:''}
  ${miss.length?`<section class="card rlist"><h2>Study these</h2><ul>${miss.map(item).join('')}</ul></section>`:''}
  ${kinds.length>1?`<section class="card rparts"><h2>By question type</h2><dl class="scl">${kinds.map(kd=>{const a=sum(kd,'pts'),b=sum(kd,'max');return `<div><dt>${KIND[kd]}</dt><dd>${a} of ${b}</dd><span class="meter"><i style="--w:${a/b*100}%"></i></span></div>`}).join('')}</dl></section>`:''}
  ${good.length?`<details class="card rlist"${miss.length?'':' open'}><summary><h2>You got these</h2><span>${good.length}</span>${IC.chev}</summary><ul>${good.map(item).join('')}</ul></details>`:''}
@@ -2273,7 +2306,7 @@ function markStudied(){useSavers();const a=store.get('days',[]),t=dayKey();if(!a
 function askBox({h,p='',yes,no='',stop=false,go,label}){let ok=false;
  const s=sheet({label:label||h,cls:'alert',onclose:()=>{if(ok&&go)go()},html:`<h2>${esc(h)}</h2>${p?`<p>${esc(p)}</p>`:''}<div class="dlg-b${no?' two':''}">${no?`<button class="btn quiet" data-x data-a="stay">${esc(no)}</button>`:''}<button class="btn${stop?' quiet stop':''}" data-a="go" data-main>${esc(yes)}</button></div>`});
  s.el.querySelector('[data-a="go"]').onclick=()=>{ok=true;s.close()};return s}
-function askLeave(){if(openSheet()||!Q)return;let go=false;const h='Stop this practice?',p=`You answered ${Q.log.length} of ${Q.items.length}. What you learned is kept, but this one won't count for your best score or your streak.`,out=()=>{if(go&&Q){Q.leave=true;history.back()}},sheetWay=ios()&&innerWidth<640;
+function askLeave(){if(openSheet()||!Q)return;let go=false;const h='Stop this practice?',p=`You answered ${Q.log.length} of ${Q.items.length}. What you learned is kept. Finish it to save a score and mark today as studied.`,out=()=>{if(go&&Q){Q.leave=true;history.back()}},sheetWay=ios()&&innerWidth<640;
  const s=sheet({label:h,cls:sheetWay?'choice':'alert',first:'[data-a="stay"]',onclose:out,
   html:sheetWay?`<div class="chx"><div><h2>${h}</h2><p>${p}</p></div><button data-a="go">Stop practice</button></div><div class="chx"><button class="stay" data-a="stay" data-x>Keep practicing</button></div>`
    :`<h2>${h}</h2><p>${p}</p><div class="dlg-b two"><button class="btn" data-a="stay" data-x data-main>Keep practicing</button><button class="btn quiet stop" data-a="go">Stop practice</button></div>`});
@@ -2292,7 +2325,7 @@ function openReviewer(s){const R=s.reviewers||[];if(!R.length||openSheet())retur
   const f=e.target.closest('.rv-page');if(f){const r=f.getBoundingClientRect(),kx=(e.clientX-r.left)/r.width,ky=(e.clientY-r.top)/r.height,p=$('.rv-pages',c),sc=$('#rvs',c);p.classList.toggle('zoomed');
    requestAnimationFrame(()=>{sc.scrollTop=f.offsetTop+f.offsetHeight*ky-sc.clientHeight/2;sc.scrollLeft=f.offsetLeft+f.offsetWidth*kx-sc.clientWidth/2})}})}
 /* idle: bored after 15 seconds, asleep after 45. Any touch wakes them up. */
-const BORED=['Psst. The quiz won\'t take itself.','Still here. Still waiting. Still an owl.','I\'m bored, and I sit on branches for a living.','Your streak is looking at you. Judging.','Five questions. That\'s it. I\'ll stop staring.'];
+const BORED=['Psst. The quiz won\'t take itself.','Still here. Still waiting. Still an owl.','I\'m bored, and I sit on branches for a living.','Your streak is fine. I checked. Twice.','Five questions. That\'s it. I\'ll stop staring.'];
 let idleA,idleB,lastPoke=0;
 function poke(){const now=Date.now(),idle=HTM.classList.contains('bored')||HTM.classList.contains('sleepy');if(!idle&&now-lastPoke<600)return;lastPoke=now;
  const was=HTM.classList.contains('sleepy');HTM.classList.remove('bored','sleepy');clearTimeout(idleA);clearTimeout(idleB);
@@ -2309,7 +2342,7 @@ function streakHTML(){const st=streakInfo(),now=new Date(),dow=(now.getDay()+6)%
   return `<li class="${on?'on':''}${i===dow?' now':''}${i>dow?' next':''}"><span class="vh">${l}: ${on?'studied':i>dow?'not yet':'no study'}</span><span aria-hidden="true">${l.slice(0,3)}</span>${on?pmark(d.getDate(),'','done'):`<i aria-hidden="true">${d.getDate()}</i>`}</li>`}).join('');
  return `<section class="card stk" aria-label="Your streak"><div class="hello" id="hello">${OWL.replace('<svg class="owl"','<svg class="owl" role="button" tabindex="0"').replace(' aria-hidden="true"',' aria-label="The owl. Tap it."')}<div class="sayslot"><div class="speech" id="say" aria-live="polite"><span>${esc(streakLine(st))}</span></div></div></div>
  <div class="stk-n"><h2>${st.n?`${st.n}-day streak`:'No streak yet'}</h2>${sv?`<span class="tag">${many(sv,'streak saver')}</span>`:''}</div><ul class="wk">${wk}</ul></section>`}
-const streakLine=st=>st.today?'You studied today. Come back tomorrow to keep it going.':st.n?`Not studied yet today. One practice keeps your ${st.n}-day streak alive.`:'Finish one practice today to start a streak.';
+const streakLine=st=>st.today?'Done for today. Go be a person.':st.n?`${many(st.n,'day')} so far. Today is open whenever you are.`:st.days.size?'Welcome back. I kept your seat warm.':'Finish one practice and I will start counting.';
 
 /* ---------- the owl: a popping bubble, tap moods, drag and toss, pop quiz ---------- */
 const WITTY=['Bold of you to poke me instead of studying.','I\'m an owl, not a snooze button.','Fun fact: tapping me is not on the exam.','You could be three questions into a quiz by now.','Hoot. That\'s owl for "go study".','Five minutes of review beats five hours of panic.','I read your reviewers. Twice. Your move.','Cramming is a lifestyle. Not a good one, but a lifestyle.','Your future self called. They said "study".'];
@@ -2610,7 +2643,9 @@ async function rCards(r,dir){const s=r.folder?subjectBy(r.folder):null;
   else for(const x of IDX.subjects){if(!x.weeks.length||!dueIds(x.folder).length)continue;const d=await loadClass(x);srsClean(x.folder,d.by);dueIds(x.folder).forEach(id=>list.push({s:x,t:d.by[id]}))}}
  catch(e){if(el.isConnected)empty('lost','The cards did not load','Connect to the internet once so your lessons can be saved on this device.','Try again',()=>rCards(r,'still'));return}
  if(!el.isConnected)return;
- if(!list.length){const n=nextDue();empty('mailbox','Nothing to review today',n?`${many(n.n,'term comes','terms come')} back ${inDays(n.days)}.`:'Do a practice or swipe some cards first. The terms you meet come back here right before you would forget them.','Pick a class',()=>tabEl('home').click());return}
+ if(!list.length){const n=nextDue();empty('mailbox','Nothing to review today',n?`${many(n.n,'term comes','terms come')} back ${inDays(n.days)}.`:'Do a practice or swipe some cards first. The terms you meet come back here right before you would forget them.','Pick a class',()=>tabEl('home').click());
+  /* no dead end: a deck from any class, right here */
+  if(!s){el.classList.remove('full');host.insertAdjacentHTML('beforeend',`<section class="sec anyway"><h2 class="sec-h">Swipe a deck anyway</h2><div class="list">${IDX.subjects.filter(x=>x.weeks.length).map(x=>`<a class="lrow" href="${classHash(x)}/cards" data-deck="${esc(x.folder)}"><span class="li">${palHead(x)}</span><span class="lt-t"><b>${esc(x.code)}</b><small>${many(x.weeks.reduce((a,w)=>a+w.count,0),'term')}</small></span>${IC.chev}</a>`).join('')}</div></section>`)}return}
  const all=list.length;list=shuf(list).slice(0,s?20:25);
  DK={s,host,q:list,n:list.length,done:0,first:0,miss:new Set(),hist:[],xp:0,left:all-list.length,flip:store.get('cardflip',0),busy:false};
  host.innerHTML=`<div class="dk-bar"><span class="meter" role="progressbar" aria-label="Cards done" aria-valuemin="0" aria-valuemax="${list.length}"><i></i></span><b id="dkn"></b></div><div class="dk-zone" id="dkz"></div><div class="dk-btns"><button class="btn quiet" id="dkno">Not yet</button><button class="ibtn" id="dkun" aria-label="Undo the last card">${IC.undo}</button><button class="btn" id="dkyes">I know this</button></div>`;
@@ -2656,10 +2691,10 @@ function dkEnd(){const K=DK;gHold=true;DK=null;markStudied();const s=K.s||pick(K
  if(bonus){store.set('srday',dayKey());giveXP(bonus)}const xp=K.xp+bonus;gDeckEnd();gHold=false;const got=GQ.splice(0);$('#acts').innerHTML='';hold();
  K.host.innerHTML=`<div class="dk-end"><div class="card"><div class="dk-room">${roomSVG(w.room)}<span class="pt">${walkerSVG(s)}</span></div><h1 tabindex="-1">${m?'Deck done!':'You knew them all!'}</h1>
  <p>You knew ${K.first} of ${K.n} on the first try. ${m?`${m===1?'The other one comes':`The other ${m} come`} back tomorrow.`:'They come back later, so you keep them.'}</p>${xp?`<p><span class="xpc">+${xp} XP</span></p>`:''}
- <div class="dlg-b">${again?`<button class="btn" id="dkag">${K.s?'Another deck':`Review ${K.left} more`}</button>`:''}<button class="btn${again?' quiet':''}" id="dkbk">${K.s?'Back to '+esc(K.s.code):'Done'}</button></div></div>${got.length?`<section class="list rearn" aria-label="You earned">${got.map(earnHTML).join('')}</section>`:''}</div>`;
+ <div class="dlg-b">${again?`<button class="btn" id="dkag">${K.s?'Another deck':`Review ${K.left} more`}</button>`:''}<button class="btn${again?' quiet':''}" id="dkbk">${K.s?'Back to '+esc(K.s.code):'Done'}</button></div></div>${got.length?`<section class="list rearn" aria-label="You earned">${got.map(p=>earnHTML(p,true)).join('')}</section>`:''}</div>`;
  K.host.parentNode.classList.remove('full');$('.screen>h1.vh')?.remove();$('.dk-end h1').focus({preventScroll:true});
  SND.play('done',100);if(!m)confetti();setTimeout(()=>doTrick($('.dk-room .pt'),w.trick),500);
- const ag=$('#dkag');if(ag)ag.onclick=()=>rCards(route(),'');$('#dkbk').onclick=()=>K.s?$('#back').click():tabEl('home').click()}
+ const sk=$('.dk-end [data-sack]');if(sk)sk.onclick=()=>gSackRow(sk);const ag=$('#dkag');if(ag)ag.onclick=()=>rCards(route(),'');$('#dkbk').onclick=()=>K.s?$('#back').click():tabEl('home').click()}
 document.addEventListener('keydown',e=>{if(!DK||openSheet()||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
  if(k==='ArrowRight'){e.preventDefault();dkGo(true)}else if(k==='ArrowLeft'){e.preventDefault();dkGo(false)}else if(k==='z'||k==='u')dkUndo();
  else if((k===' '||k==='Enter')&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();dkFlip()}});
@@ -2772,7 +2807,7 @@ function gEv(type,v=1,f){if(!IDX)return;const g=gG(),dq=gDay(g),got=[];
   if(q.p>=D.n){q.p=D.n;q.done=1;got.push(q)}});
  gS(g);if(!got.length)return;
  got.forEach(q=>{giveXP(QDEF[q.k].xp);gPop({kind:'quest',title:QDEF[q.k].t(q),xp:QDEF[q.k].xp})});
- if(dq.q.every(q=>q.done))gPop({kind:'quest',title:'All 3 deliveries done',sub:'Your mail sack is ready on the Progress page.',sack:1});
+ if(dq.q.every(q=>q.done))gPop({kind:'quest',title:'All 3 deliveries done',sub:'Your mail sack is ready.',sack:1});
  gRank()}
 
 /* ---- stamps you collect ---- */
@@ -2808,8 +2843,9 @@ function gRank(){if(!IDX)return;const g=gG(),r=rankNo();if(g.rank==null||r<g.ran
 /* ---- what you earn: a small pop-up, one at a time. During a practice or a deck it waits, and the result page lists it instead. ---- */
 const GQ=[];let gBusy=false,gHold=false;
 const MEDAL=x=>`<svg class="gpi" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#c49a43" stroke="#6b4f1a" stroke-width="2.4"/><circle cx="24" cy="24" r="14" fill="none" stroke="#fbf1da" stroke-width="1.6" stroke-dasharray="2 3"/>${x?`<text x="24" y="31" text-anchor="middle" font-family="Besley,Georgia,serif" font-weight="600" font-size="19" fill="#4a3508">${x}</text>`:'<path d="M24 13l3.2 6.6 7.2 1-5.2 5 1.3 7.2L24 29.4l-6.5 3.4 1.3-7.2-5.2-5 7.2-1z" fill="#fbf1da"/>'}</svg>`;
-const earnHTML=p=>{const ic=p.kind==='stamp'?stampArt(p.b,true):p.kind==='rank'?MEDAL():p.sack?SACK(true):LETTER(true),head=p.kind==='stamp'?'New stamp':p.kind==='rank'?'New rank':p.sack?'Mail sack ready':'Delivery done',sub=p.kind==='stamp'?p.b[2]:p.sub||'';
- return `<div class="earn">${ic}<div><small>${head}</small><b>${esc(p.kind==='stamp'?p.b[1]:p.title)}</b>${sub?`<span>${esc(sub)}</span>`:''}</div>${p.xp?`<em class="tag">+${p.xp} XP</em>`:''}</div>`};
+const earnHTML=(p,open)=>{const T=open&&p.sack?'button':'div';const ic=p.kind==='stamp'?stampArt(p.b,true):p.kind==='rank'?MEDAL():p.sack?SACK(true):LETTER(true),head=p.kind==='stamp'?'New stamp':p.kind==='rank'?'New rank':p.sack?'Mail sack ready':'Delivery done',sub=p.kind==='stamp'?p.b[2]:p.sub||'';
+ return `<${T} class="earn"${T==='button'?' type="button" data-sack':''}>${ic}<div><small>${head}</small><b>${esc(p.kind==='stamp'?p.b[1]:p.title)}</b>${sub?`<span>${esc(sub)}</span>`:''}</div>${p.xp?`<em class="tag">+${p.xp} XP</em>`:''}${T==='button'?'<span class="btn sm">Open</span>':''}</${T}>`};
+function gSackRow(b){gSack();b.disabled=true;b.querySelector('.btn').replaceWith(Object.assign(document.createElement('em'),{className:'tag ok',textContent:'Opened'}))}
 function gPop(p){GQ.push(p);if(gHold||Q&&!Q.over||DK)return;if(!gBusy)gNext()}
 function gNext(){if(Q&&!Q.over){gBusy=false;return}const p=GQ.shift();if(!p){gBusy=false;return}gBusy=true;const el=document.createElement('button');el.type='button';el.className='gpop';el.innerHTML=`<span role="status">${earnHTML(p)}</span>`;
  (openSheet()||document.body).appendChild(el);SND.play(p.kind==='stamp'?'earn':p.kind==='rank'?'rank':'deliver');buzz(p.kind==='stamp'?[20,60,20]:14);
@@ -2847,8 +2883,9 @@ function gGoClass(q){const g=gG(),dq=gDay(g),subs=IDX.subjects.filter(s=>s.weeks
  if(q.k==='fix'){const m=subs.map(s=>[Object.keys(store.get('miss:'+s.folder,{})).length,s]).sort((a,b)=>b[0]-a[0])[0];if(m&&m[0])return m[1]}
  const c=dq.q.find(x=>x.k==='cls'&&!x.done);if(c&&subjectBy(c.f))return subjectBy(c.f);
  const last=subs.map(s=>[g.seen[s.folder]||'',s]).sort((a,b)=>a[0]<b[0]?1:a[0]>b[0]?-1:0)[0];return last?last[1]:subs[0]}
-function gGo(q){if(q.k==='cards'){location.hash='#/review';return}
- const s=gGoClass(q);if(!s)return toast('No class has questions yet.');
+function gGo(q){if(q.k==='cards'&&dueAll()){location.hash='#/review';return}
+ const s=gGoClass(q);if(s&&q.k==='cards'){location.hash=classHash(s)+'/cards';return} // nothing is due: open a deck instead of an empty page
+if(!s)return toast('No class has questions yet.');
  GO={f:s.folder,k:q.k,t:Date.now()};location.hash=classHash(s)}
 function gGoRun(s,pr,misses){if(!GO||GO.f!==s.folder||Date.now()-GO.t>8000){GO=null;return}const k=GO.k;GO=null;
  const base=pr.mode==='long'||pr.mode==='miss'?'mc':pr.mode;
@@ -2860,8 +2897,10 @@ function gGoRun(s,pr,misses){if(!GO||GO.f!==s.folder||Date.now()-GO.t>8000){GO=n
 function gSack(){const g=gG(),dq=gDay(g);if(dq.sack||!dq.q.every(q=>q.done)){gS(g);gRefresh();return toast('A new day started, so there are new deliveries.')}
  const r=Math.random();let xp=40+Math.floor(Math.random()*81),saver=0,big=0;if(r<.08&&store.get('savers',0)<2){saver=1;xp=50}else if(r<.2){big=1;xp=150+Math.floor(Math.random()*101)}
  dq.sack=1;g.st.sacks=(g.st.sacks||0)+1;gS(g);giveXP(xp);if(saver)store.set('savers',Math.min(2,store.get('savers',0)+1));
- sheet({label:'Mail sack',cls:'big',first:'[data-x]',onclose:()=>{gRefresh();if($('#say'))say(gSayLine());gCheck();gRank()},
-  html:`<div class="gsk-w">${SACK(true)}</div><h2>${big?'A heavy sack!':saver?'Something rare!':'Your mail sack'}</h2><p><span class="xpc">+${xp} XP</span></p>${saver?'<p>And a streak saver. It covers a day you miss.</p>':''}<p>Three new deliveries come tomorrow.</p><div class="dlg-b"><button class="btn" data-x>Nice</button></div>`});
+ const S=sheet({label:'Mail sack',cls:'big sk',first:'[data-x]',onclose:()=>{gRefresh();if($('#say'))say(gSayLine());gCheck();gRank()},
+  html:`<div class="gsk-w">${SACK(false)}</div><h2>${big?'A heavy sack!':saver?'Something rare!':'Your mail sack'}</h2><p class="skx"><span class="xpc">+${xp} XP</span></p>${saver?'<p>And a streak saver. It covers a day you miss.</p>':''}<p>Three new deliveries come tomorrow.</p><div class="dlg-b"><button class="btn" data-x>Nice</button></div>`});
+ /* the sack arrives closed, shakes, then opens */
+ setTimeout(()=>{const w=$('.gsk-w',S.el);if(!w)return;w.innerHTML=SACK(true);S.el.classList.add('open')},reduce.matches?0:480);
  SND.play('lid');setTimeout(()=>{SND.play('done',big||saver?100:70);confetti(big?60:36,.1)},550);buzz([10,40,10,40,30])}
 function gAlbum(){const g=gG(),nb=Object.keys(g.bd).length;
  sheet({label:'Stamp album',cls:'galbum tall',html:sheetBody('Stamp album',`<p class="note">${nb} of ${BADGES.length} collected. Each one tells you how to get it.</p><ul class="gal-g">${BADGES.map(b=>`<li class="${g.bd[b[0]]?'got':''}">${stampArt(b,!!g.bd[b[0]])}<b>${esc(b[1])}</b><small>${esc(b[2])}</small></li>`).join('')}</ul>`)})}

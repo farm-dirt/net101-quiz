@@ -43,7 +43,9 @@ async function rCards(r,dir){const s=r.folder?subjectBy(r.folder):null;
   else for(const x of IDX.subjects){if(!x.weeks.length||!dueIds(x.folder).length)continue;const d=await loadClass(x);srsClean(x.folder,d.by);dueIds(x.folder).forEach(id=>list.push({s:x,t:d.by[id]}))}}
  catch(e){if(el.isConnected)empty('lost','The cards did not load','Connect to the internet once so your lessons can be saved on this device.','Try again',()=>rCards(r,'still'));return}
  if(!el.isConnected)return;
- if(!list.length){const n=nextDue();empty('mailbox','Nothing to review today',n?`${many(n.n,'term comes','terms come')} back ${inDays(n.days)}.`:'Do a practice or swipe some cards first. The terms you meet come back here right before you would forget them.','Pick a class',()=>tabEl('home').click());return}
+ if(!list.length){const n=nextDue();empty('mailbox','Nothing to review today',n?`${many(n.n,'term comes','terms come')} back ${inDays(n.days)}.`:'Do a practice or swipe some cards first. The terms you meet come back here right before you would forget them.','Pick a class',()=>tabEl('home').click());
+  /* no dead end: a deck from any class, right here */
+  if(!s){el.classList.remove('full');host.insertAdjacentHTML('beforeend',`<section class="sec anyway"><h2 class="sec-h">Swipe a deck anyway</h2><div class="list">${IDX.subjects.filter(x=>x.weeks.length).map(x=>`<a class="lrow" href="${classHash(x)}/cards" data-deck="${esc(x.folder)}"><span class="li">${palHead(x)}</span><span class="lt-t"><b>${esc(x.code)}</b><small>${many(x.weeks.reduce((a,w)=>a+w.count,0),'term')}</small></span>${IC.chev}</a>`).join('')}</div></section>`)}return}
  const all=list.length;list=shuf(list).slice(0,s?20:25);
  DK={s,host,q:list,n:list.length,done:0,first:0,miss:new Set(),hist:[],xp:0,left:all-list.length,flip:store.get('cardflip',0),busy:false};
  host.innerHTML=`<div class="dk-bar"><span class="meter" role="progressbar" aria-label="Cards done" aria-valuemin="0" aria-valuemax="${list.length}"><i></i></span><b id="dkn"></b></div><div class="dk-zone" id="dkz"></div><div class="dk-btns"><button class="btn quiet" id="dkno">Not yet</button><button class="ibtn" id="dkun" aria-label="Undo the last card">${IC.undo}</button><button class="btn" id="dkyes">I know this</button></div>`;
@@ -89,10 +91,10 @@ function dkEnd(){const K=DK;gHold=true;DK=null;markStudied();const s=K.s||pick(K
  if(bonus){store.set('srday',dayKey());giveXP(bonus)}const xp=K.xp+bonus;gDeckEnd();gHold=false;const got=GQ.splice(0);$('#acts').innerHTML='';hold();
  K.host.innerHTML=`<div class="dk-end"><div class="card"><div class="dk-room">${roomSVG(w.room)}<span class="pt">${walkerSVG(s)}</span></div><h1 tabindex="-1">${m?'Deck done!':'You knew them all!'}</h1>
  <p>You knew ${K.first} of ${K.n} on the first try. ${m?`${m===1?'The other one comes':`The other ${m} come`} back tomorrow.`:'They come back later, so you keep them.'}</p>${xp?`<p><span class="xpc">+${xp} XP</span></p>`:''}
- <div class="dlg-b">${again?`<button class="btn" id="dkag">${K.s?'Another deck':`Review ${K.left} more`}</button>`:''}<button class="btn${again?' quiet':''}" id="dkbk">${K.s?'Back to '+esc(K.s.code):'Done'}</button></div></div>${got.length?`<section class="list rearn" aria-label="You earned">${got.map(earnHTML).join('')}</section>`:''}</div>`;
+ <div class="dlg-b">${again?`<button class="btn" id="dkag">${K.s?'Another deck':`Review ${K.left} more`}</button>`:''}<button class="btn${again?' quiet':''}" id="dkbk">${K.s?'Back to '+esc(K.s.code):'Done'}</button></div></div>${got.length?`<section class="list rearn" aria-label="You earned">${got.map(p=>earnHTML(p,true)).join('')}</section>`:''}</div>`;
  K.host.parentNode.classList.remove('full');$('.screen>h1.vh')?.remove();$('.dk-end h1').focus({preventScroll:true});
  SND.play('done',100);if(!m)confetti();setTimeout(()=>doTrick($('.dk-room .pt'),w.trick),500);
- const ag=$('#dkag');if(ag)ag.onclick=()=>rCards(route(),'');$('#dkbk').onclick=()=>K.s?$('#back').click():tabEl('home').click()}
+ const sk=$('.dk-end [data-sack]');if(sk)sk.onclick=()=>gSackRow(sk);const ag=$('#dkag');if(ag)ag.onclick=()=>rCards(route(),'');$('#dkbk').onclick=()=>K.s?$('#back').click():tabEl('home').click()}
 document.addEventListener('keydown',e=>{if(!DK||openSheet()||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
  if(k==='ArrowRight'){e.preventDefault();dkGo(true)}else if(k==='ArrowLeft'){e.preventDefault();dkGo(false)}else if(k==='z'||k==='u')dkUndo();
  else if((k===' '||k==='Enter')&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();dkFlip()}});

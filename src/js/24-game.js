@@ -36,7 +36,7 @@ function gEv(type,v=1,f){if(!IDX)return;const g=gG(),dq=gDay(g),got=[];
   if(q.p>=D.n){q.p=D.n;q.done=1;got.push(q)}});
  gS(g);if(!got.length)return;
  got.forEach(q=>{giveXP(QDEF[q.k].xp);gPop({kind:'quest',title:QDEF[q.k].t(q),xp:QDEF[q.k].xp})});
- if(dq.q.every(q=>q.done))gPop({kind:'quest',title:'All 3 deliveries done',sub:'Your mail sack is ready on the Progress page.',sack:1});
+ if(dq.q.every(q=>q.done))gPop({kind:'quest',title:'All 3 deliveries done',sub:'Your mail sack is ready.',sack:1});
  gRank()}
 
 /* ---- stamps you collect ---- */
@@ -72,8 +72,9 @@ function gRank(){if(!IDX)return;const g=gG(),r=rankNo();if(g.rank==null||r<g.ran
 /* ---- what you earn: a small pop-up, one at a time. During a practice or a deck it waits, and the result page lists it instead. ---- */
 const GQ=[];let gBusy=false,gHold=false;
 const MEDAL=x=>`<svg class="gpi" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#c49a43" stroke="#6b4f1a" stroke-width="2.4"/><circle cx="24" cy="24" r="14" fill="none" stroke="#fbf1da" stroke-width="1.6" stroke-dasharray="2 3"/>${x?`<text x="24" y="31" text-anchor="middle" font-family="Besley,Georgia,serif" font-weight="600" font-size="19" fill="#4a3508">${x}</text>`:'<path d="M24 13l3.2 6.6 7.2 1-5.2 5 1.3 7.2L24 29.4l-6.5 3.4 1.3-7.2-5.2-5 7.2-1z" fill="#fbf1da"/>'}</svg>`;
-const earnHTML=p=>{const ic=p.kind==='stamp'?stampArt(p.b,true):p.kind==='rank'?MEDAL():p.sack?SACK(true):LETTER(true),head=p.kind==='stamp'?'New stamp':p.kind==='rank'?'New rank':p.sack?'Mail sack ready':'Delivery done',sub=p.kind==='stamp'?p.b[2]:p.sub||'';
- return `<div class="earn">${ic}<div><small>${head}</small><b>${esc(p.kind==='stamp'?p.b[1]:p.title)}</b>${sub?`<span>${esc(sub)}</span>`:''}</div>${p.xp?`<em class="tag">+${p.xp} XP</em>`:''}</div>`};
+const earnHTML=(p,open)=>{const T=open&&p.sack?'button':'div';const ic=p.kind==='stamp'?stampArt(p.b,true):p.kind==='rank'?MEDAL():p.sack?SACK(true):LETTER(true),head=p.kind==='stamp'?'New stamp':p.kind==='rank'?'New rank':p.sack?'Mail sack ready':'Delivery done',sub=p.kind==='stamp'?p.b[2]:p.sub||'';
+ return `<${T} class="earn"${T==='button'?' type="button" data-sack':''}>${ic}<div><small>${head}</small><b>${esc(p.kind==='stamp'?p.b[1]:p.title)}</b>${sub?`<span>${esc(sub)}</span>`:''}</div>${p.xp?`<em class="tag">+${p.xp} XP</em>`:''}${T==='button'?'<span class="btn sm">Open</span>':''}</${T}>`};
+function gSackRow(b){gSack();b.disabled=true;b.querySelector('.btn').replaceWith(Object.assign(document.createElement('em'),{className:'tag ok',textContent:'Opened'}))}
 function gPop(p){GQ.push(p);if(gHold||Q&&!Q.over||DK)return;if(!gBusy)gNext()}
 function gNext(){if(Q&&!Q.over){gBusy=false;return}const p=GQ.shift();if(!p){gBusy=false;return}gBusy=true;const el=document.createElement('button');el.type='button';el.className='gpop';el.innerHTML=`<span role="status">${earnHTML(p)}</span>`;
  (openSheet()||document.body).appendChild(el);SND.play(p.kind==='stamp'?'earn':p.kind==='rank'?'rank':'deliver');buzz(p.kind==='stamp'?[20,60,20]:14);
@@ -111,8 +112,9 @@ function gGoClass(q){const g=gG(),dq=gDay(g),subs=IDX.subjects.filter(s=>s.weeks
  if(q.k==='fix'){const m=subs.map(s=>[Object.keys(store.get('miss:'+s.folder,{})).length,s]).sort((a,b)=>b[0]-a[0])[0];if(m&&m[0])return m[1]}
  const c=dq.q.find(x=>x.k==='cls'&&!x.done);if(c&&subjectBy(c.f))return subjectBy(c.f);
  const last=subs.map(s=>[g.seen[s.folder]||'',s]).sort((a,b)=>a[0]<b[0]?1:a[0]>b[0]?-1:0)[0];return last?last[1]:subs[0]}
-function gGo(q){if(q.k==='cards'){location.hash='#/review';return}
- const s=gGoClass(q);if(!s)return toast('No class has questions yet.');
+function gGo(q){if(q.k==='cards'&&dueAll()){location.hash='#/review';return}
+ const s=gGoClass(q);if(s&&q.k==='cards'){location.hash=classHash(s)+'/cards';return} // nothing is due: open a deck instead of an empty page
+if(!s)return toast('No class has questions yet.');
  GO={f:s.folder,k:q.k,t:Date.now()};location.hash=classHash(s)}
 function gGoRun(s,pr,misses){if(!GO||GO.f!==s.folder||Date.now()-GO.t>8000){GO=null;return}const k=GO.k;GO=null;
  const base=pr.mode==='long'||pr.mode==='miss'?'mc':pr.mode;
@@ -124,8 +126,10 @@ function gGoRun(s,pr,misses){if(!GO||GO.f!==s.folder||Date.now()-GO.t>8000){GO=n
 function gSack(){const g=gG(),dq=gDay(g);if(dq.sack||!dq.q.every(q=>q.done)){gS(g);gRefresh();return toast('A new day started, so there are new deliveries.')}
  const r=Math.random();let xp=40+Math.floor(Math.random()*81),saver=0,big=0;if(r<.08&&store.get('savers',0)<2){saver=1;xp=50}else if(r<.2){big=1;xp=150+Math.floor(Math.random()*101)}
  dq.sack=1;g.st.sacks=(g.st.sacks||0)+1;gS(g);giveXP(xp);if(saver)store.set('savers',Math.min(2,store.get('savers',0)+1));
- sheet({label:'Mail sack',cls:'big',first:'[data-x]',onclose:()=>{gRefresh();if($('#say'))say(gSayLine());gCheck();gRank()},
-  html:`<div class="gsk-w">${SACK(true)}</div><h2>${big?'A heavy sack!':saver?'Something rare!':'Your mail sack'}</h2><p><span class="xpc">+${xp} XP</span></p>${saver?'<p>And a streak saver. It covers a day you miss.</p>':''}<p>Three new deliveries come tomorrow.</p><div class="dlg-b"><button class="btn" data-x>Nice</button></div>`});
+ const S=sheet({label:'Mail sack',cls:'big sk',first:'[data-x]',onclose:()=>{gRefresh();if($('#say'))say(gSayLine());gCheck();gRank()},
+  html:`<div class="gsk-w">${SACK(false)}</div><h2>${big?'A heavy sack!':saver?'Something rare!':'Your mail sack'}</h2><p class="skx"><span class="xpc">+${xp} XP</span></p>${saver?'<p>And a streak saver. It covers a day you miss.</p>':''}<p>Three new deliveries come tomorrow.</p><div class="dlg-b"><button class="btn" data-x>Nice</button></div>`});
+ /* the sack arrives closed, shakes, then opens */
+ setTimeout(()=>{const w=$('.gsk-w',S.el);if(!w)return;w.innerHTML=SACK(true);S.el.classList.add('open')},reduce.matches?0:480);
  SND.play('lid');setTimeout(()=>{SND.play('done',big||saver?100:70);confetti(big?60:36,.1)},550);buzz([10,40,10,40,30])}
 function gAlbum(){const g=gG(),nb=Object.keys(g.bd).length;
  sheet({label:'Stamp album',cls:'galbum tall',html:sheetBody('Stamp album',`<p class="note">${nb} of ${BADGES.length} collected. Each one tells you how to get it.</p><ul class="gal-g">${BADGES.map(b=>`<li class="${g.bd[b[0]]?'got':''}">${stampArt(b,!!g.bd[b[0]])}<b>${esc(b[1])}</b><small>${esc(b[2])}</small></li>`).join('')}</ul>`)})}

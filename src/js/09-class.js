@@ -49,12 +49,16 @@ async function rClass(s,dir){if(dir===''&&OPEN.f===s.folder&&performance.now()-O
   $('[data-n="all"]',el).textContent='All '+buildItems(Object.assign({},pr,{n:'all'})).items.length;
   $('#startd',el).textContent=`${many(n,'question')}, ${wkName}, ${typesWord(ks)}`;
   if(s.quiz){const pts=s.quiz.parts.reduce((a,[,k])=>a+k,0),short=s.quiz.parts.map(([k,q])=>{const h=k==='enum'?en:tm;return h<q?`${h} of ${q} ${KIND[k].toLowerCase()}`:''}).filter(Boolean);
-   $('#lqsub',el).textContent=short.length?`This week only has ${short.join(' and ')}. Pick all weeks for the full quiz.`:`${pts} points, like your teacher's: ${s.quiz.parts.map(([k,q])=>`${q} ${KIND[k].toLowerCase()}`).join(', ')}.`}
+   $('#lqsub',el).textContent=short.length?`Shorter for one week. Pick all weeks for the full ${pts} points.`:`${pts} points, like your teacher's: ${s.quiz.parts.map(([k,q])=>`${q} ${KIND[k].toLowerCase()}`).join(', ')}.`}
   const du=dueIds(s.folder).length;$('#cardsub',el).textContent=du?`${many(du,'term')} to review today.`:`Flip through ${wkName}, ${many(tm,'term')}.`;
   const sc=[...(s.quiz?['long']:[]),...KINDS].map(k=>[modeName(s,k),best(pr.wk,k)]).filter(x=>x[1]!=null);
   $('#scwk',el).textContent=sc.length?`Best scores, ${wkName}`:'Your best scores show here after a practice.';
   $('#sclist',el).innerHTML=sc.map(([t,v])=>`<div><dt>${esc(t)}</dt><dd>${v}%</dd></div>`).join('');
   store.set(pk,pr)};
+ /* some lines change with the picked week. Keep the room of the longest one, so nothing under them moves */
+ {const k0=pr.wk,m0=pr.mode,ids=['#lqsub','#cardsub'].map(q=>$(q,el)).filter(Boolean),h=ids.map(()=>0);let note=false;
+  wks.forEach(([k])=>{pr.wk=k;pr.mode=m0;sync();ids.forEach((x,i)=>{x.style.display='block';h[i]=Math.max(h[i],x.offsetHeight)});note=note||!$('#wkinfo',el).hidden});
+  ids.forEach((x,i)=>x.style.minHeight=h[i]+'px');if(note)$('#wkinfo',el).classList.add('keep');pr.wk=k0;pr.mode=m0}
  sync();critterStart(s);
  const on=$('.chips [aria-checked=true]',el);if(on&&on.offsetLeft>on.parentNode.clientWidth*.6)on.parentNode.scrollLeft=on.offsetLeft-60;
  const go=x=>startQuiz(Object.assign({},pr,x));

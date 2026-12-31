@@ -24,10 +24,10 @@ const SCENES={
    const d=`M${a} ${y} C${W*(L?.8:.2)} ${y+c} ${W*(L?.62:.38)} ${y-c} ${W/2} ${y} c${L?-R:R} ${-R*.2} ${L?-R:R} ${-R*1.7} 0 ${-R*1.7} c${L?R:-R} 0 ${L?R:-R} ${R*1.5} 0 ${R*1.7} C${W*(L?.35:.65)} ${y+c*.4} ${W*(L?.2:.8)} ${y-c} ${b} ${y-c*1.4}`;
    return `<svg class="m-trail" width="${W}" height="${H}"><path d="${d}" pathLength="100" style="--dl:${i*170}ms"/></svg><i class="m-plane" style="offset-path:path('${d}');--dl:${i*170}ms"><svg viewBox="0 0 48 34"><g stroke="#3b2f26" stroke-width="2" stroke-linejoin="round"><path d="M2 4l44 13L2 30l8-13z" fill="#fdf8ea"/><path d="M10 17h36L2 30z" fill="${['#e9d3a2','#bcd0de','#cfe0bb','#efc4b2','#e0c3d0','#e9d3a2','#bcd0de'][i]}"/></g></svg></i>`})}${mText(n,t)}`,fx:()=>SND.play('flap')}}
 };
-function milestone(n){if(!Q)return;$('.mile')?.remove();if(!Q.cur||!Q.cur.done||Q.over)return;const l=n>=10?2:n>=5?1:0,line=bag('line'+l,MLINES[l]),name=reduce.matches?'star':bag('scene',Object.keys(SCENES)),sc=SCENES[name](n,l,line);
+function milestone(n,then){$('.mile')?.remove();const l=n>=10?2:n>=5?1:0,line=bag('line'+l,MLINES[l]),name=reduce.matches?'star':bag('scene',Object.keys(SCENES)),sc=SCENES[name](n,l,line);
  const m=document.createElement('div');m.className='mile s-'+name+' l'+l;m.setAttribute('role','status');m.setAttribute('aria-label',`${n} in a row! ${line}`);m.innerHTML=sc.html;document.body.appendChild(m);
  SND.play('mile',n);buzz([14,70,14]);if(sc.fx&&!reduce.matches)sc.fx(m);if(l===2)confetti(40,.25);
- let gone=false;const close=()=>{if(gone)return;gone=true;m.classList.add('out');$('.confetti')?.remove();setTimeout(()=>m.remove(),320)};/* it never blocks: the first tap anywhere ends it, and still presses what is under it */
+ let gone=false;const close=()=>{if(gone)return;gone=true;m.classList.add('out');$('.confetti')?.remove();setTimeout(()=>m.remove(),320);then()};/* it never blocks: the first tap anywhere ends it, and still presses what is under it */
  addEventListener('pointerdown',close,{once:true,passive:true});setTimeout(close,l>1?1800:1500)}
 /* a short meaning, written as a sentence of its own: "is a small unit" becomes "A small unit" */
 const cap=x=>{x=String(x||'').trim().replace(/^(is|are)\s+/i,'');return esc(x.charAt(0).toUpperCase()+x.slice(1)+(/[.!?]$/.test(x)?'':'.'))};
@@ -42,13 +42,16 @@ function wrongTerm(t,o,c,k){
  if(!o)return duel(du(0,'You answered',esc(c.given),`<p>${inLesson(c.given)?'This word is in the lesson, but it is not a term to learn.':'This is not a term in this class.'}</p>`),right);
  const pair=C.pairs[[t.id,o.id].sort().join('|')],g=o.group===t.group&&o.week===t.week&&C.notes[t.week+':'+t.group],d=[pair,g].filter(Boolean).map(esc).join(' ');
  return duel(du(0,k==='mc'?'You picked':'You answered',esc(o.term),`<p>${cap(o.gist)}</p>`),right,d?`<div class="diff"><b>The difference</b><p>${d}</p></div>`:'')}
-function next(){if(!Q)return;Q.i++;if(Q.i>=Q.items.length||(Q.boss&&Q.boss.over))return results();ask()}
+function next(){if(!Q||!Q.cur.done||Q.cur.left)return;Q.cur.left=true; // a double tap must not skip a question
+ Q.i++;if(Q.i>=Q.items.length||(Q.boss&&Q.boss.over))return results();
+ if(Q.mile){const q=Q;milestone(Q.mile,()=>{if(Q===q)ask()})}else ask()}
 function onQuizClick(e){
  if(!Q)return;
  const z=e.target.closest('[data-zoom]');if(z)return zoom(z.dataset.zoom,z.querySelector('img').alt);
  const o=e.target.closest('[data-o],[data-tf]');
  if(o){if(!Q.cur.done&&!o.disabled&&!e.target.closest('.sheet')){if(o.dataset.o)Q.cur.sel=o.dataset.o;else Q.cur.sel=o.dataset.tf==='1';check()}return}
  const b=e.target.closest('button');if(!b){if(Q.cur&&Q.cur.done&&!Q.over&&e.target.closest('.qcard'))peek();return}
+ if('sack'in b.dataset)return gSackRow(b);
  switch(b.id){
   case 'peek':return peek();
   case 'chk':return check();
@@ -69,7 +72,7 @@ document.addEventListener('keydown',e=>{
  if(!Q||!Q.cur||Q.over)return;
  const inInput=e.target.matches&&e.target.matches('input');
  if(e.key==='Enter'){
-  if(Q.cur.done){const b=$('#cont');if(b){e.preventDefault();b.click()}}
+  if(Q.cur.done){const m=$('.mile:not(.out)');if(m){e.preventDefault();m.click();return}const b=$('#cont');if(b){e.preventDefault();b.click()}}
   else if(!inInput&&!$('#chk').disabled&&!$('#qf').hidden){e.preventDefault();check()}
   return}
  if(Q.cur.done||inInput)return;const it=Q.items[Q.i];
