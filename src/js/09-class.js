@@ -1,4 +1,4 @@
-/* ---------- class page: the open envelope of one class ---------- */
+/* ---------- class page ---------- */
 const KIND={mc:'Multiple choice',id:'Identification',tf:'True or false',enum:'Enumeration'};
 /* what this page is about to practice, in a few words under Start */
 const typesWord=ks=>ks.length===1?KIND[ks[0]].toLowerCase():ks.length===4?'all types mixed':`${ks.length} types mixed`;
@@ -9,7 +9,7 @@ async function rClass(s,dir){if(dir===''&&OPEN.f===s.folder&&performance.now()-O
   setBar({title:s.code,back:'Classes',big:true,k:s.folder,act:(rev?`<button class="ibtn wide" id="rev">${IC.page}Reviewer</button>`:'')+(more?`<button class="ibtn" id="more" aria-label="More options" aria-haspopup="menu">${IC.dots}</button>`:'')});
   if(rev)$('#rev').onclick=()=>openReviewer(s);
   const m=$('#more');if(m)m.onclick=()=>menu(m,'More options',[...(rev?[{t:'Open the reviewer PDF',go:pdf}]:[]),{t:'Dress up '+petName(s.folder),go:()=>{location.hash='#/shop/'+encodeURIComponent(s.folder)}},{t:'What the medals mean',go:()=>askBox({h:'Bronze, silver and gold',p:medalText,yes:'Got it'})}])};
- const who=[s.name,s.teacher].filter(Boolean).join(', '),head=`<header class="top flap"><h1 class="lt">${esc(s.code)}</h1><p class="ti">${esc(who)}</p><div class="ledge" id="ledge"></div></header>`,scr=(h,d)=>screen(head+h,d,'',s.folder);
+ const who=[s.name,s.teacher].filter(Boolean).join(', '),head=`<header class="top cls"><h1 class="lt">${esc(s.code)}</h1><p class="ti">${esc(who)}</p><div class="ledge" id="ledge"></div></header>`,scr=(h,d)=>screen(head+h,d,'',s.folder);
  if(!s.weeks.length){bar();scr(emptyHTML('sorting','No reviewer yet',`When a reviewer for ${esc(s.code)} is made, its practice questions show up here, week by week.`),dir);critterStart(s);return}
  /* the lesson is usually ready at once. If it is slow, say so instead of showing a blank page. */
  const slow=setTimeout(()=>{bar();scr(loadingHTML('Getting the lesson...'),dir);dir='still'},300);
@@ -28,7 +28,7 @@ async function rClass(s,dir){if(dir===''&&OPEN.f===s.folder&&performance.now()-O
  ${gGuide(s,mN)}
  <section class="card prac" aria-label="Practice">
   ${wks.length?`<div class="fld"><h2>Weeks</h2><div class="chips roll" role="radiogroup" aria-label="Weeks">${wks.map(([k,t])=>`<button class="chip" role="radio" aria-checked="${pr.wk===k}" data-wk="${k}">${t}</button>`).join('')}</div></div>`:''}
-  <div class="fld"><h2 id="tcap">Question types <span>pick one or more</span></h2><div class="kinds" role="group" aria-labelledby="tcap">${KINDS.map(k=>`<button class="pick perf" aria-pressed="false" data-kind="${k}">${IC[k]}<span>${KIND[k]}</span></button>`).join('')}</div><p class="note" id="wkinfo" hidden></p></div>
+  <div class="fld"><h2 id="tcap">Question types <span>pick one or more</span></h2><div class="kinds" role="group" aria-labelledby="tcap">${KINDS.map(k=>`<button class="pick" aria-pressed="false" data-kind="${k}">${IC[k]}<span>${KIND[k]}</span></button>`).join('')}</div><p class="note" id="wkinfo" hidden></p></div>
   <div class="fld"><h2>How many</h2><div class="seg" role="radiogroup" aria-label="How many questions">${[10,20,'all'].map(n=>`<button role="radio" aria-checked="${pr.n==n}" data-n="${n}">${n==='all'?'All':n}</button>`).join('')}</div></div>
  </section>
  <div class="dock"><button class="btn" id="start"><span><span id="startt">Start practice</span><small id="startd" aria-live="polite"></small></span><kbd class="kbd">Enter</kbd></button></div>

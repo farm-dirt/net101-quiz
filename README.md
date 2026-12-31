@@ -12,7 +12,9 @@ Live at https://farm-dirt.github.io/net101-quiz/
 
 - `src/index.html`, `src/css/`, `src/js/`: the app itself. Change the app here.
   - `src/css/01-tokens.css` holds every color, text size, corner and speed. The files after it use only those.
-  - `src/css/01b-paper.css` holds the post office look: envelopes, stamps, postmarks, airmail edges, hills.
+  - `src/css/01b-paper.css` holds the cards and small marks. The look is plain: one sage page, cream cards, no pictures behind anything.
+  - `src/js/03c-pets.js` puts the 3D animals together from their parts, and `src/js/26b-life.js` gives them small movements.
+  - `tools/pets3d/` draws the animals and outfits. Run `python3 tools/pets3d/build.py`, then `python3 tools/build.py`. Needs numpy, scipy, numba, Pillow and Playwright.
   - `src/css/03-components.css` holds the shared parts: buttons, cards, lists, switches, sheets.
   - The app has two styles with the same features. `<html data-os="ios">` is for iPhone, iPad and Mac (`src/css/11-ios.css`), `<html data-os="oneui">` is for Samsung, other Android phones and all other computers (`src/css/12-oneui.css`). The small script in `src/index.html` picks one before the page is drawn; Settings > App style lets a person choose. In the code, `ios()` tells which one is on.
   - `src/js/04-sound.js` plays the sounds in `sfx/`, all made by `tools/make_sounds.py` (no recordings from other people), and the quiet background sound.

@@ -1,58 +1,36 @@
 /* ================= 1. Tokens: every color, size and speed in the app comes from here =================
-   The world is a small post office. One rule: every postal thing on screen must SAY something.
-     postmark = a number or a date    airmail edge = "do this next"    stamp = a class, or something you pick
-     class color = chosen here        manila = quieter paper           brass = reward       green = press me, or you know this
-   Red is only for deleting. There is no red, pink, airmail or class color on a question or an answer. */
+   One plain sage page with rounded cream cards on it. No pictures or patterns behind anything.
+   Green = press me, or you know this. Gold = a reward. Red = a wrong answer, or something you cannot undo. */
 @font-face{font-family:Besley;font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/besley-latin.woff2) format('woff2')}
 @font-face{font-family:Nunito;font-style:normal;font-weight:200 1000;font-display:swap;src:url(fonts/nunito-latin.woff2) format('woff2')}
 :root{
  color-scheme:light;
- /* the ground the letters lie on, and the sky above the hills */
- --bg:#d3dfcf;--sky:#dfeae6;
- /* paper: envelope cream, manila (quieter), manila while pressed */
- --paper:#fbf5e6;--paper2:#efe3c6;--press:#e4d5b2;
- /* ink: blue-black for titles, warm black for reading, brown for notes */
- --ink:#22303b;--text:#2d2a25;--mut:#575142;--line:#dccda8;--line2:#c9b688;--ctl:#857450;
- /* bottle green: buttons, the open tab, "you know this" */
- --green:#2c6142;--green-d:#1c4430;--green-bg:#dbe8d3;--green-ink:#235236;--on-green:#fffaf0;
- /* brass: rewards only. brass itself is for shapes, brass-ink is for words */
- --gold:#b5852f;--gold-ink:#6b4a0c;--gold-bg:#f3e2b8;
- /* airmail: stripes only, never a fill, never words. Not allowed anywhere in a quiz */
- --air-red:#b23a2c;--air-blue:#2f5b87;
- /* postmark ink */
- --mark:#41505c;
- /* paper on a table: a thin edge and one small shadow. Nothing floats except sheets and the iPhone tab bar */
- --edge:0 1px 0 #cdbb8d,0 2px 5px -1px rgba(66,54,24,.22);
- --lift:0 1px 0 #cdbb8d,0 10px 26px -8px rgba(34,40,30,.42);
- --tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' fill='none' stroke='%238a6a2c' stroke-linecap='round' stroke-opacity='.1'%3E%3Cpath stroke-width='.7' d='M56 29q-1.2 -1.9 -2.6 -3.6M62 15q-2.4 0.2 -4.2 -0.2M17 20q-5.5 3.6 -8.0 4.1M40 103q3.1 -0.8 7.1 -2.4M156 13q0.4 -0.8 3.6 -4.5M24 54q1.3 -2.7 2.0 -4.7M104 63q-3.9 1.1 -4.2 -1.3M38 111q-2.3 1.0 -5.3 2.6M76 52q0.1 -2.9 2.2 -7.9M94 87q2.1 -2.1 5.9 -5.9M157 24q-5.1 3.5 -7.4 4.2M81 12q-1.8 -4.0 -4.2 -7.5M141 54q-1.0 -3.9 -2.6 -7.1M76 135q3.9 -1.8 6.4 -2.4M15 114q-1.7 -5.3 -6.0 -7.9M50 65q-1.2 -1.6 -2.0 -3.6M32 24q2.5 3.0 8.0 3.1M44 66q1.3 -1.4 3.1 -3.2M91 142q1.0 -3.3 3.9 -8.3M70 61q2.2 -1.9 7.3 -6.5M33 42q0.7 3.1 0.7 6.9M46 7q-2.4 1.3 -5.4 3.0M153 112q-3.1 -1.1 -7.7 -0.7M14 145q2.0 -5.7 1.7 -9.1'/%3E%3Cpath stroke-width='1.5' d='M67 68h.01M20 107h.01M13 14h.01M37 30h.01M59 12h.01M3 28h.01M20 63h.01M7 146h.01M104 27h.01M44 60h.01M63 23h.01M142 166h.01M79 82h.01M17 20h.01'/%3E%3C/svg%3E");--hills:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='96' viewBox='0 0 600 96'%3E%3Cpath fill='%23bccfc0' d='M0 59.1C25 59.5 50 57.6 75 55.9C100 54.2 125 53.2 150 53.4C175 53.6 200 54.8 225 54.6C250 54.4 275 52.4 300 49.0C325 45.5 350 40.8 375 38.2C400 35.7 425 35.7 450 38.5C475 41.4 500 46.9 525 51.3C550 55.7 575 58.7 600 59.1V96H0z'/%3E%3Cpath fill='%23a5bea6' d='M0 63.4C25 63.6 50 63.3 75 61.8C100 60.2 125 57.6 150 56.1C175 54.5 200 54.5 225 56.7C250 58.9 275 63.2 300 67.0C325 70.7 350 73.6 375 73.9C400 74.2 425 72.1 450 69.6C475 67.1 500 64.7 525 63.7C550 62.7 575 63.2 600 63.4V96H0z'/%3E%3Cg transform='translate(392 54.1)'%3E%3Cpath fill='%23f3e8cd' d='M3 8h28v15H3z'/%3E%3Cpath fill='%238c5a3c' d='M0 9l6-8h22l6 8z'/%3E%3Cpath fill='%238c5a3c' d='M24-3h4v6h-4z'/%3E%3Cpath fill='%237da0b3' d='M7 12h5v5H7zM22 12h5v5h-5z'/%3E%3Cpath fill='%235d6a62' d='M15 13h5v10h-5z'/%3E%3C/g%3E%3Cpath fill='none' stroke='%237d8c84' d='M-136 33q100 17 200 0M-114 33q100 17 200 0M64 33q100 17 200 0M86 33q100 17 200 0M264 33q100 17 200 0M286 33q100 17 200 0M464 33q100 17 200 0M486 33q100 17 200 0'/%3E%3Cpath fill='none' stroke='%235d6a62' stroke-width='2.4' stroke-linecap='round' d='M75 27V71M62 35h26M66 41h18M275 27V72M262 35h26M266 41h18M475 27V76M462 35h26M466 41h18'/%3E%3Cpath fill='%235d6a62' d='M352 41c-1-5 5-8 8-5l3 .6-2.600 1.200c0 4-3 5-6 4.600l-6 3zM368 41.500c-1-5 5-8 8-5l3 .6-2.600 1.200c0 4-3 5-6 4.600l-6 3z'/%3E%3Cpath fill='%23d3dfcf' d='M0 83.8C25 83.4 50 83.5 75 84.0C100 84.6 125 85.5 150 85.3C175 85.2 200 84.0 225 82.0C250 80.1 275 77.6 300 76.4C325 75.1 350 75.3 375 76.7C400 78.1 425 80.6 450 82.4C475 84.3 500 85.3 525 85.2C550 85.2 575 84.3 600 83.8V96H0z'/%3E%3C/svg%3E");
- /* colors used inside the small scenes */
- --s-line:#3a2f27;--s-pole:#3a2f27;--s-soft:#8a9a86;--s-hill:#b9cdb7;--s-wood:#b98a55;--s-wood2:#a27343;--s-dark:#4a3f34;--s-green:#2c6142;--s-green2:#3b7753;--s-brass:#d3a548;--s-paper:#fdf8ea;--s-cream:#fff6e0;
- /* corners: paper is nearly square, controls are round */
- --r-paper:4px;--r-slip:8px;--r-ctl:12px;--r-pill:99px}
+ --bg:#dde6df;--sky:#dde6df;
+ --paper:#fcf7ea;--paper2:#f1e9d5;--press:#e8dec5;
+ --ink:#2a2520;--text:#2a2520;--mut:#5a5043;--line:#e2d6bb;--line2:#cbbb97;--ctl:#8b7a5a;
+ --green:#3f6c2b;--green-d:#2b4d1b;--green-bg:#e1ecd0;--green-ink:#2f541d;--on-green:#fff;--c:var(--green);
+ --gold:#bf8d35;--gold-ink:#74510d;--gold-bg:#f5e6c1;--mark:#5a5043;
+ /* one soft shadow under a card, a deeper one under things that float */
+ --edge:0 1px 2px rgba(74,58,30,.10),0 4px 14px -8px rgba(74,58,30,.22);
+ --lift:0 1px 2px rgba(74,58,30,.14),0 14px 34px -12px rgba(50,42,24,.42);
+ --tex:none;
+ /* corners */
+ --r-paper:20px;--r-slip:14px;--r-ctl:12px;--r-pill:99px}
 :root[data-mode=dark]{
  color-scheme:dark;
- --bg:#141c21;--sky:#1a262e;
- --paper:#222d34;--paper2:#2d3a42;--press:#384751;
- --ink:#f4ead4;--text:#ece4d3;--mut:#b9b2a2;--line:#36444d;--line2:#4a5a64;--ctl:#83929b;
- --green:#8fc59b;--green-d:#4d8060;--green-bg:#24392e;--green-ink:#b0dcb8;--on-green:#11201a;
- --gold:#dcae58;--gold-ink:#edc97f;--gold-bg:#3c321f;
- --air-red:#bb5c4b;--air-blue:#5787b1;--mark:#c3cdd2;
- --edge:0 1px 0 #0b1114,inset 0 1px 0 rgba(255,246,224,.05);
- --lift:0 1px 0 #0b1114,inset 0 1px 0 rgba(255,246,224,.07),0 12px 30px -8px rgba(0,0,0,.75);
- --tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' fill='none' stroke='%23fff' stroke-linecap='round' stroke-opacity='.04'%3E%3Cpath stroke-width='.7' d='M56 29q-1.2 -1.9 -2.6 -3.6M62 15q-2.4 0.2 -4.2 -0.2M17 20q-5.5 3.6 -8.0 4.1M40 103q3.1 -0.8 7.1 -2.4M156 13q0.4 -0.8 3.6 -4.5M24 54q1.3 -2.7 2.0 -4.7M104 63q-3.9 1.1 -4.2 -1.3M38 111q-2.3 1.0 -5.3 2.6M76 52q0.1 -2.9 2.2 -7.9M94 87q2.1 -2.1 5.9 -5.9M157 24q-5.1 3.5 -7.4 4.2M81 12q-1.8 -4.0 -4.2 -7.5M141 54q-1.0 -3.9 -2.6 -7.1M76 135q3.9 -1.8 6.4 -2.4M15 114q-1.7 -5.3 -6.0 -7.9M50 65q-1.2 -1.6 -2.0 -3.6M32 24q2.5 3.0 8.0 3.1M44 66q1.3 -1.4 3.1 -3.2M91 142q1.0 -3.3 3.9 -8.3M70 61q2.2 -1.9 7.3 -6.5M33 42q0.7 3.1 0.7 6.9M46 7q-2.4 1.3 -5.4 3.0M153 112q-3.1 -1.1 -7.7 -0.7M14 145q2.0 -5.7 1.7 -9.1'/%3E%3Cpath stroke-width='1.5' d='M67 68h.01M20 107h.01M13 14h.01M37 30h.01M59 12h.01M3 28h.01M20 63h.01M7 146h.01M104 27h.01M44 60h.01M63 23h.01M142 166h.01M79 82h.01M17 20h.01'/%3E%3C/svg%3E");--hills:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='96' viewBox='0 0 600 96'%3E%3Cpath d='M40 6h.01M150 20h.01M232 4h.01M330 16h.01M420 3h.01M552 10h.01' stroke='%23f3e7c9' stroke-width='1.8' stroke-linecap='round' opacity='.6'/%3E%3Cpath fill='%232b3e47' d='M0 59.1C25 59.5 50 57.6 75 55.9C100 54.2 125 53.2 150 53.4C175 53.6 200 54.8 225 54.6C250 54.4 275 52.4 300 49.0C325 45.5 350 40.8 375 38.2C400 35.7 425 35.7 450 38.5C475 41.4 500 46.9 525 51.3C550 55.7 575 58.7 600 59.1V96H0z'/%3E%3Cpath fill='%23233339' d='M0 63.4C25 63.6 50 63.3 75 61.8C100 60.2 125 57.6 150 56.1C175 54.5 200 54.5 225 56.7C250 58.9 275 63.2 300 67.0C325 70.7 350 73.6 375 73.9C400 74.2 425 72.1 450 69.6C475 67.1 500 64.7 525 63.7C550 62.7 575 63.2 600 63.4V96H0z'/%3E%3Cg transform='translate(392 54.1)'%3E%3Cpath fill='%233b4549' d='M3 8h28v15H3z'/%3E%3Cpath fill='%2359443a' d='M0 9l6-8h22l6 8z'/%3E%3Cpath fill='%2359443a' d='M24-3h4v6h-4z'/%3E%3Cpath fill='%23e9b85c' d='M7 12h5v5H7zM22 12h5v5h-5z'/%3E%3Cpath fill='%2374858c' d='M15 13h5v10h-5z'/%3E%3C/g%3E%3Cpath fill='none' stroke='%2356676f' d='M-136 33q100 17 200 0M-114 33q100 17 200 0M64 33q100 17 200 0M86 33q100 17 200 0M264 33q100 17 200 0M286 33q100 17 200 0M464 33q100 17 200 0M486 33q100 17 200 0'/%3E%3Cpath fill='none' stroke='%2374858c' stroke-width='2.4' stroke-linecap='round' d='M75 27V71M62 35h26M66 41h18M275 27V72M262 35h26M266 41h18M475 27V76M462 35h26M466 41h18'/%3E%3Cpath fill='%2374858c' d='M352 41c-1-5 5-8 8-5l3 .6-2.600 1.200c0 4-3 5-6 4.600l-6 3zM368 41.500c-1-5 5-8 8-5l3 .6-2.600 1.200c0 4-3 5-6 4.600l-6 3z'/%3E%3Cpath fill='%23141c21' d='M0 83.8C25 83.4 50 83.5 75 84.0C100 84.6 125 85.5 150 85.3C175 85.2 200 84.0 225 82.0C250 80.1 275 77.6 300 76.4C325 75.1 350 75.3 375 76.7C400 78.1 425 80.6 450 82.4C475 84.3 500 85.3 525 85.2C550 85.2 575 84.3 600 83.8V96H0z'/%3E%3C/svg%3E");
- --s-line:#0d1417;--s-pole:#93a2a9;--s-soft:#5d7079;--s-hill:#24343a;--s-wood:#94704a;--s-wood2:#7d5c3b;--s-dark:#1a1f22;--s-green:#4d8060;--s-green2:#5f9672;--s-brass:#dcae58;--s-paper:#e9dfc6;--s-cream:#fff6e0}
+ --bg:#171e22;--sky:#171e22;
+ --paper:#232c32;--paper2:#2f3a42;--press:#3a4650;
+ --ink:#f2ebdb;--text:#f2ebdb;--mut:#bcb3a1;--line:#36424a;--line2:#4c5a64;--ctl:#8a97a1;
+ --green:#93c06c;--green-d:#4a7030;--green-bg:#2a3a21;--green-ink:#b9de95;--on-green:#132009;--c:#4a7030;
+ --gold:#dcae58;--gold-ink:#ecc77f;--gold-bg:#3d321d;--mark:#bcb3a1;
+ --edge:0 1px 2px rgba(0,0,0,.35);
+ --lift:0 14px 34px -10px rgba(0,0,0,.75);
+ --tex:none;}
 
-/* ---------- each class has one color: the inside lining of its envelope ----------
-   cream words on it measure 5.6 to 1 or better in light, 7.6 to 1 or better in dark */
-[data-k]{--c:color-mix(in srgb,var(--sc,#4a5a64) 72%,#1a2224)}
-[data-k=net101]{--c:#994e17}[data-k=cc105]{--c:#26558a}[data-k=ipt101]{--c:#694089}[data-k=gec-sts]{--c:#4a6222}
-[data-k=gec-cworld]{--c:#1f6970}[data-k=pathfit-4]{--c:#93392d}[data-k=gec-art]{--c:#8e3862}
-[data-mode=dark] [data-k=net101]{--c:#7b3f14}[data-mode=dark] [data-k=cc105]{--c:#23486f}[data-mode=dark] [data-k=ipt101]{--c:#553a6d}[data-mode=dark] [data-k=gec-sts]{--c:#3f521f}
-[data-mode=dark] [data-k=gec-cworld]{--c:#1f565c}[data-mode=dark] [data-k=pathfit-4]{--c:#763329}[data-mode=dark] [data-k=gec-art]{--c:#6f3150}
 /* ---------- the rest of the shared scale ---------- */
 :root{
- /* the "yours" slip on a wrong answer: brown paper with a dashed edge */
- --kraft:#f3e6c8;--kraft-line:#8b7a5a;--kraft-ink:#6b4e16;
+ /* a wrong answer */
+ --kraft:#f7e1d7;--kraft-line:#a63d2a;--kraft-ink:#8c2f1f;
  --red:#a63d2a;--red-ink:#8c2f1f;
  --scrim:rgba(24,30,28,.42);--track:#e3d6b6;--bar-gold:#9a6c1c;
  /* text sizes, in rem so they follow the reader's text size */
@@ -65,11 +43,11 @@
  /* --navh: how much of the bottom the tabs take. --rail: how much of the left */
  --barh:52px;--navh:64px;--rail:0px;--vw:calc(100vw - var(--rail))}
 :root[data-mode=dark]{
- --kraft:#3a2f1c;--kraft-line:#a8946a;--kraft-ink:#ecc77f;
+ --kraft:#45271f;--kraft-line:#e78f7d;--kraft-ink:#f5b2a2;
  --red:#e78f7d;--red-ink:#f5b2a2;--scrim:rgba(3,7,9,.62);--track:#3a4a54;--bar-gold:#dcae58}
 
 /* ---------- what the two phones do differently, in numbers. 11-ios.css and 12-oneui.css hold the rest ----------
-   --rb buttons, --ro question choices, --rg groups of rows, --rs sheets, --rf fields. Paper itself stays nearly square. */
+   --rb buttons, --ro question choices, --rg groups of rows, --rs sheets, --rf fields. */
 :root[data-os=ios]{--ui:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;--rb:14px;--ro:14px;--rg:14px;--rs:26px;--rf:12px;--hit:44px;--move:var(--ios)}
 :root[data-os=oneui]{--ui:"One UI Sans APP VF",SamsungOneUI,Roboto,system-ui,sans-serif;--rb:26px;--ro:24px;--rg:22px;--rs:28px;--rf:14px;--hit:48px;--move:cubic-bezier(.22,.25,0,1)}
 @media (min-width:740px){:root{--side:28px;--gap:16px;--t-large:2.1rem}}

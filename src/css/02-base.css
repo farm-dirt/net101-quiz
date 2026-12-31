@@ -19,7 +19,6 @@ img{-webkit-user-drag:none}
 /* the focus ring shows for people who use a keyboard, not after every tap */
 :focus{outline:none}
 html.kb :focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:var(--r-slip)}
-html.kb .flap :focus-visible,html.kb .bar[data-k] :focus-visible{outline-color:#fff6e0}
 html.kb h1:focus-visible{outline:none}
 
 /* the page scrolls inside #view, so the top bar and the tabs never move */
@@ -40,7 +39,6 @@ html.nav .bar{left:var(--rail)}
 .bar::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bb);transition:opacity .16s linear}
 .bar::after{content:"";position:absolute;left:0;right:0;top:100%;pointer-events:none;opacity:0;transition:opacity .16s linear}
 .bar.solid::after{opacity:1}
-.bar[data-k]{--bb:var(--c);color:#fff6e0}
 .bar.big:not(.titled){pointer-events:none}.bar.big>*{pointer-events:auto}
 .bar.big:not(.titled)::before,.bar.big:not(.titled)::after{opacity:0}
 .bar-t{flex:1;line-height:1.15;transition:opacity .16s linear,transform .2s var(--move)}
@@ -48,13 +46,10 @@ html.nav .bar{left:var(--rail)}
 .bar-t small{display:block;font-size:var(--t-cap);opacity:.86;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar.big:not(.titled) .bar-t{opacity:0;visibility:hidden}
 .bar-a{display:flex;align-items:center;gap:6px}
-/* the big title: hills behind it on the main tabs, an envelope flap on a class */
+/* the big title */
 .top{position:relative;z-index:2;width:var(--vw);margin-left:calc(50% - var(--vw)/2);--in:max(var(--side),calc((var(--vw) - var(--mx))/2 + var(--side)));padding:var(--safe-t) calc(var(--safe-r) + var(--in)) 0 calc(var(--safe-l) + var(--in))}
 .lt{font-size:var(--t-large);line-height:1.15;letter-spacing:-.012em;outline:none}
 .ti{font-size:.9rem;color:var(--mut);font-weight:500}
-.top.hills{margin-bottom:-12px}
-.top.hills+*{position:relative;z-index:3}
-.flap .lt{color:inherit}.flap .ti{color:inherit;opacity:.95}
 
 /* ---------- buttons in the bar ---------- */
 .ibtn{position:relative;min-width:var(--hit);height:var(--hit);border-radius:99px;display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;font-weight:650;font-size:.95rem;white-space:nowrap;transition:background-color .2s,transform .22s var(--move)}

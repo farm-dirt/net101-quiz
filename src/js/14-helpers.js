@@ -1,5 +1,5 @@
 /* ---------- helpers for the class page, home and pets ---------- */
-const palHead=s=>`<svg class="bhead" viewBox="${wearOf(s.folder).hat?'14 -36 82 90':'20 -20 70 74'}" aria-hidden="true">${palArt(s.folder).head}</svg>`;
+const palHead=s=>head3(s.folder);
 function noteMiss(it,ok){if(!C||!it)return;const k='miss:'+C.s.folder,m=store.get(k,{}),key=it.k+':'+it.id;
  if(ok){if(m[key]){m[key]-=1;if(m[key]<=0)delete m[key]}else return}else m[key]=2;store.set(k,m)}
 const dayKey=(d=new Date())=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);

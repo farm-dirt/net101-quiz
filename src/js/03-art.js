@@ -11,120 +11,65 @@ const EM={
  _:`<svg viewBox="0 0 48 48"><path d="M8 10q8-3 16 2v28q-8-5-16-2z" fill="${P}"/><path d="M40 10q-8-3-16 2v28q8-5 16-2z" fill="${P}"/><path d="M24 12v28" stroke="${K}" stroke-width="1.4"/><path d="M12 17q5-1 8 1M12 23q5-1 8 1M28 18q3-2 8-1M28 24q3-2 8-1" stroke="${G}" stroke-width="1.4" fill="none"/></svg>`
 };
 const stamp=s=>`<span class="stamp" style="--sc:${esc(s.color)}" aria-hidden="true"><i>${EM[s.folder]||EM._}</i></span>`;
-/* class animals: each one holds its class stamp. Drawn in a 110 x 164 box (y from -24); the stamp sits at x 22-88, y 46-122 */
 const KL='#3a2f27',SK=`stroke="${KL}" stroke-width="1.4" stroke-linejoin="round"`;
-const eyes=(a,b,y,fur,r=3.4)=>`<g class="a-eye"><circle cx="${a}" cy="${y}" r="${r}" fill="#2e2a26"/><circle cx="${b}" cy="${y}" r="${r}" fill="#2e2a26"/><circle cx="${a+1.1}" cy="${y-1.2}" r="1.1" fill="#fff"/><circle cx="${b+1.1}" cy="${y-1.2}" r="1.1" fill="#fff"/></g><g class="a-lid"><circle cx="${a}" cy="${y}" r="${r+1}" fill="${fur}"/><circle cx="${b}" cy="${y}" r="${r+1}" fill="${fur}"/></g><g class="a-joy"><path d="M${a-r} ${y+1}q${r} -${r*1.7} ${2*r} 0M${b-r} ${y+1}q${r} -${r*1.7} ${2*r} 0" stroke="#2e2a26" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>`;
-const blush=(a,b,y)=>`<ellipse cx="${a}" cy="${y}" rx="3.4" ry="2" fill="#c86a5a" opacity=".45"/><ellipse cx="${b}" cy="${y}" rx="3.4" ry="2" fill="#c86a5a" opacity=".45"/>`;
-const paws=(c,toe='#00000033')=>{const one=`<ellipse cx="27" cy="49" rx="7.5" ry="6" fill="${c}" ${SK}/><path d="M24 45.5v3M27 45v3.4M30 45.5v3" stroke="${toe}" stroke-width="1.2" stroke-linecap="round"/>`;return one+`<g transform="translate(110 0) scale(-1 1)">${one}</g>`};
-const wings=(c,d)=>{const one=`<path d="M10 60c1-11 10-17 17-15l7 7c-6 6-15 11-22 9z" fill="${c}" ${SK}/><path d="M14 58l8-5M17 61l9-5" stroke="${d}" stroke-width="1.2" stroke-linecap="round"/>`;return one+`<g transform="translate(110 0) scale(-1 1)">${one}</g>`};
-const ANIMALS={
- net101:{name:'carrier pigeon',fur:'#9aa5b0',tail:'',
-  head:`<circle cx="55" cy="30" r="19" fill="#9aa5b0" ${SK}/><path d="M48 13q7-6 14 0" stroke="#7d8894" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="47" cy="29" r="5.6" fill="#d9a35a"/><circle cx="63" cy="29" r="5.6" fill="#d9a35a"/>${eyes(47,63,29,'#d9a35a',3.2)}<ellipse cx="55" cy="35" rx="3" ry="1.8" fill="#eef0ec"/><path d="M51.5 36.5l3.5 6.5 3.5-6.5q-3.5-1.6-7 0z" fill="#c9a04a" ${SK}/><g transform="rotate(14 64 42)"><rect x="57" y="38" width="13" height="8.5" rx="1" fill="#f6eedb" ${SK}/><path d="M57 38l6.5 5 6.5-5" stroke="${KL}" stroke-width="1" fill="none"/><circle cx="63.5" cy="44" r="1.3" fill="#b2412e"/></g>${blush(41,69,37)}`,
-  front:wings('#8a96a2','#6c7783')},
- cc105:{name:'squirrel',fur:'#b0683a',
-  tail:`<path d="M84 118c24-8 28-44 12-66-8-12-4-30 9-27 9 3 6 15-3 15 11 15 15 52-11 78z" fill="#a85f33" ${SK}/><path d="M92 104c14-12 16-34 6-50" stroke="#c98652" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
-  head:`<path d="M39 22l-3-17 12 10zM71 22l3-17-12 10z" fill="#b0683a" ${SK}/><path d="M36 5l-2-4M74 5l2-4" stroke="${KL}" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="55" cy="32" rx="20" ry="17" fill="#b0683a" ${SK}/><ellipse cx="55" cy="39" rx="10" ry="7" fill="#ecdcbc"/>${eyes(47,63,29,'#b0683a')}<path d="M53 36h4l-2 2.4z" fill="#2e2a26"/><path d="M55 38.4v2.2M52.5 41q2.5 2 5 0" stroke="${KL}" stroke-width="1.1" fill="none" stroke-linecap="round"/>${blush(41,69,37)}`,
-  front:paws('#9a5a30')},
- ipt101:{name:'beaver',fur:'#7a5236',
-  tail:`<path d="M26 108c-20 2-30 13-24 21 8 7 23-5 28-15z" fill="#5b4636" ${SK}/><path d="M8 122l12-8M12 127l12-9M6 116l10-5" stroke="#46362a" stroke-width="1.1"/>`,
-  head:`<circle cx="38" cy="17" r="5.5" fill="#7a5236" ${SK}/><circle cx="72" cy="17" r="5.5" fill="#7a5236" ${SK}/><ellipse cx="55" cy="29" rx="21" ry="18" fill="#7a5236" ${SK}/><ellipse cx="55" cy="36" rx="11" ry="7" fill="#c9a37a"/>${eyes(47,63,25,'#7a5236')}<ellipse cx="55" cy="33" rx="4" ry="2.6" fill="#2e2a26"/><rect x="51.5" y="38.5" width="7" height="7" rx="1.2" fill="#fbf4e2" stroke="${KL}" stroke-width="1"/><path d="M55 38.5v7" stroke="${KL}" stroke-width=".8"/>${blush(40,70,33)}<path d="M41 13q14-10 28 0l1 3H40z" fill="#c49a43" ${SK}/><path d="M37 15.5h36" stroke="${KL}" stroke-width="2.2" stroke-linecap="round"/>`,
-  front:paws('#6a4630')},
- 'gec-sts':{name:'hedgehog',fur:'#e7d6b4',tail:'',
-  head:`<path d="M30 44l-7-6 6-4-6-7 8-2-3-8 9 1v-9l8 5 4-8 6 7 6-7 4 8 8-5v9l9-1-3 8 8 2-6 7 6 4-7 6z" fill="#7d6a55" ${SK}/><ellipse cx="55" cy="33" rx="16" ry="15" fill="#e7d6b4" ${SK}/>${eyes(49,61,30,'#e7d6b4',2.8)}<circle cx="49" cy="30" r="5.4" fill="none" stroke="#c49a43" stroke-width="1.6"/><circle cx="61" cy="30" r="5.4" fill="none" stroke="#c49a43" stroke-width="1.6"/><path d="M54.4 30h1.2" stroke="#c49a43" stroke-width="1.6"/><path d="M50 37q5 6 10 0" fill="#d9c49c"/><circle cx="55" cy="39.5" r="2.4" fill="#2e2a26"/>${blush(44,66,37)}`,
-  front:paws('#c9a07a')},
- 'gec-cworld':{name:'sea turtle',fur:'#86a374',
-  tail:'',
-  head:`<ellipse cx="55" cy="31" rx="17" ry="16" fill="#86a374" ${SK}/><circle cx="46" cy="20" r="2.2" fill="#6f8a5f"/><circle cx="64" cy="19" r="1.8" fill="#6f8a5f"/><circle cx="55" cy="16" r="1.6" fill="#6f8a5f"/>${eyes(48,62,29,'#86a374')}<path d="M50 37q5 4 10 0" stroke="${KL}" stroke-width="1.4" fill="none" stroke-linecap="round"/>${blush(43,67,35)}<path d="M42 42q13 6 26 0l1 5q-14 6-28 0z" fill="#b2412e" ${SK}/>`,
-  front:wings('#86a374','#6f8a5f')},
- 'gec-art':{name:'cat',fur:'#c58f4e',tail:'',
-  head:`<path d="M37 24l-2-17 14 9zM73 24l2-17-14 9z" fill="#c58f4e" ${SK}/><path d="M39 19l-1-7 6 4zM71 19l1-7-6 4z" fill="#e2a99a"/><ellipse cx="55" cy="32" rx="20" ry="17" fill="#c58f4e" ${SK}/><path d="M51 18v5M55 17v6M59 18v5" stroke="#9c6a35" stroke-width="2" stroke-linecap="round"/><ellipse cx="55" cy="39" rx="9" ry="6" fill="#f1e4c8"/>${eyes(47,63,30,'#c58f4e')}<path d="M53 36h4l-2 2.4z" fill="#d07a7a"/><path d="M55 38.4v1.6M52.5 40.5q2.5 2 5 0M38 37h7M38 40l7-1M72 37h-7M72 40l-7-1" stroke="${KL}" stroke-width="1" fill="none" stroke-linecap="round"/><circle cx="69" cy="34" r="2.6" fill="#3f6684" opacity=".8"/>${blush(42,68,36)}<g transform="rotate(-12 55 16)"><path d="M33 19c4-13 38-15 44-4 2 4-5 6-22 6s-24 2-22-2z" fill="#a8412f" ${SK}/><path d="M55 6v-4" stroke="${KL}" stroke-width="2" stroke-linecap="round"/></g>`,
-  front:paws('#c58f4e')+`<path d="M17 38l11 12" stroke="#8a6a45" stroke-width="2.6" stroke-linecap="round"/><path d="M14 35l5 5-4 1z" fill="#c49a43" ${SK}/>`},
- 'pathfit-4':{name:'rabbit',fur:'#ddd0b9',tail:'',
-  head:`<path d="M45 22c-7-18-6-36 1-38 7 0 9 19 7 38z" fill="#ddd0b9" ${SK}/><path d="M47 18c-4-12-3-26 0-28 3 1 4 16 3 28z" fill="#e8b4a6"/><path d="M63 22c3-19 10-33 16-31 5 4-2 20-9 33z" fill="#ddd0b9" ${SK}/><path d="M66 18c3-12 7-22 10-21 2 3-2 13-7 22z" fill="#e8b4a6"/><ellipse cx="55" cy="32" rx="18" ry="16" fill="#ddd0b9" ${SK}/><path d="M38 25q17-9 34 0v5q-17-9-34 0z" fill="#b2412e" ${SK}/>${eyes(48,62,32,'#ddd0b9')}<path d="M53 37h4l-2 2.4z" fill="#d07a7a"/><path d="M55 39.4v1.4M52.5 41q2.5 2 5 0" stroke="${KL}" stroke-width="1" fill="none" stroke-linecap="round"/>${blush(43,67,38)}`,
-  front:paws('#ddd0b9')},
- _:{name:'mouse',fur:'#a39a90',tail:'',
-  head:`<circle cx="38" cy="16" r="10" fill="#a39a90" ${SK}/><circle cx="38" cy="16" r="5.5" fill="#e2a99a"/><circle cx="72" cy="16" r="10" fill="#a39a90" ${SK}/><circle cx="72" cy="16" r="5.5" fill="#e2a99a"/><ellipse cx="55" cy="32" rx="18" ry="16" fill="#a39a90" ${SK}/>${eyes(48,62,30,'#a39a90')}<circle cx="55" cy="38" r="2.4" fill="#d07a7a"/>${blush(43,67,36)}`,
-  front:paws('#a39a90')}
-};
-/* ---------- the pet shop: everything XP can buy. Hats sit on (0,0), glasses fit eyes 16 apart, held things hang from (0,0). ---------- */
+/* ---------- the pet shop: everything XP can buy. The outfits themselves are drawn in tools/pets3d/items.json. ---------- */
 const ST5='M0-7l2 4.4 4.8.6-3.5 3.3.9 4.7L0 3.7-4.2 6l.9-4.7L-6.8-2l4.8-.6z';
-const flower=(x,y,c,r=3.4)=>`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a=>`<circle r="${r*.72}" cy="${-r*.85}" transform="rotate(${a})" fill="${c}" stroke="${KL}" stroke-width=".7"/>`).join('')}<circle r="${r*.55}" fill="#f0c765" stroke="${KL}" stroke-width=".6"/></g>`;
-const gl=(a,b)=>`<g fill="${a}" stroke="${b}" stroke-width="1.7">`;
 const ITEMS=[
  // hats
- ['party','hat','Party cone',60,`<path d="M-13 2L1-29 13 2q-13 5-26 0z" fill="#c8752e" ${SK}/><path d="M-10-5l16-6M-6-14l10-4M-11 1l22-8" stroke="#f6eedb" stroke-width="2.6"/><circle cx="1" cy="-30" r="4.4" fill="#f0c765" ${SK}/>`],
- ['beanie','hat','Knit beanie',80,`<path d="M-17 0c-1-24 35-24 34 0z" fill="#4a6f9c" ${SK}/><path d="M-9-14v10M0-17v13M9-14v10" stroke="#36557a" stroke-width="1.6" stroke-linecap="round"/><rect x="-19" y="-4" width="38" height="8" rx="4" fill="#e9dcbd" ${SK}/><circle cy="-20" r="5" fill="#e9dcbd" ${SK}/>`],
- ['straw','hat','Straw hat',90,`<ellipse rx="27" ry="5.6" fill="#e2c078" ${SK}/><path d="M-14-1c0-20 28-20 28 0q-14 4-28 0z" fill="#ecd08d" ${SK}/><path d="M-14-4q14 5 28 0v3.4q-14 4.6-28 0z" fill="#b2412e"/>`],
- ['salakot','hat','Salakot',120,`<path d="M-28 3Q-8-8 0-23 8-8 28 3 0 11-28 3z" fill="#c9a05a" ${SK}/><path d="M0-23L-14 5M0-23L14 5M0-23V7M-17-3q17 6 34 0M-9-11q9 4 18 0" stroke="#8d6a35" stroke-width="1.1" fill="none"/><circle cy="-24" r="2.6" fill="#b2412e" ${SK}/>`],
- ['flowers','hat','Flower crown',130,`<path d="M-18 0q18-10 36 0" stroke="#5f8a3e" stroke-width="3" fill="none" stroke-linecap="round"/>${flower(-16,-1,'#d98c9a',3.8)}${flower(-8,-5,'#f6eedb',4)}${flower(1,-6.5,'#e0853f',4.4)}${flower(10,-5,'#c9a7d6',4)}${flower(17,-1,'#d98c9a',3.8)}`],
- ['santa','hat','Santa hat',140,`<path d="M-16-1C-14-26 8-31 22-14c2 4-3 5-5 2-3-3-5-2-3 11z" fill="#b2412e" ${SK}/><rect x="-19" y="-4" width="37" height="8" rx="4" fill="#fbf6ea" ${SK}/><circle cx="21" cy="-9" r="4.6" fill="#fbf6ea" ${SK}/>`],
- ['chef','hat','Chef hat',150,`<path d="M-13-6c-14-3-9-20 1-17C-8-32 8-32 12-23c10-3 15 14 1 17z" fill="#fbf6ea" ${SK}/><path d="M-13-8h26v10q-13 3.5-26 0z" fill="#fbf6ea" ${SK}/><path d="M-5-19v7M5-19v7" stroke="#cdbf9f" stroke-width="1.3" stroke-linecap="round"/>`],
- ['grad','hat','Graduation cap',220,`<path d="M-13-6v7q13 6 26 0v-7z" fill="#2f3b4a" ${SK}/><path d="M0-19L27-9 0 1-27-9z" fill="#3d4d60" ${SK}/><path d="M0-9l19 3v9" stroke="#f0c765" stroke-width="1.7" fill="none"/><path d="M17 3h4l1 7h-6z" fill="#f0c765" ${SK}/>`],
- ['witch','hat','Witch hat',240,`<ellipse rx="27" ry="5.6" fill="#5b4a72" ${SK}/><path d="M-14-1C-8-12-6-22 9-33c-3 7-3 10 5 32q-14 4-28 0z" fill="#6b5786" ${SK}/><path d="M-12.5-6q12 5 24 0l2 5q-14 4-28 0z" fill="#e0853f"/><rect x="-4" y="-5" width="8" height="5.6" fill="none" stroke="#f0c765" stroke-width="1.6"/>`],
- ['tophat','hat','Top hat',260,`<ellipse rx="22" ry="5" fill="#3a3540" ${SK}/><path d="M-13-1l-2-25q15-5 30 0l-2 25q-13 4-26 0z" fill="#4a4452" ${SK}/><path d="M-13.5-8q13.5 4 27 0l-.5 7q-13 4-26 0z" fill="#b2412e"/>`],
- ['phones','hat','Headphones',300,`<path d="M-20 12C-24-20 24-20 20 12" stroke="#2f3b4a" stroke-width="4.6" fill="none"/><path d="M-19 8C-22-16 22-16 19 8" stroke="#6d8196" stroke-width="1.3" fill="none"/><rect x="-25" y="7" width="9" height="15" rx="4.5" fill="#e0853f" ${SK}/><rect x="16" y="7" width="9" height="15" rx="4.5" fill="#e0853f" ${SK}/>`],
- ['halo','hat','Halo',450,`<ellipse cy="-13" rx="17" ry="5" fill="none" stroke="#fff3c4" stroke-width="6" opacity=".75"/><ellipse cy="-13" rx="17" ry="5" fill="none" stroke="#e3b23e" stroke-width="3"/>`],
- ['crown','hat','Royal crown',800,`<path d="M-17 1l-3-21 10 9L0-27l10 16 10-9-3 21q-17 5-34 0z" fill="#e3b23e" ${SK}/><circle cx="-20" cy="-21" r="2.6" fill="#b2412e" ${SK}/><circle cy="-28" r="3" fill="#b2412e" ${SK}/><circle cx="20" cy="-21" r="2.6" fill="#b2412e" ${SK}/><circle cy="-5" r="3" fill="#4a6f9c" ${SK}/><circle cx="-9.5" cy="-4.5" r="2" fill="#5f8a3e" ${SK}/><circle cx="9.5" cy="-4.5" r="2" fill="#5f8a3e" ${SK}/>`],
- ['postcap','hat','Station master cap',0,`<path d="M-19-6c2-17 36-17 38 0l-4 5h-30z" fill="#2f3b4a" ${SK}/><path d="M-17-3h34q4 6-5 7h-24q-9-1-5-7z" fill="#b2412e" ${SK}/><path d="M0-15l2 4 4 .5-3 3 .8 4L0-5.5l-3.8 2 .8-4-3-3 4-.5z" fill="#f0c765"/>`,4],
+ ['party','hat','Party cone',60,''],
+ ['beanie','hat','Knit beanie',80,''],
+ ['straw','hat','Straw hat',90,''],
+ ['salakot','hat','Salakot',120,''],
+ ['flowers','hat','Flower crown',130,''],
+ ['santa','hat','Santa hat',140,''],
+ ['chef','hat','Chef hat',150,''],
+ ['grad','hat','Graduation cap',220,''],
+ ['witch','hat','Witch hat',240,''],
+ ['tophat','hat','Top hat',260,''],
+ ['phones','hat','Headphones',300,''],
+ ['halo','hat','Halo',450,''],
+ ['crown','hat','Royal crown',800,''],
+ ['postcap','hat','Station master cap',0,'',4],
  // glasses
- ['round','eyes','Round glasses',70,`${gl('rgba(255,255,255,.28)','#8a6420')}<circle cx="-8" r="6"/><circle cx="8" r="6"/><path d="M-2-1q2-2 4 0" fill="none"/></g>`],
- ['nerd','eyes','Study glasses',90,`${gl('rgba(255,255,255,.3)','#2e2a26')}<rect x="-15" y="-5.5" width="13" height="11" rx="2.6" stroke-width="2.2"/><rect x="2" y="-5.5" width="13" height="11" rx="2.6" stroke-width="2.2"/></g><rect x="-2.6" y="-3" width="5.2" height="4" fill="#fbf6ea" stroke="#a8977a" stroke-width=".7"/>`],
- ['threed','eyes','3D glasses',120,`<path d="M-17-6h34l-2 12H4l-4-5-4 5h-11z" fill="#fbf6ea" ${SK}/><rect x="-14" y="-3.5" width="11" height="7" fill="#c8502e" opacity=".85"/><rect x="3" y="-3.5" width="11" height="7" fill="#3f86a8" opacity=".85"/>`],
- ['shades','eyes','Cool shades',140,`<path d="M-17-5h34l-1.5 5C14 8 4 8 2.5 0h-5C-4 8-14 8-15.5 0z" fill="#2e2a26" ${SK}/><path d="M-13-2.5l4 5M6-2.5l4 5" stroke="#fff" stroke-width="1.4" opacity=".55"/>`],
- ['hearts','eyes','Heart glasses',160,`${[-8,8].map(x=>`<path transform="translate(${x} 0)" d="M0 7C-12-1-7-8-2.5-6.5-1-6 0-4 0-4s1-2 2.5-2.5C7-8 12-1 0 7z" fill="#d9677a" ${SK}/>`).join('')}<path d="M-2-2h4" stroke="${KL}" stroke-width="1.6"/><path d="M-11-3l2-1.5M5-3l2-1.5" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>`],
- ['stars','eyes','Star glasses',180,`${[-8,8].map(x=>`<path transform="translate(${x} .5) scale(1.18)" d="${ST5}" fill="#f0c765" ${SK}/><circle cx="${x}" cy="0" r="3" fill="#2e2a26" opacity=".75"/>`).join('')}`],
- ['mono','eyes','Monocle',200,`<circle cx="8" r="7" fill="rgba(255,255,255,.3)" stroke="#c49a43" stroke-width="2"/><path d="M14 4c5 7 0 12 2 18" stroke="#c49a43" stroke-width="1.1" fill="none"/><path d="M3-9q5-3 10 0" stroke="${KL}" stroke-width="2" stroke-linecap="round" fill="none"/>`],
+ ['round','eyes','Round glasses',70,''],
+ ['nerd','eyes','Study glasses',90,''],
+ ['threed','eyes','3D glasses',120,''],
+ ['shades','eyes','Cool shades',140,''],
+ ['hearts','eyes','Heart glasses',160,''],
+ ['stars','eyes','Star glasses',180,''],
+ ['mono','eyes','Monocle',200,''],
  // neck
- ['scarf','neck','Warm scarf',80,`<path d="M-14-4q14 6 28 0l1 6q-15 7-30 0z" fill="#b2412e" ${SK}/><path d="M6 2l8 1 2 17-8 1z" fill="#b2412e" ${SK}/><path d="M8 15l8-1M7 9l8-1" stroke="#f6eedb" stroke-width="1.8"/>`],
- ['bow','neck','Bow tie',90,`<path d="M0 1L-12-5v12zM0 1l12-6v12z" fill="#4a6f9c" ${SK}/><circle cy="1" r="3" fill="#36557a" ${SK}/><circle cx="-8" cy="1" r="1.2" fill="#f6eedb"/><circle cx="8" cy="1" r="1.2" fill="#f6eedb"/>`],
- ['tie','neck','School necktie',100,`<path d="M-12-4l12 6 12-6-5 8H-7z" fill="#fbf6ea" ${SK}/><path d="M-3.5 1h7l-1.5 5 4 14-6 5-6-5 4-14z" fill="#43662a" ${SK}/><path d="M-4.5 14l8-4M-5 19l10-5" stroke="#f0c765" stroke-width="1.6"/>`],
- ['bell','neck','Little bell',120,`<path d="M-14-4q14 6 28 0l.6 4q-14.6 6-29.2 0z" fill="#c8752e" ${SK}/><circle cy="7" r="5.6" fill="#f0c765" ${SK}/><path d="M-5.5 7h11M0 9v3" stroke="${KL}" stroke-width="1.2"/>`],
- ['sampaguita','neck','Sampaguita garland',180,`<path d="M-14-3Q-12 18 0 21 12 18 14-3" stroke="#5f8a3e" stroke-width="1.4" fill="none"/>${[[-14,-2],[-12.5,5],[-9,12],[-4,18],[4,18],[9,12],[12.5,5],[14,-2]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#fffdf4" stroke="#a9a57e" stroke-width=".9"/>`).join('')}<path d="M0 20v7" stroke="#5f8a3e" stroke-width="1.4"/>${flower(0,28,'#f0c765',4)}`],
- ['pearls','neck','Pearl necklace',230,`${[[-14,-3],[-12,2],[-8.5,6],[-4,8.6],[1,9.4],[6,8],[10,5],[13,1],[14.5,-4]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#fdf8ee" stroke="#a8977a" stroke-width=".9"/><circle cx="${x-.8}" cy="${y-1}" r=".9" fill="#fff"/>`).join('')}`],
- ['medal','neck','Letter carrier medal',0,`<path d="M-11-4L0 13 11-4" stroke="#4a6f9c" stroke-width="4" fill="none"/><circle cy="17" r="7.6" fill="#e3b23e" ${SK}/><path transform="translate(0 17.5) scale(.7)" d="${ST5}" fill="#fff3c4"/>`,2],
+ ['scarf','neck','Warm scarf',80,''],
+ ['bow','neck','Bow tie',90,''],
+ ['tie','neck','School necktie',100,''],
+ ['bell','neck','Little bell',120,''],
+ ['sampaguita','neck','Sampaguita garland',180,''],
+ ['pearls','neck','Pearl necklace',230,''],
+ ['medal','neck','Letter carrier medal',0,'',2],
  // back
- ['bag','back','School bag',160,`<rect x="-34" y="-20" width="26" height="40" rx="9" fill="#c8752e" ${SK}/><rect x="8" y="-20" width="26" height="40" rx="9" fill="#c8752e" ${SK}/><path d="M-30 4h18M12 4h18" stroke="#8f4f1c" stroke-width="2"/><rect x="-16" y="-34" width="32" height="20" rx="6" fill="#a85f25" ${SK}/>`],
- ['cape','back','Hero cape',260,`<path d="M-16-24h32C32 0 38 22 40 40q-12 5-20-1-9 8-20 1-11 7-20-1-8 6-20 1 2-18 24-64z" fill="#b2412e" ${SK}/><path d="M-14-10l-10 46M0-8v46M14-10l10 46" stroke="#86301f" stroke-width="1.5" fill="none"/>`],
- ['parol','back','Parol lantern',320,`<g transform="translate(0 -12)"><circle r="46" fill="#ffe9a8" opacity=".35"/><path d="M0-48l11 33 35 .8-28 20.8 10 34L0 20.5-28 40.6l10-34-28-20.8 35-.8z" fill="#e0853f" ${SK}/><path d="M0-34l7 24 25 .5-20 15 7 24L0 15l-19 14.5 7-24-20-15 25-.5z" fill="#f0c765" ${SK}/><path d="M-28 41l-5 16M-28 41l3 17M28 41l5 16M28 41l-3 17" stroke="#b2412e" stroke-width="2.2" stroke-linecap="round"/></g>`],
- ['fairy','back','Fairy wings',400,`${[1,-1].map(d=>`<g transform="scale(${d} 1)"><path d="M6-6C20-44 56-44 52-16 50-2 26 2 6-2z" fill="#cfe3ee" opacity=".92" ${SK}/><path d="M6 2c16-2 38 8 32 24C32 40 14 24 6 8z" fill="#e6d3ea" opacity=".92" ${SK}/><path d="M12-8c10-16 22-22 34-20M14 6c8 2 14 8 18 16" stroke="#fff" stroke-width="1.6" fill="none"/></g>`).join('')}`],
- ['jet','back','Jetpack',600,`${[-31,31].map(x=>`<g transform="translate(${x} 0)"><path d="M-6 24q6 22 12 0z" fill="#f0a13c" ${SK}/><path d="M-3 24q3 12 6 0z" fill="#fff3c4"/><path d="M-9-14q9-22 18 0v34h-18z" fill="#9aa5b0" ${SK}/><path d="M-9-2h18M-9 14h18" stroke="#b2412e" stroke-width="3"/><path d="M-8 20h16l2 5h-20z" fill="#5f6b77" ${SK}/></g>`).join('')}`],
- ['gold','back','Golden wings',0,`${[1,-1].map(d=>`<g transform="scale(${d} 1)"><path d="M6 4C10-34 34-50 58-46c-2 8-6 10-10 12 4 1 6 1 8 0-3 8-8 10-13 11 3 2 5 2 7 2-5 8-11 9-16 9 2 2 4 3 6 3C32 2 18 10 6 12z" fill="#e3b23e" ${SK}/><path d="M12 0C18-20 30-32 46-38M16 4c8-12 16-18 26-22" stroke="#fff3c4" stroke-width="1.6" fill="none"/></g>`).join('')}`,6],
+ ['bag','back','School bag',160,''],
+ ['cape','back','Hero cape',260,''],
+ ['parol','back','Parol lantern',320,''],
+ ['fairy','back','Fairy wings',400,''],
+ ['jet','back','Jetpack',600,''],
+ ['gold','back','Golden wings',0,'',6],
  // hold
- ['flag','hand','Little flag',60,`<path d="M0 6V-34" stroke="#8d6a35" stroke-width="2.6" stroke-linecap="round"/><path d="M1-34q8-4 13 0t12-1v15q-7 4-12 1t-13 0z" fill="#e0853f" ${SK}/><path transform="translate(13 -26) scale(.8)" d="${ST5}" fill="#fff3c4"/>`],
- ['pencil','hand','Big pencil',80,`<g transform="rotate(18)"><path d="M-4-30h8v32l-4 9-4-9z" fill="#f0c765" ${SK}/><path d="M-4 2l4 9 4-9z" fill="#f3dcb6" ${SK}/><path d="M-1.4 8L0 11l1.4-3z" fill="${KL}"/><rect x="-4" y="-34" width="8" height="5" rx="2" fill="#d98c9a" ${SK}/><path d="M0-28V1" stroke="#c99a33" stroke-width="1.1"/></g>`],
- ['milktea','hand','Milk tea',90,`<path d="M3-12l5-20" stroke="#d9677a" stroke-width="3" stroke-linecap="round"/><path d="M-9-12H11L8.5 13h-15z" fill="#dcb88c" ${SK}/><path d="M-7.6 2H9.5L8.5 13h-15z" fill="#c79b68"/>${[[-4,10],[0,8],[4,10.5],[6.5,7],[-5,5.5],[2,4]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.7" fill="#3b2a20"/>`).join('')}<rect x="-11" y="-15" width="24" height="4.6" rx="2.3" fill="#fbf6ea" ${SK}/>`],
- ['sorbetes','hand','Sorbetes',90,`<path d="M-7-6L0 14 7-6z" fill="#dba860" ${SK}/><path d="M-4-2l7 6M4-2l-6 8" stroke="#a87733" stroke-width="1"/><circle cx="-5" cy="-11" r="6" fill="#b59ad0" ${SK}/><circle cx="5" cy="-11" r="6" fill="#f0c765" ${SK}/><circle cy="-18" r="6" fill="#fbf1dc" ${SK}/>`],
- ['balloon','hand','Red balloon',100,`<path d="M0 4C-4-8 6-16 2-30" stroke="${KL}" stroke-width="1.2" fill="none"/><path d="M2-58c12 0 15 12 12 19S6-28 2-28-7-32-10-39-10-58 2-58z" fill="#c8502e" ${SK}/><path d="M-.5-28h5l-2.5-3z" fill="#c8502e" ${SK}/><path d="M-5-50q2-4 6-4" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".7"/>`],
- ['umbrella','hand','Umbrella',160,`<path d="M0 4V-40" stroke="#8d6a35" stroke-width="2.4"/><path d="M0 2q0 6 5 6t5-5" stroke="#8d6a35" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-26-26C-24-54 24-54 26-26q-6-5-13 0-6-5-13 0-6-5-13 0-7-5-13 0z" fill="#5f8a3e" ${SK}/><path d="M0-47c-8 4-12 12-13 21M0-47c8 4 12 12 13 21" stroke="#43662a" stroke-width="1.2" fill="none"/><path d="M0-47v-5" stroke="${KL}" stroke-width="2"/>`],
- ['guitar','hand','Tiny guitar',220,`<g transform="rotate(28)"><path d="M-1.8-44h3.6v30h-3.6z" fill="#6f4a2c" ${SK}/><rect x="-4" y="-51" width="8" height="8" rx="1.5" fill="#3a2f27" ${SK}/><path d="M0-18c8 0 9 8 6 11 8 4 7 18-6 18s-14-14-6-18c-3-3-2-11 6-11z" fill="#d08b45" ${SK}/><circle cy="-4" r="3.4" fill="#3a2f27"/><path d="M-4 5h8" stroke="${KL}" stroke-width="1.8"/></g>`],
- ['wand','hand','Star wand',260,`<path d="M0 8V-24" stroke="#6b5786" stroke-width="3" stroke-linecap="round"/><circle cy="-32" r="14" fill="#fff3c4" opacity=".6"/><path transform="translate(0 -32) scale(1.7)" d="${ST5}" fill="#f0c765" stroke="${KL}" stroke-width=".9" stroke-linejoin="round"/><circle cx="14" cy="-44" r="1.8" fill="#e3b23e"/><circle cx="-13" cy="-42" r="1.4" fill="#e3b23e"/>`],
+ ['flag','hand','Little flag',60,''],
+ ['pencil','hand','Big pencil',80,''],
+ ['milktea','hand','Milk tea',90,''],
+ ['sorbetes','hand','Sorbetes',90,''],
+ ['balloon','hand','Red balloon',100,''],
+ ['umbrella','hand','Umbrella',160,''],
+ ['guitar','hand','Tiny guitar',220,''],
+ ['wand','hand','Star wand',260,''],
  // colors: [main]
  ['snow','coat','Snow',150,'#eee7d8'],['rose','coat','Rose',150,'#dba2a3'],['mint','coat','Mint',180,'#9fc4ab'],['skyb','coat','Sky blue',180,'#9cbdd2'],['lilac','coat','Lilac',220,'#b8a5cc'],['night','coat','Midnight',260,'#5d6b80'],['honey','coat','Golden',500,'#e0b54d'],
  // rooms
  ['class','room','Classroom',120],['library','room','Library',200],['beach','room','Beach',240],['night','room','Starry night',240],['xmas','room','Christmas night',300],['fiesta','room','Fiesta',320],['stage','room','Concert stage',420],
  // tricks
  ['spin','trick','Spin',100,'Turns around like a top'],['flip','trick','Backflip',180,'A full flip in the air'],['dance','trick','Budots dance',220,'Side to side, feeling the beat'],['moon','trick','Moonwalk',280,'Slides back like a pro'],['poof','trick','Vanish',380,'Poof. Gone. Then back again']
-].map(a=>({id:a[1]+':'+a[0],slot:a[1],name:a[2],price:a[3],art:a[4]||'',rank:a[5]||0}));
+].map(a=>({id:a[1]+':'+a[0],slot:a[1],name:a[2],price:a[3],art:a[1]==='trick'?a[4]:'',hex:a[1]==='coat'?a[4]:'',rank:a[5]||0}));
 const ITEM=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
-/* where things sit on each animal: hat height and size, eye middle and size */
-const FIT={net101:{h:17,e:29},cc105:{h:21,e:29},ipt101:{h:15,e:25},'gec-sts':{h:20,e:30,es:.78},'gec-cworld':{h:20,e:29,es:.9},'gec-art':{h:21,e:30},'pathfit-4':{h:23,e:32,es:.9},_:{h:20,e:30,es:.9}};
-const wearOf=f=>store.get('wear:'+f,{});
-const itemArt=(w,k)=>{const i=w[k]&&ITEM[w[k]];return i?i.art:''};
-const DRESSED={};
-/* the animal with whatever it is wearing. Everything that draws an animal goes through here, so outfits show everywhere. */
-function dress(f,w){const a=ANIMALS[f]||ANIMALS._,F=FIT[f]||FIT._,key=JSON.stringify(w);if(DRESSED[f]&&DRESSED[f].key===key)return DRESSED[f];
- let head=a.head,front=a.front,tail=a.tail,fur=a.fur;const hat=itemArt(w,'hat'),eye=itemArt(w,'eyes'),neck=itemArt(w,'neck');
- if(hat){if(f==='gec-art')head=head.replace(/<g transform="rotate\(-12 55 16\)">.*?<\/g>/,'');if(f==='ipt101')head=head.replace(/<path d="M41 13q14-10.*$/,'')}
- if(eye&&f==='gec-sts')head=head.replace(/<circle cx="49" cy="30" r="5.4".*?<path d="M54.4 30h1.2"[^>]*>/,'');
- if(neck&&f==='gec-cworld')head=head.replace(/<path d="M42 42q13 6.*?>/,'');
- const coat=w.coat&&ITEM[w.coat];if(coat){const c=coat.art,re=new RegExp(fur,'gi');head=head.replace(re,c);front=front.replace(re,c);tail=tail.replace(re,c);
-  const m={net101:['#8a96a2','#7d8894'],cc105:['#9a5a30','#a85f33'],ipt101:['#6a4630','#5b4636'],'gec-sts':['#c9a07a'],'gec-cworld':['#6f8a5f'],'gec-art':['#9c6a35']}[f]||[];m.forEach(x=>{const q=new RegExp(x,'gi');head=head.replace(q,SHADE(c));front=front.replace(q,SHADE(c));tail=tail.replace(q,SHADE(c))});fur=c}
- if(neck)head+=`<g transform="translate(55 46)">${neck}</g>`;
- if(eye)head+=`<g transform="translate(55 ${F.e}) scale(${F.es||1})">${eye}</g>`;
- if(hat)head+=`<g transform="translate(55 ${F.h})">${hat}</g>`;
- return DRESSED[f]={key,name:a.name,fur,tail,head,front,back:itemArt(w,'back'),hand:itemArt(w,'hand')}}
-/* a slightly darker shade, written out as a plain color so saved pictures can use it too */
-function SHADE(h){const n=parseInt(h.slice(1),16);return'#'+[n>>16,n>>8&255,n&255].map(v=>Math.round(v*.84).toString(16).padStart(2,'0')).join('')}
 /* rooms: simple printed scenes behind the pet */
 const ROOMS={
  _:`<rect width="400" height="260" fill="#cfdcd8"/><rect y="90" width="400" height="90" fill="#e8dfc8"/><path d="M0 168q90-40 190-12t210-10v114H0z" fill="#a8b892"/><path d="M0 200q130-26 400-6v66H0z" fill="#8ba274"/><circle cx="330" cy="50" r="20" fill="#f3dc9c"/><g fill="#fff" opacity=".7"><ellipse cx="90" cy="48" rx="34" ry="9"/><ellipse cx="112" cy="41" rx="20" ry="9"/></g>`,
@@ -137,26 +82,6 @@ const ROOMS={
  stage:`<rect width="400" height="260" fill="#3a2436"/><path d="M110 0l-70 200h150z" fill="#f7dc8a" opacity=".22"/><path d="M290 0l70 200H210z" fill="#e6b3c4" opacity=".22"/><path d="M200 0l-60 210h120z" fill="#fff" opacity=".16"/><path d="M0 0h60q-10 120-36 200H0zM400 0h-60q10 120 36 200h24z" fill="#a8342a"/><path d="M18 0q-2 110-10 200M38 0q-4 110-22 196M382 0q2 110 10 200M362 0q4 110 22 196" stroke="#7a231c" stroke-width="3" fill="none"/><path d="M0 0h400v22q-25 20-50 0-25 20-50 0-25 20-50 0-25 20-50 0-25 20-50 0-25 20-50 0-25 20-50 0-25 20-50 0z" fill="#b2412e"/><rect y="200" width="400" height="60" fill="#8d6a35"/><path d="M0 214h400M0 236h400" stroke="#6f4a2c" stroke-width="2"/>${[40,120,200,280,360].map(x=>`<circle cx="${x}" cy="252" r="6" fill="#f7dc8a"/>`).join('')}`
 };
 const roomSVG=id=>`<svg class="roomart" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ROOMS[(id||'').split(':')[1]]||ROOMS._}</svg>`;
-const palArt=f=>dress(f,wearOf(f));
-function pal(s,withStamp=true,i=0){const a=palArt(s.folder),d=`style="--bd:${(i*1.37)%5}s"`;
- return `<span class="pal" ${d} aria-hidden="true" title="${a.name}"><svg class="a-back" viewBox="0 -24 110 164">${a.back?`<g transform="translate(55 84)">${a.back}</g>`:''}${a.tail}<g class="a-head">${a.head}</g><g class="a-zz" font-family="Georgia,serif" font-weight="700" fill="#6f6354"><text x="78" y="8" font-size="11">z</text><text x="86" y="-4" font-size="14">z</text><text x="95" y="-17" font-size="17">Z</text></g></svg>${withStamp?stamp(s):''}<svg class="a-front" viewBox="0 -24 110 164">${a.front}${a.hand?`<g transform="translate(97 92) scale(.92)">${a.hand}</g>`:''}</svg></span>`}
-/* the owl: a c.1900 messenger owl in a postman's cap */
-const OWL=`<svg class="owl" viewBox="0 0 120 130" aria-hidden="true"><g class="o-all"><ellipse cx="60" cy="124" rx="30" ry="4" fill="#3a2f27" opacity=".18"/><g class="o-body">
-<g class="o-wl"><path d="M30 62c-12 8-15 28-8 44 4 4 9 3 12-2 2-14 2-28-4-42z" fill="#6f5a45" stroke="#3a2f27" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 80c3 2 6 2 8 0M24 90c3 2 6 2 8 0M26 99c2 2 5 2 7 0" stroke="#4e3f31" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>
-<g class="o-wr"><path d="M90 62c12 8 15 28 8 44-4 4-9 3-12-2-2-14-2-28 4-42z" fill="#6f5a45" stroke="#3a2f27" stroke-width="1.6" stroke-linejoin="round"/><path d="M96 80c-3 2-6 2-8 0M96 90c-3 2-6 2-8 0M94 99c-2 2-5 2-7 0" stroke="#4e3f31" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>
-<path d="M60 22c-22 0-34 16-34 40 0 30 14 54 34 54s34-24 34-54c0-24-12-40-34-40z" fill="#8a7259" stroke="#3a2f27" stroke-width="1.8"/>
-<path d="M60 64c-14 0-21 12-21 26 0 14 9 22 21 22s21-8 21-22c0-14-7-26-21-26z" fill="#e3d3b0"/>
-<path d="M48 80q3 3 6 0M57 80q3 3 6 0M66 80q3 3 6 0M52 89q3 3 6 0M61 89q3 3 6 0M56 98q3 3 6 0M65 98q3 3 6 0" stroke="#a88f6a" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-<path d="M30 34l-6-14 16 8zM90 34l6-14-16 8z" fill="#6f5a45" stroke="#3a2f27" stroke-width="1.6" stroke-linejoin="round"/>
-<circle cx="45" cy="50" r="14" fill="#efe3c8"/><circle cx="75" cy="50" r="14" fill="#efe3c8"/>
-<g class="o-open"><circle cx="46" cy="51" r="7" fill="#2e2a26"/><circle cx="74" cy="51" r="7" fill="#2e2a26"/><circle cx="48.5" cy="48.5" r="2.3" fill="#fff"/><circle cx="76.5" cy="48.5" r="2.3" fill="#fff"/></g>
-<g class="o-lids"><circle cx="45" cy="50" r="14.5" fill="#8a7259"/><circle cx="75" cy="50" r="14.5" fill="#8a7259"/></g>
-<g class="o-joy"><path d="M38 53q8-9 16 0M66 53q8-9 16 0" stroke="#2e2a26" stroke-width="3.4" fill="none" stroke-linecap="round"/></g>
-<g class="o-zz" font-family="Georgia,serif" font-weight="700" fill="#6f6354"><text x="96" y="34" font-size="12">z</text><text x="104" y="21" font-size="15">z</text><text x="112" y="6" font-size="19">Z</text></g><g class="o-brows"><path d="M34 41l13-5M86 41l-13-5" stroke="#3a2f27" stroke-width="2.6" stroke-linecap="round"/></g>
-<path d="M55 58l5 9 5-9q-5-2-10 0z" fill="#c9a04a" stroke="#3a2f27" stroke-width="1.3" stroke-linejoin="round"/>
-<ellipse cx="37" cy="63" rx="4" ry="2.4" fill="#c86a5a" opacity=".45"/><ellipse cx="83" cy="63" rx="4" ry="2.4" fill="#c86a5a" opacity=".45"/>
-<path d="M38 28c4-12 40-12 44 0l-2 4H40z" fill="#a8412f" stroke="#3a2f27" stroke-width="1.6" stroke-linejoin="round"/><path d="M36 30h48q2 4-4 5H40q-6-1-4-5z" fill="#2f3b4a" stroke="#3a2f27" stroke-width="1.4"/><circle cx="60" cy="22" r="3.2" fill="#c9a04a" stroke="#3a2f27" stroke-width="1"/>
-</g><path d="M48 116l-3 6m3-6v7m0-7l3 6M72 116l-3 6m3-6v7m0-7l3 6" stroke="#b98a3a" stroke-width="2.4" stroke-linecap="round"/></g></svg>`;
 function mood(el,m,ms){if(!el)return;clearTimeout(el._mt);el.classList.remove('happy','sad','think','cheer','spin','wave','wake');void el.getBoundingClientRect();if(m)el.classList.add(m);if(ms)el._mt=setTimeout(()=>el.classList.remove(m),ms)}
 const PRAISE=['Correct!','Nice work!','Well done!','You got it!','Splendid!'];
 const HELLO=['Pick a class and let us practice.','Ready for a little review?','A few questions a day keeps the exam fear away.','Which class are we studying today?'];

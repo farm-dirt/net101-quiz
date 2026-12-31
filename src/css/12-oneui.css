@@ -6,24 +6,23 @@
 [data-os=oneui] .bar-t:first-child,[data-os=oneui] #back[hidden]+.bar-t{padding-left:16px}
 [data-os=oneui] .bar-t b{font:650 1.25rem/1.25 var(--serif)}
 [data-os=oneui] .bar::after{border-top:1px solid var(--line2)}
-[data-os=oneui] .bar[data-k]::after{border-color:rgba(0,0,0,.18)}
 [data-os=oneui] .ibtn:active{background:color-mix(in srgb,currentColor 12%,transparent)}
 [data-os=oneui] .btn:not(:disabled):active{background-color:color-mix(in srgb,var(--green) 86%,#000)}
 [data-os=oneui] .btn.quiet:active,[data-os=oneui] .btn.plain:active{background-color:var(--press)}
 [data-os=oneui] .btn{max-width:440px;margin-inline:auto}[data-os=oneui] .btn.sm{margin-inline:0}
-/* the tall title: 18.8% of the height, as One UI does. The words fade as it folds; --k goes from 0 to 1 */
-[data-os=oneui]{--toph:clamp(132px,18.8dvh,172px)}
+/* the centred title, lower than on iPhone so it is near the thumb, but not as tall as One UI's own, to leave no empty gap. The words fade as it folds; --k goes from 0 to 1 */
+[data-os=oneui]{--toph:clamp(104px,14dvh,124px)}
 [data-os=oneui] .top{height:calc(var(--safe-t) + var(--toph));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 [data-os=oneui] .top>.lt,[data-os=oneui] .top>.ti{opacity:calc(1 - var(--k,0)*1.7);transform:translateY(calc(var(--k,0)*18px))}[data-os=oneui] .top>.ledge{opacity:calc(1 - var(--k,0)*2)}
 [data-os=oneui] .lt{font-size:2rem}
-[data-os=oneui] .top.hills{padding-bottom:62px;background-size:480px 77px}
-[data-os=oneui] .top.flat{padding-top:calc(var(--safe-t) + 30px)}
-[data-os=oneui] .top.flap{height:auto;min-height:calc(var(--safe-t) + var(--toph));padding-top:calc(var(--safe-t) + var(--barh));align-items:flex-start;text-align:left;justify-content:flex-end;padding-bottom:16px;padding-left:calc(var(--safe-l) + max(24px,var(--in)))}
+[data-os=oneui] .top.main{padding-bottom:0}
+[data-os=oneui] .top.flat{padding-top:calc(var(--safe-t) + 20px)}
+[data-os=oneui] .top.cls{height:auto;min-height:calc(var(--safe-t) + var(--toph));padding-top:calc(var(--safe-t) + var(--barh));align-items:flex-start;text-align:left;justify-content:flex-end;padding-bottom:16px;padding-left:calc(var(--safe-l) + max(24px,var(--in)))}
 @media (max-height:579px){ /* a phone on its side: only the small title */
  [data-os=oneui]{--barh:50px;--toph:58px}
  [data-os=oneui] .top>.lt,[data-os=oneui] .top>.ti{visibility:hidden}
- [data-os=oneui] .top.hills{height:calc(var(--safe-t) + 78px);background-size:300px 48px}[data-os=oneui] .top.flat{height:calc(var(--safe-t) + 56px);padding:0}
- [data-os=oneui] .top.flap{min-height:calc(var(--safe-t) + 88px)}
+ [data-os=oneui] .top.main{height:calc(var(--safe-t) + 58px)}[data-os=oneui] .top.flat{height:calc(var(--safe-t) + 56px);padding:0}
+ [data-os=oneui] .top.cls{min-height:calc(var(--safe-t) + 88px)}
  [data-os=oneui] .bar.big:not(.titled) .bar-t{opacity:1;visibility:visible}}
 
 /* ---------- tabs: a cream strip on the bottom edge; a rail at the left from 600 wide, also with the phone on its side ---------- */

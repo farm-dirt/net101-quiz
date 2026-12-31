@@ -21,7 +21,7 @@ html .dlg.viewer{padding:0!important}html .dlg.viewer .dlg-c{border-radius:0;dis
 @keyframes gshake{15%{transform:rotate(-10deg)}30%{transform:rotate(9deg)}45%{transform:rotate(-7deg)}60%{transform:rotate(6deg) scale(1.06)}80%{transform:scale(1.1) translateY(-6px)}}
 .dlg:is(.alert,.big) .bhead{width:88px;height:92px;margin:0 auto 8px}.dlg:is(.alert,.big) .ans{margin-top:16px;text-align:center}
 .prc .bx{display:grid;place-items:center;height:150px}.prc .bx>*{grid-area:1/1}.prc .pk{width:130px;height:140px;transition:opacity .25s,transform .4s var(--ease)}.prc.open .pk{opacity:0;transform:scale(1.5)}
-.prc .got{width:130px;display:grid;place-items:center;transform:scale(.2);opacity:0;transition:transform .5s var(--spring),opacity .2s}.prc.open .got{transform:none;opacity:1}.prc .got>svg{width:120px;height:120px;overflow:visible}.prc .got .rm{width:130px;height:90px}
+.prc .got{width:130px;display:grid;place-items:center;transform:scale(.2);opacity:0;transition:transform .5s var(--spring),opacity .2s}.prc.open .got{transform:none;opacity:1}.prc .got>.fit{width:120px;height:120px;object-fit:contain}.prc .pk{object-fit:contain}.prc .got .rm{width:130px;height:90px}
 .pcd img{display:block;width:100%;height:auto;border-radius:var(--r-paper);box-shadow:var(--edge)}
 .galbum .dlg-c{max-width:640px}
 .gal-g{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(8.2rem,1fr));gap:20px 12px;text-align:center}

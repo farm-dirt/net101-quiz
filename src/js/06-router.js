@@ -44,7 +44,7 @@ $('#back').addEventListener('click',()=>{const r=route(),up=PARENT[r.name];if(HD
 /* the top bar. "big" pages have a large title of their own; the small one takes over once that has scrolled away. k = a class color */
 let TOPC='--bg';
 function setBar({title,sub='',back=false,big=false,act='',k='',sky=false}){const b=$('#bar'),bk=$('#back');bk.hidden=!back;bk.setAttribute('aria-label',back===true||!back||HD>1||TB.root!=='#/'&&HD?'Back':'Back to '+back);b.className='bar'+(big?' big':'')+(back?'':' main');
- if(k)b.dataset.k=k;else delete b.dataset.k;const s=k&&subjectBy(k);b.style.setProperty('--sc',s?s.color:'');b.style.setProperty('--k',0);TOPC=k?'--c':sky?'--sky':'--bg';
+ if(k)b.dataset.k=k;else delete b.dataset.k;const s=k&&subjectBy(k);b.style.setProperty('--sc',s?s.color:'');b.style.setProperty('--k',0);TOPC=sky?'--sky':'--bg';
  $('#title').innerHTML=`<b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}`;$('#title').setAttribute('aria-hidden',big);$('#acts').innerHTML=act;document.title=title+' - Study Guide';topColor()}
 /* the strip behind the phone's clock takes the color of the top of the page */
 function topColor(){const c=getComputedStyle($('#bar')).getPropertyValue(TOPC).trim(),m=$('#tcolor');if(c&&/^#/.test(c)&&m.content!==c)m.content=c}
@@ -52,7 +52,7 @@ function topColor(){const c=getComputedStyle($('#bar')).getPropertyValue(TOPC).t
 let foldT=0;
 function barSync(){const b=$('#bar'),v=$('#view'),t=$('.screen>.top',v),y=v.scrollTop;b.classList.toggle('solid',y>2);
  if(!t){b.classList.toggle('titled',!!$('.lt',v)&&y>40);return}
- const bh=b.offsetHeight,lt=$('.lt',t),end=t.classList.contains('hills')?t.offsetHeight-bh-14:t.offsetHeight-bh,k=Math.min(1,Math.max(0,y/Math.max(1,end)));
+ const bh=b.offsetHeight,lt=$('.lt',t),end=t.offsetHeight-bh,k=Math.min(1,Math.max(0,y/Math.max(1,end)));
  if(!ios())t.style.setProperty('--k',k.toFixed(3));
  b.classList.toggle('titled',ios()?lt.getBoundingClientRect().bottom<b.getBoundingClientRect().bottom-8:k>.5);
  if(TOPC==='--sky'){const c=b.classList.contains('titled')?'--bg':'--sky';if(c!==TOPNOW){TOPNOW=c;const o=TOPC;TOPC=c;topColor();TOPC=o}}}
@@ -61,7 +61,7 @@ let TOPNOW='';
  v.addEventListener('scroll',()=>{if(!w){w=true;requestAnimationFrame(()=>{w=false;barSync()})}clearTimeout(foldT);foldT=setTimeout(foldSnap,140)},{passive:true});
  v.addEventListener('touchstart',()=>{touch=true},{passive:true});['touchend','touchcancel'].forEach(t=>v.addEventListener(t,()=>{touch=false;clearTimeout(foldT);foldT=setTimeout(foldSnap,160)},{passive:true}));
  /* Samsung: a title left half folded goes to the nearer end */
- function foldSnap(){if(ios()||touch)return;const t=$('.screen>.top',v);if(!t||innerHeight<580)return;const end=t.offsetHeight-$('#bar').offsetHeight-(t.classList.contains('hills')?14:0),y=v.scrollTop;
+ function foldSnap(){if(ios()||touch)return;const t=$('.screen>.top',v);if(!t||innerHeight<580)return;const end=t.offsetHeight-$('#bar').offsetHeight,y=v.scrollTop;
   if(y<4||y>=end-1||v.scrollHeight-v.clientHeight<end)return;v.scrollTo({top:y<end/2?0:end,behavior:reduce.matches?'auto':'smooth'})}}
 
 /* puts a page on screen. Going back returns to where you were on that page, and every tab remembers its own place.

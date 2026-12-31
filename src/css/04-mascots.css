@@ -1,85 +1,94 @@
-/* ================= 4. The owl, the class animals and their stamps ================= */
+/* ================= 4. The owl, the class animals and their stamps =================
+   Every part is a picture that only slides, turns or squashes, so moving it costs the phone almost nothing. */
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 @keyframes pop-in{from{opacity:0;transform:scale(.6) translateY(16px)}}
-.owl{display:block;overflow:visible}
-.owl .o-all,.owl .o-wl,.owl .o-wr{will-change:transform}
-.owl .o-all{transform-box:view-box;transform-origin:60px 124px;animation:bob 3.2s ease-in-out infinite}
-.owl .o-body{transform-box:view-box;transform-origin:60px 120px;transition:transform .35s var(--ease)}
-.owl .o-wl{transform-box:view-box;transform-origin:31px 64px}
-.owl .o-wr{transform-box:view-box;transform-origin:89px 64px}
-.owl .o-lids{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 5s infinite}
-.owl .o-joy,.owl .o-brows{opacity:0;transition:opacity .15s}
-@keyframes bob{50%{transform:translateY(-2.5px) scaleY(1.015)}}
-@keyframes blink{0%,44%,50%,100%{transform:scaleY(0)}47%{transform:scaleY(1)}}
+.p3{position:relative;display:block;width:100%;aspect-ratio:110/150;container-type:inline-size;--lx:0;--ly:0;pointer-events:none}
+.p3 .bodyg,.p3 .hdg{position:absolute;inset:0;display:block}
+.ly,.it3{position:absolute;display:block}.ly,.ly1{background-image:var(--a);background-repeat:no-repeat}.ly1{display:block;width:100%}
+.it3{max-width:none;-webkit-user-drag:none;user-select:none}
+/* turning the head: the face slides over the round head, the ears go a little the other way */
+.p3 .mv{transform:translate(calc(var(--lx)*4.2cqw),calc(var(--ly)*3cqw));transition:transform .5s var(--ease)}
+.p3 .mh{transform:translate(calc(var(--lx)*1.6cqw),calc(var(--ly)*1.2cqw));transition:transform .5s var(--ease)}
+.p3 .hdg{transform-origin:50% 62%;transition:transform .4s var(--ease)}
+.p3 .bodyg{transform-origin:50% 95%}
+.p3 .a-eye{animation:blinkpet 5.5s var(--bd,0s) infinite}
+@keyframes blinkpet{0%,44%,50%,100%{scale:1 1}47%{scale:1.08 .08}}
+.a-joy{opacity:0}
+.a-zz,.o-zz{position:absolute;right:0;top:4%;opacity:0;font-family:var(--serif);color:var(--mut);font-size:13px;line-height:1}
+.a-zz b,.o-zz b{position:absolute;font-weight:700}.a-zz b:nth-child(1),.o-zz b:nth-child(1){right:14px;top:22px}.a-zz b:nth-child(2),.o-zz b:nth-child(2){right:5px;top:10px;font-size:1.2em}.a-zz b:nth-child(3),.o-zz b:nth-child(3){right:-7px;top:-6px;font-size:1.45em}
+/* an animal you can meet (pet shop, class page, end of a deck) keeps breathing */
+.p3.live .bodyg{animation:p3breathe 3.4s ease-in-out infinite;will-change:transform}
+.p3.live .hdg{animation:p3nod 3.4s ease-in-out .25s infinite;will-change:transform}
+.p3.live :is(.ly-al,.ly-ar,.ly-tail,.ly-el,.ly-er,.mv){will-change:transform}
+.p3.live .ly-al{animation:armL 3.4s ease-in-out infinite}.p3.live .ly-ar{animation:armR 3.4s ease-in-out infinite}
+.p3.live .ly-tail{animation:tailsway 4.2s ease-in-out infinite}
+@keyframes p3breathe{50%{transform:scale(1.018,.985)}}
+@keyframes p3nod{50%{transform:translateY(.7cqw)}}
+@keyframes armL{50%{rotate:5deg}}@keyframes armR{50%{rotate:-5deg}}
+@keyframes tailsway{0%,100%{rotate:-4deg}50%{rotate:5deg}}
+/* happy: arms up, eyes closed in a smile */
+.p3.joy .a-eye{opacity:0}.p3.joy .a-joy{opacity:1}
+.p3 :is(.ly-al,.ly-ar){transition:transform .28s var(--spring)}
+.p3.joy .ly-al{transform:rotate(112deg)}.p3.joy .ly-ar{transform:rotate(-112deg)}
+.p3.joy .hdg{transform:translateY(-1.5cqw) scale(1.03)}
+/* ---------- the owl ---------- */
+.owl{position:relative;display:block;width:100px;aspect-ratio:120/130;container-type:inline-size;--lx:0;--ly:0}
+.owl :is(.o-all,.o-body,.o-face){position:absolute;inset:0;display:block}
+.owl .mv{transform:translate(calc(var(--lx)*3cqw),calc(var(--ly)*2cqw));transition:transform .5s var(--ease)}
+.owl .o-shd{position:absolute;left:22%;right:22%;bottom:1%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,34,20,.34),transparent)}
+.owl .o-all{transform-origin:50% 96%;animation:bob 3.2s ease-in-out infinite}
+.owl .o-body{transform-origin:50% 92%;transition:transform .35s var(--ease)}
+.owl .o-open{animation:blink 5s infinite}
+.owl :is(.o-joy,.o-brows){opacity:0;transition:opacity .15s,transform .5s var(--ease)}
+@keyframes bob{50%{transform:scale(1.02,.985)}}
+@keyframes blink{0%,44%,50%,100%{scale:1 1}47%{scale:1.06 .08}}
 .owl.think .o-body{transform:translateY(1px) scale(1.015,.985);transition:transform .35s var(--spring)}
-.owl.happy .o-open,.owl.happy .o-lids{opacity:0}
-.owl.happy .o-joy{opacity:1}
-.owl.happy .o-all{animation:hop .45s var(--ease) 2,bob 3.2s ease-in-out .9s infinite}
-.owl.happy .o-wl{animation:flapL .22s ease-in-out 4 alternate}
-.owl.happy .o-wr{animation:flapR .22s ease-in-out 4 alternate}
-.owl.sad .o-brows{opacity:1}
-.owl.sad .o-lids{animation:none;transform:scaleY(.42)}
-.owl.sad .o-body{transform:translateY(3px) scale(1.02,.97);transition:transform .5s var(--ease)}
-.owl.sad .o-wl{transform:rotate(8deg)}.owl.sad .o-wr{transform:rotate(-8deg)}
-.owl.cheer .o-open,.owl.cheer .o-lids{opacity:0}
-.owl.cheer .o-joy{opacity:1}
-.owl.cheer .o-all{animation:hop .5s var(--ease) infinite}
-.owl.cheer .o-wl{animation:flapL .25s ease-in-out infinite alternate}
-.owl.cheer .o-wr{animation:flapR .25s ease-in-out infinite alternate}
-@keyframes hop{0%,100%{transform:none}35%{transform:translateY(-12px) scale(.97,1.04)}70%{transform:translateY(0) scale(1.05,.95)}}
-@keyframes flapL{to{transform:rotate(38deg)}}
-@keyframes flapR{to{transform:rotate(-38deg)}}
-.owl{width:100px;height:auto}
-.pal{display:block;position:relative;width:104px;aspect-ratio:110/164;flex:none;transform-origin:50% 90%}
-.pal svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.pal .a-front{z-index:2}
-.pal .stamp{position:absolute;left:20%;width:60%;top:42.7%;height:46.3%;padding:4px}
-.pal .stamp svg{width:74%;height:auto}
-.a-lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 5.5s var(--bd,0s) infinite}
-.a-joy{opacity:0;transition:opacity .15s}
-.a-head{transform-box:view-box;transform-origin:55px 52px;animation:peer 4.2s ease-in-out var(--bd,0s) infinite}
-@keyframes peer{0%,100%{transform:none}50%{transform:translateY(-1.3px) scale(1.014)}}
-.owl.spin .o-open,.owl.spin .o-lids,.owl.wave .o-open,.owl.wave .o-lids{opacity:0}
-.owl.spin .o-joy,.owl.wave .o-joy{opacity:1}
+.owl:is(.happy,.cheer,.spin,.wave,.flying) .o-open{opacity:0}.owl:is(.happy,.cheer,.spin,.wave,.flying) .o-joy{opacity:1}
+.owl.happy .o-all{animation:hop .5s var(--ease) 2,bob 3.2s ease-in-out 1s infinite}
+.owl.happy .o-wl{animation:flapL .2s ease-in-out 5 alternate}.owl.happy .o-wr{animation:flapR .2s ease-in-out 5 alternate}
+.owl.sad .o-brows{opacity:1;rotate:180deg}.owl.sad .o-open{animation:none;scale:1 .62}
+.owl.sad .o-body{transform:translateY(2%) scale(1.03,.95);transition:transform .5s var(--ease)}
+.owl.sad .o-wl{transform:rotate(7deg)}.owl.sad .o-wr{transform:rotate(-7deg)}
+.owl.cheer .o-all{animation:hop .52s var(--ease) infinite}
+.owl.cheer .o-wl{animation:flapL .22s ease-in-out infinite alternate}.owl.cheer .o-wr{animation:flapR .22s ease-in-out infinite alternate}
+@keyframes hop{0%,100%{transform:none}14%{transform:scale(1.07,.9)}45%{transform:translateY(-13%) scale(.95,1.06)}78%{transform:translateY(0) scale(1.06,.93)}}
+@keyframes flapL{to{transform:rotate(62deg)}}@keyframes flapR{to{transform:rotate(-62deg)}}
 .owl.spin .o-all{animation:owlspin .85s var(--soft),bob 3.2s ease-in-out .85s infinite}
-@keyframes owlspin{0%{transform:none}18%{transform:translateY(2px) scale(1.06,.92)}42%{transform:translateY(-16px) scale(.95,1.06)}68%{transform:translateY(0) scale(1.06,.94)}84%{transform:translateY(-3px)}100%{transform:none}}
-.owl.spin .o-wl{animation:flapL .18s ease-in-out 5 alternate}.owl.spin .o-wr{animation:flapR .18s ease-in-out 5 alternate}
-.owl.wave .o-wr{animation:wave .26s ease-in-out 6 alternate}
-.owl.wave .o-all{animation:hop .5s var(--ease)}
-@keyframes wave{from{transform:rotate(-20deg)}to{transform:rotate(-70deg)}}
-.owl .o-zz,.a-zz{opacity:0}
-.owl .o-zz text,.a-zz text{transform-box:fill-box;transform-origin:50% 50%}
-html.bored .owl:not(.happy):not(.cheer):not(.spin):not(.wave) .o-lids{animation:none;transform:scaleY(.5);transition:transform .7s var(--ease)}
-html.bored .owl .o-open{animation:glance 7s ease-in-out infinite}
-@keyframes glance{0%,28%,100%{transform:none}36%,52%{transform:translateX(-3px)}60%,78%{transform:translateX(3px) translateY(1px)}}
-html.bored .owl:not(.happy):not(.cheer):not(.spin):not(.wave):not(.wake) .o-all{animation:sigh 6s ease-in-out infinite}
-@keyframes sigh{0%,60%,100%{transform:none}70%{transform:translateY(-2px) scale(1.02,1.03)}82%{transform:translateY(1.5px) scale(1.03,.96)}}
-html.bored .a-lid{animation:none;transform:scaleY(.5);transition:transform .7s var(--ease)}
-html.sleepy .owl:not(.happy):not(.cheer):not(.spin):not(.wave) .o-lids{animation:none;transform:scaleY(1);transition:transform 1.2s var(--ease)}
-html.sleepy .owl .o-open{animation:none}
-html.sleepy .owl:not(.happy):not(.cheer):not(.spin):not(.wave):not(.wake) .o-all{animation:snore 4.6s ease-in-out infinite}
-@keyframes snore{0%,100%{transform:none}50%{transform:translateY(1.5px) scale(1.035,.965)}}
-html.sleepy .a-lid{animation:none;transform:scaleY(1);transition:transform 1.2s var(--ease)}
-html.sleepy .a-head{animation:peer 5.5s ease-in-out infinite}
-html.sleepy .owl .o-zz,html.sleepy .a-zz{opacity:1}
-html.sleepy .owl .o-zz text,html.sleepy .a-zz text{animation:zz 3s ease-in-out infinite both}
-html.sleepy .owl .o-zz text:nth-child(2),html.sleepy .a-zz text:nth-child(2){animation-delay:1s}
-html.sleepy .owl .o-zz text:nth-child(3),html.sleepy .a-zz text:nth-child(3){animation-delay:2s}
+@keyframes owlspin{0%{transform:none}18%{transform:scale(1.08,.88)}44%{transform:translateY(-16%) scale(.95,1.07) rotate(-6deg)}70%{transform:translateY(0) scale(1.07,.92)}86%{transform:translateY(-3%)}100%{transform:none}}
+.owl.spin .o-wl{animation:flapL .16s ease-in-out 6 alternate}.owl.spin .o-wr{animation:flapR .16s ease-in-out 6 alternate}
+.owl.wave .o-wr{animation:wave .26s ease-in-out 6 alternate}.owl.wave .o-all{animation:hop .5s var(--ease)}
+@keyframes wave{from{transform:rotate(-60deg)}to{transform:rotate(-115deg)}}
+html.bored .owl:not(.happy,.cheer,.spin,.wave) .o-open{animation:glance 7s ease-in-out infinite;scale:1 .6}
+@keyframes glance{0%,28%,100%{transform:none}36%,52%{transform:translateX(-3cqw)}60%,78%{transform:translate(3cqw,1cqw)}}
+html.bored .owl:not(.happy,.cheer,.spin,.wave,.wake) .o-all{animation:sigh 6s ease-in-out infinite}
+@keyframes sigh{0%,60%,100%{transform:none}70%{transform:scale(1.01,1.035)}82%{transform:scale(1.035,.955)}}
+html.bored .p3:not(.joy) .a-eye{animation:none;scale:1 .55;transition:scale .7s var(--ease),transform .5s var(--ease)}
+html.sleepy .owl:not(.happy,.cheer,.spin,.wave) .o-open{animation:none;scale:1.05 .09;transition:scale 1.2s var(--ease)}
+html.sleepy .owl:not(.happy,.cheer,.spin,.wave,.wake) .o-all{animation:snore 4.6s ease-in-out infinite}
+@keyframes snore{50%{transform:scale(1.04,.955)}}
+html.sleepy .p3:not(.joy) .a-eye{animation:none;scale:1.05 .09;transition:scale 1.2s var(--ease)}
+html.sleepy .p3 .hdg{transform:rotate(5deg) translateY(1.5cqw)}
+html.sleepy :is(.owl .o-zz,.a-zz){opacity:1}
+html.sleepy :is(.o-zz,.a-zz) b{animation:zz 3s ease-in-out infinite both}
+html.sleepy :is(.o-zz,.a-zz) b:nth-child(2){animation-delay:1s}html.sleepy :is(.o-zz,.a-zz) b:nth-child(3){animation-delay:2s}
 @keyframes zz{0%{opacity:0;transform:translate(-4px,6px) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translate(6px,-10px) scale(1.15)}}
-.owl.wake .o-all{animation:hop .5s var(--ease)}
-.owl.wake .o-lids{animation:none;transform:scaleY(0)}
-.owl.annoyed .o-brows{opacity:1}
+.owl.wake .o-all{animation:hop .5s var(--ease)}.owl.wake .o-open{animation:none!important;scale:1!important}
+.owl.annoyed .o-brows,.owl.grumpy .o-brows{opacity:1}.owl.annoyed .o-open{animation:none;scale:1 .8}
+.owl.grumpy .o-open{animation:none;scale:1 .55}.owl.grumpy .o-body{transform:scale(1.03,.97)}
 .owl.dizzy .o-open{animation:dizzyeyes .5s linear infinite}
-@keyframes dizzyeyes{25%{transform:translate(1.5px,-1px)}50%{transform:translate(0,-2px)}75%{transform:translate(-1.5px,-1px)}}
+@keyframes dizzyeyes{25%{transform:translate(1.4cqw,-1cqw)}50%{transform:translate(0,-2cqw)}75%{transform:translate(-1.4cqw,-1cqw)}}
 .owl.dizzy .o-all{animation:sway 1s ease-in-out infinite}
-@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
-.owl.grumpy .o-brows{opacity:1}.owl.grumpy .o-lids{animation:none;transform:scaleY(.6)}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 .owl.flying .o-wl{animation:flapL .12s ease-in-out infinite alternate}.owl.flying .o-wr{animation:flapR .12s ease-in-out infinite alternate}
-.owl.flying .o-open,.owl.flying .o-lids{opacity:0}.owl.flying .o-joy{opacity:1}
 .dstars{position:absolute;pointer-events:none;width:70px;height:26px;animation:orbit 1s linear infinite}
 .dstars i{position:absolute;width:12px;height:12px;color:var(--gold)}.dstars svg{width:100%;height:100%;display:block}
 @keyframes orbit{to{transform:rotate(360deg)}}
-.bhead{display:block;width:44px;height:46px;flex:none;overflow:visible}
+/* ---------- heads, and an animal behind its stamp ---------- */
+.bhead{position:relative;display:block;width:44px;height:46px;flex:none;overflow:visible}.bhead .p3{position:absolute}.lrow .bhead{width:36px;height:38px;margin-left:-4px}
+.pal{display:block;position:relative;width:104px;aspect-ratio:110/164;flex:none;transform-origin:50% 90%}
+.pal .p3{position:absolute;left:4%;width:92%;top:-6.5%}.pal .a-front{z-index:2}
+.pal .stamp{position:absolute;left:20%;width:60%;top:45.7%;height:46.3%;padding:4px;z-index:1}
+.pal .stamp svg{width:74%;height:auto}
 /* the class stamp: a perforated edge around a color block */
 .stamp{width:66px;height:76px;flex:none;position:relative;display:block;background:radial-gradient(circle at 50% 50%,#fbf6ea 2.6px,transparent 2.8px) -3px -3px/6px 6px,#fbf6ea;filter:drop-shadow(0 1px 1.5px rgba(60,40,20,.35))}
 .stamp i{display:grid;place-items:center;height:100%;background:color-mix(in srgb,var(--sc) 62%,#7d6f55)}
@@ -88,25 +97,21 @@ html.sleepy .owl .o-zz text:nth-child(3),html.sleepy .a-zz text:nth-child(3){ani
 .critter .cb{display:block}
 .critter .cb{position:absolute;inset:0;transform-origin:50% 100%;transition:transform .25s var(--ease)}
 .critter.l .cb{transform:scaleX(-1)}
-.critter svg{width:100%;height:100%;overflow:visible;display:block}
-.critter .lg{transform-box:fill-box;transform-origin:50% 0}
+.critter .p3{position:absolute;left:0;bottom:0}.critter::before{content:"";position:absolute;left:16%;right:16%;bottom:-3%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,34,20,.4),transparent)}
 .critter.walk .lg1{animation:step .32s ease-in-out infinite alternate}
 .critter.walk .lg2{animation:step .32s ease-in-out infinite alternate-reverse}
 .critter.walk .bodyg{animation:bob2 .32s ease-in-out infinite alternate}
-@keyframes step{from{transform:translateY(-1.5px) scaleY(.85)}to{transform:translateY(0) scaleY(1)}}
-@keyframes bob2{to{transform:translateY(-1.5px)}}
-.critter .bodyg{transform-box:view-box;transform-origin:55px 120px;animation:breathe 3.6s ease-in-out infinite}
-@keyframes breathe{50%{transform:scale(1.025,.98)}}
-.critter.sit .bodyg{animation:none;transform:translateY(5px) scale(1.06,.92)}
-.critter.joy .a-joy,.critter.hop .a-joy{opacity:1}.critter.joy .a-eye,.critter.joy .a-lid,.critter.hop .a-eye,.critter.hop .a-lid{opacity:0}
-.critter.nap .a-lid{animation:none;transform:scaleY(1)}
+@keyframes step{from{transform:translateY(-3.6cqw)}to{transform:none}}
+@keyframes bob2{from{transform:rotate(-2.4deg)}to{transform:translateY(-1.4cqw) rotate(2.4deg)}}
+.critter.walk .ly-al{animation:swingL .32s ease-in-out infinite alternate}.critter.walk .ly-ar{animation:swingL .32s ease-in-out infinite alternate-reverse}@keyframes swingL{from{rotate:-13deg}to{rotate:13deg}}
+.critter.sit .bodyg{animation:none;transform:scale(1.07,.88)}
+.critter:is(.joy,.hop) .a-joy{opacity:1}.critter:is(.joy,.hop) .a-eye{opacity:0}.critter:is(.joy,.hop) .ly-al{transform:rotate(112deg)}.critter:is(.joy,.hop) .ly-ar{transform:rotate(-112deg)}
+.critter.nap .a-eye{animation:none;scale:1.05 .09}.critter.nap .hdg{animation:none;transform:rotate(7deg) translateY(2cqw)}
 .critter.nap .a-zz{opacity:1}
-.critter.nap .a-zz text{animation:zz 3s ease-in-out infinite both}
-.critter.nap .a-zz text:nth-child(2){animation-delay:1s}.critter.nap .a-zz text:nth-child(3){animation-delay:2s}
-.critter.look .a-head{animation:look 1.6s ease-in-out}
-@keyframes look{30%,45%{transform:translateX(-2.5px)}65%,80%{transform:translateX(2.5px)}}
+.critter.nap .a-zz b{animation:zz 3s ease-in-out infinite both}
+.critter.nap .a-zz b:nth-child(2){animation-delay:1s}.critter.nap .a-zz b:nth-child(3){animation-delay:2s}
 .critter.held{z-index:25;cursor:grabbing}
-.critter.held .bodyg{animation:dangle .5s ease-in-out infinite alternate;transform-origin:55px 10px}
-.critter.held .lg1{animation:step .22s ease-in-out infinite alternate}.critter.held .lg2{animation:step .22s ease-in-out infinite alternate-reverse}
+.critter.held .bodyg{animation:dangle .5s ease-in-out infinite alternate;transform-origin:50% 8%}
+.critter.held :is(.ly-al,.ly-ar){transform:none}.critter.held .ly-al{rotate:150deg}.critter.held .ly-ar{rotate:-150deg}.critter.held .lg1{animation:step .22s ease-in-out infinite alternate}.critter.held .lg2{animation:step .22s ease-in-out infinite alternate-reverse}
 @keyframes dangle{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
-.cbub{position:absolute;bottom:104px;width:max-content;max-width:100%;text-align:center;background:var(--paper);border-radius:14px;padding:7px 12px;font-size:var(--t-cap);font-weight:700;line-height:1.3;box-shadow:var(--lift);animation:pop-in .3s var(--spring) both;pointer-events:none;z-index:2}
+.cbub{position:absolute;top:calc(100% + 5px);background:var(--ink)!important;color:var(--paper);width:max-content;max-width:100%;text-align:center;background:var(--paper);border-radius:14px;padding:7px 12px;font-size:var(--t-cap);font-weight:700;line-height:1.3;box-shadow:var(--lift);animation:pop-in .3s var(--spring) both;pointer-events:none;z-index:2}

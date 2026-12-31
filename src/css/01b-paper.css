@@ -1,81 +1,26 @@
-/* ================= 1b. Paper, envelopes, stamps, postmarks and scenery ================= */
-/* a slip: quieter manila paper, for notes, the owl's words and empty places */
-.slip{background:var(--paper2) var(--tex);border-radius:var(--r-paper);color:var(--text)}
-/* an envelope: nearly square corners. Used for a class, a delivery, a result */
-.env{background:var(--paper) var(--tex);border-radius:var(--r-paper);box-shadow:var(--edge);color:var(--text)}
-/* a dashed tear line between two parts of one sheet */
-.tear{height:0;border:0;border-top:1.5px dashed var(--line2)}
-
-/* ---------- 2. airmail edge: at most ONE on a screen, on the next thing to do ---------- */
-.airmail{border:6px solid transparent;border-radius:var(--r-paper);box-shadow:var(--edge);color:var(--text);
- background:var(--tex) padding-box,linear-gradient(var(--paper) 0 0) padding-box,
- repeating-linear-gradient(-55deg,var(--air-red) 0 9px,var(--paper) 9px 16px,var(--air-blue) 16px 25px,var(--paper) 25px 32px) border-box}
-
-/* ---------- 3. stamps ---------- */
-/* perforated edge as a mask: works at any size. --p is the space between holes */
-.perf{--p:8px;
- -webkit-mask:linear-gradient(#000 0 0) center/calc(100% - var(--p)) calc(100% - var(--p)) no-repeat,radial-gradient(circle,transparent calc(var(--p)*.31),#000 calc(var(--p)*.36)) calc(var(--p)*-.5) calc(var(--p)*-.5)/var(--p) var(--p) round;
- mask:linear-gradient(#000 0 0) center/calc(100% - var(--p)) calc(100% - var(--p)) no-repeat,radial-gradient(circle,transparent calc(var(--p)*.31),#000 calc(var(--p)*.36)) calc(var(--p)*-.5) calc(var(--p)*-.5)/var(--p) var(--p) round}
-/* a stamp you pick (question types). Off: an empty manila stamp. On: printed in the class color. No tick, no circle */
-.pick{display:flex;align-items:center;gap:9px;min-height:56px;padding:9px 12px;border:0;text-align:left;background:var(--paper2);color:var(--ink);font-weight:750;transition:background-color .16s}
-.pick svg{width:22px;height:22px;flex:none}
-.pick::after{content:"";position:absolute;inset:6px;border:1.5px solid var(--ctl);border-radius:2px;pointer-events:none}
-.pick{position:relative}
-/* the mask would cut off a normal focus ring, so the ring is drawn inside the stamp */
-.pick:focus-visible{outline:none}.pick:focus-visible::after{border:3px solid currentColor!important}
+/* ================= 1b. Cards and small marks ================= */
+.env,.slip{color:var(--text);border-radius:var(--rg)}
+.env{background:var(--paper);box-shadow:var(--edge)}
+.slip{background:var(--paper2)}
+.tear{height:0;border:0;border-top:1px solid var(--line)}
+/* a question type: a round-cornered button with a tick when it is picked */
+.pick{position:relative;display:flex;align-items:center;gap:9px;min-height:52px;padding:9px 12px;border:0;border-radius:var(--r-slip);text-align:left;background:var(--paper2);color:var(--ink);font-weight:650;box-shadow:inset 0 0 0 1px var(--line2);transition:background-color .16s,box-shadow .16s}
+.pick svg{width:20px;height:20px;flex:none}
+.pick span{flex:1}
+.pick::after{content:"";width:20px;height:20px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ctl)}
 .pick:active{background:var(--press)}
-.pick[aria-checked=true],.pick[aria-pressed=true]{background:var(--c,var(--green));color:#fff6e0}
-.pick[aria-checked=true]::after,.pick[aria-pressed=true]::after{border-color:rgba(255,246,224,.55)}
-
-/* other choices on the same form (weeks, how many) use the class color too, so "chosen" always looks the same
-   and green is left for the one button that goes */
-.chosen{background:var(--c,var(--ink));color:#fff6e0}
-
-/* ---------- 4. postmark: a round ink mark that always holds a number or a date ---------- */
-.pm{position:relative;display:grid;place-content:center;justify-items:center;width:3.4rem;height:3.4rem;color:var(--mark);transform:rotate(-9deg);line-height:1;flex:none}
-.pm::before,.pm::after{content:"";position:absolute;background:currentColor;pointer-events:none}
-.pm::before{inset:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000'%3E%3Ccircle cx='32' cy='32' r='30.500' stroke-width='1.700' stroke-dasharray='52 1.500 34 1 61 2'/%3E%3Ccircle cx='32' cy='32' r='26.500' stroke-width='.9' stroke-dasharray='70 2 41 1.500'/%3E%3C/svg%3E") center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000'%3E%3Ccircle cx='32' cy='32' r='30.500' stroke-width='1.700' stroke-dasharray='52 1.500 34 1 61 2'/%3E%3Ccircle cx='32' cy='32' r='26.500' stroke-width='.9' stroke-dasharray='70 2 41 1.500'/%3E%3C/svg%3E") center/100% 100%}
-/* the wavy lines that cancel the stamp. Add .wave to show them, to the right of the ring */
-.pm::after{display:none;left:calc(100% - 1px);top:.7rem;width:2.4rem;height:1.95rem;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 33' fill='none' stroke='%23000' stroke-width='1.500' stroke-linecap='round'%3E%3Cpath stroke-dasharray='80 2 37 1.500' d='M0 6q6-5 12 0t12 0 12 0 12 0M0 13q6-5 12 0t12 0 12 0 12 0M0 20q6-5 12 0t12 0 12 0 12 0M0 27q6-5 12 0t12 0 12 0 12 0'/%3E%3C/svg%3E") left/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 33' fill='none' stroke='%23000' stroke-width='1.500' stroke-linecap='round'%3E%3Cpath stroke-dasharray='80 2 37 1.500' d='M0 6q6-5 12 0t12 0 12 0 12 0M0 13q6-5 12 0t12 0 12 0 12 0M0 20q6-5 12 0t12 0 12 0 12 0M0 27q6-5 12 0t12 0 12 0 12 0'/%3E%3C/svg%3E") left/100% 100%}
-.pm.wave::after{display:block}
-.pm b{font:750 1.18rem/1 var(--serif);letter-spacing:-.02em}
-.pm i{font-size:.72rem;font-weight:750;font-style:normal;line-height:1.05;white-space:nowrap}
-.pm.date{width:4.2rem;height:4.2rem}.pm.date b{font-size:.92rem;white-space:nowrap}
-.pm.done{color:var(--green-ink)}.pm.gold{color:var(--gold-ink)}
-
-/* ---------- 5. scenery: hills, telegraph wires, the little post office ---------- */
-/* goes behind the top of the four main tabs. The front hill has the page color, so the page grows out of it */
-.hills{background:var(--hills) right 0 bottom -1px/600px 96px repeat-x var(--sky)}
-
-/* ---------- 6. envelope flap: the top of every class page, in the class color ---------- */
-.flap{position:relative;background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18' fill='none' stroke='%23fff6e0' stroke-opacity='.13' stroke-width='1.300'%3E%3Cpath d='M0 4.500q9-6 18 0t18 0M0 13.500q9-6 18 0t18 0'/%3E%3C/svg%3E");color:#fff6e0;margin-bottom:46px}
-.flap::before,.flap::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:46px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 48' preserveAspectRatio='none'%3E%3Cpath d='M0 0H390V8L209 45Q195 48 181 45L0 8z'/%3E%3C/svg%3E") 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 48' preserveAspectRatio='none'%3E%3Cpath d='M0 0H390V8L209 45Q195 48 181 45L0 8z'/%3E%3C/svg%3E") 0 0/100% 100%}
-.flap::after{background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18' fill='none' stroke='%23fff6e0' stroke-opacity='.13' stroke-width='1.300'%3E%3Cpath d='M0 4.500q9-6 18 0t18 0M0 13.500q9-6 18 0t18 0'/%3E%3C/svg%3E")}
-.flap::before{background:rgba(30,40,28,.24);transform:translateY(4px)}
-[data-mode=dark] .flap::before{background:rgba(0,0,0,.45)}
-
-/* ---------- 7. scenes for empty places ---------- */
-.empty{display:grid;justify-items:center;text-align:center;gap:6px;padding:18px 24px 22px}
-.scene{width:min(220px,64vw);height:auto;display:block}
+.pick[aria-pressed=true]{background:var(--green-bg);box-shadow:inset 0 0 0 2px var(--green)}
+.pick[aria-pressed=true]::after{box-shadow:none;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.500 10.400l3 3 6-6.600'/%3E%3C/svg%3E")}
+:root[data-mode=dark] .pick[aria-pressed=true]::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23132009' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.500 10.400l3 3 6-6.600'/%3E%3C/svg%3E")}
+/* a number in a thin circle */
+.pm{position:relative;display:grid;place-content:center;justify-items:center;width:3.4rem;height:3.4rem;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor;color:var(--mark);line-height:1;flex:none}
+.pm b{font:700 1.1rem/1 var(--serif);letter-spacing:-.02em}
+.pm i{font-size:.72rem;font-weight:650;font-style:normal;line-height:1.05;white-space:nowrap}
+.pm.done{color:var(--on-green);background:var(--green);box-shadow:none}
+/* an empty page: the owl and a few words */
+.empty{display:grid;justify-items:center;text-align:center;gap:6px;padding:22px 24px 24px}
+.empty .owl{width:112px;margin-bottom:4px}
 .empty h2{font:650 1.25rem/1.25 var(--serif);color:var(--ink);margin:6px 0 0}
 .empty p{color:var(--mut);max-width:32ch;margin:0}
-
-/* ---------- 8. loading: letters dropping into the sorting slots. Show it only after 300 ms ---------- */
-.sorting{position:relative;width:132px;height:74px;overflow:hidden}
-.sorting::after{content:"";position:absolute;inset:auto 0 0;height:26px;border-radius:2px;background:repeating-linear-gradient(90deg,var(--s-wood2) 0 3px,var(--s-wood) 3px 41px,var(--s-wood2) 41px 43px);box-shadow:inset 0 5px 0 var(--s-dark)}
-.sorting i{position:absolute;left:7px;top:0;width:32px;height:22px;background:var(--s-paper);border:1.5px solid var(--s-line);border-radius:2px;animation:sortin 1.35s cubic-bezier(.5,0,.6,1) infinite both}
-.sorting i::after{content:"";position:absolute;right:3px;top:3px;width:6px;height:7px;background:var(--k,var(--s-green))}
-.sorting i:nth-child(2){left:50px;animation-delay:.18s;--k:var(--air-blue)}.sorting i:nth-child(3){left:93px;animation-delay:.36s;--k:var(--s-brass)}
-@keyframes sortin{0%{transform:translateY(-26px)}35%,55%{transform:translateY(8px)}85%,100%{transform:translateY(56px)}}
-/* a page that is still loading: blank envelopes in the same place and size, so nothing jumps */
-.env.blank{min-height:116px;position:relative;box-shadow:none;border:1.5px dashed var(--line2);background:none}
-
-/* ---------- 9. moves. Only transform and opacity ---------- */
-/* a postmark lands on the paper: use for a finished delivery, a new week stamp, the opening screen */
-@keyframes thump{0%{opacity:0;transform:rotate(-20deg) scale(1.7)}55%{opacity:1;transform:rotate(-9deg) scale(.94)}100%{transform:rotate(-9deg)}}
-.pm.land{animation:thump .3s cubic-bezier(.3,.9,.4,1) both}
-/* the flap closes down over the top when a class opens */
-@keyframes flapdown{from{transform:scaleY(.2);opacity:.6}}
-.flap.open{transform-origin:50% 0;animation:flapdown .34s cubic-bezier(.2,.85,.3,1)}
-@media (prefers-reduced-motion:reduce){.pm.land,.flap.open,.sorting i{animation:none}.sorting i{transform:translateY(8px)}}
-@media (prefers-contrast:more){:root{--mut:#3b362b;--line:#a08f6b;--line2:#7d6c4a;--ctl:#5c4e33;--tex:none}:root[data-mode=dark]{--mut:#e2dac8;--line:#6d7c87;--line2:#8a99a4;--ctl:#b7c3cc;--tex:none}}
+.loading .owl{width:92px}
+@media (prefers-contrast:more){:root{--mut:#3b362b;--line:#a08f6b;--line2:#7d6c4a;--ctl:#5c4e33}:root[data-mode=dark]{--mut:#e2dac8;--line:#6d7c87;--line2:#8a99a4;--ctl:#b7c3cc}}
