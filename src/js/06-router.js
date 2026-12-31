@@ -100,7 +100,7 @@ function sheet({label,html,cls='',first,onclose}){const from=document.activeElem
  d.addEventListener('cancel',e=>{e.preventDefault();close()});d.addEventListener('close',()=>{if(!done){done=true;d.classList.add('out');if(onclose)onclose();end()}});
  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))close()});
  d.showModal();if(!/menu/.test(cls)){hold(200);SND.play('sheet')}const f=first&&d.querySelector(first);if(f)f.focus({preventScroll:true});else{c.scrollTop=0;c.tabIndex=-1;c.focus({preventScroll:true})}
- if(ios()&&/^(?!.*(alert|big|choice|menu|rv|viewer))/.test(cls))sheetPull(d,c,close,/tall/.test(cls));
+ if(!/alert|big|choice|menu|rv|viewer/.test(cls))sheetPull(d,c,close,ios()&&/tall/.test(cls));
  return{el:d,close}}
 /* iPhone: the sheet follows the finger. Long ones stop half way first; pull up for all of it, down to close. */
 function sheetPull(d,c,close,tall){if(innerWidth>=640)return;const H=()=>c.offsetHeight;let half=tall&&H()>innerHeight*.7&&innerHeight>560,g=null;const rest=()=>half?H()-innerHeight*.56:0;

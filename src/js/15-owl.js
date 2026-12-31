@@ -14,7 +14,10 @@ const DIZZY=['Whoa. The room is spinning. Not me. The room.','I see three of you
 const GRUMP=['Hmph. Not talking to you until you finish a quiz.','Silent treatment: activated.','Feathers ruffled. Go study.'];
 const TOSS=['Wheee! ...I mean, how dare you.','Flight test passed. Now pass a quiz.','I can fly, you know. You didn\'t have to help.','Perfect landing. Now land a perfect score.'];
 let owlT={n:0,last:0,cool:0,dragged:0};
-function say(t,html){const b=$('#say');if(!b)return;b.classList.toggle('big',!!html);if(html)b.innerHTML=`<div>${t}</div>`;else{const x=document.createElement('span');x.textContent=t;b.replaceChildren(x)}if(reduce.matches)return;b.classList.remove('popb');void b.offsetWidth;b.classList.add('popb')}
+/* the owl's paper keeps one size, so nothing under it moves. Long words get a little smaller instead */
+function fitSay(){const b=$('#say'),h=b&&b.parentNode.clientHeight;if(!h)return;b.style.fontSize='';if(b.classList.contains('big'))return;let v=parseFloat(getComputedStyle(b).fontSize);while(b.scrollHeight>h&&v>12.5){v-=.5;b.style.fontSize=v+'px'}}
+addEventListener('resize',fitSay);
+function say(t,html){const b=$('#say');if(!b)return;b.classList.toggle('big',!!html);if(html)b.innerHTML=`<div>${t}</div>`;else{const x=document.createElement('span');x.textContent=t;b.replaceChildren(x)}fitSay();if(reduce.matches)return;b.classList.remove('popb');void b.offsetWidth;b.classList.add('popb')}
 function addStars(o){const h=$('#hello');if(!h||h.querySelector('.dstars'))return;const st=document.createElement('div');st.className='dstars';
  st.innerHTML=[0,120,240].map(a=>`<i style="left:${29+29*Math.cos(a*Math.PI/180)}px;top:${7+9*Math.sin(a*Math.PI/180)}px">${STAR}</i>`).join('');
  st.style.left=(o.offsetLeft+o.offsetWidth/2-35)+'px';st.style.top=(o.offsetTop-4)+'px';h.appendChild(st)}

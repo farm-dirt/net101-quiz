@@ -614,11 +614,12 @@ dt{font-weight:550}dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums
 .pg{display:grid;gap:0}
 .hello{position:relative;display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:end}
 .hello .owl{width:84px;touch-action:none;cursor:pointer;outline-offset:3px}
-.sayslot{position:relative;min-height:5rem;align-self:center}
-.speech{position:relative;min-height:5rem;display:flex;flex-direction:column;justify-content:center;padding:8px 14px;border-radius:var(--r-slip);background:var(--paper2);font:600 .97rem/1.38 var(--read);transform-origin:0 70%}
+.sayslot{position:relative;height:6.1rem;align-self:center}
+.speech{position:absolute;inset:auto 0 0;min-height:4.4rem;max-height:100%;overflow:visible;display:flex;flex-direction:column;justify-content:center;padding:8px 14px;border-radius:var(--r-slip);background:var(--paper2);font:600 .97rem/1.38 var(--read);transform-origin:0 70%}
 .speech::before{content:"";position:absolute;left:-6px;bottom:22px;width:14px;height:14px;background:inherit;transform:rotate(45deg)}
+@media (max-width:350px){.sayslot{height:7.4rem}}
 .speech.popb{animation:pop-in .3s var(--spring) both}
-.speech.big{position:absolute;inset:0 0 auto;min-height:100%;z-index:7;padding:12px 14px;box-shadow:var(--lift)}.speech.big::before{bottom:auto;top:46px}
+.speech.big{inset:0 0 auto;min-height:100%;max-height:none;z-index:7;padding:12px 14px;box-shadow:var(--lift)}.speech.big::before{bottom:auto;top:46px}
 .qq{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .qq button{min-height:var(--hit);padding:7px 14px;border-radius:99px;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ctl);font:650 .94rem/1.2 var(--ui)}
 .qq .ok{background:var(--green);color:var(--on-green);box-shadow:none}.qq .no{background:var(--kraft);color:var(--kraft-ink);box-shadow:none;outline:1.5px dashed var(--kraft-line);outline-offset:-1.5px}
@@ -929,6 +930,7 @@ html.nav[data-os=oneui] .sh-bar{left:calc(var(--rail) + 10px)}
 /* a wide item bar leaves room for short messages above it */
 html:has(.picked)[data-os=oneui].nav .toast{bottom:calc(var(--foot) + 96px)}
 [data-os=ios] .screen.picked{padding-bottom:120px!important}
+@media (max-width:350px){.sh-bar{gap:8px}.sh-bar .tx small{display:none}.sh-bar .btn.sm{padding:8px 14px}}
 /* ================= 9. Full-screen things: the reviewer, pictures, special sheets, streak scenes ================= */
 .dlg.rv{padding:0}.dlg.rv .dlg-c{display:flex;flex-direction:column;width:100%;height:100dvh;max-width:none;max-height:none;padding:0;border-radius:0;overflow:hidden;background:var(--bg);animation-name:sheetin}
 html .dlg.rv.out .dlg-c{transform:translateY(100%);opacity:1;transition:transform .22s var(--out)}html .dlg.rv{padding:0!important}html .dlg.rv .dlg-c{max-width:none;border-radius:0;padding:0;max-height:none;box-shadow:none}
@@ -1754,7 +1756,7 @@ function sheet({label,html,cls='',first,onclose}){const from=document.activeElem
  d.addEventListener('cancel',e=>{e.preventDefault();close()});d.addEventListener('close',()=>{if(!done){done=true;d.classList.add('out');if(onclose)onclose();end()}});
  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))close()});
  d.showModal();if(!/menu/.test(cls)){hold(200);SND.play('sheet')}const f=first&&d.querySelector(first);if(f)f.focus({preventScroll:true});else{c.scrollTop=0;c.tabIndex=-1;c.focus({preventScroll:true})}
- if(ios()&&/^(?!.*(alert|big|choice|menu|rv|viewer))/.test(cls))sheetPull(d,c,close,/tall/.test(cls));
+ if(!/alert|big|choice|menu|rv|viewer/.test(cls))sheetPull(d,c,close,ios()&&/tall/.test(cls));
  return{el:d,close}}
 /* iPhone: the sheet follows the finger. Long ones stop half way first; pull up for all of it, down to close. */
 function sheetPull(d,c,close,tall){if(innerWidth>=640)return;const H=()=>c.offsetHeight;let half=tall&&H()>innerHeight*.7&&innerHeight>560,g=null;const rest=()=>half?H()-innerHeight*.56:0;
@@ -1819,7 +1821,7 @@ function rGoals(dir){
   const o=e.target.closest('.owl');if(o&&o.closest('.hello')){if(Date.now()-(owlT.dragged||0)<350)return;owlTap(o);return}
   if($('#say.big'))say(gSayLine())});
  el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.owl')){e.preventDefault();owlTap(e.target.closest('.owl'))}});
- gHomeBind(el);const ow=$('.hello .owl',el);if(ow)setupOwl(ow)}
+ gHomeBind(el);const ow=$('.hello .owl',el);if(ow)setupOwl(ow);fitSay()}
 /* ---------- class page: the open envelope of one class ---------- */
 const KIND={mc:'Multiple choice',id:'Identification',tf:'True or false',enum:'Enumeration'};
 /* what this page is about to practice, in a few words under Start */
@@ -2298,7 +2300,10 @@ const DIZZY=['Whoa. The room is spinning. Not me. The room.','I see three of you
 const GRUMP=['Hmph. Not talking to you until you finish a quiz.','Silent treatment: activated.','Feathers ruffled. Go study.'];
 const TOSS=['Wheee! ...I mean, how dare you.','Flight test passed. Now pass a quiz.','I can fly, you know. You didn\'t have to help.','Perfect landing. Now land a perfect score.'];
 let owlT={n:0,last:0,cool:0,dragged:0};
-function say(t,html){const b=$('#say');if(!b)return;b.classList.toggle('big',!!html);if(html)b.innerHTML=`<div>${t}</div>`;else{const x=document.createElement('span');x.textContent=t;b.replaceChildren(x)}if(reduce.matches)return;b.classList.remove('popb');void b.offsetWidth;b.classList.add('popb')}
+/* the owl's paper keeps one size, so nothing under it moves. Long words get a little smaller instead */
+function fitSay(){const b=$('#say'),h=b&&b.parentNode.clientHeight;if(!h)return;b.style.fontSize='';if(b.classList.contains('big'))return;let v=parseFloat(getComputedStyle(b).fontSize);while(b.scrollHeight>h&&v>12.5){v-=.5;b.style.fontSize=v+'px'}}
+addEventListener('resize',fitSay);
+function say(t,html){const b=$('#say');if(!b)return;b.classList.toggle('big',!!html);if(html)b.innerHTML=`<div>${t}</div>`;else{const x=document.createElement('span');x.textContent=t;b.replaceChildren(x)}fitSay();if(reduce.matches)return;b.classList.remove('popb');void b.offsetWidth;b.classList.add('popb')}
 function addStars(o){const h=$('#hello');if(!h||h.querySelector('.dstars'))return;const st=document.createElement('div');st.className='dstars';
  st.innerHTML=[0,120,240].map(a=>`<i style="left:${29+29*Math.cos(a*Math.PI/180)}px;top:${7+9*Math.sin(a*Math.PI/180)}px">${STAR}</i>`).join('');
  st.style.left=(o.offsetLeft+o.offsetWidth/2-35)+'px';st.style.top=(o.offsetTop-4)+'px';h.appendChild(st)}

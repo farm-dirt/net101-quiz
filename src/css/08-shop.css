@@ -52,3 +52,4 @@ html.nav[data-os=oneui] .sh-bar{left:calc(var(--rail) + 10px)}
 /* a wide item bar leaves room for short messages above it */
 html:has(.picked)[data-os=oneui].nav .toast{bottom:calc(var(--foot) + 96px)}
 [data-os=ios] .screen.picked{padding-bottom:120px!important}
+@media (max-width:350px){.sh-bar{gap:8px}.sh-bar .tx small{display:none}.sh-bar .btn.sm{padding:8px 14px}}
