@@ -12,6 +12,7 @@
 [data-os=ios] .bar[data-k] .ibtn{box-shadow:0 1px 2px rgba(20,20,10,.25)}
 [data-os=ios] .ibtn:active{background:var(--press);transform:scale(.94)}
 [data-os=ios] .ibtn.txt{background:none!important;box-shadow:none!important;color:var(--green-ink);min-width:44px;padding:0 6px}
+html[data-ts="3"][data-os=ios] #dkmenu{font-size:.8rem}
 [data-os=ios] .btn{min-height:50px;font-weight:600}
 [data-os=ios] .btn:not(:disabled):active{transform:scale(.97);transition-duration:.08s;background-color:var(--green-d)}
 [data-os=ios] .btn.quiet:active{background-color:var(--press)}[data-os=ios] .btn.plain:active{background:none;opacity:.55}

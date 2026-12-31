@@ -56,4 +56,4 @@ html:has(.picked)[data-os=oneui].nav .toast{bottom:calc(var(--foot) + 96px)}
 [data-os=oneui] .bar-a:has(.xpc){padding-right:10px}
 @media (min-width:740px) and (min-height:481px){.sh-cats .chips{gap:6px}.sh-cats .chip{padding:6px 13px}}
 @media (max-width:430px){html:is([data-ts="2"],[data-ts="3"]) .sh-bar small{display:none}}
-@media (max-width:350px){html[data-ts="3"] .sh-bar{flex-wrap:wrap}html[data-ts="3"] .sh-bar .btn{flex:1 0 100%;max-width:none}html[data-ts="3"] .sh-mini{width:40px;height:44px}.sh-bar{gap:8px}.sh-bar .tx small{display:none}.sh-bar .btn.sm{padding:8px 14px}}
+@media (max-width:399px){html[data-ts="3"] .sh-bar{flex-wrap:wrap}html[data-ts="3"] .sh-bar .btn{flex:1 0 100%;max-width:none}html[data-ts="3"] .sh-mini{width:40px;height:44px}}@media (max-width:350px){.sh-bar{gap:8px}.sh-bar .tx small{display:none}.sh-bar .btn.sm{padding:8px 14px}}

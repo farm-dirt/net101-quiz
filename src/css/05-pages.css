@@ -47,7 +47,7 @@ html[data-ts="3"] .ccard .pm::after{display:none}html[data-ts="3"] .ccard .pm{ma
 .pick{gap:8px;font-size:.9rem;font-weight:650;line-height:1.15;padding:8px 9px 8px 13px}
 .pick:disabled{opacity:.5;cursor:default}
 @media (max-width:374px){.pick{gap:6px;font-size:.86rem;padding-left:11px}.pick svg{width:19px;height:19px}}
-html[data-ts="3"] .kinds{grid-template-columns:1fr}@media (max-width:374px){html[data-ts="2"] .kinds{grid-template-columns:1fr}}@media (max-width:339px){html .kinds{grid-template-columns:1fr}}html[data-ts="3"] .fld h2{flex-wrap:wrap;gap:2px 8px}
+html[data-ts="3"] .kinds{grid-template-columns:1fr}@media (max-width:399px){html[data-ts="2"] .kinds{grid-template-columns:1fr}}@media (max-width:339px){html .kinds{grid-template-columns:1fr}}html[data-ts="3"] .fld h2{flex-wrap:wrap;gap:2px 8px}
 .lrow .gbs{width:34px!important;height:36px!important}
 .gmast{display:grid;gap:2px}.gmast h2{margin-bottom:6px}
 .gmw{display:flex;align-items:center;gap:14px;padding:7px 0}

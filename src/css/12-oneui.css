@@ -74,7 +74,7 @@
 [data-os=oneui] .dlg-b.two [data-main]{order:2}[data-os=oneui] .dlg-b.two [data-main]::before{content:"";position:absolute;left:0;top:16px;bottom:16px;border-left:1px solid var(--line2)}[data-os=oneui] .dlg-b.two [data-main]+.btn::before{display:none}
 [data-os=oneui] .dlg-b.two .btn:active{background-color:var(--press)}
 @media (max-width:339px){[data-os=oneui] .dlg-b.two{grid-template-columns:1fr}[data-os=oneui] .dlg-b.two .btn::before{display:none}}
-html[data-ts="3"][data-os=oneui] .dlg-b.two{grid-template-columns:1fr}html[data-ts="3"][data-os=oneui] .dlg-b.two .btn::before{display:none}
+html[data-ts="3"][data-os=oneui] .dlg-b.two{grid-template-columns:1fr}html[data-ts="3"][data-os=oneui] .dlg-b.two [data-main]{order:-1}html[data-ts="3"][data-os=oneui] .dlg-b.two .btn::before{display:none}
 [data-os=oneui] .menu .dlg-c{border-radius:24px;animation:menuin .18s var(--move) both;transform-origin:100% 0}
 [data-os=oneui] .dlg.menu.out .dlg-c{transform:none;opacity:0;transition:opacity .14s linear}
 /* pick one from a short list of names */
@@ -89,3 +89,4 @@ html[data-ts="3"][data-os=oneui] .dlg-b.two{grid-template-columns:1fr}html[data-
 [data-os=oneui] .toast.show{transform:translate(-50%,0);transition:opacity .16s linear,transform .24s var(--move)}
 html.nav[data-os=oneui] .toast{bottom:calc(var(--foot) + 14px)}
 html.docked.nav[data-os=oneui] .toast{bottom:calc(var(--foot) + 92px)}
+[data-os=oneui] .dlg.alert .bhead{margin:0 0 8px}[data-os=oneui] .dlg.alert .ans{text-align:left}
