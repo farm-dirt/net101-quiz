@@ -80,3 +80,4 @@ html.nav.typing #view{bottom:0}
 /* here the open tab already says where you are, and there is no room for the title beside the tabs */
 @media (min-width:740px) and (max-width:900px) and (min-height:481px){.bar.main .bar-t{visibility:hidden}}
 @media (min-width:740px) and (max-width:860px) and (min-height:481px){.tb{gap:5px;font-size:.82rem}}
+@media (min-width:740px) and (max-width:900px) and (min-height:481px){html:is([data-ts="2"],[data-ts="3"]) .bar-t{visibility:hidden}}

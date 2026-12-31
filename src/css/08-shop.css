@@ -26,7 +26,9 @@
 .sh-it .ar{width:100%;height:64px;display:grid;place-items:center}
 .sh-it .ar>svg{width:58px;height:58px;overflow:visible}.ar .tk{width:42px!important;height:42px!important;color:var(--green-ink)}
 .rm{position:relative;display:block;width:88%;height:58px;border-radius:9px;overflow:hidden}
-.sh-it b{overflow-wrap:anywhere;font-size:.88rem;font-weight:700;line-height:1.18;min-height:2.36em;display:grid;place-items:center}
+/* long names like Headphones shrink a little instead of breaking */
+.sh-it{container-type:inline-size}
+.sh-it b{overflow-wrap:anywhere;font-size:min(.88rem,17cqi);font-weight:700;line-height:1.18;min-height:2.36em;display:grid;place-items:center}
 .sh-it small{display:inline-flex;align-items:center;gap:3px;font-size:var(--t-cap);font-weight:700;color:var(--mut);line-height:1.4}
 .sh-it small svg{width:12px;height:12px}
 .sh-it .pr{color:var(--gold-ink)}.sh-it .pr.far{color:var(--mut)}.sh-it .own{color:var(--green-ink)}.sh-it .on{background:var(--green);color:var(--on-green);border-radius:99px;padding:0 9px}
@@ -39,7 +41,7 @@ html.nav .screen.picked{padding-bottom:120px}
 .tx{flex:1}.tx b{display:block;font:600 1rem/1.2 var(--serif)}.tx small{display:block;color:var(--mut);font-size:var(--t-cap);line-height:1.3;margin-top:2px}
 /* the page's own animation must not carry the fixed bar with it */
 .screen:has(.sh-bar){animation-name:fade}
-@media (min-width:740px) and (min-height:481px){.sh-bar{bottom:calc(var(--safe-b) + 24px)}.sh-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px}.sh-it .ar{height:90px}.sh-it .ar>svg{width:80px;height:80px}.rm{height:80px}.sh-it b{overflow-wrap:anywhere;font-size:.95rem}.sh-pets button{height:64px}}
+@media (min-width:740px) and (min-height:481px){.sh-bar{bottom:calc(var(--safe-b) + 24px)}.sh-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px}.sh-it .ar{height:90px}.sh-it .ar>svg{width:80px;height:80px}.rm{height:80px}.sh-it b{font-size:min(.95rem,17cqi)}.sh-pets button{height:64px}}
 @media (min-width:980px) and (min-height:481px),(max-height:480.98px) and (min-width:640px){
  .shop{grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:24px;align-items:start}.sh-top{position:sticky;top:calc(var(--safe-t) + var(--barh) + 8px)}
  .sh-cats{margin:0 0 12px}.sh-cats .chips{flex-wrap:wrap;padding:6px 0 8px}.sh-pets{margin:0;padding:2px 0}}
