@@ -1,0 +1,91 @@
+/* ================= 12. Samsung (One UI), and every other Android phone or computer =================
+   A tall centred title that folds into the bar as you scroll, bare icons with a ripple, tabs on a full-width strip (a rail at the left
+   when the screen is wide), questions at the bottom with two word buttons, messages above the tabs, no chevrons. */
+[data-os=oneui]{--barh:56px}
+[data-os=oneui] .bar-t{padding:0 8px}
+[data-os=oneui] .bar-t:first-child,[data-os=oneui] #back[hidden]+.bar-t{padding-left:16px}
+[data-os=oneui] .bar-t b{font:650 1.25rem/1.25 var(--serif)}
+[data-os=oneui] .bar::after{border-top:1px solid var(--line2)}
+[data-os=oneui] .bar[data-k]::after{border-color:rgba(0,0,0,.18)}
+[data-os=oneui] .ibtn:active{background:color-mix(in srgb,currentColor 12%,transparent)}
+[data-os=oneui] .btn:not(:disabled):active{background-color:color-mix(in srgb,var(--green) 86%,#000)}
+[data-os=oneui] .btn.quiet:active,[data-os=oneui] .btn.plain:active{background-color:var(--press)}
+[data-os=oneui] .btn{max-width:440px;margin-inline:auto}[data-os=oneui] .btn.sm{margin-inline:0}
+/* the tall title: 18.8% of the height, as One UI does. The words fade as it folds; --k goes from 0 to 1 */
+[data-os=oneui]{--toph:clamp(132px,18.8dvh,172px)}
+[data-os=oneui] .top{height:calc(var(--safe-t) + var(--toph));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+[data-os=oneui] .top>.lt,[data-os=oneui] .top>.ti{opacity:calc(1 - var(--k,0)*1.7);transform:translateY(calc(var(--k,0)*18px))}
+[data-os=oneui] .lt{font-size:2rem}
+[data-os=oneui] .top.hills{padding-bottom:62px;background-size:480px 77px}
+[data-os=oneui] .top.flat{padding-top:calc(var(--safe-t) + 30px)}
+[data-os=oneui] .top.flap{height:auto;min-height:calc(var(--safe-t) + var(--toph));padding-top:calc(var(--safe-t) + var(--barh));align-items:flex-start;text-align:left;justify-content:flex-end;padding-bottom:16px;padding-left:calc(var(--safe-l) + max(24px,var(--in)))}
+@media (max-height:579px){ /* a phone on its side: only the small title */
+ [data-os=oneui]{--barh:50px;--toph:58px}
+ [data-os=oneui] .top>.lt,[data-os=oneui] .top>.ti{visibility:hidden}
+ [data-os=oneui] .top.hills{height:calc(var(--safe-t) + 78px);background-size:300px 48px}[data-os=oneui] .top.flat{height:calc(var(--safe-t) + 56px);padding:0}
+ [data-os=oneui] .top.flap{min-height:calc(var(--safe-t) + 88px)}
+ [data-os=oneui] .bar.big:not(.titled) .bar-t{opacity:1;visibility:visible}}
+
+/* ---------- tabs: a cream strip on the bottom edge; a rail at the left from 600 wide, also with the phone on its side ---------- */
+[data-os=oneui] .tb-in{height:var(--foot);padding:0 calc(var(--safe-r) + 6px) var(--safe-b) calc(var(--safe-l) + 6px);border-top:1px solid var(--line2)}
+[data-os=oneui] .tb-pill{top:5px;height:calc(var(--navh) - 10px);border-radius:20px}
+[data-os=oneui] .tb.on{font-weight:700}
+@media (min-width:600px){
+ html.nav[data-os=oneui]{--rail:calc(84px + var(--safe-l));--foot:0px}
+ [data-os=oneui] .tabbar{right:auto;top:0;width:calc(84px + var(--safe-l));height:auto}
+ [data-os=oneui] .tb-in{height:100%;padding:var(--safe-t) 6px var(--safe-b) calc(var(--safe-l) + 6px);border-top:0;border-right:1px solid var(--line2);grid-template-columns:1fr;grid-auto-rows:62px;align-content:center;gap:6px}
+ [data-os=oneui] .tb-pill{height:58px;top:0}
+ html.nav[data-os=oneui] .screen{padding-bottom:calc(var(--safe-b) + 28px)}}
+@media (min-width:600px) and (max-height:380px){[data-os=oneui] .tb-in{grid-auto-rows:54px;gap:3px}[data-os=oneui] .tb-pill{height:52px}[data-os=oneui] .tb svg{width:21px;height:21px}}
+
+/* ---------- lists and choices ---------- */
+[data-os=oneui] .list,[data-os=oneui] .card{box-shadow:0 1px 0 rgba(120,100,50,.22)}
+:root[data-os=oneui][data-mode=dark] .list,:root[data-os=oneui][data-mode=dark] .card{box-shadow:none}
+[data-os=oneui] .lrow .go{display:none}
+[data-os=oneui] .lrow{padding-inline:20px;min-height:64px}
+[data-os=oneui] .lrow+.lrow::before,[data-os=oneui] .list>*+.lrow::before,[data-os=oneui] .list>*+*>.lrow:first-child::before{left:66px;right:20px}
+[data-os=oneui] .lrow:not(:has(>.li))::before{left:20px!important}
+[data-os=oneui] .sec-h{margin:0 20px 9px}
+[data-os=oneui] .chip:active{background-color:var(--press)}[data-os=oneui] .chip[aria-checked=true]:active{background-color:color-mix(in srgb,var(--c,var(--green)) 85%,#000)}
+[data-os=oneui] .chip{border-radius:24px}
+/* equal parts stand apart, each one a pill of its own */
+[data-os=oneui] .seg{gap:8px}
+[data-os=oneui] .seg button{border-radius:24px;background:var(--paper2);transition:background-color .16s,color .16s}
+[data-os=oneui] .seg button[aria-checked=true]{background:var(--c,var(--green));color:#fff6e0}
+:root[data-os=oneui][data-mode=dark] .seg button[aria-checked=true]{background:var(--c,var(--green-d))}
+[data-os=oneui] .rng{padding-left:66px;padding-right:20px}
+/* a field is a line to write on */
+[data-os=oneui] .dlg .ans{border-radius:12px 12px 0 0;background:var(--paper2);box-shadow:inset 0 -2px 0 var(--ctl)}
+[data-os=oneui] .dlg .ans:focus{box-shadow:inset 0 -3px 0 var(--green)}
+
+/* ---------- questions and sheets: low on the screen, near the thumb ---------- */
+[data-os=oneui] .dlg-c{animation:rise1 .3s var(--move) both}
+[data-os=oneui] .dlg.out .dlg-c{opacity:0;transform:translateY(32px);transition:opacity .16s linear,transform .18s var(--out)}
+@keyframes rise1{from{opacity:0;transform:translateY(48px)}}
+[data-os=oneui] .dlg-h{padding-top:22px;top:-18px}[data-os=oneui] .dlg-h h2{padding-left:4px}
+[data-os=oneui] .dlg-x{position:sticky;bottom:calc(-18px - var(--safe-b));margin:12px -20px calc(-18px - var(--safe-b));padding:6px 20px calc(var(--safe-b) + 8px);background:var(--paper)}
+[data-os=oneui] .dlg:is(.alert,.choice,.big){padding:12px 12px calc(var(--safe-b) + 12px)}
+[data-os=oneui] .dlg:is(.alert,.choice,.big) .dlg-c{max-width:460px;border-radius:28px;padding:24px 24px 10px;max-height:calc(100dvh - var(--safe-t) - 60px)}
+[data-os=oneui] .dlg:is(.alert,.choice) .dlg-b{margin:18px -12px 0;gap:0}
+[data-os=oneui] .dlg-b.two{grid-template-columns:1fr 1fr}
+[data-os=oneui] .dlg-b.two .btn{position:relative;min-height:50px;background:none;box-shadow:none;color:var(--green-ink);font-size:1rem;padding:8px 6px}
+[data-os=oneui] .dlg-b.two .btn+.btn::before{content:"";position:absolute;left:0;top:16px;bottom:16px;border-left:1px solid var(--line2)}
+[data-os=oneui] .dlg-b.two .btn.stop{color:var(--red-ink)}
+[data-os=oneui] .dlg-b.two [data-main]{order:2}[data-os=oneui] .dlg-b.two [data-main]::before{content:"";position:absolute;left:0;top:16px;bottom:16px;border-left:1px solid var(--line2)}[data-os=oneui] .dlg-b.two [data-main]+.btn::before{display:none}
+[data-os=oneui] .dlg-b.two .btn:active{background-color:var(--press)}
+@media (max-width:339px){[data-os=oneui] .dlg-b.two{grid-template-columns:1fr}[data-os=oneui] .dlg-b.two .btn::before{display:none}}
+html[data-ts="3"][data-os=oneui] .dlg-b.two{grid-template-columns:1fr}html[data-ts="3"][data-os=oneui] .dlg-b.two .btn::before{display:none}
+[data-os=oneui] .menu .dlg-c{border-radius:24px;animation:menuin .18s var(--move) both;transform-origin:100% 0}
+[data-os=oneui] .dlg.menu.out .dlg-c{transform:none;opacity:0;transition:opacity .14s linear}
+/* pick one from a short list of names */
+.radio{display:flex;align-items:center;gap:16px;width:100%;min-height:54px;padding:8px 4px;text-align:left;font-weight:500;color:var(--ink)}
+.radio i{width:22px;height:22px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ctl);display:grid;place-items:center}
+.radio[aria-checked=true] i{box-shadow:inset 0 0 0 2px var(--green)}.radio[aria-checked=true] i::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--green)}
+.cbx{width:22px;height:22px;flex:none;border-radius:6px;box-shadow:inset 0 0 0 2px var(--ctl);display:grid;place-items:center;color:transparent}
+.cbx svg{width:16px;height:16px}[aria-checked=true]>.cbx{background:var(--green);box-shadow:none;color:var(--on-green)}
+
+/* short messages: a pill above the tabs */
+[data-os=oneui] .toast{bottom:calc(var(--safe-b) + 22px);border-radius:26px;transform:translate(-50%,16px);transition:opacity .16s linear,transform .24s var(--move),visibility 0s .24s}
+[data-os=oneui] .toast.show{transform:translate(-50%,0);transition:opacity .16s linear,transform .24s var(--move)}
+html.nav[data-os=oneui] .toast{bottom:calc(var(--foot) + 14px)}
+html.docked.nav[data-os=oneui] .toast{bottom:calc(var(--foot) + 92px)}

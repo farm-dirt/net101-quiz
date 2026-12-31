@@ -18,5 +18,10 @@ const IC={
  undo:`<svg viewBox="0 0 24 24" ${LN} stroke-width="2.600"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></svg>`,
  bell:`<svg viewBox="0 0 24 24" ${LN} stroke-width="2.200"><path d="M6 10a6 6 0 0112 0c0 5 2 6 2 7H4c0-1 2-2 2-7z"/><path d="M10 20.500a2 2 0 004 0"/></svg>`,
  sound:`<svg viewBox="0 0 24 24" ${LN} stroke-width="2.200"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4.200 4.200 0 010 6M18.300 6.200a8.200 8.200 0 010 11.600"/></svg>`,
+ back:`<svg viewBox="0 0 24 24" ${LN} stroke-width="2.600"><path d="M9 14.500L4.500 10 9 5.500M4.500 10h9.500a5 5 0 010 10h-2.500"/></svg>`,
+ dots:`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>`,
+ updown:`<svg viewBox="0 0 24 24" ${LN} stroke-width="2.600"><path d="M8 9.500L12 5.500l4 4M8 14.500l4 4 4-4"/></svg>`,
+ music:`<svg viewBox="0 0 24 24" ${LN} stroke-width="2.200"><path d="M9 18V5.500l10-2V16"/><circle cx="6.500" cy="18" r="2.500" fill="currentColor"/><circle cx="16.500" cy="16" r="2.500" fill="currentColor"/></svg>`,
+ buzz:`<svg viewBox="0 0 24 24" ${LN} stroke-width="2.200"><rect x="7.500" y="3.500" width="9" height="17" rx="2.200"/><path d="M4 9v6M1.500 10.500v3M20 9v6M22.500 10.500v3"/></svg>`,
  lock:`<svg viewBox="0 0 24 24" ${LN} stroke-width="2.200"><rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V7.500a4 4 0 018 0v3"/></svg>`
 };

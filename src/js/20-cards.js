@@ -35,31 +35,34 @@ function cardHTML({s,t},flip){const f=SKIN[s.folder]?s.folder:'_',w=wearOf(s.fol
  return `<div class="dk-flip">${flip?face('front',q)+face('back',def):face('front',term)+face('back',def)}</div><span class="dk-st yes">I know this</span><span class="dk-st no">Not yet</span>`}
 let DK=null;
 async function rCards(r,dir){const s=r.folder?subjectBy(r.folder):null;
- setBar({title:s?'Swipe cards':'Review',sub:s?s.code:'Terms due today',back:!!s});
- const el=screen('<div class="deck"><p class="note" role="status"></p></div>',dir,'full'),host=el.firstChild;DK=null;setTimeout(()=>{const p=$('.deck>.note',el);if(p)p.textContent='Getting your cards...'},400);
- const empty=(h,p,b,go)=>{host.innerHTML=`<div class="card empty">${OWL}<h2>${h}</h2><p>${p}</p><button class="btn">${b}</button></div>`;$('.btn',host).onclick=go};
+ setBar({title:s?'Cards':'Review',sub:s?s.code:'Terms due today',back:s?s.code:false});
+ const el=screen(`<h1 class="vh">${s?`Swipe cards, ${esc(s.code)}`:'Review'}</h1><div class="deck"></div>`,dir,'full'),host=el.lastChild;DK=null;setTimeout(()=>{if(!host.firstChild)host.innerHTML=loadingHTML('Getting your cards...')},300);
+ const empty=(sc,h,p,b,go)=>{host.innerHTML=emptyHTML(sc,h,p,b);$('.btn',host).onclick=go};
  let list=[];try{if(s){const d=await loadClass(s);srsClean(s.folder,d.by);const wk=store.get('prefs:'+s.folder,{}).wk||'all',m=store.get('srs:'+s.folder,{}),now=dayNo();let T=d.terms.filter(t=>wk==='all'||'w'+t.week===wk);if(!T.length)T=d.terms;
    const rank=t=>{const e=m[t.id];return !e?1:e[1]<=now?0:1+e[1]-now};list=shuf(T).sort((x,y)=>rank(x)-rank(y)).slice(0,20).map(t=>({s,t}))}
   else for(const x of IDX.subjects){if(!x.weeks.length||!dueIds(x.folder).length)continue;const d=await loadClass(x);srsClean(x.folder,d.by);dueIds(x.folder).forEach(id=>list.push({s:x,t:d.by[id]}))}}
- catch(e){if(el.isConnected)empty('The cards did not load','Connect to the internet once so your lessons can be saved on this device.','Try again',()=>rCards(r,'still'));return}
+ catch(e){if(el.isConnected)empty('lost','The cards did not load','Connect to the internet once so your lessons can be saved on this device.','Try again',()=>rCards(r,'still'));return}
  if(!el.isConnected)return;
- if(!list.length){const n=nextDue();empty('Nothing to review today',n?`${many(n.n,'term comes','terms come')} back ${inDays(n.days)}.`:'Do a practice or swipe some cards first. The terms you meet come back here right before you would forget them.','Pick a class',()=>tabEl('home').click());return}
+ if(!list.length){const n=nextDue();empty('mailbox','Nothing to review today',n?`${many(n.n,'term comes','terms come')} back ${inDays(n.days)}.`:'Do a practice or swipe some cards first. The terms you meet come back here right before you would forget them.','Pick a class',()=>tabEl('home').click());return}
  const all=list.length;list=shuf(list).slice(0,s?20:25);
  DK={s,host,q:list,n:list.length,done:0,first:0,miss:new Set(),hist:[],xp:0,left:all-list.length,flip:store.get('cardflip',0),busy:false};
  host.innerHTML=`<div class="dk-bar"><span class="meter" role="progressbar" aria-label="Cards done" aria-valuemin="0" aria-valuemax="${list.length}"><i></i></span><b id="dkn"></b></div><div class="dk-zone" id="dkz"></div><div class="dk-btns"><button class="btn quiet" id="dkno">Not yet</button><button class="ibtn" id="dkun" aria-label="Undo the last card">${IC.undo}</button><button class="btn" id="dkyes">I know this</button></div>`;
- $('#acts').innerHTML='<button class="ibtn wide" id="dkswap"></button>';$('#dkswap').onclick=()=>{if(!DK||DK.busy)return;DK.flip=DK.flip?0:1;store.set('cardflip',DK.flip);dkDraw()};
+ const turn=()=>{if(!DK||DK.busy)return;DK.flip=DK.flip?0:1;store.set('cardflip',DK.flip);dkDraw()};
+ /* which side comes first: a word with arrows on iPhone, a box to tick in the menu on Samsung */
+ $('#acts').innerHTML=ios()?`<button class="ibtn txt" id="dkmenu" aria-haspopup="menu"></button>`:`<button class="ibtn" id="dkmenu" aria-label="More options" aria-haspopup="menu">${IC.dots}</button>`;
+ $('#dkmenu').onclick=()=>{if(!DK||DK.busy)return;menu($('#dkmenu'),'Card options',ios()?[{t:'Term first',on:!DK.flip,radio:true,id:'dkterm',go:()=>DK&&DK.flip&&turn()},{t:'Meaning first',on:!!DK.flip,radio:true,id:'dkmean',go:()=>DK&&!DK.flip&&turn()}]:[{t:'Show meaning first',on:!!DK.flip,id:'dkswap',go:turn},{t:'Settings',go:()=>{location.hash='#/settings'}}])};
  host.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!DK)return;if(b.id==='dkyes')dkGo(true);else if(b.id==='dkno')dkGo(false);else if(b.id==='dkun')dkUndo()});
  dkDraw(true)}
-function dkInfo(){const K=DK,m=$('.dk-bar .meter'),w=$('#dkswap');$('#dkn').textContent=`${K.done} of ${K.n}`;m.firstChild.style.setProperty('--w',K.done/K.n*100+'%');m.setAttribute('aria-valuenow',K.done);$('#dkun').disabled=!K.hist.length;
- w.textContent=K.flip?'Meaning first':'Term first';w.setAttribute('aria-label',K.flip?'Cards show the meaning first. Switch to the term first.':'Cards show the term first. Switch to the meaning first.')}
+function dkInfo(){const K=DK,m=$('.dk-bar .meter'),w=$('#dkmenu');$('#dkn').textContent=`${K.done} of ${K.n}`;m.firstChild.style.setProperty('--w',K.done/K.n*100+'%');m.setAttribute('aria-valuenow',K.done);$('#dkun').disabled=!K.hist.length;
+ if(ios()&&w){w.innerHTML=(K.flip?'Meaning first':'Term first')+IC.updown;w.setAttribute('aria-label',`Showing the ${K.flip?'meaning':'term'} first. Change.`)}}
 function dkDraw(first){const z=$('#dkz');if(!z||!DK)return;dkInfo();z.replaceChildren();
  DK.q.slice(0,3).reverse().forEach((c,i,a)=>{const k=a.length-1-i,e=document.createElement('div');e.className='dk-card'+(k?' under u'+k:'');if(k)e.setAttribute('aria-hidden','true');e.innerHTML=cardHTML(c,DK.flip);z.appendChild(e);if(!k)dkTop(e,first)})}
 function dkFit(e){$$('.dk-tx',e).forEach(x=>{const t=x.querySelector('.tm,p');if(!t)return;let v=parseFloat(getComputedStyle(t).fontSize);while((x.scrollHeight>x.clientHeight+1||t.scrollWidth>t.clientWidth+1)&&v>14){v-=1;t.style.fontSize=v+'px'}})}
 function dkTop(e,first){DK.top=e;DK.up=false;dkFit(e);const im=e.querySelector('img');if(im)im.addEventListener('load',()=>dkFit(e));
  const b=e.querySelector('.front');e.setAttribute('role','button');e.setAttribute('tabindex','0');dkSay();
  if(!reduce.matches)$$('.dk-head',b).forEach(h=>h.animate([{transform:'translate(-50%,60%) scale(.8)'},{transform:'translate(-50%,0)'}],{duration:first?520:340,delay:first?180:0,fill:'backwards',easing:'cubic-bezier(.34,1.4,.64,1)'}));
- let d=null;const mv=(x,y)=>{e.style.transform=`translate(${x}px,${y*.35}px) rotate(${x*.045}deg)`;const k=Math.min(1,Math.abs(x)/90);e.querySelector('.yes').style.opacity=x>0?k:0;e.querySelector('.no').style.opacity=x<0?k:0};
- e.addEventListener('pointerdown',v=>{if(v.button>0||DK.busy)return;d={id:v.pointerId,x:v.clientX,y:v.clientY,on:false,lx:v.clientX,lt:v.timeStamp,vx:0}});
+ let d=null;const mv=(x,y)=>{e.style.transform=`translate(${x}px,${y*.35}px) rotate(${Math.max(-14,Math.min(14,x/18))}deg)`;const k=Math.min(1,Math.max(0,(Math.abs(x)-24)/72));e.querySelector('.yes').style.opacity=x>0?k:0;e.querySelector('.no').style.opacity=x<0?k:0};
+ e.addEventListener('pointerdown',v=>{if(v.button>0||DK.busy||v.pointerType!=='mouse'&&(v.clientX<24||v.clientX>innerWidth-24))return;d={id:v.pointerId,x:v.clientX,y:v.clientY,on:false,lx:v.clientX,lt:v.timeStamp,vx:0}});
  e.addEventListener('pointermove',v=>{if(!d||v.pointerId!==d.id)return;const x=v.clientX-d.x,y=v.clientY-d.y;if(!d.on){if(Math.abs(x)<9||Math.abs(x)<Math.abs(y))return;d.on=true;e.classList.add('drag');try{e.setPointerCapture(d.id)}catch(_){}}
   const dt=Math.max(1,v.timeStamp-d.lt);d.vx=d.vx*.6+(v.clientX-d.lx)/dt*.4;d.lx=v.clientX;d.lt=v.timeStamp;mv(x,y)});
  const up=v=>{if(!d||v.pointerId!==d.id)return;const g=d,x=v.clientX-g.x;d=null;e.classList.remove('drag');
@@ -69,25 +72,25 @@ function dkTop(e,first){DK.top=e;DK.up=false;dkFit(e);const im=e.querySelector('
  e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up)}
 /* what a screen reader says: only the side that is showing */
 function dkSay(){const K=DK,{t}=K.q[0],back=K.up;K.top.setAttribute('aria-label',(back?`${t.term}. ${t.def}`:K.flip?`Which term is it? ${t.def}`:t.term)+(back?'':' Tap to flip.'))}
-function dkFlip(){if(!DK||DK.busy||!DK.top)return;DK.up=!DK.up;DK.top.classList.toggle('up',DK.up);dkSay();SND.file('paper',{gain:.55})}
+function dkFlip(){if(!DK||DK.busy||!DK.top)return;DK.up=!DK.up;DK.top.classList.toggle('up',DK.up);dkSay();SND.play('flip')}
 function dkGo(ok){const K=DK;if(!K||K.busy||!K.q.length)return;K.busy=true;const c=K.q[0],k='srs:'+c.s.folder,key=c.s.folder+':'+c.t.id,m=store.get(k,{});
  const h={q:K.q.slice(),e:m[c.t.id],k,id:c.t.id,done:K.done,first:K.first,miss:new Set(K.miss),xp:0};
  if(ok){if(!K.miss.has(key)){K.first++;if(srsNote(c.s.folder,c.t.id,true)){h.xp=3;K.xp+=3;giveXP(3)}}K.q.shift();K.done++}
  else{if(!K.miss.has(key))srsNote(c.s.folder,c.t.id,false);K.miss.add(key);K.q.shift();K.q.splice(Math.min(4,K.q.length),0,c)}
- K.hist.push(h);gCard(ok);const e=K.top;e.querySelector(ok?'.yes':'.no').style.opacity=1;SND.file(ok?'stamp':'glide',{gain:ok?.55:.6,rate:ok?1.15:1});buzz(ok?10:6);
+ K.hist.push(h);gCard(ok);const e=K.top;e.querySelector(ok?'.yes':'.no').style.opacity=1;SND.play(ok?'know':'notyet');buzz(ok?10:6);
  const next=()=>{K.busy=false;if(DK!==K||!K.host.isConnected)return;if(!K.q.length)return dkEnd();dkDraw()};
  if(reduce.matches)return next();
  const T=e.style.transform||'none',X=(innerWidth/2+e.offsetWidth)*(ok?1:-1);
  $$('.dk-card.under',K.host).forEach(u=>u.classList.add('rise'));
  e.animate([{transform:T},{transform:`translate(${X}px,30px) rotate(${ok?20:-20}deg)`}],{duration:T==='none'?380:260,easing:'cubic-bezier(.4,0,.8,.6)',fill:'forwards'}).finished.then(next,next)}
 function dkUndo(){const K=DK;if(!K||K.busy||!K.hist.length)return;const h=K.hist.pop(),m=store.get(h.k,{});if(h.e)m[h.id]=h.e;else delete m[h.id];store.set(h.k,m);if(h.xp){giveXP(-h.xp);K.xp-=h.xp}
- Object.assign(K,{q:h.q,done:h.done,first:h.first,miss:h.miss});dkDraw();if(!reduce.matches)K.top.animate([{transform:'translateY(-40px) scale(.94)',opacity:.2},{transform:'none',opacity:1}],{duration:280,easing:'ease-out'})}
+ gCard(false,-1);SND.play('undo');Object.assign(K,{q:h.q,done:h.done,first:h.first,miss:h.miss});dkDraw();if(!reduce.matches)K.top.animate([{transform:'translateY(-40px) scale(.94)',opacity:.2},{transform:'none',opacity:1}],{duration:280,easing:'ease-out'})}
 function dkEnd(){const K=DK;gHold=true;DK=null;markStudied();const s=K.s||pick(K.hist).q[0].s,w=wearOf(s.folder),m=K.miss.size,again=K.s||K.left>0,bonus=K.s?0:store.get('srday','')!==dayKey()?15:0;
- if(bonus){store.set('srday',dayKey());giveXP(bonus)}const xp=K.xp+bonus;gDeckEnd();gHold=false;const got=GQ.splice(0);$('#acts').innerHTML='';
+ if(bonus){store.set('srday',dayKey());giveXP(bonus)}const xp=K.xp+bonus;gDeckEnd();gHold=false;const got=GQ.splice(0);$('#acts').innerHTML='';hold();
  K.host.innerHTML=`<div class="dk-end"><div class="card"><div class="dk-room">${roomSVG(w.room)}<span class="pt">${walkerSVG(s)}</span></div><h1 tabindex="-1">${m?'Deck done!':'You knew them all!'}</h1>
  <p>You knew ${K.first} of ${K.n} on the first try. ${m?`${m===1?'The other one comes':`The other ${m} come`} back tomorrow.`:'They come back later, so you keep them.'}</p>${xp?`<p><span class="xpc">+${xp} XP</span></p>`:''}
  <div class="dlg-b">${again?`<button class="btn" id="dkag">${K.s?'Another deck':`Review ${K.left} more`}</button>`:''}<button class="btn${again?' quiet':''}" id="dkbk">${K.s?'Back to '+esc(K.s.code):'Done'}</button></div></div>${got.length?`<section class="list rearn" aria-label="You earned">${got.map(earnHTML).join('')}</section>`:''}</div>`;
- K.host.parentNode.classList.remove('full');$('.dk-end h1').focus({preventScroll:true});
+ K.host.parentNode.classList.remove('full');$('.screen>h1.vh')?.remove();$('.dk-end h1').focus({preventScroll:true});
  SND.play('done',100);if(!m)confetti();setTimeout(()=>doTrick($('.dk-room .pt'),w.trick),500);
  const ag=$('#dkag');if(ag)ag.onclick=()=>rCards(route(),'');$('#dkbk').onclick=()=>K.s?$('#back').click():tabEl('home').click()}
 document.addEventListener('keydown',e=>{if(!DK||openSheet()||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;

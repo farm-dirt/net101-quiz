@@ -27,15 +27,19 @@ const SCENES={
 function milestone(n){if(!Q)return;$('.mile')?.remove();if(!Q.cur||!Q.cur.done||Q.over)return;const l=n>=10?2:n>=5?1:0,line=bag('line'+l,MLINES[l]),name=reduce.matches?'star':bag('scene',Object.keys(SCENES)),sc=SCENES[name](n,l,line);
  const m=document.createElement('div');m.className='mile s-'+name+' l'+l;m.setAttribute('role','status');m.setAttribute('aria-label',`${n} in a row! ${line}`);m.innerHTML=sc.html;document.body.appendChild(m);
  SND.play('mile',n);buzz([14,70,14]);if(sc.fx&&!reduce.matches)sc.fx(m);if(l===2)confetti(40,.25);
- let gone=false;const close=()=>{if(gone)return;gone=true;m.classList.add('out');setTimeout(()=>m.remove(),320)};m.addEventListener('click',close);setTimeout(close,1700+l*200)}
-const cap=x=>{x=String(x||'').trim();return esc(x.charAt(0).toUpperCase()+x.slice(1)+(/[.!?]$/.test(x)?'':'.'))};
-const du=(g,label,title,body)=>`<div class="du${g?' g':''}"><small>${label}</small><b class="dt">${title}</b>${body}</div>`;
-/* the right answer comes first, then theirs, then what makes the two different */
-const duel=(a,b,more='')=>`<div class="duel${a?'':' one'}">${b}${a||''}</div>${more}`;
+ let gone=false;const close=()=>{if(gone)return;gone=true;m.classList.add('out');setTimeout(()=>m.remove(),320)};/* it never blocks: the first tap anywhere ends it, and still presses what is under it */
+ addEventListener('pointerdown',close,{once:true,passive:true});setTimeout(close,l>1?1800:1500)}
+/* a short meaning, written as a sentence of its own: "is a small unit" becomes "A small unit" */
+const cap=x=>{x=String(x||'').trim().replace(/^(is|are)\s+/i,'');return esc(x.charAt(0).toUpperCase()+x.slice(1)+(/[.!?]$/.test(x)?'':'.'))};
+const du=(g,label,title,body)=>({g,title,body,html:`<div class="du ${g?'g':'you'}"><small>${label}</small>${title?`<b class="dt">${title}</b>`:''}${body}</div>`});
+/* two slips side by side: theirs at the left, the right one at the right, then what makes the two different.
+   Where the slips would get too narrow to read, the names stay side by side and the meanings move under them. */
+const duel=(a,b,more='')=>`<div class="duw"><div class="duel${a?'':' one'}">${a?a.html:''}${b.html}</div>${a&&a.title?`<div class="un">${[a,b].map(x=>`<div class="unx"><b>${x.title}</b>${x.body}</div>`).join('')}</div>`:''}</div>${more}`;
+const inLesson=w=>{const a=String(w||'').trim().toLowerCase();return a.length>2&&C.terms.some(t=>(t.def+' '+(t.gist||'')).toLowerCase().split(/[^a-z0-9-]+/).includes(a))};
 function wrongTerm(t,o,c,k){
  const right=du(1,c.skipped?'The answer':'Right answer',esc(t.term),`<p>${c.skipped||!o?esc(t.def):cap(t.gist)}</p>`);
  if(c.skipped)return duel('',right);
- if(!o)return duel(du(0,'You answered',esc(c.given),'<p>This is not one of the terms in this class.</p>'),right);
+ if(!o)return duel(du(0,'You answered',esc(c.given),`<p>${inLesson(c.given)?'This word is in the lesson, but it is not a term to learn.':'This is not a term in this class.'}</p>`),right);
  const pair=C.pairs[[t.id,o.id].sort().join('|')],g=o.group===t.group&&o.week===t.week&&C.notes[t.week+':'+t.group],d=[pair,g].filter(Boolean).map(esc).join(' ');
  return duel(du(0,k==='mc'?'You picked':'You answered',esc(o.term),`<p>${cap(o.gist)}</p>`),right,d?`<div class="diff"><b>The difference</b><p>${d}</p></div>`:'')}
 function next(){if(!Q)return;Q.i++;if(Q.i>=Q.items.length||(Q.boss&&Q.boss.over))return results();ask()}
@@ -43,26 +47,30 @@ function onQuizClick(e){
  if(!Q)return;
  const z=e.target.closest('[data-zoom]');if(z)return zoom(z.dataset.zoom,z.querySelector('img').alt);
  const o=e.target.closest('[data-o],[data-tf]');
- if(o){if(!Q.cur.done&&!o.disabled){if(o.dataset.o)Q.cur.sel=o.dataset.o;else Q.cur.sel=o.dataset.tf==='1';check()}return}
- const b=e.target.closest('button');if(!b)return;
+ if(o){if(!Q.cur.done&&!o.disabled&&!e.target.closest('.sheet')){if(o.dataset.o)Q.cur.sel=o.dataset.o;else Q.cur.sel=o.dataset.tf==='1';check()}return}
+ const b=e.target.closest('button');if(!b){if(Q.cur&&Q.cur.done&&!Q.over&&e.target.closest('.qcard'))peek();return}
  switch(b.id){
+  case 'peek':return peek();
   case 'chk':return check();
   case 'skip':return check(true);
   case 'cont':return next();
   case 'qx':return Q.over||!Q.log.length?history.back():askLeave();
   case 'rclass':return history.back();
+  case 'rrev':{const h=classHash(C.s)+'/cards';Q.leave=true;history.back();return void setTimeout(()=>{location.hash=h},60)}
+  case 'rweek':return restart(null,{wk:b.dataset.w,n:10,mode:kindsOf(Q.pr.mode).length?Q.pr.mode:'mc'});
   case 'rretry':return restart(Q.log.filter(x=>!x.ok).map(x=>Q.items.find(y=>y.id===x.id&&y.k===x.k)).filter(Boolean));
   case 'ragain':return restart();
  }
 }
-function restart(only){const pr=Object.assign({},Q.pr,{retry:!!only});const q=$('.quiz:not(.closing)');if(q)q.remove();$('.confetti')?.remove();Q=null;startQuiz(pr,only,true)}
+/* the new questions are made first: if there are none, the results stay on screen instead of leaving an empty page */
+function restart(only,more){const pr=Object.assign({},Q.pr,{retry:!!only},more);if(only?!only.length:!buildItems(pr).items.length)return toast('No mistakes left here. Pick something else to practice.');const q=$('.quiz:not(.closing)');if(q)q.remove();$('.confetti')?.remove();Q=null;startQuiz(pr,only,true)}
 document.addEventListener('keydown',e=>{
- if(openSheet())return;
+ if(openSheet()||e.repeat)return;
  if(!Q||!Q.cur||Q.over)return;
  const inInput=e.target.matches&&e.target.matches('input');
  if(e.key==='Enter'){
   if(Q.cur.done){const b=$('#cont');if(b){e.preventDefault();b.click()}}
-  else if(!inInput&&!$('#chk').disabled&&!$('#chk').hidden){e.preventDefault();check()}
+  else if(!inInput&&!$('#chk').disabled&&!$('#qf').hidden){e.preventDefault();check()}
   return}
  if(Q.cur.done||inInput)return;const it=Q.items[Q.i];
  if(it.k==='mc'){const k='1234'.indexOf(e.key);if(k>=0){const o=$$('.opt')[k];if(o)o.click()}}

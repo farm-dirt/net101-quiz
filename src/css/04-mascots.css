@@ -84,7 +84,7 @@ html.sleepy .owl .o-zz text:nth-child(3),html.sleepy .a-zz text:nth-child(3){ani
 .stamp{width:66px;height:76px;flex:none;position:relative;display:block;background:radial-gradient(circle at 50% 50%,#fbf6ea 2.6px,transparent 2.8px) -3px -3px/6px 6px,#fbf6ea;filter:drop-shadow(0 1px 1.5px rgba(60,40,20,.35))}
 .stamp i{display:grid;place-items:center;height:100%;background:color-mix(in srgb,var(--sc) 62%,#7d6f55)}
 /* the class animal on its ledge */
-.critter{position:absolute;left:0;bottom:0;width:66px;height:80px;touch-action:none;will-change:transform;border-radius:var(--r2)}
+.critter{position:absolute;left:0;bottom:0;width:66px;height:80px;touch-action:none;will-change:transform;border-radius:var(--r-slip)}
 .critter .cb{display:block}
 .critter .cb{position:absolute;inset:0;transform-origin:50% 100%;transition:transform .25s var(--ease)}
 .critter.l .cb{transform:scaleX(-1)}
@@ -109,4 +109,4 @@ html.sleepy .owl .o-zz text:nth-child(3),html.sleepy .a-zz text:nth-child(3){ani
 .critter.held .bodyg{animation:dangle .5s ease-in-out infinite alternate;transform-origin:55px 10px}
 .critter.held .lg1{animation:step .22s ease-in-out infinite alternate}.critter.held .lg2{animation:step .22s ease-in-out infinite alternate-reverse}
 @keyframes dangle{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
-.cbub{position:absolute;bottom:92px;width:max-content;max-width:100%;text-align:center;background:var(--paper);border-radius:14px;padding:7px 12px;font-size:var(--t-cap);font-weight:700;line-height:1.3;box-shadow:var(--e2);animation:pop-in .3s var(--spring) both;pointer-events:none;z-index:2}
+.cbub{position:absolute;bottom:92px;width:max-content;max-width:100%;text-align:center;background:var(--paper);border-radius:14px;padding:7px 12px;font-size:var(--t-cap);font-weight:700;line-height:1.3;box-shadow:var(--lift);animation:pop-in .3s var(--spring) both;pointer-events:none;z-index:2}

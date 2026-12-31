@@ -2,8 +2,8 @@
 function streakHTML(){const st=streakInfo(),now=new Date(),dow=(now.getDay()+6)%7,mon=new Date(now);mon.setDate(now.getDate()-dow);
  const names=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],sv=store.get('savers',0);
  const wk=names.map((l,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const on=st.days.has(dayKey(d));
-  return `<li class="${on?'on':''}${i===dow?' now':''}"><span class="vh">${l}: ${on?'studied':i>dow?'not yet':'no study'}</span><span aria-hidden="true">${l.slice(0,3)}</span><i>${on?IC.check:''}</i></li>`}).join('');
- return `<section class="card stk" aria-label="Your streak"><div class="hello" id="hello">${OWL.replace('<svg class="owl"','<svg class="owl" role="img"').replace(' aria-hidden="true"',' aria-label="The owl. Tap it."')}<div class="sayslot"><div class="speech" id="say" aria-live="polite"><span>${esc(streakLine(st))}</span></div></div></div>
+  return `<li class="${on?'on':''}${i===dow?' now':''}${i>dow?' next':''}"><span class="vh">${l}: ${on?'studied':i>dow?'not yet':'no study'}</span><span aria-hidden="true">${l.slice(0,3)}</span>${on?pmark(d.getDate(),'','done'):`<i aria-hidden="true">${d.getDate()}</i>`}</li>`}).join('');
+ return `<section class="card stk" aria-label="Your streak"><div class="hello" id="hello">${OWL.replace('<svg class="owl"','<svg class="owl" role="button" tabindex="0"').replace(' aria-hidden="true"',' aria-label="The owl. Tap it."')}<div class="sayslot"><div class="speech" id="say" aria-live="polite"><span>${esc(streakLine(st))}</span></div></div></div>
  <div class="stk-n"><h2>${st.n?`${st.n}-day streak`:'No streak yet'}</h2>${sv?`<span class="tag">${many(sv,'streak saver')}</span>`:''}</div><ul class="wk">${wk}</ul></section>`}
 const streakLine=st=>st.today?'You studied today. Come back tomorrow to keep it going.':st.n?`Not studied yet today. One practice keeps your ${st.n}-day streak alive.`:'Finish one practice today to start a streak.';
 

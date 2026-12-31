@@ -1,0 +1,101 @@
+/* ================= 11. iPhone and iPad =================
+   Large title at the left that shrinks to a small centred one, a round paper back button, tabs on a floating slip, segmented controls
+   with a sliding thumb, sheets with a grabber, choice sheets, centred alerts. Nothing is see-through or blurred: this is paper. */
+[data-os=ios] .bar{padding-left:calc(var(--safe-l) + 12px);padding-right:calc(var(--safe-r) + 12px);gap:8px}
+[data-os=ios] .bar-t{position:absolute;left:calc(var(--safe-l) + 66px);right:calc(var(--safe-r) + 66px);bottom:0;height:var(--barh);display:flex;flex-direction:column;justify-content:center;text-align:center;pointer-events:none}
+[data-os=ios] .bar-t b{font:650 1.02rem/1.2 var(--serif)}
+[data-os=ios] .bar.big:not(.titled) .bar-t{transform:translateY(6px)}
+[data-os=ios] .bar-a{margin-left:auto}
+/* what scrolls under the bar fades out instead of being cut by a line */
+[data-os=ios] .bar::after{height:14px;background:linear-gradient(var(--bb),transparent)}
+[data-os=ios] .bar .ibtn{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+[data-os=ios] .bar[data-k] .ibtn{box-shadow:0 1px 2px rgba(20,20,10,.25)}
+[data-os=ios] .ibtn:active{background:var(--press);transform:scale(.94)}
+[data-os=ios] .ibtn.txt{background:none!important;box-shadow:none!important;color:var(--green-ink);min-width:44px;padding:0 6px}
+[data-os=ios] .btn{min-height:50px;font-weight:600}
+[data-os=ios] .btn:not(:disabled):active{transform:scale(.97);transition-duration:.08s;background-color:var(--green-d)}
+[data-os=ios] .btn.quiet:active{background-color:var(--press)}[data-os=ios] .btn.plain:active{background:none;opacity:.55}
+:root[data-os=ios][data-mode=dark] .btn:not(.quiet):not(.plain):not(:disabled):active{background-color:#7db28a}
+/* titles */
+[data-os=ios] .top.hills{padding-top:calc(var(--safe-t) + 6px);height:calc(var(--safe-t) + 138px);background-size:480px 77px}
+[data-os=ios] .top.hills .lt{line-height:44px}
+[data-os=ios] .top.hills .ti{margin-top:-3px}
+[data-os=ios] .top.flat{padding-top:calc(var(--safe-t) + var(--barh) + 6px);padding-bottom:16px}
+[data-os=ios] .top.flap{padding-top:calc(var(--safe-t) + var(--barh) + 4px);min-height:calc(var(--safe-t) + 146px);padding-bottom:10px}
+
+/* ---------- tabs: a cream slip that floats on the ground color. The page ends above it, so nothing hides under it ---------- */
+[data-os=ios]{--navh:60px;--foot:calc(68px + max(8px,var(--safe-b) - 14px))}
+[data-os=ios] .tabbar{pointer-events:none}
+html.nav[data-os=ios] #view{-webkit-mask:linear-gradient(#000 calc(100% - 16px),transparent);mask:linear-gradient(#000 calc(100% - 16px),transparent)}
+[data-os=ios] .tb-in{position:absolute;left:calc(var(--safe-l) + 12px);right:calc(var(--safe-r) + 12px);top:4px;height:60px;border-radius:22px;box-shadow:var(--lift);pointer-events:auto}
+[data-os=ios] .tb-pill{top:6px;height:48px;border-radius:16px}
+[data-os=ios] .tb-n{box-shadow:0 0 0 1.5px var(--paper)}
+@media (max-height:480px){
+ [data-os=ios]{--foot:58px}
+ [data-os=ios] .tb-in{left:50%;right:auto;width:min(520px,80vw);margin-left:calc(min(520px,80vw)/-2);height:46px;top:2px;border-radius:16px}
+ [data-os=ios] .tb{flex-direction:row;gap:7px}[data-os=ios] .tb svg{width:21px;height:21px}[data-os=ios] .tb-pill{top:4px;height:38px;border-radius:12px}[data-os=ios] .tb-n{position:static}
+ [data-os=ios] .top.hills{height:84px;background-size:300px 48px}[data-os=ios] .top.hills .ti{display:none}[data-os=ios] .top.flap{min-height:112px;padding-top:50px}}
+/* iPad and Mac: the tabs sit in the middle of the top bar */
+@media (min-width:740px) and (min-height:481px){
+ [data-os=ios]{--barh:64px;--foot:0px}
+ html.nav[data-os=ios] #view{-webkit-mask:none;mask:none}html.nav[data-os=ios] .screen{padding-bottom:calc(var(--safe-b) + 36px)}
+ [data-os=ios] .bar{padding-left:calc(var(--safe-l) + 20px);padding-right:calc(var(--safe-r) + 20px)}
+ [data-os=ios] .tabbar{bottom:auto;top:var(--safe-t);height:64px}
+ [data-os=ios] .tb-in{left:50%;right:auto;top:8px;width:min(500px,60vw);margin-left:calc(min(500px,60vw)/-2);height:48px;border-radius:16px;box-shadow:var(--edge),inset 0 0 0 1px var(--line)}
+ [data-os=ios] .tb{flex-direction:row;gap:7px;font-size:.88rem}[data-os=ios] .tb svg{width:21px;height:21px}
+ [data-os=ios] .tb-pill{top:4px;height:40px;border-radius:12px}[data-os=ios] .tb-n{position:static}
+ [data-os=ios] .bar-t{position:static;align-items:flex-start;text-align:left;padding-left:8px;max-width:calc(50vw - min(250px,30vw) - 130px)}
+ html:not(.nav)[data-os=ios] .bar-t{max-width:none}
+ [data-os=ios] .top.hills{padding-top:calc(var(--safe-t) + 74px);height:calc(var(--safe-t) + 204px)}
+ [data-os=ios] .top.flap{min-height:calc(var(--safe-t) + 184px);padding-top:calc(var(--safe-t) + 76px)}}
+@media (min-width:740px) and (max-width:960px) and (min-height:481px){html.nav[data-os=ios] .bar.main .bar-t{visibility:hidden}[data-os=ios] .tb{gap:5px;font-size:.8rem}}
+@media (min-width:740px) and (min-height:481px){html.nav[data-os=ios]:is([data-ts="2"],[data-ts="3"]) .bar-t{visibility:hidden}html[data-os=ios]:is([data-ts="2"],[data-ts="3"]) .tb{font-size:14px;gap:4px}}
+
+/* ---------- choices ---------- */
+[data-os=ios] .chip:active{transform:scale(.96);transition-duration:.06s}
+[data-os=ios] .chip{min-height:40px;padding:6px 16px;margin:2px 0;font-weight:600}
+/* one thumb slides under the words, and can be dragged */
+[data-os=ios] .seg{padding:2px;border-radius:12px;background:var(--paper2);touch-action:pan-y}
+[data-os=ios] .seg button{min-height:40px;border-radius:10px;font-weight:500}
+[data-os=ios] .seg button::after{content:"";position:absolute;inset:-4px 0}
+[data-os=ios] .seg button[aria-checked=true]{font-weight:650}
+[data-os=ios] .seg-th{display:block;position:absolute;left:2px;top:2px;bottom:2px;border-radius:10px;background:var(--paper);box-shadow:0 0 0 1px var(--line2),0 1px 3px rgba(60,50,20,.2);will-change:transform;transition:transform .26s var(--ios)}
+:root[data-os=ios][data-mode=dark] .seg-th{background:#50616c}
+[data-os=ios] .seg.drag .seg-th{transition-duration:.08s}
+[data-os=ios] .sw{width:51px}
+
+/* ---------- lists ---------- */
+[data-os=ios] .lrow .lt-t b{font-weight:550}
+
+/* ---------- sheets: up from the bottom with a grabber. Pull anywhere at the top to close ---------- */
+[data-os=ios] .dlg-c{box-shadow:0 -1px 0 var(--line2);animation:sheetin .38s var(--ios) both}
+[data-os=ios] .dlg.out .dlg-c{transform:translateY(105%);transition:transform .24s var(--out)}
+[data-os=ios] .dlg-h::before{content:"";position:absolute;left:50%;top:7px;width:36px;height:5px;margin-left:-18px;border-radius:9px;background:var(--line2)}
+[data-os=ios] .dlg-h .ibtn{background:var(--paper2)}[data-os=ios] .dlg-h .ibtn svg{width:19px;height:19px}
+@keyframes sheetin{from{transform:translateY(100%)}}
+@keyframes alertin{from{opacity:0;transform:scale(1.06)}}
+[data-os=ios] .dlg.alert,[data-os=ios] .dlg.big{align-items:center;padding:24px}
+[data-os=ios] .dlg.alert .dlg-c,[data-os=ios] .dlg.big .dlg-c{max-width:330px;border-radius:24px;padding:22px 18px 18px;text-align:center;box-shadow:var(--lift);animation:alertin .22s var(--ease) both}
+[data-os=ios] .dlg.big .dlg-c{max-width:380px}
+[data-os=ios] .dlg.alert.out .dlg-c,[data-os=ios] .dlg.big.out .dlg-c{transform:none;opacity:0;transition:opacity .14s linear}
+[data-os=ios] .dlg.alert .dlg-b.two{grid-template-columns:1fr 1fr}[data-os=ios] .dlg.alert .dlg-b.two .btn{min-height:48px;padding:8px 8px;font-size:1rem}
+[data-os=ios] .dlg.alert .two [data-main]{order:2}
+/* leaving a practice: a choice sheet on iPhone */
+[data-os=ios] .dlg.choice .dlg-c{background:none;padding:8px 8px calc(var(--safe-b) + 10px);max-width:440px;display:grid;gap:8px;box-shadow:none}
+.chx{background:var(--paper);border-radius:18px;overflow:hidden;text-align:center}
+.chx>div{padding:16px 20px 15px;border-bottom:1px solid var(--line)}
+.chx button{width:100%;min-height:56px;font-size:1.08rem;font-weight:550;color:var(--red-ink)}
+.chx button.stay{font-weight:700;color:var(--green-ink)}
+.chx button:active{background:var(--press)}
+@media (min-width:640px) and (min-height:481px){[data-os=ios] .dlg{align-items:center;padding:28px}[data-os=ios] .dlg-c{border-radius:24px;max-height:calc(100dvh - 90px);padding-bottom:22px;box-shadow:var(--lift);animation-name:alertin;animation-duration:.24s}
+ [data-os=ios] .dlg.out .dlg-c{transform:none;opacity:0;transition:opacity .16s linear}[data-os=ios] .dlg-h::before{display:none}[data-os=ios] .dlg.choice .dlg-c{max-width:340px;box-shadow:none}}
+[data-os=ios] .menu .dlg-c{animation:menuin .2s var(--ios) both;border-radius:16px;padding:0;overflow:hidden}
+[data-os=ios] .menu button,[data-os=ios] .menu a{border-radius:0;border-top:1px solid var(--line)}[data-os=ios] .menu button:first-child{border:0}
+[data-os=ios] .dlg.menu.out .dlg-c{transform:scale(.92);opacity:0;transition:.14s linear}
+@keyframes menuin{from{opacity:0;transform:scale(.88)}}
+
+/* a short message drops from the top, away from the tabs */
+[data-os=ios] .toast{top:calc(var(--safe-t) + 10px);border-radius:22px;background:var(--paper);color:var(--ink);box-shadow:var(--lift);transform:translate(-50%,-18px);transition:opacity .2s linear,transform .28s var(--ios),visibility 0s .28s}
+[data-os=ios] .toast.show{transform:translate(-50%,0);transition:opacity .2s linear,transform .28s var(--ios)}
+:root[data-os=ios][data-mode=dark] .toast{background:#33424c;color:var(--ink)}
+[data-os=ios] .toast button{color:var(--green-ink)!important}

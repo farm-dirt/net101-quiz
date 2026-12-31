@@ -9,17 +9,17 @@ function ntLoad(){return NT.loading=NT.loading||new Promise((ok,no)=>{const base
  window.OneSignalDeferred.push(async os=>{try{await os.init({appId:NT.cfg.appId,serviceWorkerPath:base.slice(1)+'push/onesignal/OneSignalSDKWorker.js',serviceWorkerParam:{scope:base+'push/onesignal/'},autoResubscribe:true,notifyButton:{enable:false},welcomeNotification:{disable:true}});NT.os=os;ok(os)}catch(e){no(e)}});
  const x=document.createElement('script');x.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';x.onerror=()=>no(new Error('load'));document.head.appendChild(x)}).catch(e=>{NT.loading=null;throw e})}
 async function ntSync(){if(!NT.cfg||!ntState().on||!navigator.onLine)return;try{const os=await ntLoad();os.User.addTags(ntTags())}catch(e){}}
-function ntRow(){const w=$('#ntw');if(!w)return;if(!NT.cfg||!NT.cfg.appId){w.innerHTML='';return}const n=ntState();
- w.innerHTML=`<button class="lrow" id="ntopen"><span class="li">${IC.bell}</span><span class="lt-t"><b>Notifications</b><small>${n.on?'On':'Off. Let the owl remind you to study.'}</small></span>${IC.chev}</button>`;$('#ntopen').onclick=ntSheet}
+function ntRow(){const w=$('#ntw');if(!w)return;if(!NT.cfg||!NT.cfg.appId){w.innerHTML='';return}$('#ntsec').hidden=false;const n=ntState();
+ w.innerHTML=`<button class="lrow" id="ntopen"><span class="li">${IC.bell}</span><span class="lt-t"><b>Notifications</b><small>Let the owl remind you to study.</small></span><span class="val">${n.on?'On':'Off'}</span>${IC.chev}</button>`;$('#ntopen').onclick=ntSheet}
 function ntSheet(){const S=sheet({label:'Notifications',cls:'nt',html:'',onclose:ntRow}),a=S.el,close=S.close;
  const can='Notification'in window&&'serviceWorker'in navigator&&'PushManager'in window;
  const draw=(msg='')=>{const n=ntState();let body;
-  if(!can||(isIOS&&!standalone))body=isIOS?`<p>On iPhone and iPad, notifications only work from the Home Screen app.</p><ol><li>Open this page in Safari.</li><li>Tap Share, then Add to Home Screen.</li><li>Open Study Guide from your Home Screen and come back here.</li></ol>`:`<p>This browser can't show notifications. Try Chrome on Android, or add the app to your Home Screen on iPhone.</p>`;
+  if(!can||(isIOS&&!standalone))body=isIOS?`<p>On iPhone and iPad, notifications only work from the Home Screen app.</p><ol><li>Open this page in Safari.</li><li>Tap Share, then Add to Home Screen.</li><li>Open Study Guide from your Home Screen and come back here.</li></ol><p class="note">The Home Screen app keeps its own progress. What you did in Safari stays in Safari.</p>`:`<p>This browser can't show notifications. Try Chrome on Android, or add the app to your Home Screen on iPhone.</p>`;
   else if(Notification.permission==='denied')body=`<p>Notifications are blocked for Study Guide. Open your phone's Settings, then Notifications, then Study Guide, and allow them. Then come back here.</p>`;
   else body=`<label class="ntn"><b>What should the owl call you?</b><input class="ans" id="ntnick" maxlength="18" placeholder="Nickname (optional)" autocomplete="off" value="${esc(n.nick)}"></label>
    <div class="list ntl">${NTK.map(([k,t,d])=>`<button class="lrow" role="switch" aria-checked="${!!n[k]}" data-nt-k="${k}"><span class="lt-t"><b>${t}</b><small>${k==='class'?d+'. For '+esc(NT.cfg.section)+'.':d}</small></span><i class="sw"></i></button>`).join('')}</div>`;
   const ok=body.includes('ntnick');
-  $('.dlg-c',a).innerHTML=`${sheetHead('Notifications')}${body}<p class="ntm" role="status">${msg}</p>${ok?`<div class="dlg-b"><button class="btn" id="nton">${n.on?'Save':'Turn on'}</button>${n.on?'<button class="btn quiet stop" id="ntx">Turn off</button>':''}</div>`:''}`};
+  $('.dlg-c',a).innerHTML=sheetBody('Notifications',`${body}<p class="ntm" role="status">${msg}</p>${ok?`<div class="dlg-b"><button class="btn" id="nton">${n.on?'Save':'Turn on'}</button>${n.on?'<button class="btn plain stop" id="ntx">Turn off</button>':''}</div>`:''}`)};
  const keep=x=>store.set('nt',Object.assign(ntState(),x));
  const nick=()=>($('#ntnick',a)?.value||'').replace(/[{}%<>]/g,'').trim();
  a.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;

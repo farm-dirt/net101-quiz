@@ -1,0 +1,29 @@
+/* ================= 13. Moving: the opening screen, page to page, a class opening, and people who turned motion off =================
+   Only transform and opacity move. This file is last, so "less motion" always wins. */
+.boot{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg)}
+.boot-in{position:relative;width:150px;height:150px}
+.boot-st{position:absolute;left:17px;top:10px;width:116px;height:128px;padding:10px;background:#fbf5e6;display:grid;place-items:center;animation:stin .3s var(--ease) both}
+.boot-st img{width:96px;height:96px;border-radius:2px}
+.boot .pm{position:absolute;right:4px;bottom:-14px;width:78px;height:78px;color:#22303b;animation:thump .28s cubic-bezier(.3,.9,.4,1) .24s both}
+[data-mode=dark] .boot .pm{color:#f4ead4}
+.boot .pm b{font-size:1.5rem}.boot .pm i{font-size:.9rem}
+@keyframes stin{from{opacity:0;transform:scale(1.12) rotate(-3deg)}}
+/* the page that leaves lies in this box while the new one comes in */
+.tabghost{position:fixed;overflow:hidden;pointer-events:none;z-index:1;background:var(--bg);will-change:transform,opacity}
+.tabghost .screen{pointer-events:none}
+/* a class opens */
+.opn{position:fixed;inset:0;z-index:70;perspective:1100px;overflow:hidden;color:var(--ink)}
+.opn-bg{position:absolute;inset:0;background:var(--bg)}
+.opn-l{position:absolute;transform-origin:50% 50%;will-change:transform}
+.opn-paper{position:absolute;inset:0;padding:18px 20px;box-shadow:var(--lift)}
+.opn-paper b{display:block;font:650 1.7rem/1.1 var(--serif);color:var(--ink)}.opn-paper small{display:block;max-width:60%;margin-top:5px;color:var(--mut);font-size:.9rem;line-height:1.3}
+.opn-flap{position:absolute;inset:0 0 auto;height:62%;background:var(--c);clip-path:polygon(0 0,100% 0,52% 97%,48% 97%);transform-origin:50% 0;z-index:3}
+.opn-st{position:absolute;right:16px;bottom:12px;width:96px;z-index:2}.opn-st .pal{width:96px!important;margin:0!important}
+.opn .pm{position:absolute;right:86px;bottom:22px;width:84px;height:84px;z-index:4}.opn .pm b{font-size:1.5rem}.opn .pm i{font-size:.88rem}
+.opn-slot{position:absolute;left:8%;right:8%;height:14px;border-radius:8px;background:var(--s-dark);box-shadow:0 0 0 7px var(--s-green),0 0 0 9px var(--s-line)}
+.opn-wire{position:absolute;left:0;top:20%;width:100%;height:80px;color:var(--s-pole)}
+/* less motion: things only fade, and nothing repeats */
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+ .screen,.dlg-c,.toast,.sheet,.qin{transition:opacity .12s linear!important}
+ .confetti,.mile .rays,.opn,.rip{display:none!important}}

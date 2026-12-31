@@ -76,7 +76,7 @@ const earnHTML=p=>{const ic=p.kind==='stamp'?stampArt(p.b,true):p.kind==='rank'?
  return `<div class="earn">${ic}<div><small>${head}</small><b>${esc(p.kind==='stamp'?p.b[1]:p.title)}</b>${sub?`<span>${esc(sub)}</span>`:''}</div>${p.xp?`<em class="tag">+${p.xp} XP</em>`:''}</div>`};
 function gPop(p){GQ.push(p);if(gHold||Q&&!Q.over||DK)return;if(!gBusy)gNext()}
 function gNext(){const p=GQ.shift();if(!p){gBusy=false;return}gBusy=true;const el=document.createElement('button');el.type='button';el.className='gpop';el.innerHTML=`<span role="status">${earnHTML(p)}</span>`;
- (openSheet()||document.body).appendChild(el);SND.play(p.kind==='quest'?'xp':p.kind==='rank'?'mile':'thud',p.kind==='rank'?10:0);buzz(p.kind==='stamp'?[20,60,20]:14);
+ (openSheet()||document.body).appendChild(el);SND.play(p.kind==='stamp'?'earn':p.kind==='rank'?'rank':'deliver');buzz(p.kind==='stamp'?[20,60,20]:14);
  let gone=false;const close=()=>{if(gone)return;gone=true;el.classList.add('out');setTimeout(()=>{el.remove();setTimeout(gNext,120)},240)};
  el.addEventListener('click',close);setTimeout(close,3400)}
 
@@ -94,13 +94,13 @@ const HEART=on=>`<svg class="ght${on?'':' off'}" viewBox="0 0 24 22" aria-hidden
 /* ---- Progress page ---- */
 function gHomeHTML(){const g=gG(),dq=gDay(g);if(g.rank==null)g.rank=rankNo();gS(g);
  const r=rankNo(),x=xpTotal(),nx=RANKS[r+1],lo=RANKS[r][0],pc=nx?Math.round((x-lo)/(nx[0]-lo)*100):100,done=dq.q.filter(q=>q.done).length,all=dq.q.length,ready=done===all&&!dq.sack,nb=Object.keys(g.bd).length;
- const rows=dq.q.map((q,i)=>{const D=QDEF[q.k],in_=`<span class="li">${LETTER(q.done)}</span><span class="lt-t"><b>${esc(D.t(q))}</b><small>${q.done?'Done':esc(D.s)}</small>${q.done||D.n===1?'':`<span class="gp"><span class="meter"><i style="--w:${q.p/D.n*100}%"></i></span>${q.p} of ${D.n}</span>`}</span><span class="tag${q.done?' ok':''}">${q.done?IC.check:'+'}${D.xp} XP</span>`;
+ const rows=dq.q.map((q,i)=>{const D=QDEF[q.k],in_=`<span class="li">${LETTER(q.done)}</span><span class="lt-t"><b>${esc(D.t(q))}</b><small>${q.done?`Delivered, <span class="xps">+${D.xp} XP</span>`:`<span class="xps">+${D.xp} XP</span>. ${esc(D.s)}`}</small>${q.done||D.n===1?'':`<span class="gp"><span class="meter"><i style="--w:${q.p/D.n*100}%"></i></span>${q.p} of ${D.n}</span>`}</span>`;
   return q.done?`<div class="lrow gdone">${in_}</div>`:`<button class="lrow" data-go="${i}">${in_}${IC.chev}</button>`}).join('');
  const won=BADGES.filter(b=>g.bd[b[0]]).sort((a,b)=>g.bd[a[0]]<g.bd[b[0]]?1:-1).slice(0,4);
  return `<section class="sec" aria-label="Today's deliveries"><h2 class="sec-h">Today's deliveries<span>${done} of ${all} done</span></h2><div class="list">${rows}
- ${ready?`<button class="lrow gsack ready" data-gsack><span class="li">${SACK(true)}</span><span class="lt-t"><b>Your mail sack is ready</b><small>Open it to see your prize.</small></span><span class="btn sm">Open</span></button>`:`<div class="lrow gsack"><span class="li">${SACK(!!dq.sack)}</span><span class="lt-t"><b>Mail sack</b><small>${dq.sack?'Opened. New deliveries come tomorrow.':'Finish all 3 deliveries to open it.'}</small></span></div>`}</div></section>
+ ${ready?`<button class="lrow gsack ready" data-gsack><span class="li">${SACK(true)}</span><span class="lt-t"><b>Your mail sack is ready</b><small>Open it to see your prize.</small></span><span class="btn sm">Open</span></button>`:`<div class="lrow gsack"><span class="li">${SACK(!!dq.sack)}</span><span class="lt-t"><b>Mail sack</b><small>${dq.sack?'Opened. New deliveries come tomorrow.':'Finish all 3 deliveries to open it.'}</small></span></div>`}</div>${done===all&&dq.sack?`<div class="alld">${SCENE.delivered}<p>Everything is delivered. See you tomorrow.</p></div>`:''}</section>
  <div class="pg2"><section class="sec"><h2 class="sec-h">Rank</h2><div class="card rank">${MEDAL(r+1)}<div><b>${esc(RANKS[r][1])}</b><span class="meter gold"><i style="--w:${pc}%"></i></span><p class="note">${nx?`${(nx[0]-x).toLocaleString('en')} XP to ${nx[1]}`:'The highest rank'}</p></div></div></section>
- <section class="sec"><h2 class="sec-h">Stamp album<span>${nb} of ${BADGES.length}</span></h2><button class="card albumb" data-galb aria-label="Open the stamp album. ${nb} of ${BADGES.length} stamps.">${(won.length?won:BADGES.slice(0,4)).map(b=>stampArt(b,!!g.bd[b[0]])).join('')}<span class="spacer"></span>${IC.chev}</button></section></div>`}
+ <section class="sec"><h2 class="sec-h">Stamp album<span>${nb} of ${BADGES.length}</span></h2><button class="card albumb" data-galb aria-label="Open the stamp album. ${nb} of ${BADGES.length} stamps.">${won.concat(BADGES.filter(b=>!g.bd[b[0]])).slice(0,6).map(b=>stampArt(b,!!g.bd[b[0]])).join('')}${IC.chev}</button></section></div>`}
 const gRefresh=()=>{const h=$('#gday');if(h)h.innerHTML=gHomeHTML();tbBadge()};
 function gHomeBind(el){el.addEventListener('click',e=>{const go=e.target.closest('[data-go]');if(go){const q=gDay(gG()).q[+go.dataset.go];if(q&&!q.done){buzz(8);gGo(q)}return}
  if(e.target.closest('[data-gsack]'))gSack();else if(e.target.closest('[data-galb]'))gAlbum()})}
@@ -121,23 +121,23 @@ function gGoRun(s,pr,misses){if(!GO||GO.f!==s.folder||Date.now()-GO.t>8000){GO=n
  if(k==='fix'&&!misses())toast('No mistakes left here. Here is a practice instead.');
  setTimeout(()=>{if(route().name==='class'&&route().folder===s.folder&&!Q)startQuiz(Object.assign({},pr,P))},260)}
 
-function gSack(){const g=gG(),dq=gDay(g);if(dq.sack||!dq.q.every(q=>q.done))return;
- const r=Math.random();let xp=40+Math.floor(Math.random()*81),saver=0,big=0;if(r<.08){saver=1;xp=50}else if(r<.2){big=1;xp=150+Math.floor(Math.random()*101)}
- dq.sack=1;g.st.sacks=(g.st.sacks||0)+1;gS(g);giveXP(xp);if(saver)store.set('savers',store.get('savers',0)+1);
- sheet({label:'Mail sack',cls:'alert',first:'[data-x]',onclose:()=>{gRefresh();if($('#say'))say(gSayLine());gCheck();gRank()},
+function gSack(){const g=gG(),dq=gDay(g);if(dq.sack||!dq.q.every(q=>q.done)){gS(g);gRefresh();return toast('A new day started, so there are new deliveries.')}
+ const r=Math.random();let xp=40+Math.floor(Math.random()*81),saver=0,big=0;if(r<.08&&store.get('savers',0)<2){saver=1;xp=50}else if(r<.2){big=1;xp=150+Math.floor(Math.random()*101)}
+ dq.sack=1;g.st.sacks=(g.st.sacks||0)+1;gS(g);giveXP(xp);if(saver)store.set('savers',Math.min(2,store.get('savers',0)+1));
+ sheet({label:'Mail sack',cls:'big',first:'[data-x]',onclose:()=>{gRefresh();if($('#say'))say(gSayLine());gCheck();gRank()},
   html:`<div class="gsk-w">${SACK(true)}</div><h2>${big?'A heavy sack!':saver?'Something rare!':'Your mail sack'}</h2><p><span class="xpc">+${xp} XP</span></p>${saver?'<p>And a streak saver. It covers a day you miss.</p>':''}<p>Three new deliveries come tomorrow.</p><div class="dlg-b"><button class="btn" data-x>Nice</button></div>`});
  SND.play('lid');setTimeout(()=>{SND.play('done',big||saver?100:70);confetti(big?60:36,.1)},550);buzz([10,40,10,40,30])}
-function gAlbum(){const g=gG(),nb=Object.keys(g.bd).length;SND.play('paper');
- sheet({label:'Stamp album',cls:'galbum',html:`${sheetHead('Stamp album')}<p class="note">${nb} of ${BADGES.length} collected. Each one tells you how to get it.</p><ul class="gal-g">${BADGES.map(b=>`<li class="${g.bd[b[0]]?'got':''}">${stampArt(b,!!g.bd[b[0]])}<b>${esc(b[1])}</b><small>${esc(b[2])}</small></li>`).join('')}</ul>`})}
+function gAlbum(){const g=gG(),nb=Object.keys(g.bd).length;
+ sheet({label:'Stamp album',cls:'galbum tall',html:sheetBody('Stamp album',`<p class="note">${nb} of ${BADGES.length} collected. Each one tells you how to get it.</p><ul class="gal-g">${BADGES.map(b=>`<li class="${g.bd[b[0]]?'got':''}">${stampArt(b,!!g.bd[b[0]])}<b>${esc(b[1])}</b><small>${esc(b[2])}</small></li>`).join('')}</ul>`)})}
 
 /* ---- class page ---- */
 /* one plain next step, only when there is one: terms that are due today, or mistakes to fix */
 function gGuide(s,mN){const du=dueIds(s.folder).length;if(!du&&!mN)return'';
- return `<section class="tip" aria-label="Next step"><div><b>${du?`${many(du,'term')} to review`:`${many(mN,'mistake')} to fix`}</b><p>${du?'Reviewing on time turns them gold.':'Get each one right twice and it leaves the list.'}</p></div>${du?`<a class="btn sm" href="${classHash(s)}/cards">Review</a>`:'<button class="btn sm" data-go2="miss">Fix them</button>'}</section>`}
+ return `<section class="tip airmail" aria-label="Next step"><div><b>${du?`${many(du,'term')} to review`:`${many(mN,'mistake')} to fix`}</b><p>${du?'Reviewing on time turns them gold.':'Get each one right twice and it leaves the list.'}</p></div>${du?`<a class="btn sm quiet" href="${classHash(s)}/cards">Review</a>`:'<button class="btn sm quiet" data-go2="miss">Fix them</button>'}</section>`}
 function gMasteryHTML(s){const ws=s.weeks.map(w=>{const ids=C.terms.filter(t=>t.week===w.week).map(t=>t.id),m=gMastery(s.folder,ids);
   const parts=[[3,'gold'],[2,'silver'],[1,'bronze']].filter(([k])=>m.lv[k]).map(([k,n])=>`${m.lv[k]} ${n}`);if(m.lv[0])parts.push(`${m.lv[0]} to go`);
-  return `<div class="gmw"><span class="gms s${m.stamp}" role="img" aria-label="${STAMPN[m.stamp]}">${m.stamp?IC.check:w.week}</span><div><b>Week ${w.week}<em>${m.pct}%</em></b><span class="meter"><i style="--w:${m.pct}%"></i></span><small>${parts.join(', ')}</small></div></div>`}).join('');
- return `<section class="card gmast"><h2>How well you know it</h2>${ws}<details><summary>What do bronze, silver and gold mean?${IC.chev}</summary><p>Bronze: you got it right. Silver: still right 2 days later. Gold: still right a week later. Review brings each term back on the right day.</p></details></section>`}
+  return `<div class="gmw">${pmark(m.pct+'%','known',`s${m.stamp}`)}<div><b>Week ${w.week}<span class="vh">, ${STAMPN[m.stamp]}</span></b><span class="meter"><i style="--w:${m.pct}%"></i></span><small>${parts.join(', ')}</small></div></div>`}).join('');
+ return `<section class="card gmast"><h2>How well you know it</h2>${ws}<div class="tear"></div><h3 id="scwk"></h3><dl id="sclist"></dl><details><summary>What do bronze, silver and gold mean?${IC.chev}</summary><p>${medalText}</p></details></section>`}
 
 /* ---- boss round: your weakest terms against an ink blot. Right answers hit it (harder in a row and when typed), wrong ones cost a heart. ---- */
 function bossItems(){const f=C.s.folder,m=store.get('srs:'+f,{}),mi=store.get('miss:'+f,{}),now=dayNo(),missed=new Set(Object.keys(mi).map(k=>k.slice(k.indexOf(':')+1)));
@@ -145,7 +145,7 @@ function bossItems(){const f=C.s.folder,m=store.get('srs:'+f,{}),mi=store.get('m
  const ts=C.terms.map(t=>[sc(t),t]).sort((a,b)=>b[0]-a[0]).slice(0,Math.min(12,C.terms.length)).map(x=>x[1]);
  return shuf(ts).map(t=>{const r=Math.random();return r<.2?makeTF(t,C.terms):{k:r<.6?'mc':'id',id:t.id}})}
 function bossStart(q){const n=Q.items.length,need=Math.max(3,Math.ceil(n*.7));Q.boss={hp:100,dmg:Math.ceil(100/need),hearts:3,over:0,win:0,name:bossName(C.s)};
- q.querySelector('.qtop').insertAdjacentHTML('afterend',`<div class="gbb" id="gbb">${bossSVG(C.s.color)}<div class="gbb-m"><div class="gbb-t"><b>${esc(Q.boss.name)}</b><span id="gbbh" role="img" aria-label="3 hearts left">${HEART(1)+HEART(1)+HEART(1)}</span></div><div class="meter gbb-hp" role="progressbar" aria-label="Boss health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="gbbhp" style="--w:100%"></i></div></div></div>`);
+ q.querySelector('.prog').insertAdjacentHTML('beforebegin',`<div class="gbb" id="gbb">${bossSVG(C.s.color)}<div class="gbb-m"><b>${esc(Q.boss.name)}</b><div class="meter gbb-hp" role="progressbar" aria-label="Boss health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="gbbhp" style="--w:100%"></i></div></div><span class="gbb-h" id="gbbh" role="img" aria-label="3 hearts left">${HEART(1)+HEART(1)+HEART(1)}</span></div>`);
  q.classList.add('bossq');SND.play('grr')}
 function bossHit(ok,k){const B=Q.boss;if(!B||B.over)return;const bb=$('#gbb');if(!bb)return;const bs=bb.querySelector('.gbs');
  if(ok){const mult=(Q.streak>=5?2:Q.streak>=3?1.5:1)*(k==='id'||k==='enum'?1.25:1),d=Math.round(B.dmg*mult);B.hp=Math.max(0,B.hp-d);
@@ -167,7 +167,7 @@ function gAns(it,ok,pre,streak){if(!C)return 0;const g=gG(),st=g.st,typed=it.k==
   if(!g.gw[key]&&gMastery(C.s.folder,C.terms.filter(x=>x.week===t.week).map(x=>x.id)).stamp===3){g.gw[key]=1;st.goldWeek=(st.goldWeek||0)+1;gPop({kind:'quest',title:`Gold stamp for ${C.s.code} week ${t.week}`,sub:'You remembered every term of the week for over a week.'})}}
  gS(g);
  if(ok){gEv('right');if(typed)gEv('typed');if(pre.miss)gEv('fix')}gEv('combo',ok?streak:0);gCheck();return bonus}
-function gCard(ok){const g=gG();g.st.cards=(g.st.cards||0)+1;gS(g);gEv('cards')}
+function gCard(ok,n=1){const g=gG();g.st.cards=Math.max(0,(g.st.cards||0)+n);if(n<0)gDay(g).q.forEach(q=>{if(q.k==='cards'&&!q.done)q.p=Math.max(0,q.p+n)});gS(g);if(n>0)gEv('cards')}
 function gResultsPre(){if(!Q||!Q.boss||Q.boss.paid)return;const B=Q.boss,g=gG(),f=C.s.folder;B.paid=1;
  if(B.win){B.xp=g.bday[f]===dayKey()?25:80;g.bday[f]=dayKey();g.boss[f]=(g.boss[f]||0)+1;gS(g);Q.xp+=B.xp;giveXP(B.xp)}}
 function gResultsPost(pct,n){if(!Q||!C)return;const g=gG(),f=C.s.folder;g.st.done=(g.st.done||0)+1;g.seen[f]=dayKey();if(pct===100&&n>=10)g.st.perfect=(g.st.perfect||0)+1;gS(g);

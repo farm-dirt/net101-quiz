@@ -10,31 +10,33 @@ function results(){
  /* a type inside a mix or the long quiz also counts toward that type's best score, if it had at least 5 points */
  if(!Q.pr.retry&&Q.mode!=='miss')kinds.forEach(kd=>{const b=sum(kd,'max'),key2=`tbest:${C.s.folder}:${Q.pr.wk}:${kd}`,v=Math.round(sum(kd,'pts')/b*100);if(b>=5&&v>(store.get(key2,null)??-1))store.set(key2,v)});
  /* stamps and deliveries earned along the way are shown here, all together, instead of popping up over the questions */
- gResultsPost(pct,L.length);gHold=false;const got=GQ.splice(0),B=Q.boss;
+ gResultsPost(pct,L.length);gHold=false;Q.told=0;const got=GQ.splice(0),B=Q.boss;
  const item=x=>{let t,d,yo='';
-  if(x.k==='enum'){const e=C.enumBy[x.id];t=e.prompt;d=e.items.join(', ');if(!x.ok)yo=x.skipped?'You skipped this.':`You got ${x.pts} of ${x.max}. Missed: ${x.missed.join(', ')}`}
-  else{const T=C.by[x.id],o=x.f&&C.by[x.f];t=x.k==='tf'?`${T.term}: ${o?'false':'true'}`:T.term;d=o?`The meaning shown was for ${o.term}. ${T.term} means: ${T.def}`:T.def;if(!x.ok)yo=x.skipped?'You skipped this.':x.given?`You answered: ${x.given}`:'No answer'}
-  return `<li><b>${esc(t)}</b><p>${esc(d)}</p>${yo?`<p class="yo">${esc(yo)}</p>`:''}</li>`};
+  if(x.k==='enum'){const e=C.enumBy[x.id];t=e.prompt;d=e.items.join(', ');if(!x.ok)yo=x.skipped?'You skipped this':`You got ${x.pts} of ${x.max}`}
+  else{const T=C.by[x.id],o=x.f&&C.by[x.f];t=x.k==='tf'?`${T.term}: ${o?'false':'true'}`:T.term;d=o?`The meaning shown was for ${o.term}. ${T.term} means: ${T.def}`:T.def;if(!x.ok)yo=x.skipped?'You skipped this':x.given?`You ${x.k==='id'?'wrote':'picked'} ${x.given}`:'No answer'}
+  return `<li><b>${esc(t)}</b>${yo?`<span class="yo">${esc(yo)}</span>`:''}<p>${esc(d)}</p></li>`};
  const best=Math.max(pct,prev??0),bestLine=Q.pr.retry?'':prev==null?'':pct>prev?`New best. It was ${prev}% before.`:`Your best is ${best}%.`;
  const head=B?(B.win?`${B.name} is beaten!`:`${B.name} got away`):pct===100?'Perfect score!':pct>=85?'Great work!':pct>=70?'Good job!':pct>=50?'Almost there':'Keep going';
  const line=B?(B.win?'Your weakest terms just got stronger.':B.hearts<=0?'You ran out of hearts. Practice the missed terms, then try again.':'You ran out of questions. A longer run of right answers hits harder.')
-  :pct>=70?'':'Go over the missed ones below, then try them again. That is how they stick.';
- $('.quiz:not(.closing)').innerHTML=`<div class="qbody"><div class="res">
- <div class="hero">${B?bossSVG(C.s.color):OWL}<div class="ring"><svg viewBox="0 0 160 160" aria-hidden="true"><circle class="bg" cx="80" cy="80" r="70"/><circle class="fg${pct<70?' gold':''}" id="rfg" cx="80" cy="80" r="70"/></svg><b id="rpct" aria-label="${pct}%">0%</b></div></div>
- <h1 tabindex="-1">${esc(head)}</h1><p class="rs"><b>${k} of ${n}</b> right in ${esc(C.s.code)}, ${esc(Q.label.toLowerCase())}, ${esc(modeName(C.s,Q.mode).toLowerCase())}.${bestLine?' '+bestLine:''}</p>${line?`<p class="rs">${line}</p>`:''}
- ${Q.xp?`<p><span class="xpc">+${Q.xp} XP</span></p>`:''}
+  :pct>=70?'':'The missed ones are below. Trying them again is how they stick.';
+ /* one clear next step: the missed ones, then what is due, then a week that needs work, else done */
+ const due=dueIds(C.s.folder).filter(id=>C.by[id]).length,weak=C.s.weeks.map(w=>[gMastery(C.s.folder,C.terms.filter(t=>t.week===w.week).map(t=>t.id)).pct,w.week]).filter(x=>x[0]<50&&'w'+x[1]!==Q.pr.wk).sort((a,b)=>a[0]-b[0])[0],I=ios();
+ const main=miss.length?`<button type="button" class="btn" id="rretry">Practice the ${miss.length} missed</button>`:due?`<button type="button" class="btn" id="rrev">Review ${many(due,'term')}</button>`:weak?`<button type="button" class="btn" id="rweek" data-w="w${weak[1]}">Practice week ${weak[1]}</button>`:'';
+ const doneB=cls=>`<button type="button" class="${cls}" id="rclass">Done</button>`;
+ $('.quiz:not(.closing)').innerHTML=`<div class="qbody"><div class="res">${I&&main?`<div class="rtop">${doneB('ibtn txt')}</div>`:''}
+ <section class="rhero env"><div class="rh-l"><h1 tabindex="-1">${esc(head)}</h1><p class="rs"><b>${k} of ${n}</b> right in ${esc(C.s.code)}, ${esc(Q.label.toLowerCase())}, ${esc(modeName(C.s,Q.mode).toLowerCase())}.${bestLine?' '+bestLine:''}</p>${line?`<p class="rs">${line}</p>`:''}${Q.xp?`<p class="xpc">+${Q.xp} XP</p>`:''}</div>
+ <div class="rh-r">${B?bossSVG(C.s.color):OWL}<span class="pm score${pct>=80?' done':''}" id="rpm"><b id="rpct" aria-label="${pct}%">0%</b><i>${shortDate()}</i></span></div></section>
  ${got.length?`<section class="list rearn" aria-label="You earned">${got.map(earnHTML).join('')}</section>`:''}
- <div class="racts">${miss.length?`<button type="button" class="btn" id="rretry">Practice the ${miss.length} missed</button>`:''}<div class="r2"><button type="button" class="btn ${miss.length?'quiet':''}" id="ragain">Try again</button><button type="button" class="btn quiet" id="rclass">Done</button></div></div>
- ${kinds.length>1?`<section class="card rparts"><h2>By question type</h2><dl class="scl">${kinds.map(kd=>{const a=sum(kd,'pts'),b=sum(kd,'max');return `<div><dt>${KIND[kd]}</dt><dd>${a} of ${b}</dd><span class="meter${a/b>=.7?'':' gold'}"><i style="--w:${a/b*100}%"></i></span></div>`}).join('')}</dl></section>`:''}
  ${miss.length?`<section class="card rlist"><h2>Study these</h2><ul>${miss.map(item).join('')}</ul></section>`:''}
+ ${kinds.length>1?`<section class="card rparts"><h2>By question type</h2><dl class="scl">${kinds.map(kd=>{const a=sum(kd,'pts'),b=sum(kd,'max');return `<div><dt>${KIND[kd]}</dt><dd>${a} of ${b}</dd><span class="meter"><i style="--w:${a/b*100}%"></i></span></div>`}).join('')}</dl></section>`:''}
  ${good.length?`<details class="card rlist"${miss.length?'':' open'}><summary><h2>You got these</h2><span>${good.length}</span>${IC.chev}</summary><ul>${good.map(item).join('')}</ul></details>`:''}
- </div></div>`;
- $('.res h1').focus({preventScroll:true});xpChip();
- const ow=$('.hero .owl');mood(ow,pct>=70?'cheer':'happy');setTimeout(()=>mood(ow,'happy'),2600);
- const fg=$('#rfg'),len=2*Math.PI*70,el=$('#rpct');fg.style.strokeDasharray=len;fg.style.strokeDashoffset=len;
- requestAnimationFrame(()=>requestAnimationFrame(()=>{fg.style.strokeDashoffset=len*(1-pct/100)}));
- const t0=performance.now(),dur=reduce.matches?1:800;let lastT=-1;
- (function tick(now){const p=Math.min(1,Math.max(0,(now-t0)/dur)),v=Math.round(p*(2-p)*pct);el.textContent=v+'%';const st=Math.floor(v/10);if(st>lastT&&v>0){lastT=st;SND.play('tick',st)}if(p<1)requestAnimationFrame(tick)})(t0);
- setTimeout(()=>{SND.play(pct>=50?'done':'low',pct);buzz(20)},850);
- if(pct>=70)confetti(pct===100?60:36);
+ <button type="button" class="btn plain ragain" id="ragain">Try all of it again</button>
+ </div></div><div class="rdock">${I||!main?(main||doneB('btn')):doneB('btn plain')+main}</div>`;
+ $('#ragain').hidden=Q.mode==='miss';hold();$('.res h1').focus({preventScroll:true});xpChip();updCheck();
+ const ow=$('.rhero .owl');mood(ow,pct>=70?'cheer':'happy');setTimeout(()=>mood(ow,'happy'),2600);
+ /* the score counts up, then the postmark lands with its sound. Buttons work from the first moment */
+ const el=$('#rpct'),pm=$('#rpm'),land=()=>{el.textContent=pct+'%';if(!reduce.matches)pm.classList.add('land');SND.play(pct>=50?'done':'low',pct);buzz(20);if(pct>=70)confetti(pct===100?60:36,.05)};
+ if(reduce.matches||pct<40){el.textContent=pct+'%';if(reduce.matches)land();else{pm.style.opacity=0;setTimeout(()=>{pm.style.opacity='';land()},420)}}
+ else{const t0=performance.now();let lastT=-1;
+  (function tick(now){if(!el.isConnected)return;const p=Math.min(1,Math.max(0,(now-t0)/700)),v=Math.round(p*(2-p)*pct);el.textContent=v+'%';const st=Math.floor(v/10);if(st>lastT&&v>0){lastT=st;SND.play('tick',st)}if(p<1)requestAnimationFrame(tick);else land()})(t0)}
 }

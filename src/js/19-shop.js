@@ -24,9 +24,9 @@ function tileArt(i,f){
  return `<svg class="fit" viewBox="-30 -30 60 60" aria-hidden="true"><g>${XART[i.id]||i.art}</g></svg>`}
 function rShop(dir){
  const purse='<span class="xpc"><span class="vh">You have </span><span class="purse"></span></span>',all=IDX.subjects,fl=route().folder;
- setBar({title:'Pet shop',big:true,act:purse});
+ setBar({title:'Pet shop',act:purse});
  SHOP.pet=fl||(SHOP.pet&&subjectBy(SHOP.pet)?SHOP.pet:store.get('shoppet',all[0].folder));if(!subjectBy(SHOP.pet))SHOP.pet=all[0].folder;SHOP.pick=null;
- const el=screen(`<div class="lt-row"><h1 class="lt">Pet shop</h1>${purse}</div><div class="shop"><div class="sh-top"><div class="sh-stage" id="stage"></div>
+ const el=screen(`<h1 class="vh">Pet shop</h1><div class="shop"><div class="sh-top"><div class="sh-stage" id="stage"></div>
   <div class="sh-pets" role="radiogroup" aria-label="Choose a pet">${all.map(s=>`<button role="radio" data-pet="${esc(s.folder)}" aria-label="${esc(petName(s.folder)+', '+s.code)}"></button>`).join('')}</div></div>
   <div class="sh-side"><div class="sh-cats"><div class="chips" role="radiogroup" aria-label="Shop shelves">${SLOTS.map(([k,n])=>`<button class="chip" role="radio" data-cat="${k}" aria-checked="${k===SHOP.cat}">${n}</button>`).join('')}</div></div><div class="sh-grid" id="shgrid"></div></div></div><div class="sh-bar" id="shbar" role="region" aria-label="Picked item"></div>`,dir);
  xpChip();shopPetsDraw();shopStage();shopGrid();shopBar();syncRadios(el);
@@ -72,7 +72,7 @@ function shopBar(){const b=$('#shbar'),i=SHOP.pick&&itemOf(SHOP.pick),x=wallet()
  else if(owned){sub=on?'On right now':i.slot==='trick'?i.art:'It is yours';btn=on?(i.slot==='trick'?'Stop using':i.slot==='room'?'Leave room':'Take off'):(i.slot==='trick'?'Use it':i.slot==='room'?'Move in':'Wear it')}
  else if(i.rank){sub=`A gift when you become ${RANKS[i.rank][1]}`;btn=`${RANKS[i.rank][0]-xpTotal()} XP to go`;dis=true}
  else{sub=i.slot==='trick'?i.art:'Buy once, all pets can use it';btn=`Buy for ${i.price} XP`}
- if(!owned&&!i.rank&&i.price&&short>0&&!dis){dis=true;btn=`${short} XP more`}
+ if(!owned&&!i.rank&&i.price&&short>0&&!dis){dis=true;btn=`${short} XP more`;sub='You do not have enough XP yet'}
  const mini=i.slot==='extra'?`<svg class="fit" viewBox="-30 -30 60 60">${XART[i.id]}</svg>`:walkerSVG(subjectBy(f),dress(f,shopLook()));
  b.innerHTML=`<span class="sh-mini" aria-hidden="true">${mini}</span><span class="tx"><b>${i.name}</b><small>${esc(sub)}</small></span><button class="btn sm${on?' quiet':''}" id="buy"${dis?' disabled':''}>${esc(btn)}</button>`}
 function shopTap(id){const i=itemOf(id);if(SHOP.pick===id){if(i.slot==='trick')doTrick($('#stage .pt'),id);else{SHOP.pick=null;shopStage();shopMark();shopBar()}return}
@@ -82,22 +82,22 @@ function spend(n){store.set('spent',store.get('spent',0)+n);xpChip()}
 function wearIt(f,i){const w=Object.assign({},wearOf(f));if(w[i.slot]===i.id)delete w[i.slot];else w[i.slot]=i.id;store.set('wear:'+f,w)}
 function shopBuy(){const i=itemOf(SHOP.pick);if(!i)return;const f=SHOP.pet;
  if(i.id==='x:card')return postcard(f);
- if(i.slot!=='extra'&&ownsIt(i)){wearIt(f,i);SND.file('flap',{gain:.5})}
+ if(i.slot!=='extra'&&ownsIt(i)){wearIt(f,i);SND.play('wear')}
  else{if(wallet()<i.price||i.rank)return;
   if(i.id==='x:parcel'){const it=pick(unowned());if(!it)return;spend(i.price);store.set('own',[...store.get('own',[]),it.id]);parcel(it,f);shopBar();return}
-  spend(i.price);SND.file('stamp',{gain:.8});buzz(14);
+  spend(i.price);SND.play('buy');buzz(14);
   if(i.id==='x:saver'){store.set('savers',Math.min(2,store.get('savers',0)+1));SHOP.pick=null;shopGrid();shopBar();toast('Saved. If you miss a day, it works by itself.');return}
-  store.set('own',[...store.get('own',[]),i.id]);wearIt(f,i);SND.file('xp',{delay:.15});confetti(22,0)}
+  store.set('own',[...store.get('own',[]),i.id]);if(wearOf(f)[i.slot]!==i.id)wearIt(f,i);confetti(22,0)}
  const tr=i.slot==='trick';SHOP.pick=null;shopPetsDraw();shopStage();shopGrid();shopBar();doTrick($('#stage .pt'),tr?i.id:'')}
 const shopFresh=()=>{SHOP.pick=null;if(route().name==='shop'&&$('#stage')){shopPetsDraw();shopStage(true);shopGrid();shopBar()}};
 /* the mystery parcel shakes, then opens */
-function parcel(it,f){const s=sheet({label:'Mystery parcel',cls:'alert prc',onclose:shopFresh,
+function parcel(it,f){const s=sheet({label:'Mystery parcel',cls:'big prc',onclose:shopFresh,
   html:`<div class="bx"><svg class="pk" viewBox="-28 -34 56 60" aria-hidden="true">${XART['x:parcel']}</svg><span class="got">${tileArt(it,f)}</span></div><div role="status"><h2>Something is inside...</h2><p>&nbsp;</p></div><div class="dlg-b" style="visibility:hidden"><button class="btn" data-w>${it.slot==='room'?'Move in':it.slot==='trick'?'Use it':'Put it on'}</button><button class="btn quiet" data-x>Keep it for later</button></div>`}),a=s.el;
  fitSVGs($$('.got svg.fit',a));
  SND.file('paper');if(!reduce.matches)$('.pk',a).animate([0,-7,7,-9,9,-6,6,0].map(r=>({transform:`rotate(${r}deg)`})),{duration:560,iterations:2});
  $('[data-w]',a).onclick=()=>{if(wearOf(f)[it.slot]!==it.id)wearIt(f,it);s.close()};
  setTimeout(()=>{if(!a.isConnected)return;a.classList.add('open');SND.file('pop');SND.file('win',{gain:.6,delay:.1});confetti(40,0);$('h2',a).textContent=it.name+'!';$('p',a).textContent=`Worth ${it.price} XP. It is yours now.`;$('.dlg-b',a).style.visibility='';$('[data-w]',a).focus({preventScroll:true})},reduce.matches?60:1150)}
-function nameAsk(f){const s=sheet({label:'Name your pet',cls:'alert',first:'input',html:`<form>${palHead({folder:f})}<h2>Give it a name</h2><input class="ans" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="done" aria-label="Pet name" placeholder="${esc(petName(f))}" value="${esc(store.get('name:'+f,''))}"><div class="dlg-b"><button class="btn" type="submit">Save</button><button class="btn quiet" type="button" data-x>Cancel</button></div></form>`});
+function nameAsk(f){const s=sheet({label:'Name your pet',cls:'alert',first:'input',html:`<form>${palHead({folder:f})}<h2>Give it a name</h2><input class="ans" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="done" aria-label="Pet name" placeholder="${esc(petName(f))}" value="${esc(store.get('name:'+f,''))}"><div class="dlg-b two"><button class="btn quiet" type="button" data-x>Cancel</button><button class="btn" type="submit" data-main>Save</button></div></form>`});
  $('form',s.el).addEventListener('submit',e=>{e.preventDefault();store.set('name:'+f,$('input',s.el).value.trim());s.close();shopStage()})}
 /* a postcard picture of the pet, made on this device */
 async function postcard(f){const s=subjectBy(f),w=wearOf(f),W=1200,H=840;
@@ -107,5 +107,5 @@ async function postcard(f){const s=subjectBy(f),w=wearOf(f),W=1200,H=840;
   x.fillStyle='#2e2a26';x.textBaseline='middle';await document.fonts.load('600 66px Besley').catch(()=>{});x.font='600 66px Besley, Georgia, serif';x.fillText(petName(f),56,738);x.font='700 28px Nunito, sans-serif';x.fillStyle='#5f5446';x.fillText(`${RANKS[rankNo()][1]}, ${s.code}`,58,796);
   const st=streakInfo().n;x.textAlign='right';x.fillText('Study Guide',1144,796);if(st){x.fillStyle='#2e2a26';x.font='600 40px Besley, Georgia, serif';x.fillText(`${st}-day streak`,1144,742)}
   const bl=await new Promise(r=>c.toBlob(r,'image/png'));url=URL.createObjectURL(bl);file=new File([bl],petName(f).replace(/[^\w-]+/g,'-')+'-postcard.png',{type:'image/png'})}catch(e){return toast('The picture could not be made on this device.')}
- const d=sheet({label:'Pet postcard',cls:'pcd',onclose:()=>setTimeout(()=>URL.revokeObjectURL(url),1000),html:`${sheetHead('Your postcard')}<img src="${url}" alt="Postcard of ${esc(petName(f))}"><div class="dlg-b"><button class="btn" data-s>Save or share</button></div>`});SND.file('stamp',{gain:.7});
+ const d=sheet({label:'Pet postcard',cls:'pcd',onclose:()=>setTimeout(()=>URL.revokeObjectURL(url),1000),html:sheetBody('Your postcard',`<img src="${url}" alt="Postcard of ${esc(petName(f))}"><div class="dlg-b"><button class="btn" data-s>Save or share</button></div>`)});SND.play('thud');
  $('[data-s]',d.el).onclick=async()=>{try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(_){return}const l=document.createElement('a');l.href=url;l.download=file.name;l.click()}}
