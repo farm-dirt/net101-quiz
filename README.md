@@ -12,7 +12,10 @@ Live at https://farm-dirt.github.io/net101-quiz/
 
 - `src/index.html`, `src/css/`, `src/js/`: the app itself. Change the app here.
   - `src/css/01-tokens.css` holds every color, text size, corner and speed. The files after it use only those.
+  - `src/css/01b-paper.css` holds the post office look: envelopes, stamps, postmarks, airmail edges, hills.
   - `src/css/03-components.css` holds the shared parts: buttons, cards, lists, switches, sheets.
+  - The app has two styles with the same features. `<html data-os="ios">` is for iPhone, iPad and Mac (`src/css/11-ios.css`), `<html data-os="oneui">` is for Samsung, other Android phones and all other computers (`src/css/12-oneui.css`). The small script in `src/index.html` picks one before the page is drawn; Settings > App style lets a person choose. In the code, `ios()` tells which one is on.
+  - `src/js/04-sound.js` plays the sounds in `sfx/`, all made by `tools/make_sounds.py` (no recordings from other people), and the quiet background sound.
   - `src/js/` is joined in file-name order. `06-router.js` has the pages, the top bar and the one way to open a sheet.
 - `index.html`: the finished app, joined from `src/` by `tools/build.py`. Do not edit by hand.
   It is one file on purpose: a phone always gets the page, styles and code of the same version together.

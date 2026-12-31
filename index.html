@@ -1690,7 +1690,7 @@ const swapTo=h=>{REP=true;location.replace(h)};
 function render(){
  const r=route();if(r.name!=='quiz')countStep();
  /* the phone's Back button in the middle of a practice asks first, like the X does */
- if(r.name!=='quiz'&&Q&&!Q.over&&Q.log.length&&!Q.leave){history.pushState(null,'',classHash(C.s)+'/quiz');askLeave();return}
+ if(r.name!=='quiz'&&Q&&!Q.over&&Q.log.length&&!Q.leave){history.pushState(null,'',classHash(C.s)+'/quiz');const d=openSheet();if(d&&d._close)d._close();else askLeave();return}
  const wasQ=!!Q;if(r.name!=='quiz')closeQuiz();
  if(r.name==='quiz'){if(!Q){history.replaceState(history.state,'',classHash(subjectBy(r.folder)));render()}return}
  let dir=wasQ?'still':TB.jump?'tabin':DEPTH[r.name]<lastDepth?'back':'';TB.jump=false;lastDepth=DEPTH[r.name];
