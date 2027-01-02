@@ -1,0 +1,383 @@
+{
+ "subject": "GEC-ART",
+ "week": 2,
+ "title": "Functions, philosophical import and content of art",
+ "source": "ART Week 1-3 Reviewer",
+ "terms": [
+  {
+   "id": "motivated",
+   "group": "class",
+   "term": "Motivated Art",
+   "accept": [
+    "Functional Art",
+    "Motivated",
+    "Functional",
+    "Motivated (Functional) Art"
+   ],
+   "def": "Art that has a practical purpose, such as architecture, weaving, and furniture-making.",
+   "gist": "is art that has a practical purpose"
+  },
+  {
+   "id": "nonmotivated",
+   "group": "class",
+   "term": "Non-motivated Art",
+   "accept": [
+    "Non-functional Art",
+    "Non-motivated",
+    "Non-functional",
+    "Nonmotivated Art",
+    "Nonfunctional Art",
+    "Non-motivated (Non-functional) Art"
+   ],
+   "def": "Art with no practical use but expressive or aesthetic value, such as painting, sculpture, literature, music, and theatre.",
+   "gist": "is art with no practical use but expressive or aesthetic value"
+  },
+  {
+   "id": "personal",
+   "group": "function",
+   "term": "Personal Function",
+   "accept": [
+    "Personal"
+   ],
+   "def": "Art expresses the artist's feelings and ideas, human emotions, and inner experiences. It may also serve therapeutic purposes.",
+   "gist": "is art expressing the artist's feelings, ideas, and inner experiences"
+  },
+  {
+   "id": "social",
+   "group": "function",
+   "term": "Social Function",
+   "accept": [
+    "Social"
+   ],
+   "def": "Art can influence people's behavior and values, be created for public display or celebration, and commemorate important people or historical events.",
+   "gist": "is art for public display, celebration, and commemorating people or events"
+  },
+  {
+   "id": "physical",
+   "group": "function",
+   "term": "Physical Function",
+   "accept": [
+    "Physical"
+   ],
+   "def": "Art can serve practical everyday needs, such as tools, buildings, and objects that make life comfortable.",
+   "gist": "is art that serves practical everyday needs"
+  },
+  {
+   "id": "integrity",
+   "group": "import",
+   "term": "Integrity",
+   "def": "The quality of being whole, complete, and lacking nothing essential for its own being.",
+   "gist": "is the quality of being whole and complete"
+  },
+  {
+   "id": "proportion",
+   "group": "import",
+   "term": "Proportion/Consonance",
+   "accept": [
+    "Proportion",
+    "Consonance",
+    "Proportion or Consonance",
+    "Consonance/Proportion"
+   ],
+   "def": "The harmonious relationship and suitable arrangement of parts within an object, both internally and with other objects or a higher ideal.",
+   "gist": "is the harmonious relationship and suitable arrangement of parts"
+  },
+  {
+   "id": "radiance",
+   "group": "import",
+   "term": "Radiance/Clarity",
+   "accept": [
+    "Radiance",
+    "Clarity",
+    "Radiance or Clarity",
+    "Clarity/Radiance"
+   ],
+   "def": "The brilliance or brightness that allows the form or essence of an object to shine forth, impressing itself clearly on the mind.",
+   "gist": "is the brilliance that lets the essence of an object shine forth"
+  },
+  {
+   "id": "integritas",
+   "group": "latin",
+   "term": "Integritas",
+   "def": "The Latin word that integrity comes from.",
+   "gist": "is the Latin word behind integrity"
+  },
+  {
+   "id": "consonantia",
+   "group": "latin",
+   "term": "Consonantia",
+   "def": "The Latin word that means harmony of sound.",
+   "gist": "is the Latin word that means harmony of sound"
+  },
+  {
+   "id": "claritas",
+   "group": "latin",
+   "term": "Claritas",
+   "def": "The Latin word that means clarity, brightness, vividness, distinctness, or radiance.",
+   "gist": "is the Latin word that means clarity, brightness, or radiance"
+  },
+  {
+   "id": "plato",
+   "group": "phil",
+   "term": "Plato",
+   "def": "Viewed art as a dangerous imitation of reality, twice removed from the perfect forms, which appeals to emotion over reason. He advocated for censorship in his ideal Republic.",
+   "gist": "viewed art as a dangerous imitation of reality",
+   "img": [
+    {
+     "src": "img/gec-art/w2_philosophers.jpg",
+     "alt": "Plato, Aristotle and Kant, from the Week 2 slides",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "aristotle",
+   "group": "phil",
+   "term": "Aristotle",
+   "def": "Viewed art as imitation but a noble one, representing universal truths and potential realities, making it more philosophical than historical.",
+   "gist": "viewed art as a noble imitation that represents universal truths",
+   "img": [
+    {
+     "src": "img/gec-art/w2_philosophers.jpg",
+     "alt": "Plato, Aristotle and Kant, from the Week 2 slides",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "kant",
+   "group": "phil",
+   "term": "Kant",
+   "accept": [
+    "Immanuel Kant"
+   ],
+   "def": "\"Art exists for its own purpose.\" An artwork should be appreciated as an independent creation, valued solely for how well it arranges color and line into a harmonious and beautiful whole.",
+   "gist": "said \"Art exists for its own purpose\"",
+   "img": [
+    {
+     "src": "img/gec-art/w2_philosophers.jpg",
+     "alt": "Plato, Aristotle and Kant, from the Week 2 slides",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "mimesis",
+   "group": "idea",
+   "term": "Mimesis",
+   "def": "The idea of art as imitation. For Plato, it makes artworks copies further removed from true reality. For Aristotle, it selects and arranges elements to show what could be.",
+   "gist": "is the idea of art as imitation"
+  },
+  {
+   "id": "telos",
+   "group": "idea",
+   "term": "Telos",
+   "def": "Aristotle's idea that everything, including art, has a purpose.",
+   "gist": "is Aristotle's idea that everything has a purpose"
+  },
+  {
+   "id": "disinterested",
+   "group": "idea",
+   "term": "Disinterested Judgment",
+   "accept": [
+    "Disinterested Judgement"
+   ],
+   "def": "A free and intentional expression of human creativity, judged by how well it creates aesthetic experience rather than by any practical function.",
+   "gist": "judges art by aesthetic experience rather than practical function"
+  },
+  {
+   "id": "representational",
+   "group": "subject",
+   "term": "Representational",
+   "accept": [
+    "Representational art",
+    "Representational subject"
+   ],
+   "def": "A subject type showing recognizable people, nature, history, or daily life.",
+   "gist": "shows recognizable people, nature, history, or daily life"
+  },
+  {
+   "id": "nonrepresentational",
+   "group": "subject",
+   "term": "Non-representational",
+   "accept": [
+    "Nonrepresentational",
+    "Non-representational art",
+    "Non-representational subject"
+   ],
+   "def": "An abstract subject type, emphasizing form, color, and emotion.",
+   "gist": "is abstract, emphasizing form, color, and emotion"
+  },
+  {
+   "id": "source",
+   "group": "subject",
+   "term": "Source of Subject",
+   "accept": [
+    "Sources of subject",
+    "Sources of a subject"
+   ],
+   "def": "The inspirations behind artworks, such as nature, history, mythology, religion, sacred texts, and personal imagination or experiences.",
+   "gist": "is the inspiration behind an artwork"
+  },
+  {
+   "id": "content",
+   "group": "content",
+   "term": "Content",
+   "accept": [
+    "Content in art"
+   ],
+   "def": "The deeper meaning or message of an artwork: the ideas, emotions, and intentions it conveys beyond what is visibly shown.",
+   "gist": "is the deeper meaning or message of an artwork"
+  },
+  {
+   "id": "factual",
+   "group": "content",
+   "term": "Factual",
+   "accept": [
+    "Factual content",
+    "Factual meaning"
+   ],
+   "def": "The literal or easily recognizable story or image depicted in the artwork.",
+   "gist": "is the literal or easily recognizable story or image"
+  },
+  {
+   "id": "conventional",
+   "group": "content",
+   "term": "Conventional",
+   "accept": [
+    "Conventional content",
+    "Conventional meaning"
+   ],
+   "def": "The significance of an artwork as understood through shared cultural or group interpretations.",
+   "gist": "is the meaning understood through shared cultural or group interpretations"
+  },
+  {
+   "id": "subjective",
+   "group": "content",
+   "term": "Subjective",
+   "accept": [
+    "Subjective content",
+    "Subjective meaning"
+   ],
+   "def": "The personal interpretation shaped by the artist's individual experiences and perspectives.",
+   "gist": "is the personal interpretation shaped by the artist's own experiences"
+  }
+ ],
+ "pairs": {
+  "motivated|nonmotivated": "Motivated (functional) art has a practical purpose, like architecture or weaving. Non-motivated (non-functional) art has expressive or aesthetic value, like painting or music.",
+  "personal|social": "Personal Function is about the artist's own feelings and inner experiences. Social Function is about influencing people, public display, and commemorating people or events.",
+  "physical|social": "Physical Function serves practical everyday needs, like tools and buildings. Social Function is for public display, celebration, and community life.",
+  "personal|physical": "Personal Function expresses feelings and ideas. Physical Function serves practical everyday needs, like spoons, chairs, and buildings.",
+  "integrity|proportion": "Integrity is about being whole and complete. Proportion/Consonance is about the harmonious arrangement of the parts.",
+  "proportion|radiance": "Proportion/Consonance is about the harmonious arrangement of parts. Radiance/Clarity is the brilliance that lets the essence shine forth.",
+  "integrity|radiance": "Integrity is about being whole and complete. Radiance/Clarity is the brilliance that lets the essence shine forth clearly on the mind.",
+  "claritas|consonantia": "Consonantia means harmony of sound. Claritas means clarity, brightness, or radiance.",
+  "aristotle|plato": "Both saw art as imitation. Plato called it dangerous and removed from reality. Aristotle called it noble because it represents universal truths.",
+  "aristotle|kant": "Aristotle saw art as a noble imitation with a purpose (telos). Kant said \"Art exists for its own purpose\" and should be appreciated as an independent creation.",
+  "kant|plato": "Plato saw art as a dangerous imitation of reality. Kant said \"Art exists for its own purpose.\"",
+  "disinterested|telos": "Telos (Aristotle) says everything, including art, has a purpose. Disinterested Judgment (Kant) judges art by aesthetic experience, not by any practical function.",
+  "nonrepresentational|representational": "Representational shows recognizable people, nature, history, or daily life. Non-representational is abstract, emphasizing form, color, and emotion.",
+  "conventional|factual": "Factual is the literal story or image you can easily recognize. Conventional is the meaning shared by a culture or group.",
+  "conventional|subjective": "Conventional is the meaning shared by a culture or group. Subjective is the personal interpretation shaped by the artist's own experiences.",
+  "factual|subjective": "Factual is the literal story or image in the artwork. Subjective is the personal interpretation shaped by the artist's own experiences."
+ },
+ "enum": [
+  {
+   "id": "e-class",
+   "prompt": "List the 2 classifications of arts based on function.",
+   "items": [
+    "Motivated (Functional) Art",
+    "Non-motivated (Non-functional) Art"
+   ],
+   "accept": {
+    "Motivated (Functional) Art": [
+     "Motivated",
+     "Functional",
+     "Motivated Art",
+     "Functional Art"
+    ],
+    "Non-motivated (Non-functional) Art": [
+     "Non-motivated",
+     "Non-functional",
+     "Non-motivated Art",
+     "Non-functional Art"
+    ]
+   }
+  },
+  {
+   "id": "e-func",
+   "prompt": "List the 3 functions of art.",
+   "items": [
+    "Personal Function",
+    "Social Function",
+    "Physical Function"
+   ],
+   "accept": {
+    "Personal Function": [
+     "Personal"
+    ],
+    "Social Function": [
+     "Social"
+    ],
+    "Physical Function": [
+     "Physical"
+    ]
+   }
+  },
+  {
+   "id": "e-import",
+   "prompt": "List the 3 philosophical import of art.",
+   "items": [
+    "Integrity",
+    "Proportion/Consonance",
+    "Radiance/Clarity"
+   ],
+   "accept": {
+    "Proportion/Consonance": [
+     "Proportion",
+     "Consonance"
+    ],
+    "Radiance/Clarity": [
+     "Radiance",
+     "Clarity"
+    ]
+   }
+  },
+  {
+   "id": "e-phil",
+   "prompt": "Name the 3 philosophers in the philosophical perspectives.",
+   "items": [
+    "Plato",
+    "Aristotle",
+    "Kant"
+   ],
+   "accept": {
+    "Kant": [
+     "Immanuel Kant"
+    ]
+   }
+  },
+  {
+   "id": "e-subject",
+   "prompt": "List the 2 subject types of art.",
+   "items": [
+    "Representational",
+    "Non-representational"
+   ],
+   "accept": {
+    "Non-representational": [
+     "Nonrepresentational"
+    ]
+   }
+  },
+  {
+   "id": "e-content",
+   "prompt": "List the 3 kinds of content in art.",
+   "items": [
+    "Factual",
+    "Conventional",
+    "Subjective"
+   ]
+  }
+ ]
+}

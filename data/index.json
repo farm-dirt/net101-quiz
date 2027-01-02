@@ -262,8 +262,48 @@
    "teacher": "N. Zabala",
    "color": "#d01884",
    "folder": "gec-art",
-   "weeks": [],
-   "reviewers": []
+   "weeks": [
+    {
+     "week": 1,
+     "title": "Art Appreciation, types and assumptions of art",
+     "file": "data/gec-art/week-01.json",
+     "count": 20,
+     "enum": 20,
+     "source": "ART Week 1-3 Reviewer"
+    },
+    {
+     "week": 2,
+     "title": "Functions, philosophical import and content of art",
+     "file": "data/gec-art/week-02.json",
+     "count": 24,
+     "enum": 16,
+     "source": "ART Week 1-3 Reviewer"
+    },
+    {
+     "week": 3,
+     "title": "Artists, artisans, the creative process and GAMABA",
+     "file": "data/gec-art/week-03.json",
+     "count": 20,
+     "enum": 12,
+     "source": "ART Week 1-3 Reviewer"
+    }
+   ],
+   "reviewers": [
+    {
+     "title": "GEC-ART- 2ND SEM - WEEK 1-3 REVIEWER - BSIT -2",
+     "label": "Weeks 1 and 2 and 3",
+     "pdf": "reviewers/gec-art/week-01-02-03.pdf",
+     "pages": [
+      "reviewers/gec-art/week-01-02-03/p-1.jpg",
+      "reviewers/gec-art/week-01-02-03/p-2.jpg",
+      "reviewers/gec-art/week-01-02-03/p-3.jpg",
+      "reviewers/gec-art/week-01-02-03/p-4.jpg",
+      "reviewers/gec-art/week-01-02-03/p-5.jpg",
+      "reviewers/gec-art/week-01-02-03/p-6.jpg",
+      "reviewers/gec-art/week-01-02-03/p-7.jpg"
+     ]
+    }
+   ]
   },
   {
    "code": "PATHFIT 4",

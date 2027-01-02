@@ -1,0 +1,358 @@
+{
+ "subject": "GEC-ART",
+ "week": 1,
+ "title": "Art Appreciation, types and assumptions of art",
+ "source": "ART Week 1-3 Reviewer",
+ "terms": [
+  {
+   "id": "arthistory",
+   "group": "basics",
+   "term": "Art History",
+   "accept": [
+    "History of art"
+   ],
+   "def": "Studies visual creations across human history, examining how art reflects and shapes cultures, societies, and beliefs through different movements and periods.",
+   "gist": "studies visual creations across human history"
+  },
+  {
+   "id": "artapp",
+   "group": "basics",
+   "term": "Art Appreciation",
+   "def": "Involves understanding and enjoying art by analyzing its techniques, context, and emotional impact, helping develop critical thinking, empathy, and a deeper connection to human expression.",
+   "gist": "is understanding and enjoying art by analyzing its techniques, context, and emotional impact"
+  },
+  {
+   "id": "creativity",
+   "group": "basics",
+   "term": "Creativity",
+   "accept": [
+    "Human creativity"
+   ],
+   "def": "Art is a product of this human quality, which transforms ideas and emotions into expressive forms, using imagination to create original works.",
+   "gist": "transforms ideas and emotions into expressive forms"
+  },
+  {
+   "id": "imagination",
+   "group": "basics",
+   "term": "Imagination",
+   "def": "According to Einstein, it is more important than knowledge, because it encompasses the entire world and everything that can be known.",
+   "gist": "is more important than knowledge, according to Einstein"
+  },
+  {
+   "id": "knowledge",
+   "group": "basics",
+   "term": "Knowledge",
+   "def": "According to Einstein, it is limited to what we currently know.",
+   "gist": "is limited to what we currently know, according to Einstein"
+  },
+  {
+   "id": "einstein",
+   "group": "people",
+   "term": "Einstein",
+   "accept": [
+    "Albert Einstein"
+   ],
+   "def": "He said that imagination is more important than knowledge.",
+   "gist": "said that imagination is more important than knowledge"
+  },
+  {
+   "id": "collingwood",
+   "group": "people",
+   "term": "Robin George Collingwood",
+   "accept": [
+    "Collingwood",
+    "R.G. Collingwood",
+    "Robin Collingwood"
+   ],
+   "def": "In 1938, he said that an artist does not \"induce\" emotion but \"expresses\" it.",
+   "gist": "said that an artist does not \"induce\" emotion but \"expresses\" it"
+  },
+  {
+   "id": "dudley",
+   "group": "people",
+   "term": "Dudley, et al.",
+   "accept": [
+    "Dudley",
+    "Dudley et al"
+   ],
+   "def": "The 1960 source of the line \"Art is not good because it is old, but old because it is beautiful.\"",
+   "gist": "is the source of \"Art is not good because it is old, but old because it is beautiful\""
+  },
+  {
+   "id": "visual",
+   "group": "types",
+   "term": "Visual Arts",
+   "accept": [
+    "Visual Art"
+   ],
+   "def": "Includes painting, sculpture, and photography. Artists reproduce what they see through their unique perception.",
+   "gist": "includes painting, sculpture, and photography",
+   "img": [
+    {
+     "src": "img/gec-art/w1_visual.jpg",
+     "alt": "Paintings in a gallery and a colorful painting, from the Week 1 slides",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "film",
+   "group": "types",
+   "term": "Film",
+   "accept": [
+    "Films"
+   ],
+   "def": "Creates the illusion of movement by putting together still images.",
+   "gist": "creates the illusion of movement by putting together still images",
+   "img": [
+    {
+     "src": "img/gec-art/w1_film.jpg",
+     "alt": "Film cameras and movie scenes, from the Week 1 slides",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "performance",
+   "group": "types",
+   "term": "Performance Art",
+   "accept": [
+    "Performance Arts"
+   ],
+   "def": "Live art where the performance itself is the medium. Its elements are time, setting, performer's body, and audience interaction.",
+   "gist": "is live art where the performance itself is the medium",
+   "img": [
+    {
+     "src": "img/gec-art/w1_performance.jpg",
+     "alt": "Dancers and stage performers, from the Week 1 slides",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "theater",
+   "group": "types",
+   "term": "Theater",
+   "accept": [
+    "Theatre"
+   ],
+   "def": "Live performances involving acting, gestures, lighting, sound, and props.",
+   "gist": "is live performance with acting, gestures, lighting, sound, and props",
+   "img": [
+    {
+     "src": "img/gec-art/w1_theater.jpg",
+     "alt": "Actors on a stage, from the Week 1 slides",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "literary",
+   "group": "types",
+   "term": "Literary Art",
+   "accept": [
+    "Literary Arts"
+   ],
+   "def": "Focuses on writing with a unique style, sometimes ignoring strict formats. Includes fiction and non-fiction.",
+   "gist": "focuses on writing with a unique style"
+  },
+  {
+   "id": "applied",
+   "group": "types",
+   "term": "Applied Arts",
+   "accept": [
+    "Applied Art"
+   ],
+   "def": "Adds style and design to everyday items for aesthetic value.",
+   "gist": "adds style and design to everyday items",
+   "img": [
+    {
+     "src": "img/gec-art/w1_applied.jpg",
+     "alt": "A painted fan and a woven basket, from the Week 1 slides",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "universal",
+   "group": "assume",
+   "term": "Art is Universal",
+   "accept": [
+    "Universal"
+   ],
+   "def": "This assumption says art is timeless, spanning generations and continents.",
+   "gist": "means art is timeless, spanning generations and continents"
+  },
+  {
+   "id": "cultural",
+   "group": "assume",
+   "term": "Art is Cultural",
+   "accept": [
+    "Cultural"
+   ],
+   "def": "This assumption says art serves as a means of expressing feelings, exchanging ideas, and transferring knowledge from one generation to the next.",
+   "gist": "means art passes feelings, ideas, and knowledge from one generation to the next"
+  },
+  {
+   "id": "notnature",
+   "group": "assume",
+   "term": "Art is Not Nature",
+   "accept": [
+    "Not nature"
+   ],
+   "def": "This assumption says art is made by man, man's way of interpreting what is \"given\" around us.",
+   "gist": "means art is made by man, whereas nature is \"given\" around us"
+  },
+  {
+   "id": "experience",
+   "group": "assume",
+   "term": "Art Involves Experience",
+   "accept": [
+    "Experience"
+   ],
+   "def": "This assumption says that in order to know what an artwork is, we have to sense it, see it, and hear it, not know it as fact or information.",
+   "gist": "means we have to sense, see, and hear an artwork to know it"
+  },
+  {
+   "id": "expression",
+   "group": "assume",
+   "term": "Art as Expression",
+   "accept": [
+    "Expression"
+   ],
+   "def": "This assumption says art shares our thoughts, emotions, intuitions, and desires, and communicates intimate concepts that cannot be faithfully portrayed by words alone.",
+   "gist": "means art shares our thoughts, emotions, intuitions, and desires"
+  },
+  {
+   "id": "creation",
+   "group": "assume",
+   "term": "Art as a Form of Creation",
+   "accept": [
+    "Form of creation",
+    "Creation"
+   ],
+   "def": "This assumption says art is a diverse range of human activity and resulting product, involving talent expressive of technical proficiency, beauty, emotional power, or conceptual ideas.",
+   "gist": "means art is a diverse range of human activity and resulting product"
+  }
+ ],
+ "pairs": {
+  "artapp|arthistory": "Art History studies visual creations across human history. Art Appreciation is understanding and enjoying art by analyzing its techniques, context, and emotional impact.",
+  "imagination|knowledge": "Knowledge is limited to what we currently know. Imagination encompasses the entire world and everything that can be known.",
+  "film|theater": "Film puts together still images to create the illusion of movement. Theater is a live performance with acting, gestures, lighting, sound, and props.",
+  "performance|visual": "Visual Arts includes painting, sculpture, and photography. In Performance Art, the live performance itself is the medium.",
+  "applied|visual": "Visual Arts reproduces what artists see, as in painting, sculpture, and photography. Applied Arts adds style and design to everyday items.",
+  "performance|theater": "Performance Art is live art where the performance itself is the medium. Theater is the kind that uses acting, gestures, lighting, sound, and props.",
+  "creation|expression": "Art as Expression is about sharing our thoughts, emotions, intuitions, and desires. Art as a Form of Creation is about human activity and the resulting product.",
+  "cultural|universal": "Art is Universal means it is timeless, spanning generations and continents. Art is Cultural means it expresses feelings, exchanges ideas, and passes knowledge to the next generation.",
+  "collingwood|einstein": "Einstein spoke about imagination and knowledge. Collingwood (1938) spoke about the artist who \"expresses\" emotion."
+ },
+ "enum": [
+  {
+   "id": "e-types",
+   "prompt": "List the 4 types of arts.",
+   "items": [
+    "Visual Arts",
+    "Performance Art",
+    "Literary Art",
+    "Applied Arts"
+   ],
+   "accept": {
+    "Visual Arts": [
+     "Visual Art",
+     "Visual"
+    ],
+    "Performance Art": [
+     "Performance Arts",
+     "Performance"
+    ],
+    "Literary Art": [
+     "Literary Arts",
+     "Literary"
+    ],
+    "Applied Arts": [
+     "Applied Art",
+     "Applied"
+    ]
+   }
+  },
+  {
+   "id": "e-assume",
+   "prompt": "List the 6 assumptions of art.",
+   "items": [
+    "Art is universal",
+    "Art is cultural",
+    "Art is not nature",
+    "Art involves experience",
+    "Art as expression",
+    "Art as a form of creation"
+   ],
+   "accept": {
+    "Art is universal": [
+     "Universal"
+    ],
+    "Art is cultural": [
+     "Cultural"
+    ],
+    "Art is not nature": [
+     "Not nature"
+    ],
+    "Art involves experience": [
+     "Experience"
+    ],
+    "Art as expression": [
+     "Expression"
+    ],
+    "Art as a form of creation": [
+     "Form of creation",
+     "Creation"
+    ]
+   }
+  },
+  {
+   "id": "e-perf",
+   "prompt": "List the 4 elements of Performance Art.",
+   "items": [
+    "Time",
+    "Setting",
+    "Performer's body",
+    "Audience interaction"
+   ],
+   "accept": {
+    "Performer's body": [
+     "Performers body",
+     "Body"
+    ],
+    "Audience interaction": [
+     "Audience"
+    ]
+   }
+  },
+  {
+   "id": "e-visual",
+   "prompt": "Give the 3 examples of Visual Arts on the slide.",
+   "items": [
+    "Painting",
+    "Sculpture",
+    "Photography"
+   ]
+  },
+  {
+   "id": "e-film",
+   "prompt": "Give the 3 techniques of Film.",
+   "items": [
+    "Motion-picture camera",
+    "Animation",
+    "CGI"
+   ],
+   "accept": {
+    "Motion-picture camera": [
+     "Motion picture camera"
+    ],
+    "CGI": [
+     "Computer-generated imagery",
+     "Computer generated imagery"
+    ]
+   }
+  }
+ ]
+}

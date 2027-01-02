@@ -1,0 +1,270 @@
+{
+ "subject": "GEC-ART",
+ "week": 3,
+ "title": "Artists, artisans, the creative process and GAMABA",
+ "source": "ART Week 1-3 Reviewer",
+ "terms": [
+  {
+   "id": "artist",
+   "group": "maker",
+   "term": "Artist",
+   "accept": [
+    "Artists"
+   ],
+   "def": "Individuals who engage in creative arts primarily for aesthetic, intellectual, or emotional expression. Their work is often \"indirectly functional.\"",
+   "gist": "creates for aesthetic, intellectual, or emotional expression"
+  },
+  {
+   "id": "artisan",
+   "group": "maker",
+   "term": "Artisan",
+   "accept": [
+    "Artisans"
+   ],
+   "def": "Skilled manual workers who create \"directly functional\" objects by hand, such as furniture, pottery, and jewelry.",
+   "gist": "makes \"directly functional\" objects by hand"
+  },
+  {
+   "id": "indirect",
+   "group": "maker",
+   "term": "Indirectly functional",
+   "def": "Describes work that serves to provoke thought or emotion rather than perform a physical task.",
+   "gist": "means the work provokes thought or emotion rather than performs a physical task"
+  },
+  {
+   "id": "direct",
+   "group": "maker",
+   "term": "Directly functional",
+   "def": "Describes objects made by hand that possess both aesthetic value and practical utility.",
+   "gist": "means the object has both aesthetic value and practical utility"
+  },
+  {
+   "id": "manager",
+   "group": "role",
+   "term": "Managers",
+   "accept": [
+    "Manager"
+   ],
+   "def": "They handle business operations.",
+   "gist": "handle business operations"
+  },
+  {
+   "id": "curator",
+   "group": "role",
+   "term": "Curators",
+   "accept": [
+    "Curator"
+   ],
+   "def": "They select and interpret art for exhibitions.",
+   "gist": "select and interpret art for exhibitions"
+  },
+  {
+   "id": "dealer",
+   "group": "role",
+   "term": "Art Dealers",
+   "accept": [
+    "Art Dealer",
+    "Dealers",
+    "Dealer"
+   ],
+   "def": "They buy and sell art and link artists to buyers.",
+   "gist": "buy and sell art and link artists to buyers"
+  },
+  {
+   "id": "buyer",
+   "group": "role",
+   "term": "Buyers",
+   "accept": [
+    "Buyer"
+   ],
+   "def": "They purchase art for institutions or resale.",
+   "gist": "purchase art for institutions or resale"
+  },
+  {
+   "id": "collector",
+   "group": "role",
+   "term": "Collectors",
+   "accept": [
+    "Collector"
+   ],
+   "def": "They acquire art for personal appreciation or investment.",
+   "gist": "acquire art for personal appreciation or investment"
+  },
+  {
+   "id": "pre",
+   "group": "process",
+   "term": "Pre-production",
+   "accept": [
+    "Preproduction"
+   ],
+   "def": "Conceptualizing the idea and gathering necessary materials.",
+   "gist": "is conceptualizing the idea and gathering materials"
+  },
+  {
+   "id": "production",
+   "group": "process",
+   "term": "Production",
+   "def": "The actual manipulation of the medium (carving, painting, weaving) to create the output.",
+   "gist": "is the actual manipulation of the medium to create the output"
+  },
+  {
+   "id": "post",
+   "group": "process",
+   "term": "Post-production",
+   "accept": [
+    "Postproduction"
+   ],
+   "def": "Deciding how the finished work will be circulated, exhibited, or shared with the public.",
+   "gist": "is deciding how the finished work will be shared with the public"
+  },
+  {
+   "id": "medium",
+   "group": "method",
+   "term": "Medium",
+   "def": "The physical materials used by the creator, such as charcoal, oil paint, clay, or stone.",
+   "gist": "is the physical material used by the creator"
+  },
+  {
+   "id": "technique",
+   "group": "method",
+   "term": "Technique",
+   "def": "The specific method or skill an artist uses to manipulate the medium to achieve a desired effect.",
+   "gist": "is the method or skill used to manipulate the medium"
+  },
+  {
+   "id": "curation",
+   "group": "method",
+   "term": "Curation",
+   "def": "The process of managing, preserving, and organizing art collections for public display in museums or galleries.",
+   "gist": "is managing, preserving, and organizing art collections for public display"
+  },
+  {
+   "id": "gamaba",
+   "group": "award",
+   "term": "Gawad sa Manlilikha ng Bayan",
+   "accept": [
+    "GAMABA",
+    "National Living Treasures Award",
+    "Gawad Manlilikha ng Bayan"
+   ],
+   "def": "Also known as the National Living Treasures Award, given to traditional artisans with high levels of technical and artistic competence in indigenous crafts like weaving or pottery.",
+   "gist": "is the National Living Treasures Award for traditional artisans"
+  },
+  {
+   "id": "nationalartist",
+   "group": "award",
+   "term": "Order of National Artists",
+   "accept": [
+    "National Artists",
+    "National Artist",
+    "Order of National Artist"
+   ],
+   "def": "The highest Philippine recognition for individuals in fine arts.",
+   "gist": "is the highest Philippine recognition for individuals in fine arts"
+  },
+  {
+   "id": "whangod",
+   "group": "awardee",
+   "term": "Apo Whang-od",
+   "accept": [
+    "Whang-od",
+    "Apo Whang od",
+    "Whang od"
+   ],
+   "def": "The GAMABA example on the slides for tattooing.",
+   "gist": "is the GAMABA example for tattooing"
+  },
+  {
+   "id": "dulay",
+   "group": "awardee",
+   "term": "Lang Dulay",
+   "def": "The GAMABA example on the slides for weaving.",
+   "gist": "is the GAMABA example for weaving"
+  },
+  {
+   "id": "amorsolo",
+   "group": "awardee",
+   "term": "Fernando Amorsolo",
+   "accept": [
+    "Amorsolo"
+   ],
+   "def": "The National Artist example on the slides for painting.",
+   "gist": "is the National Artist example for painting"
+  }
+ ],
+ "pairs": {
+  "artisan|artist": "An artist creates mainly for expression (\"indirectly functional\"). An artisan makes objects by hand for practical use (\"directly functional\").",
+  "direct|indirect": "Indirectly functional work provokes thought or emotion. Directly functional objects have both aesthetic value and practical utility.",
+  "curator|manager": "Managers handle business operations. Curators select and interpret art for exhibitions.",
+  "buyer|collector": "Buyers purchase art for institutions or resale. Collectors acquire art for personal appreciation or investment.",
+  "buyer|dealer": "Art dealers buy and sell art and link artists to buyers. Buyers purchase art for institutions or resale.",
+  "collector|dealer": "Art dealers buy and sell art and link artists to buyers. Collectors acquire art for personal appreciation or investment.",
+  "pre|production": "Pre-production is planning the idea and gathering materials. Production is the actual making.",
+  "post|production": "Production is the actual making. Post-production is deciding how the finished work will be shared with the public.",
+  "post|pre": "Pre-production comes first: the idea and the materials. Post-production comes last: sharing the finished work with the public.",
+  "medium|technique": "Medium is the material, like clay or oil paint. Technique is the method or skill used on that material.",
+  "gamaba|nationalartist": "GAMABA is for traditional artisans in indigenous crafts. The Order of National Artists is for individuals in fine arts.",
+  "dulay|whangod": "Apo Whang-od is the example for tattooing. Lang Dulay is the example for weaving.",
+  "amorsolo|dulay": "Lang Dulay is a GAMABA example for weaving. Fernando Amorsolo is the National Artist example for painting."
+ },
+ "enum": [
+  {
+   "id": "e-roles",
+   "prompt": "List the 5 art roles on the slides.",
+   "items": [
+    "Managers",
+    "Curators",
+    "Buyers",
+    "Collectors",
+    "Art Dealers"
+   ],
+   "accept": {
+    "Managers": [
+     "Manager"
+    ],
+    "Curators": [
+     "Curator"
+    ],
+    "Buyers": [
+     "Buyer"
+    ],
+    "Collectors": [
+     "Collector"
+    ],
+    "Art Dealers": [
+     "Art Dealer",
+     "Dealers",
+     "Dealer"
+    ]
+   }
+  },
+  {
+   "id": "e-process",
+   "prompt": "List the 3 stages of the creative process in order.",
+   "items": [
+    "Pre-production",
+    "Production",
+    "Post-production"
+   ],
+   "ordered": true,
+   "accept": {
+    "Pre-production": [
+     "Preproduction"
+    ],
+    "Post-production": [
+     "Postproduction"
+    ]
+   }
+  },
+  {
+   "id": "e-medium",
+   "prompt": "Give the 4 examples of a medium on the slide.",
+   "items": [
+    "Charcoal",
+    "Oil paint",
+    "Clay",
+    "Stone"
+   ]
+  }
+ ]
+}
