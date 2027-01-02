@@ -1,0 +1,238 @@
+{
+ "subject": "GEC-CWORLD",
+ "week": 3,
+ "title": "The Seven Key Concepts of Globalization",
+ "source": "CWORLD Week 2 & 3 Reviewer",
+ "terms": [
+  {
+   "id": "interconnect",
+   "group": "concept",
+   "term": "Global Interconnectedness",
+   "accept": [
+    "Interconnectedness"
+   ],
+   "def": "Refers to the increasing connections among people, countries, organizations, and institutions around the world. Example: a political conflict in one country may affect international oil prices and the cost of transportation in the Philippines.",
+   "gist": "refers to the increasing connections among people, countries, organizations, and institutions",
+   "img": [
+    {
+     "src": "img/gec-cworld/w3_interconnected.jpg",
+     "alt": "Lines of light linking cities across the globe, from the Week 3 slides",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "interdepend",
+   "group": "concept",
+   "term": "Global Interdependence",
+   "accept": [
+    "Interdependence"
+   ],
+   "def": "Refers to the mutual dependence of countries on one another to meet their economic, political, social, and technological needs. Example: the Philippines imports petroleum and some agricultural products while exporting electronic products, agricultural goods, and services.",
+   "gist": "refers to the mutual dependence of countries on one another to meet their needs",
+   "img": [
+    {
+     "src": "img/gec-cworld/w3_interdependence.jpg",
+     "alt": "A globe with a Global Trade ribbon, from the Week 3 slides",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "flows",
+   "group": "concept",
+   "term": "Global Flows",
+   "accept": [
+    "Global Flow",
+    "Flows"
+   ],
+   "def": "Refer to the movement and exchange of people, goods, services, money, information, technology, and ideas across national borders. Example: Overseas Filipino Workers send remittances to their families in the Philippines.",
+   "gist": "refer to the movement and exchange of people, goods, money, information, and ideas across borders",
+   "img": [
+    {
+     "src": "img/gec-cworld/w3_globalflows.jpg",
+     "alt": "Arrows for buying, paying, shipping and searching around a globe, from the Week 3 slides",
+     "when": "after"
+    }
+   ]
+  },
+  {
+   "id": "timespace",
+   "group": "concept",
+   "term": "Time-Space Compression",
+   "accept": [
+    "Time Space Compression"
+   ],
+   "def": "Refers to how technological advancements in transportation and communication make geographical distances seem shorter by reducing the time needed to communicate and travel. Example: a Filipino student can attend an online meeting with a professor in the United States without physically traveling there.",
+   "gist": "refers to how technology makes geographical distances seem shorter"
+  },
+  {
+   "id": "deterr",
+   "group": "concept",
+   "term": "Deterritorialization",
+   "def": "Refers to the weakening of the connection between cultural, social, economic, or political activities and their traditional geographical locations. Example: a Filipino audience can watch Korean dramas, listen to American music, and follow international creators through online platforms.",
+   "gist": "refers to the weakening of the connection between activities and their traditional geographical locations"
+  },
+  {
+   "id": "glocal",
+   "group": "concept",
+   "term": "Glocalization",
+   "def": "Refers to the process of adapting global products, services, and ideas to fit local cultures, traditions, values, and preferences. Example: international fast-food chains offer menu items that suit Filipino tastes and eating habits.",
+   "gist": "refers to adapting global products, services, and ideas to fit local cultures"
+  },
+  {
+   "id": "governance",
+   "group": "concept",
+   "term": "Global Governance",
+   "accept": [
+    "Governance"
+   ],
+   "def": "Refers to the cooperation and coordination of countries, international organizations, and other global actors in addressing issues that affect the international community.",
+   "gist": "refers to countries and organizations cooperating to address issues that affect the international community"
+  },
+  {
+   "id": "f-people",
+   "group": "flow",
+   "term": "People",
+   "accept": [
+    "Flow of people"
+   ],
+   "def": "The type of global flow that covers migration, tourism, and international employment.",
+   "gist": "is the global flow of migration, tourism, and international employment"
+  },
+  {
+   "id": "f-goods",
+   "group": "flow",
+   "term": "Goods and Services",
+   "accept": [
+    "Goods & Services"
+   ],
+   "def": "The type of global flow that covers international buying and selling.",
+   "gist": "is the global flow of international buying and selling"
+  },
+  {
+   "id": "f-money",
+   "group": "flow",
+   "term": "Money and Capital",
+   "accept": [
+    "Money & Capital"
+   ],
+   "def": "The type of global flow that covers investments, remittances, and financial transactions.",
+   "gist": "is the global flow of investments, remittances, and financial transactions"
+  },
+  {
+   "id": "f-info",
+   "group": "flow",
+   "term": "Information and Technology",
+   "accept": [
+    "Information & Technology"
+   ],
+   "def": "The type of global flow that covers digital communication and knowledge exchange.",
+   "gist": "is the global flow of digital communication and knowledge exchange"
+  },
+  {
+   "id": "f-ideas",
+   "group": "flow",
+   "term": "Ideas and Culture",
+   "accept": [
+    "Ideas & Culture"
+   ],
+   "def": "The type of global flow that covers beliefs, traditions, entertainment, and lifestyles.",
+   "gist": "is the global flow of beliefs, traditions, entertainment, and lifestyles"
+  }
+ ],
+ "pairs": {
+  "interconnect|interdepend": "Interconnectedness means the world is connected. Interdependence means countries depend on one another.",
+  "flows|interconnect": "Interconnectedness is the connections among people and countries. Global flows are the people, goods, money, and ideas that move across borders.",
+  "deterr|glocal": "Deterritorialization means activities extend beyond geographical boundaries. Glocalization means global influences adapt to local cultures.",
+  "deterr|timespace": "Time-space compression means technology makes distance less of a barrier. Deterritorialization means activities extend beyond geographical boundaries.",
+  "governance|interdepend": "Interdependence means countries depend on one another to meet their needs. Global governance means countries cooperate to address global issues.",
+  "f-goods|f-money": "Goods and Services is international buying and selling. Money and Capital is investments, remittances, and financial transactions.",
+  "f-ideas|f-info": "Information and Technology is digital communication and knowledge exchange. Ideas and Culture is beliefs, traditions, entertainment, and lifestyles."
+ },
+ "groupNotes": {
+  "concept": "The 7 key concepts: Interconnectedness, Interdependence, Global Flows, Time-Space Compression, Deterritorialization, Glocalization, Global Governance.",
+  "flow": "The 5 types of global flows: People, Goods and Services, Money and Capital, Information and Technology, Ideas and Culture."
+ },
+ "enum": [
+  {
+   "id": "e-concepts",
+   "prompt": "List the 7 key concepts of globalization.",
+   "items": [
+    "Global Interconnectedness",
+    "Global Interdependence",
+    "Global Flows",
+    "Time-Space Compression",
+    "Deterritorialization",
+    "Glocalization",
+    "Global Governance"
+   ],
+   "accept": {
+    "Global Interconnectedness": [
+     "Interconnectedness"
+    ],
+    "Global Interdependence": [
+     "Interdependence"
+    ],
+    "Global Flows": [
+     "Flows"
+    ],
+    "Time-Space Compression": [
+     "Time Space Compression"
+    ],
+    "Global Governance": [
+     "Governance"
+    ]
+   }
+  },
+  {
+   "id": "e-flows",
+   "prompt": "List the 5 types of global flows.",
+   "items": [
+    "People",
+    "Goods and Services",
+    "Money and Capital",
+    "Information and Technology",
+    "Ideas and Culture"
+   ],
+   "accept": {
+    "Goods and Services": [
+     "Goods & Services"
+    ],
+    "Money and Capital": [
+     "Money & Capital"
+    ],
+    "Information and Technology": [
+     "Information & Technology"
+    ],
+    "Ideas and Culture": [
+     "Ideas & Culture"
+    ]
+   }
+  },
+  {
+   "id": "e-orgs",
+   "prompt": "List the 4 examples of international organizations under Global Governance.",
+   "items": [
+    "United Nations",
+    "World Health Organization",
+    "World Trade Organization",
+    "International Monetary Fund"
+   ],
+   "accept": {
+    "United Nations": [
+     "UN"
+    ],
+    "World Health Organization": [
+     "WHO"
+    ],
+    "World Trade Organization": [
+     "WTO"
+    ],
+    "International Monetary Fund": [
+     "IMF"
+    ]
+   }
+  }
+ ]
+}

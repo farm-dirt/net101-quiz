@@ -2,7 +2,7 @@
  "subject": "GEC-CWORLD",
  "week": 2,
  "title": "Globalization",
- "source": "CWORLD Globalization Reviewer",
+ "source": "CWORLD Week 2 & 3 Reviewer",
  "terms": [
   {
    "id": "globalization",
@@ -243,5 +243,68 @@
  "groupNotes": {
   "period": "Order: Ancient Period, Age of Exploration (15th-17th), Industrial Revolution (18th-19th), 20th Century, Late 20th Century, 21st Century.",
   "digital": "These are the 21st century signs of globalization in the digital age."
- }
+ },
+ "enum": [
+  {
+   "id": "e-periods",
+   "prompt": "List the 6 periods in the brief history of globalization, in order.",
+   "items": [
+    "Ancient Period",
+    "Age of Exploration",
+    "Industrial Revolution",
+    "20th Century",
+    "Late 20th Century",
+    "21st Century"
+   ],
+   "ordered": true,
+   "accept": {
+    "Ancient Period": [
+     "Ancient"
+    ],
+    "Age of Exploration": [
+     "Exploration"
+    ],
+    "Industrial Revolution": [
+     "The Industrial Revolution"
+    ],
+    "20th Century": [
+     "Twentieth Century"
+    ],
+    "Late 20th Century": [
+     "Late Twentieth Century"
+    ],
+    "21st Century": [
+     "Twenty-first Century"
+    ]
+   }
+  },
+  {
+   "id": "e-evolved",
+   "prompt": "Globalization has evolved over centuries through 4 things. List them.",
+   "items": [
+    "Trade",
+    "Conquest",
+    "Technology",
+    "Communication"
+   ]
+  },
+  {
+   "id": "e-challenges",
+   "prompt": "List the 3 global challenges that require international cooperation.",
+   "items": [
+    "Climate change",
+    "Pandemics",
+    "Cybercrime"
+   ],
+   "accept": {
+    "Pandemics": [
+     "Pandemic"
+    ],
+    "Cybercrime": [
+     "Cyber crime",
+     "Cybercrimes"
+    ]
+   }
+  }
+ ]
 }

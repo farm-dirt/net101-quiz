@@ -240,18 +240,29 @@
      "title": "Globalization",
      "file": "data/gec-cworld/week-02.json",
      "count": 24,
-     "enum": 0,
-     "source": "CWORLD Globalization Reviewer"
+     "enum": 13,
+     "source": "CWORLD Week 2 & 3 Reviewer"
+    },
+    {
+     "week": 3,
+     "title": "The Seven Key Concepts of Globalization",
+     "file": "data/gec-cworld/week-03.json",
+     "count": 12,
+     "enum": 16,
+     "source": "CWORLD Week 2 & 3 Reviewer"
     }
    ],
    "reviewers": [
     {
-     "title": "GEC-CWORLD- 2ND SEM - GLOBALIZATION REVIEWER - BSIT -2",
-     "label": "Week 2",
-     "pdf": "reviewers/gec-cworld/week-02.pdf",
+     "title": "GEC-CWORLD- 2ND SEM - WEEK 2 & 3 REVIEWER - BSIT -2",
+     "label": "Weeks 2 and 3",
+     "pdf": "reviewers/gec-cworld/week-02-03.pdf",
      "pages": [
-      "reviewers/gec-cworld/week-02/p-1.jpg",
-      "reviewers/gec-cworld/week-02/p-2.jpg"
+      "reviewers/gec-cworld/week-02-03/p-1.jpg",
+      "reviewers/gec-cworld/week-02-03/p-2.jpg",
+      "reviewers/gec-cworld/week-02-03/p-3.jpg",
+      "reviewers/gec-cworld/week-02-03/p-4.jpg",
+      "reviewers/gec-cworld/week-02-03/p-5.jpg"
      ]
     }
    ]
